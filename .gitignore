@@ -1,0 +1,8 @@
+lean/.lake/
+__pycache__/
+papers/*/*/*.aux
+papers/*/*/*.log
+papers/*/*/*.out
+papers/*/*/*.toc
+# The PDFs are committed only with a release (git add -f).
+papers/*/*/*.pdf
