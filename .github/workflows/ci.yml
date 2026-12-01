@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+      - name: Check the statements and their axioms
+        working-directory: lean
+        run: |
+          lake env lean Check.lean | tee check.out
+          ! grep -q "sorryAx" check.out
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" check.out)" = "$(grep -c "depends on axioms" check.out)"
+      - name: Reject sorry, native_decide and new axioms
+        run: |
+          if grep -rnwE 'sorry|native_decide|admit' lean/PolygonLines lean/PolygonLines.lean; then exit 1; fi
+          if grep -rnE '^\s*(axiom|opaque)\s' lean/PolygonLines lean/PolygonLines.lean; then exit 1; fi
