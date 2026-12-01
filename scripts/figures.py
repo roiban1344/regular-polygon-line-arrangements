@@ -199,21 +199,26 @@ def fig_types(name):
 def fig_bose(name):
     d, S = 15, [1, 2, 4, 8]
     fig, ax = plt.subplots(figsize=(5, 5))
-    setup(ax, 1.3)
+    setup(ax, 1.5)
     t = np.linspace(0, 2 * np.pi, 300)
     ax.plot(np.cos(t), np.sin(t), color="#555555", lw=0.6)
     for i in range(d):
         x, y = vertex(i, d)
         ax.plot(x, y, "o", color="#999999" if i not in S else "black", ms=2 if i not in S else 5)
-        ax.annotate(str(i), (1.13 * x, 1.13 * y), ha="center", va="center", fontsize=7)
+        ax.annotate(str(i), (0.9 * x, 0.9 * y), ha="center", va="center", fontsize=7)
     for (i, j), col in (((1, 4), "#2a6fdb"), ((2, 8), "#c0392b")):
         (x1, y1), (x2, y2) = vertex(i, d), vertex(j, d)
         ax.plot([x1, x2], [y1, y2], color=col, lw=1.6)
-    for i in S:
+    for idx, i in enumerate(S):  # x -> 2x, drawn as counterclockwise arcs outside the circle
         j = (2 * i) % d
-        p, q = np.array(vertex(i, d)) * 1.03, np.array(vertex(j, d)) * 1.03
-        ax.annotate("", xy=q, xytext=p, arrowprops=dict(arrowstyle="->", color="#2e9e44", lw=1.0,
-                                                        connectionstyle="arc3,rad=-0.35"))
+        t0, t1 = 2 * math.pi * i / d, 2 * math.pi * j / d
+        if t1 <= t0:
+            t1 += 2 * math.pi
+        r = 1.12 + 0.07 * idx
+        ts = np.linspace(t0, t1, 100)
+        ax.plot(r * np.cos(ts[:-8]), r * np.sin(ts[:-8]), color="#2e9e44", lw=1.0)
+        ax.annotate("", xy=(r * math.cos(t1), r * math.sin(t1)), xytext=(r * math.cos(ts[-9]), r * math.sin(ts[-9])),
+                    arrowprops=dict(arrowstyle="->", color="#2e9e44", lw=1.0))
     ax.set_title("{1, 2, 4, 8} ⊂ Z/15 and the Frobenius x ↦ 2x", fontsize=9)
     save(fig, name)
 

@@ -236,7 +236,7 @@ theorem common_point_of (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (hξ : IsPrimi
     obtain ⟨w', hw₁', hw₂', hw'⟩ := (concurrent_iff_concurrent hn hζ hξ (hS c₁ h₁) (hS c₂ h₂)
       (hS c hc) hpar).mp ⟨z, hz c₁ h₁, hz c₂ h₂, hz c hc⟩
     rwa [eq_of_mem_inter (N' _) (N' _) (N' _) (N' _) hξ₁ hξ₂ hpar' hw₁ hw₂ hw₁' hw₂']
-  · push_neg at hpair
+  · push Not at hpair
     rcases S.eq_empty_or_nonempty with rfl | ⟨c₀, h₀⟩
     · exact ⟨0, by simp⟩
     · refine ⟨ξ ^ c₀.1, fun c hc => ?_⟩

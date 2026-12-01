@@ -8,3 +8,5 @@ open PolygonLines
 #print axioms common_point_iff_relabel
 #print axioms concurrent_iff
 #print axioms aeval_eq_zero_iff
+#check @coeff_eq_of_sum_eq_zero
+#print axioms coeff_eq_of_sum_eq_zero
