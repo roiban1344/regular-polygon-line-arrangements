@@ -35,7 +35,7 @@ lake build
 lake env lean Check.lean
 ```
 
-`lean/` では、幾何から代数への移行を形式化した。単位円上の点 $a\ne b$ を通る直線上に点 $z$ があることは $z+ab\bar z=a+b$ と同値であり、複数の直線が1点を通るかどうかは原始1の冪根での多項式の条件になる。その帰結として、頂点の番号を $k\mapsto uk$（$u$ は $n$ と互いに素）と付け替えても、どの直線が共通の点を通るかは変わらない（`PolygonLines.common_point_iff_relabel`）。`Check.lean` は定理の主張と依存する公理を表示する。論文 I の主定理は `PolygonLines.MainStatement` として書いたが、その証明はまだ形式化していない。
+`lean/` では、幾何から代数への移行を形式化した。単位円上の点 $a\ne b$ を通る直線上に点 $z$ があることは $z+ab\bar z=a+b$ と同値であり、複数の直線が1点を通るかどうかは原始1の冪根での多項式の条件になる。その帰結として、頂点の番号を $k\mapsto uk$（$u$ は $n$ と互いに素）と付け替えても、どの直線が共通の点を通るかは変わらない（`PolygonLines.common_point_iff_relabel`）。証明で使う「1の冪根の和が $0$ になる仕方」の分類の形式化に向けて、その最初のステップも形式化した。素数 $p$ が $N$ を割らず、$a_i\in\mathbb{Q}(\zeta_N)$ について $\sum_{i<p}a_i\zeta_p^i=0$ ならば、$a_i$ はすべて等しい（`PolygonLines.coeff_eq_of_sum_eq_zero`）。`Check.lean` は定理の主張と依存する公理を表示する。論文 I の主定理は `PolygonLines.MainStatement` として書いたが、その証明はまだ形式化していない。
 
 ## 構成
 

@@ -35,7 +35,7 @@ lake build
 lake env lean Check.lean
 ```
 
-`lean/` formalizes the step from geometry to algebra: a point $z$ lies on the line through points $a\ne b$ of the unit circle if and only if $z+ab\bar z=a+b$, and whether several lines pass through one point is a polynomial condition at a primitive root of unity. As a consequence, relabelling the vertices by $k\mapsto uk$ with $u$ coprime to $n$ preserves which lines pass through a common point (`PolygonLines.common_point_iff_relabel`). `Check.lean` prints the statements and their axioms. The main statement of Paper I is written as `PolygonLines.MainStatement`; its proof is not yet formalized.
+`lean/` formalizes the step from geometry to algebra: a point $z$ lies on the line through points $a\ne b$ of the unit circle if and only if $z+ab\bar z=a+b$, and whether several lines pass through one point is a polynomial condition at a primitive root of unity. As a consequence, relabelling the vertices by $k\mapsto uk$ with $u$ coprime to $n$ preserves which lines pass through a common point (`PolygonLines.common_point_iff_relabel`). The first step towards formalizing the classification of vanishing sums of roots of unity used in the proof is also formalized: if a prime $p$ does not divide $N$ and $\sum_{i<p}a_i\zeta_p^i=0$ with $a_i\in\mathbb{Q}(\zeta_N)$, then all $a_i$ are equal (`PolygonLines.coeff_eq_of_sum_eq_zero`). `Check.lean` prints the statements and their axioms. The main statement of Paper I is written as `PolygonLines.MainStatement`; its proof is not yet formalized.
 
 ## Repository layout
 
