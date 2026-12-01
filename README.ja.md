@@ -1,0 +1,54 @@
+# 正多角形の頂点を結ぶ直線
+
+[English](README.md)
+
+*作業中。まだリリースしていない。*
+
+正 $n$ 角形の頂点の対をすべて直線で結ぶ。このリポジトリには、これらの直線が多角形の内外でつくる交点についての論文を集める。各論文には、主張を確かめるスクリプトと、一部のステップの Lean 4 による形式化を添える。
+
+| 論文 | 主な主張 | ソース |
+|---|---|---|
+| I | $n$ が偶数のときの、交点の個数（OEIS A146212）、円の外部でちょうど $k$ 本の直線が通る点の個数、有界な辺と領域の個数（A344899, A344857） | [English](papers/01-even-polygons/en/even-polygons-en.tex), [日本語](papers/01-even-polygons/ja/even-polygons-ja.tex) |
+| II | 多重点のガロア共役と、どの共役でも円の内部にとどまる点 | 準備中 |
+
+たとえば、$4$ 以上の偶数 $n$ について、交点の個数は
+
+$$V(n)=\tfrac{1}{24}(3n^4-35n^3+186n^2-232n+24)-5n\delta_4-\tfrac{4n(15n-86)}{3}\delta_6+116n\delta_{12}+168n\delta_{18}+103n\delta_{24}-78n\delta_{30}-186n\delta_{42}-876n\delta_{60}-384n\delta_{84}-240n\delta_{90}-384n\delta_{120}-240n\delta_{210}$$
+
+である。ここで $m\mid n$ のとき $\delta_m=1$、そうでないとき $\delta_m=0$ とする。円の外部の点を通る直線は高々7本で、7本の点があるのは $30\mid n$ のときに限る。
+
+各主張の状態（手で証明した、計算機援用、形式化済み、数値で確認した）は [CLAIMS.md](CLAIMS.md) にまとめた。
+
+## 確かめ方
+
+```sh
+python3 verify/run_all.py          # 標準ライブラリだけで約2分
+python3 verify/run_all.py --long   # n = 420, 840 も
+```
+
+`verify/` は、証明で使う分類を使わずに交点を厳密に列挙し、個数を公式と OEIS に照らし合わせる。
+
+```sh
+cd lean
+lake exe cache get   # コンパイル済みの Mathlib を取得
+lake build
+lake env lean Check.lean
+```
+
+`lean/` では、幾何から代数への移行を形式化した。単位円上の点 $a\ne b$ を通る直線上に点 $z$ があることは $z+ab\bar z=a+b$ と同値であり、複数の直線が1点を通るかどうかは原始1の冪根での多項式の条件になる。その帰結として、頂点の番号を $k\mapsto uk$（$u$ は $n$ と互いに素）と付け替えても、どの直線が共通の点を通るかは変わらない（`PolygonLines.common_point_iff_relabel`）。`Check.lean` は定理の主張と依存する公理を表示する。論文 I の主定理は `PolygonLines.MainStatement` として書いたが、その証明はまだ形式化していない。
+
+## 構成
+
+| パス | 内容 |
+|---|---|
+| `papers/` | LaTeX のソース（論文と言語ごとのディレクトリ） |
+| `verify/` | Python の標準ライブラリによる主張の確認 |
+| `lean/` | Lean 4 による形式化 |
+| `figures/`, `scripts/figures.py` | 図と、それを描くスクリプト（numpy と matplotlib が必要） |
+| `data/oeis/` | `verify/` が使う OEIS の b-file |
+
+`scripts/build-papers.sh` は、[CI](.github/workflows/ci.yml) と同じ TeX Live のイメージで PDF を作る。
+
+## ライセンス
+
+Lean のコードとスクリプトは [Apache License 2.0](LICENSE)、論文・図・文書は [CC BY 4.0](LICENSE-CC-BY-4.0) とする。

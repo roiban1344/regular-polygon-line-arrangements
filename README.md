@@ -1,21 +1,53 @@
 # Lines through the vertices of a regular polygon
 
+[日本語](README.ja.md)
+
 *Work in progress; not yet released.*
 
-Draw the line through every pair of vertices of a regular $n$-gon. This repository collects papers on the points where these lines meet, inside and outside the polygon, each with its verification scripts and a Lean 4 formalization where one exists.
+Draw the line through every pair of vertices of a regular $n$-gon. This repository collects papers on the points where these lines meet, inside and outside the polygon, each with scripts that check its claims and a Lean 4 formalization of some of its steps.
 
-| Paper | Main statement | Status |
+| Paper | Main statement | Sources |
 |---|---|---|
-| I | The number of intersection points for even $n$ (OEIS A146212), with the edges and bounded regions (A344899, A344857) | draft in English: `papers/01-even-polygons/en/` |
+| I | For even $n$: the number of intersection points (OEIS A146212), the number of points outside the circle met by exactly $k$ lines, and the numbers of bounded edges and regions (A344899, A344857) | [English](papers/01-even-polygons/en/even-polygons-en.tex), [日本語](papers/01-even-polygons/ja/even-polygons-ja.tex) |
 | II | Galois conjugation of multiple points; points that stay inside the circle under every conjugation | in preparation |
 
-## Lean
+For example, for even $n\ge4$ the number of intersection points is
 
-The incidence part of Paper I (lines through points of the unit circle, and the invariance under relabelling the vertices by $k\mapsto uk$) is formalized in `lean/`. `lean/Check.lean` prints the statements and their axioms. The main statement of Paper I is stated as `PolygonLines.MainStatement` and not yet proved in Lean. The claims and their status are listed in [CLAIMS.md](CLAIMS.md).
+$$V(n)=\tfrac{1}{24}(3n^4-35n^3+186n^2-232n+24)-5n\delta_4-\tfrac{4n(15n-86)}{3}\delta_6+116n\delta_{12}+168n\delta_{18}+103n\delta_{24}-78n\delta_{30}-186n\delta_{42}-876n\delta_{60}-384n\delta_{84}-240n\delta_{90}-384n\delta_{120}-240n\delta_{210},$$
 
-## Figures
+where $\delta_m=1$ if $m\mid n$ and $0$ otherwise. At most seven lines meet outside the circle, and seven do exactly when $30\mid n$.
 
-`python3 scripts/figures.py` (needs numpy and matplotlib) writes the figures in `figures/`. `scripts/build-papers.sh` builds the PDFs with the TeX Live image used in CI.
+The status of every claim (proved by hand, computer-assisted, formalized, or checked numerically) is listed in [CLAIMS.md](CLAIMS.md).
+
+## Checking
+
+```sh
+python3 verify/run_all.py          # standard library only, about 2 minutes
+python3 verify/run_all.py --long   # also n = 420 and 840
+```
+
+`verify/` enumerates the intersection points exactly, without the classification used in the proof, and compares the counts with the formulas and with OEIS.
+
+```sh
+cd lean
+lake exe cache get   # download the compiled Mathlib
+lake build
+lake env lean Check.lean
+```
+
+`lean/` formalizes the step from geometry to algebra: a point $z$ lies on the line through points $a\ne b$ of the unit circle if and only if $z+ab\bar z=a+b$, and whether several lines pass through one point is a polynomial condition at a primitive root of unity. As a consequence, relabelling the vertices by $k\mapsto uk$ with $u$ coprime to $n$ preserves which lines pass through a common point (`PolygonLines.common_point_iff_relabel`). `Check.lean` prints the statements and their axioms. The main statement of Paper I is written as `PolygonLines.MainStatement`; its proof is not yet formalized.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `papers/` | LaTeX sources, one directory per paper and language |
+| `verify/` | Checks of the claims with the Python standard library |
+| `lean/` | Lean 4 formalization |
+| `figures/`, `scripts/figures.py` | Figures and the script that draws them (needs numpy and matplotlib) |
+| `data/oeis/` | OEIS b-files used by `verify/` |
+
+`scripts/build-papers.sh` builds the PDFs with the TeX Live image used in [CI](.github/workflows/ci.yml).
 
 ## License
 
