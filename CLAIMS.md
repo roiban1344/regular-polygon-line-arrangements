@@ -17,5 +17,5 @@ Each row is one claim of a paper in this repository.
 | I.3 | Relabelling the vertices by k ↦ uk, gcd(u, n) = 1, preserves which sets of lines have a common point | Theorem (formalized) | Paper I Thm 3.1; Lean `common_point_iff_relabel` |
 | I.4 | The lines through a point outside the circle meet it in nested order | Theorem | Paper I Lemma 5.1 |
 | I.5 | The admissible arc lists form the pieces of §6; no 8 lines meet outside the circle | Theorem (computer-assisted) | Paper I §6 (scripts to be added) |
-| I.6 | Closed formulas for V(n), X(n), x_k(n), E(n), F(n) for even n | Theorem (computer-assisted) | Paper I Thm 1.1, §7 (scripts to be added) |
+| I.6 | Closed formulas for V(n), X(n), x_k(n), E(n), F(n) for even n | Theorem (computer-assisted) | Paper I Thm 1.1, §7 (proof scripts to be added); checked by `verify/run_all.py` (exact enumeration without the classification: every even n ≤ 120 and n = 168, 180, 210; with `--long` also 420, 840; OEIS A146212, A344899, A344857) |
 | I.7 | The formulas agree with an exact enumeration of the exterior points for all even n ≤ 2520 | Numerical | Paper I §8 (scripts to be added) |
