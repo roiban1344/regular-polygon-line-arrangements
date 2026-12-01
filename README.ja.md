@@ -29,6 +29,12 @@ python3 verify/run_all.py --long   # n = 420, 840 も
 `verify/` は、証明で使う分類を使わずに交点を厳密に列挙し、個数を公式と OEIS に照らし合わせる。
 
 ```sh
+python3 proof/run.py               # 標準ライブラリだけで約12分、メモリは 1.6 GB
+```
+
+`proof/` は、論文 I の証明のうち計算機で行うステップを、有理数の厳密な演算で実行する。Poonen と Rubinstein の表1、118個の解の族、3〜8本の直線の「片」、Ehrhart 準多項式を作り直し、すべての剰余類で公式と比べる。
+
+```sh
 cd lean
 lake exe cache get   # コンパイル済みの Mathlib を取得
 lake build
@@ -43,6 +49,7 @@ lake env lean Check.lean
 |---|---|
 | `papers/` | LaTeX のソース（論文と言語ごとのディレクトリ） |
 | `verify/` | Python の標準ライブラリによる主張の確認 |
+| `proof/` | 論文 I の証明のうち計算機で行うステップ |
 | `lean/` | Lean 4 による形式化 |
 | `figures/`, `scripts/figures.py` | 図と、それを描くスクリプト（numpy と matplotlib が必要） |
 | `data/oeis/` | `verify/` が使う OEIS の b-file |

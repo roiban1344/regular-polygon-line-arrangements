@@ -29,6 +29,12 @@ python3 verify/run_all.py --long   # also n = 420 and 840
 `verify/` enumerates the intersection points exactly, without the classification used in the proof, and compares the counts with the formulas and with OEIS.
 
 ```sh
+python3 proof/run.py               # standard library only, about 12 minutes, 1.6 GB of memory
+```
+
+`proof/` carries out the computer-assisted steps of the proof of Paper I in exact rational arithmetic: it rebuilds Table 1 of Poonen and Rubinstein, the 118 families of solutions, the pieces for 3 to 8 lines, and the Ehrhart quasi-polynomials, and compares the result with the formulas on every residue class.
+
+```sh
 cd lean
 lake exe cache get   # download the compiled Mathlib
 lake build
@@ -43,6 +49,7 @@ lake env lean Check.lean
 |---|---|
 | `papers/` | LaTeX sources, one directory per paper and language |
 | `verify/` | Checks of the claims with the Python standard library |
+| `proof/` | The computer-assisted steps of the proof of Paper I |
 | `lean/` | Lean 4 formalization |
 | `figures/`, `scripts/figures.py` | Figures and the script that draws them (needs numpy and matplotlib) |
 | `data/oeis/` | OEIS b-files used by `verify/` |
