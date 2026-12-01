@@ -22,8 +22,8 @@ $$V(n)=\tfrac{1}{24}(3n^4-35n^3+186n^2-232n+24)-5n\delta_4-\tfrac{4n(15n-86)}{3}
 ## 確かめ方
 
 ```sh
-python3 verify/run_all.py          # 標準ライブラリだけで約2分
-python3 verify/run_all.py --long   # n = 420, 840 も
+python3 verify/run_all.py          # 標準ライブラリだけで1分以内
+python3 verify/run_all.py --long   # n = 420, 840 も（約10分）
 ```
 
 `verify/` は、証明で使う分類を使わずに交点を厳密に列挙し、個数を公式と OEIS に照らし合わせる。

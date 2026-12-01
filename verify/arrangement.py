@@ -61,8 +61,39 @@ def is_zero_mod_cyclotomic(coeffs: list[int], m: int) -> bool:
     return not any(a[:deg])
 
 
+@lru_cache(maxsize=4)
+def _packed_powers(m: int) -> tuple[int, ...]:
+    """x^k mod Phi_m for 0 <= k < m, each packed into one integer: the coefficient vector (c_0, ..., c_{deg-1})
+    becomes sum c_i B^i with B = 2^W. The packing is injective on vectors with |c_i| < B/2 (signed base-B digits),
+    and W is chosen so that a sum of 12 such vectors stays in that range, so a sum of 12 packed powers is 0
+    exactly when the corresponding sum of powers is divisible by Phi_m."""
+    phi = cyclotomic(m)
+    deg = len(phi) - 1
+    vecs, v = [], [1] + [0] * (deg - 1)
+    for _ in range(m):
+        vecs.append(v)
+        top, v = v[-1], [0] + v[:-1]
+        if top:
+            v = [a - top * b for a, b in zip(v, phi)]
+    bound = 12 * max(abs(c) for vec in vecs for c in vec)
+    W = bound.bit_length() + 2
+    return tuple(sum(c << (W * i) for i, c in enumerate(vec)) for vec in vecs)
+
+
 def concurrent(l1, l2, l3, n: int) -> bool:
     """Exact test: do the lines l1, l2, l3 (l1, l2 not parallel) pass through one point?"""
+    (i1, j1), (i2, j2), (i3, j3) = l1, l2, l3
+    s1, s2, s3 = i1 + j1, i2 + j2, i3 + j3
+    d1, d2, d3 = i1 - j1, i2 - j2, i3 - j3
+    pw, m2 = _packed_powers(2 * n), 2 * n
+    total = 0
+    for m in (s3 - s2 + d1, s3 - s2 - d1, s1 - s3 + d2, s1 - s3 - d2, s2 - s1 + d3, s2 - s1 - d3):
+        total += pw[m % m2] - pw[-m % m2]
+    return total == 0
+
+
+def concurrent_slow(l1, l2, l3, n: int) -> bool:
+    """The same test by direct reduction modulo Phi_{2n} (used to check `concurrent`)."""
     (i1, j1), (i2, j2), (i3, j3) = l1, l2, l3
     s1, s2, s3 = i1 + j1, i2 + j2, i3 + j3
     d1, d2, d3 = i1 - j1, i2 - j2, i3 - j3

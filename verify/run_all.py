@@ -1,7 +1,7 @@
 """Check the claims of the papers that can be checked quickly, with the Python standard library only.
 
-    python3 verify/run_all.py            # about 2 minutes
-    python3 verify/run_all.py --long     # also n = 420 and 840 (about an hour)
+    python3 verify/run_all.py            # under a minute
+    python3 verify/run_all.py --long     # also n = 420 and 840 (about 10 minutes)
 
 Exits with status 0 if every check passes. Each line of output names the claim of CLAIMS.md it checks.
 """
@@ -22,7 +22,7 @@ failures = 0
 
 def check(claim: str, ok: bool, msg: str) -> None:
     global failures
-    print(f"[{'ok' if ok else 'FAIL'}] {claim}: {msg}")
+    print(f"[{'ok' if ok else 'FAIL'}] {claim}: {msg}", flush=True)
     failures += not ok
 
 
@@ -52,7 +52,10 @@ def main() -> None:
     t = time.time()
     bad = []
     for n in ns:
+        tn = time.time()
         T = arrangement.totals(arrangement.census(n), n)
+        if n > 120:
+            print(f"      n = {n}: V = {T['V']} ({time.time() - tn:.0f} s)", flush=True)
         want = {"V": formulas.V(n), "X": formulas.X(n), "E": formulas.E(n), "F": formulas.Fr(n)}
         for key, val in want.items():
             if T[key] != val:

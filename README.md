@@ -22,8 +22,8 @@ The status of every claim (proved by hand, computer-assisted, formalized, or che
 ## Checking
 
 ```sh
-python3 verify/run_all.py          # standard library only, about 2 minutes
-python3 verify/run_all.py --long   # also n = 420 and 840
+python3 verify/run_all.py          # standard library only, under a minute
+python3 verify/run_all.py --long   # also n = 420 and 840 (about 10 minutes)
 ```
 
 `verify/` enumerates the intersection points exactly, without the classification used in the proof, and compares the counts with the formulas and with OEIS.
