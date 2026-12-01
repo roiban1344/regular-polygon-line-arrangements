@@ -1,0 +1,302 @@
+% The intersection points of the lines through the vertices of a regular polygon with an even number of sides
+% Typesetting: LuaLaTeX (run lualatex two or three times).
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=2em}
+\setlist[enumerate]{label=(\arabic*)}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Rr}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\tsec}[2]{\texorpdfstring{#1}{#2}}
+
+\title{The intersection points of the lines through the vertices\\ of a regular polygon with an even number of sides}
+\author{roiban1344}
+\date{December 2026 (draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Draw the line through every pair of vertices of a regular $n$-gon. Poonen and Rubinstein counted the intersection points inside the polygon in 1998, and the points outside are known for odd $n$. We give closed formulas for even $n$: the number of intersection points in the whole plane (OEIS A146212), the number of points outside the circumscribed circle met by exactly $k$ lines for each $k$, and the numbers of bounded edges and bounded regions of the arrangement (A344899, A344857). Each is a polynomial in $n$ plus terms $c\,n\,[m\mid n]$ for $m$ among $4,6,12,18,24,30,42,60,84,90,120,210$. At most seven lines pass through a point outside the circle, and seven occur exactly when $30\mid n$, which is the same pattern as for the points inside. The proof combines the classification of vanishing sums of twelve roots of unity by Poonen and Rubinstein with a description of the lines through an exterior point by an inversion, and counts lattice points in rational polytopes; the final step is an exact computation. The invariance of all incidences of the arrangement under the relabelling $k\mapsto uk$ of the vertices, for $u$ coprime to $n$, is formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The problem}
+
+Let $n\ge 3$ and let $v_k=e^{2\pi i k/n}$, $k\in\Z/n$, be the vertices of the regular $n$-gon inscribed in the unit circle. For each pair $\{i,j\}$ of distinct vertices let $L(i,j)$ be the whole line through $v_i$ and $v_j$. We call these $\binom n2$ lines the \emph{complete line arrangement} of the $n$-gon. A point of the plane is an \emph{intersection point} if it lies on at least two of the lines. The intersection points are of three kinds: the $n$ vertices, the points inside the circle (intersections of diagonals), and the points outside the circle. We write
+\[
+V(n)=n+I(n)+X(n)
+\]
+for their number, where $I(n)$ counts the interior points and $X(n)$ the exterior points. Points at infinity are not counted.
+
+The interior count $I(n)$ is a classical problem. Bol determined all multiple intersections of diagonals in 1936, and Poonen and Rubinstein~\cite{PR} gave the formula for $I(n)$ and for the number of regions of the polygon, through a classification of the ways in which twelve roots of unity can sum to zero. For odd $n$, Rigby~\cite{Rigby} showed that no three lines of the arrangement meet outside the polygon, and Sidorenko~\cite{Sidorenko} derived the formulas for $V(n)$, the edges and the regions (OEIS A146212, A344899, A344857). For even $n$ many lines are parallel and many exterior points are met by three or more lines, and the formulas were not known; Ryckelynck and Smoch~\cite{RS} note that the even case is open.
+
+\subsection{Main theorem}
+
+Write $\delta_m(n)=1$ if $m\mid n$ and $\delta_m(n)=0$ otherwise.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge 4$ be even.
+\begin{enumerate}
+\item The number of intersection points of the complete line arrangement of the regular $n$-gon is
+\begin{align*}
+V(n)={}&\tfrac{1}{24}\bigl(3n^4-35n^3+186n^2-232n+24\bigr)-5n\,\delta_4-\tfrac{4n(15n-86)}{3}\,\delta_6\\
+&+116n\,\delta_{12}+168n\,\delta_{18}+103n\,\delta_{24}-78n\,\delta_{30}-186n\,\delta_{42}-876n\,\delta_{60}\\
+&-384n\,\delta_{84}-240n\,\delta_{90}-384n\,\delta_{120}-240n\,\delta_{210}.
+\end{align*}
+\item The number of intersection points outside the circle is
+\begin{align*}
+X(n)=n\Bigl[&\tfrac{n^3}{12}-n^2+\tfrac{65n}{12}-\tfrac{15}{2}-\tfrac72\,\delta_4+\bigl(71-\tfrac{25n}{2}\bigr)\delta_6+74\,\delta_{12}+108\,\delta_{18}\\
+&+68\,\delta_{24}-40\,\delta_{30}-104\,\delta_{42}-546\,\delta_{60}-240\,\delta_{84}\\
+&-144\,\delta_{90}-240\,\delta_{120}-144\,\delta_{210}\Bigr].
+\end{align*}
+\item The number $x_k(n)$ of points outside the circle that lie on exactly $k$ lines is, for $k\ge3$,
+\begin{align*}
+x_3/n={}&\tfrac{3}{16}n^2-2n+\tfrac{13}{4}+\tfrac74\,\delta_4+\bigl(\tfrac{17n}{6}-15\bigr)\delta_6-19\,\delta_{12}-34\,\delta_{18}-30\,\delta_{24}\\
+&-37\,\delta_{30}-4\,\delta_{42}+136\,\delta_{60}+108\,\delta_{84}+72\,\delta_{90}+108\,\delta_{120}+72\,\delta_{210},\\
+x_4/n={}&\bigl(\tfrac{11n}{12}-\tfrac{11}{2}\bigr)\delta_6-\tfrac92\,\delta_{12}-8\,\delta_{18}+2\,\delta_{24}+4\,\delta_{30}+8\,\delta_{42}+50\,\delta_{60}\\
+&-6\,\delta_{84}-6\,\delta_{120},\\
+x_5/n={}&\bigl(\tfrac{n}{4}-\tfrac32\bigr)\delta_6-\tfrac32\,\delta_{12}-2\,\delta_{24}+2\,\delta_{30}+8\,\delta_{42}+6\,\delta_{84}+6\,\delta_{120},\\
+x_6/n={}&4\,\delta_{30}-4\,\delta_{60},\qquad x_7/n=\delta_{30}+4\,\delta_{60},\qquad x_k=0\quad(k\ge8),
+\end{align*}
+and $x_2=X-\sum_{k\ge3}x_k$.
+\item The number of bounded edges $E(n)$ and of bounded regions $F(n)$ of the arrangement are
+\begin{align*}
+E(n)={}&\tfrac{n}{8}\bigl(2n^3-21n^2+104n-132\bigr)-\tfrac{15n}{2}\,\delta_4-\tfrac{n(63n-362)}{2}\,\delta_6+182n\,\delta_{12}\\
+&+258n\,\delta_{18}+158n\,\delta_{24}-156n\,\delta_{30}-304n\,\delta_{42}-1372n\,\delta_{60}\\
+&-588n\,\delta_{84}-360n\,\delta_{90}-588n\,\delta_{120}-360n\,\delta_{210},\\
+F(n)={}&\tfrac{n(n-2)}{24}\bigl(3n^2-22n+82\bigr)-\tfrac{5n}{2}\,\delta_4-\tfrac{n(69n-398)}{6}\,\delta_6+66n\,\delta_{12}\\
+&+90n\,\delta_{18}+55n\,\delta_{24}-78n\,\delta_{30}-118n\,\delta_{42}-496n\,\delta_{60}\\
+&-204n\,\delta_{84}-120n\,\delta_{90}-204n\,\delta_{120}-120n\,\delta_{210}.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+For example $V(4)=5$, $V(6)=37$, $V(12)=901$ and $V(30)=51661$. Figure~\ref{fig:n30} shows the multiple points for $n=30$.
+
+\begin{corollary}\label{cor:seven}
+For even $n$, at most seven lines of the arrangement pass through a point outside the circle, and seven lines meet outside the circle if and only if $30\mid n$. The largest number of lines through an exterior point is $3$ if $6\nmid n$, $5$ if $6\mid n$ and $30\nmid n$, and $7$ if $30\mid n$, except for $n=6$ $(2)$ and $n=12$ $(4)$. If $6\nmid n$, the exterior multiple points are all triple points, and
+\[
+x_3(n)=\begin{cases} n(n-2)(3n-26)/16, & n\equiv 2\pmod 4,\\ n(n-4)(3n-20)/16, & n\equiv 0\pmod 4.\end{cases}
+\]
+\end{corollary}
+
+These maximal multiplicities are the same as those found by Poonen and Rubinstein for the interior points other than the centre. In Paper~II of this series we explain the coincidence: the relabelling $v_k\mapsto v_{uk}$ with $u$ coprime to $n$ preserves all incidences of the arrangement (Theorem~\ref{thm:galois}) and moves points between the inside and the outside of the circle; see Figure~\ref{fig:galois}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{../../../figures/arrangement-30.pdf}
+\caption{The points met by three or more lines of the complete line arrangement of the regular $30$-gon, coloured by the number of lines. Seven lines meet at $30$ points inside and at $30$ points outside the circle.}
+\label{fig:n30}
+\end{figure}
+
+\subsection{Method and status of the proof}
+
+The proof has five steps.
+\begin{enumerate}
+\item Three lines through points $a,b$, $c,d$, $e,f$ of the unit circle meet in one point if and only if a sum of twelve terms $\pm$(products of three of the points) vanishes (Section~\ref{sec:concurrency}). For vertices of the $n$-gon this is a vanishing sum of twelve roots of unity, the equation solved by Poonen and Rubinstein.
+\item The solutions form $118$ families, obtained from Poonen--Rubinstein's table of minimal vanishing sums of weight at most $12$ (Section~\ref{sec:families}).
+\item The lines through a point outside the circle meet the circle in a \emph{nested} pattern, because the inversion in the circle about that point orthogonal to the unit circle exchanges the two ends of each line (Section~\ref{sec:nested}). A set of $k$ concurrent lines is thus encoded by $2k$ arc lengths.
+\item The admissible arc lengths form a finite union of relatively open rational polytopes (``pieces''), computed recursively in $k$; for $k=8$ the union is empty (Section~\ref{sec:pieces}).
+\item The number of lattice points in the dilations of these polytopes is a quasi-polynomial in $n$ of period dividing $2520$. Inclusion--exclusion over the points gives $X(n)$ (Section~\ref{sec:counting}).
+\end{enumerate}
+Steps 1 and 3 are proved by hand. Steps 2, 4 and 5 are exact computations with rational numbers, described in enough detail to be repeated; the scripts in the repository perform them. We call the result a computer-assisted theorem. The two inputs taken from the literature are the classification of minimal vanishing sums of weight at most $12$ (Theorem~3 of~\cite{PR}) and the existence of conjugation-stable decompositions (Lemma~4 of~\cite{PR}). Parts~(1) and~(4) also use the interior counts of~\cite{PR}.
+
+The formulas were first found by fitting the counts of a floating-point enumeration, and the proof was then carried out independently of that enumeration. As a check, an exact enumeration of the points from the classification agrees with Theorem~\ref{thm:main} for all even $n\le 2520$; since every quasi-polynomial in the proof has period dividing $2520$, this covers every residue class (Section~\ref{sec:checks}).
+
+\paragraph{Formalization.} The step from geometry to algebra and its consequence, the invariance of the incidences under $v_k\mapsto v_{uk}$, are formalized in Lean~4 with Mathlib (Section~\ref{sec:galois}). The statement of part~(1) is also written in Lean, as the proposition \lean{PolygonLines.MainStatement}; its proof is not yet formalized.
+
+\section{Concurrency}\label{sec:concurrency}
+
+\begin{lemma}\label{lem:line}
+Let $a\ne b$ be points of the unit circle. A point $z\in\C$ lies on the line through $a$ and $b$ if and only if
+\[
+z+ab\,\bar z=a+b.
+\]
+\end{lemma}
+
+\begin{proof}
+If $z=a+t(b-a)$ with $t\in\Rr$, then $\bar z=\bar a+t(\bar b-\bar a)=a^{-1}+t(b^{-1}-a^{-1})$ and $z+ab\bar z=a+t(b-a)+b+t(a-b)=a+b$. Conversely, suppose $z+ab\bar z=a+b$ and let $w=(z-a)/(b-a)$. Then
+\[
+\bar w=\frac{\bar z-a^{-1}}{b^{-1}-a^{-1}}=\frac{ab\bar z-b}{a-b}=\frac{a-z}{a-b}=w,
+\]
+so $w$ is real and $z=a+w(b-a)$.
+\end{proof}
+
+\begin{proposition}\label{prop:concurrency}
+Let $a,b,c,d,e,f$ be points of the unit circle with $a\ne b$, $c\ne d$, $e\ne f$.
+\begin{enumerate}
+\item If $\{a,b\}\ne\{c,d\}$, the lines $ab$ and $cd$ meet if and only if $ab\ne cd$, and then they meet in exactly one point.
+\item If $ab\ne cd$, the three lines $ab$, $cd$, $ef$ pass through one point if and only if
+\begin{equation}\label{eq:concurrency}
+(a+b-e-f)(ab-cd)=(ab-ef)(a+b-c-d).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:line}, a common point $z$ of the lines $ab$ and $cd$ satisfies $(ab-cd)\bar z=a+b-c-d$. If $ab=cd$ this forces $a+b=c+d$, so $\{a,b\}=\{c,d\}$ as the roots of the same quadratic polynomial. If $ab\ne cd$, then $\bar z$, hence $z$, is determined; conversely
+$w=(a+b-c-d)/(ab-cd)$ and $z=a+b-ab\,w$ satisfy $\bar z=w$ (a direct computation with $\bar a=a^{-1}$, etc.), so $z$ lies on both lines. For~(2), eliminate $\bar z$ from the three equations of Lemma~\ref{lem:line}.
+\end{proof}
+
+Expanding~\eqref{eq:concurrency}, the terms $a^2b$ and $ab^2$ cancel and twelve terms remain:
+\begin{equation}\label{eq:twelve}
+abc+abd+aef+bef+cde+cdf-acd-bcd-abe-abf-cef-def=0 .
+\end{equation}
+For vertices of the $n$-gon each term is an $n$-th root of unity, and for even $n$ the signs are absorbed into the roots ($-1=v_{n/2}$). So three lines of the arrangement are concurrent if and only if twelve roots of unity, determined linearly by the six vertex indices, sum to zero. This is equivalent to Poonen and Rubinstein's equation~(3) in~\cite{PR}: in terms of the lines $L(i,j)\colon x\cos\theta+y\sin\theta=\cos\varphi$ with $\theta=\pi(i+j)/n$ and $\varphi=\pi(i-j)/n$, twice the determinant of the three lines is $\sum_{j=1}^6\sin(\pi m_j/n)$, where $(m_1,\dots,m_6)=(s_3-s_2\pm d_1,\ s_1-s_3\pm d_2,\ s_2-s_1\pm d_3)$, $s_k=i_k+j_k$ and $d_k=i_k-j_k$. Writing $\sin(\pi x)=\cos(\pi(x-\frac12))$ and $\alpha_j=m_j/n-\frac12$, concurrency becomes
+\begin{equation}\label{eq:star}
+\sum_{j=1}^{6}\bigl(e^{i\pi\alpha_j}+e^{-i\pi\alpha_j}\bigr)=0,
+\end{equation}
+which is~(3) of~\cite{PR}. The difference with the interior case is only in the sign conditions: Poonen and Rubinstein need the six arcs between the endpoints of three crossing chords to be positive, whereas here the chords are nested (Section~\ref{sec:nested}).
+
+\section{Galois conjugation}\label{sec:galois}
+
+All conditions in Proposition~\ref{prop:concurrency} are polynomial identities with rational coefficients in the vertices. For the vertices $v_k=\zeta^k$ of the $n$-gon, $\zeta=e^{2\pi i/n}$, such an identity is $P(\zeta)=0$ for a polynomial $P\in\Q[X]$, which holds if and only if the cyclotomic polynomial $\Phi_n$ divides $P$. This does not depend on the primitive $n$-th root of unity chosen.
+
+\begin{theorem}[formalized]\label{thm:galois}
+Let $n\ge1$ and let $u$ be coprime to $n$. For every finite set $S$ of pairs of vertex indices, such that the two vertices of each pair are distinct and different pairs give different lines, the lines $L(i,j)$, $(i,j)\in S$, pass through one point if and only if the lines $L(ui,uj)$, $(i,j)\in S$, pass through one point.
+\end{theorem}
+
+In Lean this is \lean{PolygonLines.common\_point\_iff\_relabel}; Lemma~\ref{lem:line} and Proposition~\ref{prop:concurrency} are \lean{mem\_lineThrough\_iff}, \lean{exists\_mem\_inter\_iff} and \lean{concurrent\_iff}. The theorem depends only on the standard axioms of Lean. Hence $v_k\mapsto v_{uk}$ induces a bijection of the intersection points that preserves the set of lines through each point, and in particular their number. It does not preserve the position of a point relative to the circle (Figure~\ref{fig:galois}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{../../../figures/galois-18.pdf}
+\caption{Five lines of the arrangement of the regular $18$-gon meeting inside the circle (left) and the same five vertex pairs after the relabelling $k\mapsto 5k$, drawn on the star polygon $\{18/5\}$ (right): the lines still meet in one point, now outside the circle.}
+\label{fig:galois}
+\end{figure}
+
+\section{The families of solutions}\label{sec:families}
+
+A \emph{relation} is a vanishing sum $\sum a_i\eta_i=0$ of distinct roots of unity $\eta_i$ with positive integer coefficients; its weight is $\sum a_i$, and it is minimal if it has no nonempty proper subrelation. Poonen and Rubinstein proved that, up to rotation, there are $107$ minimal relations of weight at most $12$ (Theorem~3 and Table~1 of~\cite{PR}), and that every relation of weight at most $12$ that is stable under complex conjugation decomposes into minimal relations that are either conjugation-stable or come in conjugate pairs (Lemma~4 of~\cite{PR}).
+
+The left side of~\eqref{eq:star} is conjugation-stable. We enumerate its decompositions: a conjugation-stable minimal block may be rotated only by finitely many angles, while a conjugate pair $(T,\bar T)$ may be rotated by an arbitrary angle, which becomes a free parameter. Collecting the combinations of total weight $12$ gives $118$ families of solutions $(\alpha_1,\dots,\alpha_6)$ of~\eqref{eq:star}, each an affine image of a set of rational parameters: one family with three parameters, $4$ with two, $24$ with one and $89$ isolated solutions. As a check of this enumeration, imposing the positivity conditions of the interior case recovers exactly the trivial solutions, the four families of Table~3 of~\cite{PR} and the $65$ sporadic solutions of Table~4 of~\cite{PR}.
+
+\section{Lines through an exterior point}\label{sec:nested}
+
+\begin{lemma}\label{lem:nested}
+Let $P$ be a point outside the unit circle and let $\ell_1,\dots,\ell_k$ be distinct lines through $P$ that meet the circle in two points each. Then the $2k$ intersection points can be labelled $a_1,\dots,a_k$, $b_1,\dots,b_k$, with $\ell_r\cap(\text{circle})=\{a_r,b_r\}$, so that in the counterclockwise order around the circle they appear as
+\[
+a_1,\ a_2,\ \dots,\ a_k,\ b_k,\ \dots,\ b_2,\ b_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\rho^2=|P|^2-1$ be the power of $P$ with respect to the unit circle. The inversion $\iota$ in the circle of radius $\rho$ about $P$ maps the unit circle to itself, since the two circles are orthogonal, and exchanges the two points of each line through $P$ on the unit circle, since their distances from $P$ multiply to $\rho^2$. On the unit circle, $\iota$ is an orientation-reversing involution whose fixed points are the two points $T,T'$ of tangency from $P$. Each pair $\{a_r,b_r\}$ is exchanged by $\iota$, so it is separated by $\{T,T'\}$. Reading counterclockwise from $T$, let $a_1,\dots,a_k$ be the points met before $T'$, in this order. Since $\iota$ reverses the orientation and fixes $T$ and $T'$, their partners appear after $T'$ in the reverse order $b_k,\dots,b_1$.
+\end{proof}
+
+For a set of $k\ge2$ lines of the arrangement through an exterior point, Lemma~\ref{lem:nested} gives the vertices in the nested order. Let $g_1,\dots,g_{2k}$ be the numbers of edges of the $n$-gon between consecutive vertices in this order, starting from $a_1$; then $g_r\ge1$ and $\sum g_r=n$. We call $(g_1,\dots,g_{2k})$ a \emph{$k$-list}. Starting from $b_k$ instead of $a_1$ gives a second $k$-list for the same configuration, and the two are different: if they were equal, the configuration would be invariant under the rotation by $\pi$, and $P$ would be the centre or a point at infinity. Rotations act freely on the exterior points. Hence, if $L_k(n)$ is the number of $k$-lists for which the $k$ lines meet in a finite point,
+\begin{equation}\label{eq:bk}
+b_k(n)=\tfrac n2\,L_k(n),
+\end{equation}
+where $b_k(n)$ is the number of $k$-element sets of lines of the arrangement that meet in a common exterior point. The first two lines are parallel exactly when $g_1=g_{2k-1}$.
+
+\section{Pieces}\label{sec:pieces}
+
+Divide the arcs by $n$: a $k$-list becomes a point $G=g/n$ of the open simplex $\Delta_{2k}=\{G_r>0,\ \sum G_r=1\}$ with coordinates in $\frac1n\Z$. For $k=3$ the six numbers $m_j$ of Section~\ref{sec:concurrency} are integer linear combinations of the arcs, and this linear map is invertible over $\Q$. Each of the $118$ families of Section~\ref{sec:families}, combined with each assignment of the $\alpha_j$ to the six positions and each choice of signs, gives the set of normalized $3$-lists in a rational affine subspace (a \emph{flat}) intersected with the open simplex. We call these relatively open rational polytopes \emph{pieces}. A $3$-list is admissible if and only if its normalized arcs lie in one of the pieces and the first two lines are not parallel. The pieces for $k=3$ are:
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+dimension & $3$ & $2$ & $1$ & $0$\\
+\midrule
+number of pieces & $1$ & $15$ & $285$ & $2313$\\
+denominators of vertices & --- & $2,4$ & $2,3,4,6,12$ & see below\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+The points (zero-dimensional pieces) have denominators $6,10,15,18,24,30,42,60,84,90,120,210$.
+\end{center}
+
+The three-dimensional piece is the family of configurations with three pairwise parallel lines, which never meet in a finite point.
+
+\begin{lemma}\label{lem:recursive}
+Let $k\ge4$. A $k$-list is admissible if and only if the $(k-1)$-list obtained by deleting the innermost line $\ell_k$ is admissible and the $3$-list of the lines $\ell_1,\ell_2,\ell_k$ is admissible.
+\end{lemma}
+
+\begin{proof}
+The lines $\ell_1$ and $\ell_2$ are not parallel and determine the point $P$. The first condition says that $\ell_3,\dots,\ell_{k-1}$ pass through $P$, and the second that $\ell_k$ does.
+\end{proof}
+
+The $3$-list of $\ell_1,\ell_2,\ell_k$ is a linear function of the $k$-list. Applying Lemma~\ref{lem:recursive} piece by piece gives the pieces for each $k$:
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$k$ & $4$ & $5$ & $6$ & $7$ & $8$\\
+\midrule
+one-dimensional pieces & $64$ & $8$ & $0$ & $0$ & $0$\\
+points & $780$ & $278$ & $70$ & $10$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Since there is no admissible $8$-list for any $n$, at most seven lines pass through an exterior point, which is the first part of Corollary~\ref{cor:seven}.
+
+\section{Counting}\label{sec:counting}
+
+A point met by exactly $k$ lines contains $\binom kj$ sets of $j$ concurrent lines, and $\sum_{j\ge2}(-1)^j(j-1)\binom kj=1$ for $k\ge2$. Hence
+\begin{equation}\label{eq:incl-excl}
+X(n)=\sum_{j=2}^{7}(-1)^j(j-1)\,b_j(n).
+\end{equation}
+For $j=2$: every four vertices give one crossing pair of chords and two non-crossing pairs, and a non-crossing pair meets outside the circle unless the two lines are parallel. For even $n$, the lines $L(i,j)$ with $i+j$ in a fixed residue class modulo $n$ are parallel; there are $n/2$ classes with $n/2$ lines and $n/2$ classes with $n/2-1$ lines. Hence
+\[
+b_2(n)=2\binom n4-\frac n2\left[\binom{n/2-1}{2}+\binom{n/2}{2}\right].
+\]
+For $j\ge3$ we use~\eqref{eq:bk}. The number $L_j(n)$ is the number of points of $\frac1n\Z^{2j}$ in the union $U_j$ of the pieces, minus those on the parallel hyperplane $H_j=\{G_1=G_{2j-1}\}$. For a relatively open rational polytope $W$, the number $E_W(n)$ of points of $\frac1n\Z^{2j}$ in $W$ is a quasi-polynomial in $n$ of degree $\dim W$ whose period divides the least common multiple of the denominators of the vertices of $\overline W$ (Ehrhart's theorem, which holds for relatively open polytopes by reciprocity). To count the union, we close the set of pieces under intersection and use M\"obius inversion on the resulting poset:
+\[
+\#\Bigl(\bigcup_W W\cap\tfrac1n\Z^{2j}\Bigr)=\sum_W c_W\,E_W(n),\qquad c_W=1-\sum_{W'\supsetneq W}c_{W'} .
+\]
+(Each point $x$ of the union lies in a smallest set $W_x$ of the closed family, and the sets containing $x$ are exactly the sets containing $W_x$; so the coefficients add up to $1$ at $x$.) The resulting quasi-polynomials have periods dividing $2520$ for $L_3$ and $L_4$, $840$ for $L_5$ and $60$ for $L_6$ and $L_7$. Each $E_W$ is determined in each residue class by $\dim W+1$ exact lattice-point counts and was checked at one further value.
+
+Substituting into~\eqref{eq:incl-excl} and comparing with part~(2) of Theorem~\ref{thm:main} as polynomials in each of the $1260$ even residue classes modulo $2520$ proves part~(2); the same computation for each $k$ proves part~(3). Part~(1) follows from $V=n+I+X$ and the formula for $I(n)$ in~\cite{PR}. For part~(4), each line is cut by its intersection points into bounded edges, so $E(n)=\sum_P k_P-\binom n2$, where $k_P$ is the number of lines through $P$ and the sum runs over all intersection points; the sum is computed from part~(3), the interior counts of~\cite{PR} and the $n-1$ lines through each vertex. Finally $F=E-V+1$ by Euler's formula for the bounded part of the arrangement.
+
+\begin{remark}
+Poonen and Rubinstein determine the coefficients of their formulas by evaluating at the $27$ values of $n$ listed in their Lemma~7, after showing that the counts are linear combinations of $28$ given functions; the values were obtained by a floating-point enumeration of the intersection points (with safeguards against rounding errors). The proof above obtains the values instead by exact lattice-point counts in the pieces. A count in closed form, piece by piece (for a one-dimensional piece $\{\alpha<t<\beta\}$ the count is $\lceil\beta n\rceil-1-\lfloor\alpha n\rfloor$), would avoid evaluation at sample values altogether, and is the form planned for a formalization.
+\end{remark}
+
+\section{Checks}\label{sec:checks}
+
+\begin{enumerate}
+\item An enumeration of the exterior multiple points directly from the $118$ families, with exact arithmetic, agrees with parts~(2) and~(3) for all even $n$ with $4\le n\le2520$. Every quasi-polynomial above has period dividing $2520$, so every residue class is tested by a value of $n$ larger than the degree.
+\item A floating-point enumeration of all intersection points, independent of the classification, agrees for all even $n\le520$ for which the gap between the largest value treated as zero and the smallest value treated as nonzero is wide. It disagrees for $n=208,496,513,529$, where two distinct points are within about $10^{-11}$ of each other and the enumeration wrongly merges them.
+\item The formulas agree with the known terms of A146212, A344899 and A344857.
+\item The pieces for $k=3$ reproduce the interior classification of~\cite{PR} (Section~\ref{sec:families}), and $L_3(n)$ agrees with a direct enumeration of admissible $3$-lists for $n=4,\dots,198$ and $n=210,240,420,840$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{PR} B. Poonen and M. Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156.
+\bibitem{Rigby} J. F. Rigby, Multiple intersections of diagonals of regular polygons, and related topics, \emph{Geom. Dedicata} 9 (1980), 207--238.
+\bibitem{Sidorenko} A. Sidorenko, Explicit formulas for odd-indexed terms in A344899, A146212, and A344857, attachment to The On-Line Encyclopedia of Integer Sequences, 2021.
+\bibitem{RS} P. Ryckelynck and L. Smoch, Simuorb: a new method for generating and describing the intersection points of clique-arrangements, arXiv:2509.25234, 2025.
+\bibitem{Mann} H. B. Mann, On linear relations between roots of unity, \emph{Mathematika} 12 (1965), 107--117.
+\bibitem{CJ} J. H. Conway and A. J. Jones, Trigonometric diophantine equations (On vanishing sums of roots of unity), \emph{Acta Arith.} 30 (1976), 229--240.
+\bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, sequences A146212, A344857, A344899.
+\end{thebibliography}
+
+\end{document}
