@@ -1,0 +1,344 @@
+% 偶数個の頂点をもつ正多角形の、頂点を結ぶ直線の交点
+% 組版: LuaLaTeX（lualatex を 2〜3 回）。
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=2em}
+\setlist[enumerate]{label=(\arabic*)}
+
+\newtheoremstyle{jplain}{\topsep}{\topsep}{\normalfont}{}{\bfseries}{}{1em}{}
+\theoremstyle{jplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist\item[\hskip\labelsep\bfseries #1]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Rr}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{頂点の数が偶数の正多角形で、頂点を結ぶ直線がつくる交点}
+\author{roiban1344}
+\date{2026年12月（草稿）}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+正 $n$ 角形の頂点の対をすべて直線で結ぶ。多角形の内部の交点の個数は Poonen と Rubinstein が1998年に求め、外部の交点の個数も $n$ が奇数の場合は知られている。本稿では $n$ が偶数の場合に、平面全体の交点の個数（OEIS A146212）、外接円の外側にあってちょうど $k$ 本の直線が通る点の個数、直線配置の有界な辺と有界な領域の個数（A344899, A344857）を閉じた式で与える。どの式も、$n$ の多項式に $c\,n\,[m\mid n]$ の形の項（$m$ は $4,6,12,18,24,30,42,60,84,90,120,210$ のいずれか）を足したものである。外接円の外側の点を通る直線は高々7本で、7本の点があるのは $30\mid n$ のときに限る。これは内部の点と同じ規則である。証明では、Poonen と Rubinstein による「12個の1の冪根の和が $0$ になる仕方」の分類と、外部の点を通る直線を反転で記述する補題を組み合わせ、有理多面体の格子点を数える。最後のステップは厳密な計算である。頂点の番号を $k\mapsto uk$（$u$ は $n$ と互いに素）と付け替えても直線配置の接続関係が変わらないことは、Lean~4 で形式化した。
+\end{abstract}
+
+\section{序}
+
+\subsection{問題}
+
+$n\ge3$ とし、$v_k=e^{2\pi ik/n}$（$k\in\Z/n$）を単位円に内接する正 $n$ 角形の頂点とする。相異なる頂点の対 $\{i,j\}$ ごとに、$v_i$ と $v_j$ を通る直線全体（線分ではない）を $L(i,j)$ と書く。この $\binom n2$ 本の直線を、正 $n$ 角形の「完全直線配置」と呼ぶ（すべての頂点の対を結ぶという意味で「完全」とする）。2本以上の直線が通る平面上の点を\emph{交点}という。交点は3種類に分かれる。$n$ 個の頂点、円の内部の点（対角線どうしの交点）、円の外部の点である。交点の個数を
+\[
+V(n)=n+I(n)+X(n)
+\]
+と書く。$I(n)$ は内部の交点の個数、$X(n)$ は外部の交点の個数である。無限遠点は数えない。
+
+内部の交点の個数 $I(n)$ は古典的な問題である。対角線の多重交点は Bol が1936年にすべて決定し、Poonen と Rubinstein~\cite{PR} は12個の1の冪根の和が $0$ になる仕方を分類して、$I(n)$ と多角形の領域の個数の公式を与えた。$n$ が奇数の場合、頂点以外の点を3本以上の直線が通ることはない（Rigby~\cite{Rigby}）。Sidorenko~\cite{Sidorenko} はこの事実から、$V(n)$、辺の個数、領域の個数の公式を導いた（OEIS A146212, A344899, A344857）。$n$ が偶数の場合は平行な直線が多く、外部にも3本以上の直線が通る点が多数あり、公式は知られていなかった。Ryckelynck と Smoch~\cite{RS} は偶数の場合が未解決であると記している。
+
+\subsection{主定理}
+
+$m\mid n$ のとき $\delta_m(n)=1$、そうでないとき $\delta_m(n)=0$ と書く。
+
+\begin{theorem}\label{thm:main}
+$n\ge4$ を偶数とする。
+\begin{enumerate}
+\item 正 $n$ 角形の完全直線配置の交点の個数は
+\begin{align*}
+V(n)={}&\tfrac{1}{24}\bigl(3n^4-35n^3+186n^2-232n+24\bigr)-5n\,\delta_4-\tfrac{4n(15n-86)}{3}\,\delta_6\\
+&+116n\,\delta_{12}+168n\,\delta_{18}+103n\,\delta_{24}-78n\,\delta_{30}-186n\,\delta_{42}-876n\,\delta_{60}\\
+&-384n\,\delta_{84}-240n\,\delta_{90}-384n\,\delta_{120}-240n\,\delta_{210}
+\end{align*}
+である。
+\item 円の外部の交点の個数は
+\begin{align*}
+X(n)=n\Bigl[&\tfrac{n^3}{12}-n^2+\tfrac{65n}{12}-\tfrac{15}{2}-\tfrac72\,\delta_4+\bigl(71-\tfrac{25n}{2}\bigr)\delta_6+74\,\delta_{12}+108\,\delta_{18}\\
+&+68\,\delta_{24}-40\,\delta_{30}-104\,\delta_{42}-546\,\delta_{60}-240\,\delta_{84}\\
+&-144\,\delta_{90}-240\,\delta_{120}-144\,\delta_{210}\Bigr]
+\end{align*}
+である。
+\item 円の外部の点で、ちょうど $k$ 本の直線が通るものの個数 $x_k(n)$ は、$k\ge3$ について
+\begin{align*}
+x_3/n={}&\tfrac{3}{16}n^2-2n+\tfrac{13}{4}+\tfrac74\,\delta_4+\bigl(\tfrac{17n}{6}-15\bigr)\delta_6-19\,\delta_{12}-34\,\delta_{18}-30\,\delta_{24}\\
+&-37\,\delta_{30}-4\,\delta_{42}+136\,\delta_{60}+108\,\delta_{84}+72\,\delta_{90}+108\,\delta_{120}+72\,\delta_{210},\\
+x_4/n={}&\bigl(\tfrac{11n}{12}-\tfrac{11}{2}\bigr)\delta_6-\tfrac92\,\delta_{12}-8\,\delta_{18}+2\,\delta_{24}+4\,\delta_{30}+8\,\delta_{42}+50\,\delta_{60}\\
+&-6\,\delta_{84}-6\,\delta_{120},\\
+x_5/n={}&\bigl(\tfrac{n}{4}-\tfrac32\bigr)\delta_6-\tfrac32\,\delta_{12}-2\,\delta_{24}+2\,\delta_{30}+8\,\delta_{42}+6\,\delta_{84}+6\,\delta_{120},\\
+x_6/n={}&4\,\delta_{30}-4\,\delta_{60},\qquad x_7/n=\delta_{30}+4\,\delta_{60},\qquad x_k=0\quad(k\ge8)
+\end{align*}
+であり、$x_2=X-\sum_{k\ge3}x_k$ である。
+\item 直線配置の有界な辺の個数 $E(n)$ と有界な領域の個数 $F(n)$ は
+\begin{align*}
+E(n)={}&\tfrac{n}{8}\bigl(2n^3-21n^2+104n-132\bigr)-\tfrac{15n}{2}\,\delta_4-\tfrac{n(63n-362)}{2}\,\delta_6+182n\,\delta_{12}\\
+&+258n\,\delta_{18}+158n\,\delta_{24}-156n\,\delta_{30}-304n\,\delta_{42}-1372n\,\delta_{60}\\
+&-588n\,\delta_{84}-360n\,\delta_{90}-588n\,\delta_{120}-360n\,\delta_{210},\\
+F(n)={}&\tfrac{n(n-2)}{24}\bigl(3n^2-22n+82\bigr)-\tfrac{5n}{2}\,\delta_4-\tfrac{n(69n-398)}{6}\,\delta_6+66n\,\delta_{12}\\
+&+90n\,\delta_{18}+55n\,\delta_{24}-78n\,\delta_{30}-118n\,\delta_{42}-496n\,\delta_{60}\\
+&-204n\,\delta_{84}-120n\,\delta_{90}-204n\,\delta_{120}-120n\,\delta_{210}
+\end{align*}
+である。
+\end{enumerate}
+\end{theorem}
+
+たとえば $V(4)=5$, $V(6)=37$, $V(12)=901$, $V(30)=51661$ である。$n=30$ の多重点を図~\ref{fig:n30} に示す。
+
+\begin{corollary}\label{cor:seven}
+$n$ が偶数のとき、円の外部の点を通る直線は高々7本であり、外部に7本の直線が通る点があるのは $30\mid n$ のときに限る。外部の点を通る直線の本数の最大値は、$6\nmid n$ なら $3$、$6\mid n$ かつ $30\nmid n$ なら $5$、$30\mid n$ なら $7$ である。ただし $n=6$ では $2$、$n=12$ では $4$ である。$6\nmid n$ のとき、外部の多重点はすべて3本の直線が通る点であり、
+\[
+x_3(n)=\begin{cases} n(n-2)(3n-26)/16, & n\equiv 2\pmod 4,\\ n(n-4)(3n-20)/16, & n\equiv 0\pmod 4\end{cases}
+\]
+である。
+\end{corollary}
+
+この最大値の規則は、Poonen と Rubinstein が内部の点（中心を除く）について見つけたものと同じである。この一致の理由は、このシリーズの論文 II で説明する。頂点の付け替え $v_k\mapsto v_{uk}$（$u$ は $n$ と互いに素）は、直線配置の接続関係をすべて保ち（定理~\ref{thm:galois}）、点を円の内部と外部の間で移す（図~\ref{fig:galois}）。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{../../../figures/arrangement-30.pdf}
+\caption{正30角形の完全直線配置で、3本以上の直線が通る点。色は通る直線の本数を表す（凡例の lines は本数）。7本の直線が通る点は、円の内部に30個、外部に30個ある。}
+\label{fig:n30}
+\end{figure}
+
+\subsection{証明の構成と、その性格}
+
+証明は次の5つのステップからなる。
+\begin{enumerate}
+\item 単位円上の点 $a,b$、$c,d$、$e,f$ を通る3本の直線が1点を通ることは、「3点の積」に符号をつけた12項の和が $0$ になることと同値である（第~\ref{sec:concurrency} 節）。頂点の場合、これは12個の1の冪根の和が $0$ になるという条件であり、Poonen と Rubinstein が解いた方程式と同じ形をしている。
+\item この方程式の解は118個の族に分かれる。族は、Poonen と Rubinstein による「重みが12以下の極小な消える和」の表から得られる（第~\ref{sec:families} 節）。
+\item 円の外部の点を通る直線は、円と「入れ子」の順に交わる。その点を中心とし単位円に直交する円での反転が、各直線の2つの端点を入れ替えるからである（第~\ref{sec:nested} 節）。したがって、1点を通る $k$ 本の直線は $2k$ 個の弧の長さで表される。
+\item 条件を満たす弧の長さの全体は、相対的に開いた有理多面体の有限個の和集合になる。これを $k$ について帰納的に求めると、$k=8$ で空になる（第~\ref{sec:pieces} 節）。
+\item この多面体を $n$ 倍したときの格子点の個数は、周期が $2520$ を割る $n$ の準多項式である。点ごとの包除原理で $X(n)$ が得られる（第~\ref{sec:counting} 節）。
+\end{enumerate}
+ステップ1と3は手で証明する。ステップ2, 4, 5 は有理数の厳密な計算であり、本文には再現できるだけの詳細を書き、計算はリポジトリのスクリプトが行う。この意味で、主定理は計算機援用の定理である。文献から借りるのは、重みが12以下の極小な消える和の分類（\cite{PR} の定理3）と、複素共役で閉じた分解の存在（\cite{PR} の補題4）の2つである。主定理の (1) と (4) では、\cite{PR} の内部の交点の個数も用いる。
+
+検算として、分類から交点を厳密に列挙した結果は、$2520$ 以下のすべての偶数 $n$ で定理~\ref{thm:main} と一致する。証明に現れる準多項式の周期はすべて $2520$ を割るので、これですべての剰余類が確かめられる（第~\ref{sec:checks} 節）。
+
+\paragraph{形式化.} 幾何から代数への移行と、その帰結である付け替え $v_k\mapsto v_{uk}$ での接続関係の不変性は、Lean~4 と Mathlib で形式化した（第~\ref{sec:galois} 節）。主定理の (1) の主張も Lean の命題 \lean{PolygonLines.MainStatement} として書いた。この命題の証明はまだ形式化していない。
+
+\section{共点の条件}\label{sec:concurrency}
+
+この節では、単位円上の点を通る直線について、交わる条件と3本が1点を通る条件を、点の多項式の等式で表す。複素共役 $\bar z$ を使うと、単位円上の点 $a$ については $\bar a=a^{-1}$ となるので、直線の方程式が $a,b$ の多項式で書ける。
+
+\begin{lemma}\label{lem:line}
+$a\ne b$ を単位円上の点とする。点 $z\in\C$ が $a$ と $b$ を通る直線上にあることは、
+\[
+z+ab\,\bar z=a+b
+\]
+と同値である。
+\end{lemma}
+
+\begin{proof}
+$z=a+t(b-a)$（$t\in\Rr$）とすると、$\bar z=\bar a+t(\bar b-\bar a)=a^{-1}+t(b^{-1}-a^{-1})$ なので、$ab\bar z=b+t(a-b)$ となり、
+\[
+z+ab\bar z=a+t(b-a)+b+t(a-b)=a+b
+\]
+である。逆に $z+ab\bar z=a+b$ とし、$w=(z-a)/(b-a)$ とおく。分子と分母に $ab$ を掛け、次に $ab\bar z=a+b-z$ を使うと
+\[
+\bar w=\frac{\bar z-a^{-1}}{b^{-1}-a^{-1}}=\frac{ab\bar z-b}{a-b}=\frac{a-z}{a-b}=w
+\]
+となる。よって $w$ は実数であり、$z=a+w(b-a)$ は $a$ と $b$ を通る直線上にある。
+\end{proof}
+
+\begin{proposition}\label{prop:concurrency}
+$a,b,c,d,e,f$ を単位円上の点とし、$a\ne b$, $c\ne d$, $e\ne f$ とする。
+\begin{enumerate}
+\item $\{a,b\}\ne\{c,d\}$ のとき、直線 $ab$ と直線 $cd$ が交わることは $ab\ne cd$ と同値であり、交わるときの交点は1つである。
+\item $ab\ne cd$ のとき、3本の直線 $ab$, $cd$, $ef$ が1点を通ることは
+\begin{equation}\label{eq:concurrency}
+(a+b-e-f)(ab-cd)=(ab-ef)(a+b-c-d)
+\end{equation}
+と同値である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+補題~\ref{lem:line} により、直線 $ab$ と $cd$ の共通の点 $z$ は $z+ab\bar z=a+b$ と $z+cd\bar z=c+d$ を満たす。辺々引くと $(ab-cd)\bar z=a+b-c-d$ を得る。
+
+(1) $ab=cd$ で2直線が交わるとすると $a+b=c+d$ となる。すると $a,b$ と $c,d$ はどちらも多項式 $X^2-(a+b)X+ab$ の根なので、$\{a,b\}=\{c,d\}$ である。次に $ab\ne cd$ とする。共通の点は $\bar z=w$, $w=(a+b-c-d)/(ab-cd)$ を満たし、このとき $z=a+b-ab\,w$ なので、共通の点は高々1つである。逆に $z=a+b-ab\,w$ とおく。$\bar a=a^{-1}$ などを使い、$\bar w$ の分子と分母に $abcd$ を掛けると
+\[
+\bar w=\frac{a^{-1}+b^{-1}-c^{-1}-d^{-1}}{a^{-1}b^{-1}-c^{-1}d^{-1}}=\frac{bcd+acd-abd-abc}{cd-ab}
+\]
+となるので、
+\[
+\bar z=\frac1a+\frac1b-\frac{\bar w}{ab}=\frac{(a+b)(ab-cd)+bcd+acd-abd-abc}{ab(ab-cd)}=\frac{a^2b+ab^2-abc-abd}{ab(ab-cd)}=w
+\]
+である。よって $z+ab\bar z=a+b$、$z+cd\bar z=a+b-(ab-cd)w=c+d$ となり、補題~\ref{lem:line} から $z$ は両方の直線上にある。
+
+(2) (1) で得た直線 $ab$ と $cd$ の交点を $z$ とする。$(ab-cd)\bar z=a+b-c-d$ である。$z+ab\bar z=a+b$ から $z+ef\bar z=e+f$ を引くと、$z$ が直線 $ef$ 上にあることは $(ab-ef)\bar z=a+b-e-f$ と同値であることがわかる。両辺に $ab-cd\ne0$ を掛けると、これは $(ab-ef)(a+b-c-d)=(a+b-e-f)(ab-cd)$ と同値である。
+\end{proof}
+
+\eqref{eq:concurrency} を展開すると、$a^2b$ と $ab^2$ が打ち消し合い、12項が残る。
+\begin{equation}\label{eq:twelve}
+abc+abd+aef+bef+cde+cdf-acd-bcd-abe-abf-cef-def=0 .
+\end{equation}
+12項は6つの組に分かれる。各組は3点の積と、残りの3点の積に負号をつけたものからなる。
+\[
+(abc,-def),\ (abd,-cef),\ (aef,-bcd),\ (bef,-acd),\ (cde,-abf),\ (cdf,-abe).
+\]
+6点を頂点 $a=v_{i_1}$, $b=v_{j_1}$, $c=v_{i_2}$, $d=v_{j_2}$, $e=v_{i_3}$, $f=v_{j_3}$ とし、\eqref{eq:twelve} の両辺を $abcdef$ の平方根 $e^{i\pi(i_1+j_1+i_2+j_2+i_3+j_3)/n}$ で割る。$tt'=abcdef$ を満たす組 $(t,-t')$ は $e^{i\pi\mu}-e^{-i\pi\mu}=2i\sin(\pi\mu)$ になる。ここで $n\mu$ は、$t$ に現れる3つの添字の和から $t'$ に現れる3つの添字の和を引いたものである。$s_r=i_r+j_r$, $d_r=i_r-j_r$ とおくと、6つの $n\mu$ の値は
+\[
+m_1,m_2=s_3-s_2\pm d_1,\qquad m_3,m_4=s_1-s_3\pm d_2,\qquad m_5,m_6=s_2-s_1\pm d_3
+\]
+である（たとえば $abc$ と $def$ の組では $i_1+j_1+i_2-j_2-i_3-j_3=s_1-s_3+d_2$）。よって、$v_{i_1}v_{j_1}\ne v_{i_2}v_{j_2}$ のとき、3直線 $L(i_1,j_1)$, $L(i_2,j_2)$, $L(i_3,j_3)$ が1点を通ることは
+\[
+\sum_{r=1}^{6}\sin\frac{\pi m_r}{n}=0
+\]
+と同値である。$\sin(\pi x)=\cos(\pi(x-\frac12))$ を使って $\alpha_r=m_r/n-\frac12$ とおくと、この条件は
+\begin{equation}\label{eq:star}
+\sum_{r=1}^{6}\bigl(e^{i\pi\alpha_r}+e^{-i\pi\alpha_r}\bigr)=0
+\end{equation}
+となる。これは12個の1の冪根の和が $0$ になるという条件であり、\cite{PR} の式 (3) と同じ形をしている（$\alpha_r$ の正規化だけが異なり、\cite{PR} では $\sum\alpha_r=1$、ここでは $\sum\alpha_r=-3$ である）。内部の場合との違いは符号の条件だけである。Poonen と Rubinstein は、交差する3本の弦の端点の間の6つの弧が正であることを課す。本稿では、弦が入れ子に並ぶ（第~\ref{sec:nested} 節）。
+
+\section{ガロア共役}\label{sec:galois}
+
+命題~\ref{prop:concurrency} の条件は、どれも頂点の有理数係数の多項式の等式である。正 $n$ 角形の頂点は $v_k=\zeta^k$（$\zeta=e^{2\pi i/n}$）なので、このような等式はある多項式 $P\in\Q[X]$ について $P(\zeta)=0$ と書ける。$\zeta$ の最小多項式は円分多項式 $\Phi_n$ なので、$P(\zeta)=0$ は $\Phi_n$ が $P$ を割り切ることと同値である。この条件は、どの原始 $n$ 乗根を $\zeta$ に選んでも変わらない。
+
+\begin{theorem}[形式化済み]\label{thm:galois}
+$n\ge1$ とし、$u$ を $n$ と互いに素な整数とする。頂点の添字の対の有限集合 $S$ で、各対の2頂点が異なり、異なる対が異なる直線を与えるものを考える。このとき、直線 $L(i,j)$（$(i,j)\in S$）がすべて1点を通ることは、直線 $L(ui,uj)$（$(i,j)\in S$）がすべて1点を通ることと同値である。
+\end{theorem}
+
+Lean では定理 \lean{PolygonLines.common\_point\_iff\_relabel} である。補題~\ref{lem:line} と命題~\ref{prop:concurrency} は \lean{mem\_lineThrough\_iff}, \lean{exists\_mem\_inter\_iff}, \lean{concurrent\_iff} にあたる。依存する公理は Lean の標準の3つだけである。したがって、付け替え $v_k\mapsto v_{uk}$ は交点の間の全単射を引き起こし、各点を通る直線の集合を、とくにその本数を保つ。一方で、点が円の内部にあるか外部にあるかは保たれない（図~\ref{fig:galois}）。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{../../../figures/galois-18.pdf}
+\caption{左: 正18角形の完全直線配置で、円の内部の1点を通る5本の直線。右: 同じ5組の頂点の対を、付け替え $k\mapsto 5k$ の後に星形正多角形 $\{18/5\}$ の上で描いたもの。5本の直線は再び1点を通るが、その点は円の外部にある。}
+\label{fig:galois}
+\end{figure}
+
+\section{解の族}\label{sec:families}
+
+この節では、\eqref{eq:star} の解をすべて、有限個の族として書き出す。用語は \cite{PR} に従う。相異なる1の冪根 $\eta_i$ と正の整数 $a_i$ について $\sum a_i\eta_i=0$ となるものを\emph{関係}（relation）といい、$\sum a_i$ をその重みという。空でない真の部分関係をもたない関係を\emph{極小}という。Poonen と Rubinstein は、重みが12以下の極小な関係が回転を除いて107個であることを示した（\cite{PR} の定理3と表1）。さらに、重みが12以下で複素共役で閉じた関係は、それ自身が共役で閉じた極小な関係と、互いに共役な極小な関係の対とに分解できることも示した（\cite{PR} の補題4）。
+
+\eqref{eq:star} の左辺は複素共役で閉じている。そこで、その分解を列挙する。共役で閉じた極小な関係は、回転の角度が有限通りに限られる。一方、互いに共役な対 $(T,\bar T)$ は任意の角度だけ回転でき、その角度が自由なパラメータになる。重みの合計が12になる組合せを尽くすと、\eqref{eq:star} の解 $(\alpha_1,\dots,\alpha_6)$ は118個の族に分かれる。各族は有理数のパラメータのアフィン像であり、パラメータの個数の内訳は、3個が1族、2個が4族、1個が24族、0個（孤立した解）が89族である。この列挙の検算として、内部の場合の正値性の条件を課すと、自明な解、\cite{PR} の表3の4つの族、表4の65個の散発的な解がちょうど得られる。
+
+\section{外部の点を通る直線}\label{sec:nested}
+
+\begin{lemma}\label{lem:nested}
+$P$ を単位円の外部の点とし、$\ell_1,\dots,\ell_k$ を $P$ を通る相異なる直線で、どれも単位円と2点で交わるものとする。このとき、$2k$ 個の交点に $a_1,\dots,a_k$, $b_1,\dots,b_k$ と名前をつけ、$\ell_r$ と円の交点が $\{a_r,b_r\}$ であり、円を反時計回りにたどると
+\[
+a_1,\ a_2,\ \dots,\ a_k,\ b_k,\ \dots,\ b_2,\ b_1
+\]
+の順に並ぶようにできる。
+\end{lemma}
+
+\begin{proof}
+$\rho^2=|P|^2-1$ を、単位円に関する $P$ の方べきとする。$P$ を中心とする半径 $\rho$ の円での反転を $\iota$ とする。この円は単位円と直交するので、$\iota$ は単位円をそれ自身に移す。また、$P$ を通る直線と単位円の2つの交点は、$P$ からの距離の積が $\rho^2$ なので、$\iota$ で互いに入れ替わる。単位円の上で $\iota$ は向きを逆にする対合であり、固定点は $P$ から引いた2本の接線の接点 $T,T'$ である。各対 $\{a_r,b_r\}$ は $\iota$ で入れ替わるので、$\{T,T'\}$ によって分けられる。$T$ から反時計回りにたどって $T'$ までに現れる点を、現れる順に $a_1,\dots,a_k$ とする。$\iota$ は向きを逆にし $T$ と $T'$ を固定するので、その相手は $T'$ の後に逆の順 $b_k,\dots,b_1$ で現れる。
+\end{proof}
+
+外部の1点を通る直線配置の $k\ge2$ 本の直線について、補題~\ref{lem:nested} により頂点が入れ子の順に並ぶ。この順で隣り合う頂点の間にある正 $n$ 角形の辺の本数を、$a_1$ から順に $g_1,\dots,g_{2k}$ とすると、$g_r\ge1$, $\sum g_r=n$ である。$(g_1,\dots,g_{2k})$ を「$k$-列」と呼ぶ（$k$ 本の直線の配置を、弧の長さの列で表したもの）。$a_1$ の代わりに $b_k$ から数え始めると、同じ配置から2つ目の $k$-列が得られる。この2つは異なる。もし等しければ、配置は角度 $\pi$ の回転で不変になり、$P$ は中心か無限遠点になるからである。また、回転は外部の点に自由に作用する。したがって、$k$ 本の直線が有限の1点を通るような $k$-列の個数を $L_k(n)$ とすると、
+\begin{equation}\label{eq:bk}
+b_k(n)=\tfrac n2\,L_k(n)
+\end{equation}
+が成り立つ。ここで $b_k(n)$ は、外部の共通の点を通る $k$ 本の直線の組の個数である。最初の2本の直線が平行になるのは、$g_1=g_{2k-1}$ のときに限る。
+
+\section{「片」}\label{sec:pieces}
+
+弧を $n$ で割ると、$k$-列は開単体 $\Delta_{2k}=\{G_r>0,\ \sum G_r=1\}$ の点 $G=g/n$ で、座標が $\frac1n\Z$ に属するものになる。$k=3$ のとき、第~\ref{sec:concurrency} 節の6つの数 $m_r$ は弧の整数係数の1次式であり、この1次写像は $\Q$ 上で可逆である。第~\ref{sec:families} 節の118個の族のそれぞれについて、$\alpha_r$ を6つの位置に割り当てる仕方と符号の選び方を決めると、正規化した3-列の集合として、有理アフィン部分空間と開単体の共通部分が得られる。この相対的に開いた有理多面体を「片」と呼ぶ（解の族が単体の中に切り出す部分という意味である）。3-列が条件を満たすのは、正規化した弧がいずれかの片に属し、かつ最初の2本の直線が平行でないときに限る。$k=3$ の片は次のとおりである。
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+次元 & $3$ & $2$ & $1$ & $0$\\
+\midrule
+片の個数 & $1$ & $15$ & $285$ & $2313$\\
+頂点の分母 & --- & $2,4$ & $2,3,4,6,12$ & 下記\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+0次元の片（点）の分母は $6,10,15,18,24,30,42,60,84,90,120,210$ である。
+\end{center}
+
+3次元の片は、3本の直線が互いに平行な配置の族であり、有限の点で交わることはない。
+
+\begin{lemma}\label{lem:recursive}
+$k\ge4$ とする。$k$-列が条件を満たすことは、いちばん内側の直線 $\ell_k$ を除いた $(k-1)$-列が条件を満たし、かつ直線 $\ell_1,\ell_2,\ell_k$ の3-列が条件を満たすことと同値である。
+\end{lemma}
+
+\begin{proof}
+直線 $\ell_1$ と $\ell_2$ は平行でないので、交点 $P$ が決まる。1つ目の条件は $\ell_3,\dots,\ell_{k-1}$ が $P$ を通ることを、2つ目の条件は $\ell_k$ が $P$ を通ることを意味する。
+\end{proof}
+
+$\ell_1,\ell_2,\ell_k$ の3-列は $k$-列の1次式である。補題~\ref{lem:recursive} を片ごとに適用すると、各 $k$ の片が得られる。
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$k$ & $4$ & $5$ & $6$ & $7$ & $8$\\
+\midrule
+1次元の片 & $64$ & $8$ & $0$ & $0$ & $0$\\
+点 & $780$ & $278$ & $70$ & $10$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+条件を満たす8-列はどの $n$ にもないので、外部の点を通る直線は高々7本である。これが系~\ref{cor:seven} の前半である。
+
+\section{数え上げ}\label{sec:counting}
+
+ちょうど $k$ 本の直線が通る点には、1点を通る $j$ 本の直線の組が $\binom kj$ 個含まれる。$k\ge2$ のとき $\sum_{j\ge0}(-1)^j\binom kj=(1-1)^k=0$ と $\sum_{j\ge0}(-1)^jj\binom kj=-k(1-1)^{k-1}=0$ が成り立つ。辺々引くと $\sum_{j\ge0}(-1)^j(j-1)\binom kj=0$ となり、$j=0$ の項は $-1$、$j=1$ の項は $0$ なので、$\sum_{j\ge2}(-1)^j(j-1)\binom kj=1$ を得る。各点がちょうど1回ずつ数えられるので、
+\begin{equation}\label{eq:incl-excl}
+X(n)=\sum_{j=2}^{7}(-1)^j(j-1)\,b_j(n)
+\end{equation}
+である。
+
+$j=2$ の場合を数える。4つの頂点からは、交差する弦の対が1つと、交差しない弦の対が2つできる。交差しない対の2直線は、平行でなければ円の外部で交わる。$n$ が偶数のとき、$i+j$ の $n$ を法とする剰余類が等しい直線 $L(i,j)$ どうしは平行である。剰余類は $n$ 個あり、そのうち $n/2$ 個は $n/2$ 本の直線を、残りの $n/2$ 個は $n/2-1$ 本の直線を含む。よって
+\[
+b_2(n)=2\binom n4-\frac n2\left[\binom{n/2-1}{2}+\binom{n/2}{2}\right]
+\]
+である。
+
+$j\ge3$ には \eqref{eq:bk} を使う。$L_j(n)$ は、片の和集合 $U_j$ に含まれる $\frac1n\Z^{2j}$ の点の個数から、平行の超平面 $H_j=\{G_1=G_{2j-1}\}$ 上の点の個数を引いたものである。相対的に開いた有理多面体 $W$ について、$W$ に含まれる $\frac1n\Z^{2j}$ の点の個数 $E_W(n)$ は、次数が $\dim W$ の $n$ の準多項式であり、その周期は閉包 $\overline W$ の頂点の分母の最小公倍数を割る（Ehrhart の定理。相対的に開いた多面体については相互法則から従う）。和集合の点を数えるために、片の族を共通部分で閉じ、得られる半順序集合で Möbius 反転を行う。
+\[
+\#\Bigl(\bigcup_W W\cap\tfrac1n\Z^{2j}\Bigr)=\sum_W c_W\,E_W(n),\qquad c_W=1-\sum_{W'\supsetneq W}c_{W'} .
+\]
+和集合の各点 $x$ は、閉じた族の中で $x$ を含む最小の集合 $W_x$ をもち、$x$ を含む集合は $W_x$ を含む集合と一致する。したがって $x$ での係数の和は $c_{W_x}+\sum_{W\supsetneq W_x}c_W=1$ となる。得られた準多項式の周期は、$L_3$ と $L_4$ で $2520$、$L_5$ で $840$、$L_6$ と $L_7$ で $60$ を割る。各 $E_W$ は、剰余類ごとに $\dim W+1$ 個の値（格子点の厳密な個数）から決まり、さらに1つの値で検算した。
+
+これらを \eqref{eq:incl-excl} に代入し、$2520$ を法とする1260個の偶数の剰余類のそれぞれで、主定理の (2) と多項式として比べると一致する。これで (2) が示された。各 $k$ について同じ計算を行うと (3) が示される。(1) は $V=n+I+X$ と \cite{PR} の $I(n)$ の公式から従う。(4) については、各直線はその上の交点によって有界な辺に分けられるので、$P$ を通る直線の本数を $k_P$ とすると $E(n)=\sum_P k_P-\binom n2$ である（和はすべての交点にわたる）。この和は、(3)、\cite{PR} の内部の点の個数、各頂点を通る $n-1$ 本の直線から計算できる。最後に、直線配置の有界な部分に Euler の公式を適用すると $F=E-V+1$ を得る。
+
+\begin{remark}
+Poonen と Rubinstein は、各個数が28個の決まった関数の線形結合であることを示したうえで、係数を補題7の27個の $n$ での値から決めている。その値は、交点を浮動小数で列挙して得たものである（丸め誤差への対策つき）。本稿の証明では、値を片の格子点の厳密な個数から得る。片ごとに個数を閉じた式で書けば（1次元の片 $\{\alpha<t<\beta\}$ なら個数は $\lceil\beta n\rceil-1-\lfloor\alpha n\rfloor$）、特定の $n$ での値を使う必要はなくなる。形式化ではこの形を使う予定である。
+\end{remark}
+
+\section{検算}\label{sec:checks}
+
+\begin{enumerate}
+\item 118個の族から外部の多重点を厳密な演算で直接列挙した結果は、$4\le n\le2520$ のすべての偶数 $n$ で主定理の (2) と (3) に一致する。上の準多項式の周期はすべて $2520$ を割るので、どの剰余類も次数より大きい $n$ で確かめられている。
+\item 分類を使わずに交点を浮動小数で列挙した結果は、$520$ 以下の偶数 $n$ のうち、「$0$ とみなした最大の値」と「$0$ でないとみなした最小の値」の隙間が十分に広いものすべてで一致する。$n=208,496,513,529$ では一致しない。これらの $n$ では、相異なる2点が約 $10^{-11}$ まで近づき、浮動小数の列挙が誤って同じ点とみなしている。
+\item 公式は、A146212, A344899, A344857 の既知の項と一致する。
+\item $k=3$ の片から、\cite{PR} の内部の分類が再現される（第~\ref{sec:families} 節）。また $L_3(n)$ は、$n=4,\dots,198$ と $n=210,240,420,840$ で、条件を満たす3-列の直接の列挙と一致する。
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{PR} B. Poonen and M. Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156.
+\bibitem{Rigby} J. F. Rigby, Multiple intersections of diagonals of regular polygons, and related topics, \emph{Geom. Dedicata} 9 (1980), 207--238.
+\bibitem{Sidorenko} A. Sidorenko, Explicit formulas for odd-indexed terms in A344899, A146212, and A344857, attachment to The On-Line Encyclopedia of Integer Sequences, 2021.
+\bibitem{RS} P. Ryckelynck and L. Smoch, Simuorb: a new method for generating and describing the intersection points of clique-arrangements, arXiv:2509.25234, 2025.
+\bibitem{Mann} H. B. Mann, On linear relations between roots of unity, \emph{Mathematika} 12 (1965), 107--117.
+\bibitem{CJ} J. H. Conway and A. J. Jones, Trigonometric diophantine equations (On vanishing sums of roots of unity), \emph{Acta Arith.} 30 (1976), 229--240.
+\bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, sequences A146212, A344857, A344899.
+\end{thebibliography}
+
+\end{document}

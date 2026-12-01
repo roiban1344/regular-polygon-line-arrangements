@@ -53,7 +53,7 @@ V(n)=n+I(n)+X(n)
 \]
 for their number, where $I(n)$ counts the interior points and $X(n)$ the exterior points. Points at infinity are not counted.
 
-The interior count $I(n)$ is a classical problem. Bol determined all multiple intersections of diagonals in 1936, and Poonen and Rubinstein~\cite{PR} gave the formula for $I(n)$ and for the number of regions of the polygon, through a classification of the ways in which twelve roots of unity can sum to zero. For odd $n$, Rigby~\cite{Rigby} showed that no three lines of the arrangement meet outside the polygon, and Sidorenko~\cite{Sidorenko} derived the formulas for $V(n)$, the edges and the regions (OEIS A146212, A344899, A344857). For even $n$ many lines are parallel and many exterior points are met by three or more lines, and the formulas were not known; Ryckelynck and Smoch~\cite{RS} note that the even case is open.
+The interior count $I(n)$ is a classical problem. Bol determined all multiple intersections of diagonals in 1936, and Poonen and Rubinstein~\cite{PR} gave the formula for $I(n)$ and for the number of regions of the polygon, through a classification of the ways in which twelve roots of unity can sum to zero. For odd $n$, Rigby~\cite{Rigby} showed that no three lines of the arrangement meet in a point other than a vertex, and from this Sidorenko~\cite{Sidorenko} derived the formulas for $V(n)$, the edges and the regions (OEIS A146212, A344899, A344857). For even $n$ many lines are parallel and many exterior points are met by three or more lines, and the formulas were not known; Ryckelynck and Smoch~\cite{RS} note that the even case is open.
 
 \subsection{Main theorem}
 
@@ -126,7 +126,7 @@ The proof has five steps.
 \end{enumerate}
 Steps 1 and 3 are proved by hand. Steps 2, 4 and 5 are exact computations with rational numbers, described in enough detail to be repeated; the scripts in the repository perform them. We call the result a computer-assisted theorem. The two inputs taken from the literature are the classification of minimal vanishing sums of weight at most $12$ (Theorem~3 of~\cite{PR}) and the existence of conjugation-stable decompositions (Lemma~4 of~\cite{PR}). Parts~(1) and~(4) also use the interior counts of~\cite{PR}.
 
-The formulas were first found by fitting the counts of a floating-point enumeration, and the proof was then carried out independently of that enumeration. As a check, an exact enumeration of the points from the classification agrees with Theorem~\ref{thm:main} for all even $n\le 2520$; since every quasi-polynomial in the proof has period dividing $2520$, this covers every residue class (Section~\ref{sec:checks}).
+As a check, an exact enumeration of the points from the classification agrees with Theorem~\ref{thm:main} for all even $n\le 2520$; since every quasi-polynomial in the proof has period dividing $2520$, this covers every residue class (Section~\ref{sec:checks}).
 
 \paragraph{Formalization.} The step from geometry to algebra and its consequence, the invariance of the incidences under $v_k\mapsto v_{uk}$, are formalized in Lean~4 with Mathlib (Section~\ref{sec:galois}). The statement of part~(1) is also written in Lean, as the proposition \lean{PolygonLines.MainStatement}; its proof is not yet formalized.
 
@@ -144,7 +144,7 @@ If $z=a+t(b-a)$ with $t\in\Rr$, then $\bar z=\bar a+t(\bar b-\bar a)=a^{-1}+t(b^
 \[
 \bar w=\frac{\bar z-a^{-1}}{b^{-1}-a^{-1}}=\frac{ab\bar z-b}{a-b}=\frac{a-z}{a-b}=w,
 \]
-so $w$ is real and $z=a+w(b-a)$.
+where the second step multiplies the numerator and the denominator by $ab$, and the third uses $ab\bar z=a+b-z$. So $w$ is real and $z=a+w(b-a)$.
 \end{proof}
 
 \begin{proposition}\label{prop:concurrency}
@@ -159,19 +159,42 @@ Let $a,b,c,d,e,f$ be points of the unit circle with $a\ne b$, $c\ne d$, $e\ne f$
 \end{proposition}
 
 \begin{proof}
-By Lemma~\ref{lem:line}, a common point $z$ of the lines $ab$ and $cd$ satisfies $(ab-cd)\bar z=a+b-c-d$. If $ab=cd$ this forces $a+b=c+d$, so $\{a,b\}=\{c,d\}$ as the roots of the same quadratic polynomial. If $ab\ne cd$, then $\bar z$, hence $z$, is determined; conversely
-$w=(a+b-c-d)/(ab-cd)$ and $z=a+b-ab\,w$ satisfy $\bar z=w$ (a direct computation with $\bar a=a^{-1}$, etc.), so $z$ lies on both lines. For~(2), eliminate $\bar z$ from the three equations of Lemma~\ref{lem:line}.
+By Lemma~\ref{lem:line}, a common point $z$ of the lines $ab$ and $cd$ satisfies $z+ab\bar z=a+b$ and $z+cd\bar z=c+d$; subtracting, $(ab-cd)\bar z=a+b-c-d$.
+
+(1) If $ab=cd$ and the lines meet, then $a+b=c+d$, so $a,b$ and $c,d$ are the roots of the same polynomial $X^2-(a+b)X+ab$, and $\{a,b\}=\{c,d\}$. Suppose $ab\ne cd$. A common point satisfies $\bar z=w$ with $w=(a+b-c-d)/(ab-cd)$, and then $z=a+b-ab\,w$, so there is at most one. Conversely, put $z=a+b-ab\,w$. Since $\bar a=a^{-1}$ and so on, multiplying the numerator and the denominator of $\bar w$ by $abcd$ gives
+\[
+\bar w=\frac{a^{-1}+b^{-1}-c^{-1}-d^{-1}}{a^{-1}b^{-1}-c^{-1}d^{-1}}=\frac{bcd+acd-abd-abc}{cd-ab},
+\]
+and therefore
+\[
+\bar z=\frac1a+\frac1b-\frac{\bar w}{ab}=\frac{(a+b)(ab-cd)+bcd+acd-abd-abc}{ab(ab-cd)}=\frac{a^2b+ab^2-abc-abd}{ab(ab-cd)}=w .
+\]
+So $z+ab\bar z=a+b$ and $z+cd\bar z=a+b-(ab-cd)w=c+d$, and $z$ lies on both lines by Lemma~\ref{lem:line}.
+
+(2) Let $z$ be the common point of $ab$ and $cd$ from~(1), so $(ab-cd)\bar z=a+b-c-d$. Subtracting $z+ef\bar z=e+f$ from $z+ab\bar z=a+b$ shows that $z$ lies on $ef$ if and only if $(ab-ef)\bar z=a+b-e-f$. Multiplying by $ab-cd\ne0$, this is equivalent to $(ab-ef)(a+b-c-d)=(a+b-e-f)(ab-cd)$.
 \end{proof}
 
 Expanding~\eqref{eq:concurrency}, the terms $a^2b$ and $ab^2$ cancel and twelve terms remain:
 \begin{equation}\label{eq:twelve}
 abc+abd+aef+bef+cde+cdf-acd-bcd-abe-abf-cef-def=0 .
 \end{equation}
-For vertices of the $n$-gon each term is an $n$-th root of unity, and for even $n$ the signs are absorbed into the roots ($-1=v_{n/2}$). So three lines of the arrangement are concurrent if and only if twelve roots of unity, determined linearly by the six vertex indices, sum to zero. This is equivalent to Poonen and Rubinstein's equation~(3) in~\cite{PR}: in terms of the lines $L(i,j)\colon x\cos\theta+y\sin\theta=\cos\varphi$ with $\theta=\pi(i+j)/n$ and $\varphi=\pi(i-j)/n$, twice the determinant of the three lines is $\sum_{j=1}^6\sin(\pi m_j/n)$, where $(m_1,\dots,m_6)=(s_3-s_2\pm d_1,\ s_1-s_3\pm d_2,\ s_2-s_1\pm d_3)$, $s_k=i_k+j_k$ and $d_k=i_k-j_k$. Writing $\sin(\pi x)=\cos(\pi(x-\frac12))$ and $\alpha_j=m_j/n-\frac12$, concurrency becomes
+The twelve terms form six pairs, each consisting of a product of three of the points and, with the opposite sign, the product of the other three:
+\[
+(abc,-def),\ (abd,-cef),\ (aef,-bcd),\ (bef,-acd),\ (cde,-abf),\ (cdf,-abe).
+\]
+Let the six points be vertices, $a=v_{i_1}$, $b=v_{j_1}$, $c=v_{i_2}$, $d=v_{j_2}$, $e=v_{i_3}$, $f=v_{j_3}$, and divide~\eqref{eq:twelve} by $e^{i\pi(i_1+j_1+i_2+j_2+i_3+j_3)/n}$, a square root of $abcdef$. A pair $(t,-t')$ with $tt'=abcdef$ becomes $e^{i\pi\mu}-e^{-i\pi\mu}=2i\sin(\pi\mu)$, where $\mu$ is ($1/n$ times) the sum of the three indices in $t$ minus the sum of the three in $t'$. With $s_r=i_r+j_r$ and $d_r=i_r-j_r$, the six values of $n\mu$ are
+\[
+m_1,m_2=s_3-s_2\pm d_1,\qquad m_3,m_4=s_1-s_3\pm d_2,\qquad m_5,m_6=s_2-s_1\pm d_3
+\]
+(for example $abc$ against $def$ gives $i_1+j_1+i_2-j_2-i_3-j_3=s_1-s_3+d_2$). Hence the lines $L(i_1,j_1)$, $L(i_2,j_2)$, $L(i_3,j_3)$ with $v_{i_1}v_{j_1}\ne v_{i_2}v_{j_2}$ are concurrent if and only if
+\[
+\sum_{r=1}^{6}\sin\frac{\pi m_r}{n}=0 .
+\]
+Writing $\sin(\pi x)=\cos(\pi(x-\frac12))$ and $\alpha_r=m_r/n-\frac12$, this becomes
 \begin{equation}\label{eq:star}
-\sum_{j=1}^{6}\bigl(e^{i\pi\alpha_j}+e^{-i\pi\alpha_j}\bigr)=0,
+\sum_{r=1}^{6}\bigl(e^{i\pi\alpha_r}+e^{-i\pi\alpha_r}\bigr)=0,
 \end{equation}
-which is~(3) of~\cite{PR}. The difference with the interior case is only in the sign conditions: Poonen and Rubinstein need the six arcs between the endpoints of three crossing chords to be positive, whereas here the chords are nested (Section~\ref{sec:nested}).
+a vanishing sum of twelve roots of unity of the same form as equation~(3) of~\cite{PR}, where the $\alpha_r$ are normalized differently ($\sum\alpha_r=1$ there, $\sum\alpha_r=-3$ here). The difference with the interior case is only in the sign conditions: Poonen and Rubinstein need the six arcs between the endpoints of three crossing chords to be positive, whereas here the chords are nested (Section~\ref{sec:nested}).
 
 \section{Galois conjugation}\label{sec:galois}
 
@@ -260,7 +283,7 @@ Since there is no admissible $8$-list for any $n$, at most seven lines pass thro
 
 \section{Counting}\label{sec:counting}
 
-A point met by exactly $k$ lines contains $\binom kj$ sets of $j$ concurrent lines, and $\sum_{j\ge2}(-1)^j(j-1)\binom kj=1$ for $k\ge2$. Hence
+A point met by exactly $k$ lines contains $\binom kj$ sets of $j$ concurrent lines. For $k\ge2$ we have $\sum_{j\ge0}(-1)^j\binom kj=(1-1)^k=0$ and $\sum_{j\ge0}(-1)^jj\binom kj=-k(1-1)^{k-1}=0$; subtracting, $\sum_{j\ge0}(-1)^j(j-1)\binom kj=0$, and since the terms for $j=0$ and $j=1$ are $-1$ and $0$, $\sum_{j\ge2}(-1)^j(j-1)\binom kj=1$. So each point is counted exactly once in
 \begin{equation}\label{eq:incl-excl}
 X(n)=\sum_{j=2}^{7}(-1)^j(j-1)\,b_j(n).
 \end{equation}
