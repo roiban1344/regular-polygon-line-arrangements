@@ -180,16 +180,17 @@ lemma sin_mul_sub_pos {n i k : ℕ} (hi : i < n) (hk : k < n) (hik : i ≠ k) :
         nlinarith [Real.pi_pos, (show (0 : ℝ) ≤ k from Nat.cast_nonneg k)]
     exact mul_pos hpos (by linarith)
 
-/-- **Exterior intersection points.** The lines through the vertices `i, j` and `k, l` (indices
-below `n`, `i ≠ j`, `k ≠ l`, not parallel) meet outside the circle if and only if
-`(i - k)(i - l)(j - k)(j - l) > 0`, that is, the four indices are distinct and the pairs do not
-separate each other. -/
-theorem one_lt_norm_iff {n i j k l : ℕ} (hi : i < n) (hj : j < n) (hk : k < n) (hl : l < n)
+/-- `‖z‖² - 1` for the meeting point of the lines through the vertices `i, j` and `k, l`, in terms
+of sines. -/
+lemma normSq_sub_one_sin {n i j k l : ℕ} (hi : i < n) (hj : j < n) (hk : k < n) (hl : l < n)
     (hij : i ≠ j) (hkl : k ≠ l)
     (hpar : vertex n i * vertex n j ≠ vertex n k * vertex n l) {z : ℂ}
     (h1 : z ∈ lineThrough (vertex n i) (vertex n j))
     (h2 : z ∈ lineThrough (vertex n k) (vertex n l)) :
-    1 < ‖z‖ ↔ 0 < ((i : ℝ) - k) * ((i : ℝ) - l) * ((j : ℝ) - k) * ((j : ℝ) - l) := by
+    normSq z - 1 = 4 * (Real.sin (Real.pi * ((i : ℝ) - k) / n) *
+      Real.sin (Real.pi * ((i : ℝ) - l) / n) * Real.sin (Real.pi * ((j : ℝ) - k) / n) *
+      Real.sin (Real.pi * ((j : ℝ) - l) / n)) / Real.sin (Real.pi * ((i : ℝ) + j - k - l) / n) ^ 2 ∧
+    Real.sin (Real.pi * ((i : ℝ) + j - k - l) / n) ≠ 0 := by
   have hn : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
   have hinj : ∀ {a b : ℕ}, a < n → b < n → a ≠ b → vertex n a ≠ vertex n b := by
     intro a b ha hb hab h
@@ -223,6 +224,41 @@ theorem one_lt_norm_iff {n i j k l : ℕ} (hi : i < n) (hj : j < n) (hk : k < n)
       rw [← e2]; ring
     rw [this, ← hD, h0]
     simp
+  exact ⟨key', hD0⟩
+
+/-- The sign of `‖z‖² - 1` is the sign of `(i - k)(i - l)(j - k)(j - l)`, for distinct indices. -/
+lemma normSq_sub_one_mul_pos {n i j k l : ℕ} (hi : i < n) (hj : j < n) (hk : k < n) (hl : l < n)
+    (hij : i ≠ j) (hkl : k ≠ l) (hik : i ≠ k) (hil : i ≠ l) (hjk : j ≠ k) (hjl : j ≠ l)
+    (hpar : vertex n i * vertex n j ≠ vertex n k * vertex n l) {z : ℂ}
+    (h1 : z ∈ lineThrough (vertex n i) (vertex n j))
+    (h2 : z ∈ lineThrough (vertex n k) (vertex n l)) :
+    0 < (normSq z - 1) * (((i : ℝ) - k) * ((i : ℝ) - l) * ((j : ℝ) - k) * ((j : ℝ) - l)) := by
+  obtain ⟨key, hD0⟩ := normSq_sub_one_sin hi hj hk hl hij hkl hpar h1 h2
+  rw [key]
+  have p1 := sin_mul_sub_pos hi hk hik
+  have p2 := sin_mul_sub_pos hi hl hil
+  have p3 := sin_mul_sub_pos hj hk hjk
+  have p4 := sin_mul_sub_pos hj hl hjl
+  have hD2 : 0 < Real.sin (Real.pi * ((i : ℝ) + j - k - l) / n) ^ 2 := by positivity
+  have := mul_pos (mul_pos (mul_pos p1 p2) p3) p4
+  rw [div_mul_eq_mul_div]
+  apply div_pos _ hD2
+  nlinarith [this]
+
+/-- **Exterior intersection points.** The lines through the vertices `i, j` and `k, l` (indices
+below `n`, `i ≠ j`, `k ≠ l`, not parallel) meet outside the circle if and only if
+`(i - k)(i - l)(j - k)(j - l) > 0`, that is, the four indices are distinct and the pairs do not
+separate each other. -/
+theorem one_lt_norm_iff {n i j k l : ℕ} (hi : i < n) (hj : j < n) (hk : k < n) (hl : l < n)
+    (hij : i ≠ j) (hkl : k ≠ l)
+    (hpar : vertex n i * vertex n j ≠ vertex n k * vertex n l) {z : ℂ}
+    (h1 : z ∈ lineThrough (vertex n i) (vertex n j))
+    (h2 : z ∈ lineThrough (vertex n k) (vertex n l)) :
+    1 < ‖z‖ ↔ 0 < ((i : ℝ) - k) * ((i : ℝ) - l) * ((j : ℝ) - k) * ((j : ℝ) - l) := by
+  obtain ⟨key', hD0⟩ := normSq_sub_one_sin hi hj hk hl hij hkl hpar h1 h2
+  set S := Real.sin (Real.pi * ((i : ℝ) - k) / n) * Real.sin (Real.pi * ((i : ℝ) - l) / n) *
+      Real.sin (Real.pi * ((j : ℝ) - k) / n) * Real.sin (Real.pi * ((j : ℝ) - l) / n) with hSdef
+  set D := Real.sin (Real.pi * ((i : ℝ) + j - k - l) / n) with hD
   have hD2 : 0 < D ^ 2 := by positivity
   have hnorm : 1 < ‖z‖ ↔ 0 < normSq z - 1 := by
     rw [Complex.normSq_eq_norm_sq, sub_pos]
@@ -260,5 +296,96 @@ theorem one_lt_norm_iff {n i j k l : ℕ} (hi : i < n) (hj : j < n) (hk : k < n)
       have a4 := hd a1 a2 a3
       subst a4; simp [hSdef]
     rw [hzero.1, hzero.2]
+
+lemma vertex_injective {n a b : ℕ} (ha : a < n) (hb : b < n) (hab : a ≠ b) :
+    vertex n a ≠ vertex n b := by
+  intro h
+  rw [vertex_eq_pow, vertex_eq_pow] at h
+  exact hab ((Complex.isPrimitiveRoot_exp n (by omega)).pow_inj ha hb h)
+
+/-- Crossing chords are not parallel. -/
+lemma not_parallel_of_cross {n i k j l : ℕ} (hik : i < k) (hkj : k < j) (hjl : j < l) (hl : l < n) :
+    vertex n i * vertex n j ≠ vertex n k * vertex n l := by
+  intro h
+  rw [vertex_eq_pow, vertex_eq_pow, vertex_eq_pow, vertex_eq_pow, ← pow_add, ← pow_add] at h
+  have hn : 0 < n := by omega
+  have hζ := Complex.isPrimitiveRoot_exp n hn.ne'
+  set d := k + l - (i + j) with hd
+  have hkl : k + l = (i + j) + d := by omega
+  have h0 : cexp (2 * ↑Real.pi * I / ↑n) ^ (i + j) ≠ 0 := pow_ne_zero _ (Complex.exp_ne_zero _)
+  have h1 : cexp (2 * ↑Real.pi * I / ↑n) ^ d = 1 := by
+    have : cexp (2 * ↑Real.pi * I / ↑n) ^ (i + j) * cexp (2 * ↑Real.pi * I / ↑n) ^ d =
+        cexp (2 * ↑Real.pi * I / ↑n) ^ (i + j) * 1 := by
+      rw [← pow_add, ← hkl, ← h, mul_one]
+    exact mul_left_cancel₀ h0 this
+  exact hζ.pow_ne_one_of_pos_of_lt (by omega) (by omega) h1
+
+/-- **Crossing chords meet inside both segments.** -/
+lemma cross_point {n i k j l : ℕ} (hik : i < k) (hkj : k < j) (hjl : j < l) (hl : l < n) :
+    ∃ t s : ℝ, 0 < t ∧ t < 1 ∧ 0 < s ∧ s < 1 ∧
+      vertex n i + t * (vertex n j - vertex n i) = vertex n k + s * (vertex n l - vertex n k) := by
+  have hpar := not_parallel_of_cross hik hkj hjl hl
+  have v := fun a b (ha : a < n) (hb : b < n) (hab : a ≠ b) => vertex_injective ha hb hab
+  obtain ⟨z, hz1, hz2⟩ := exists_mem_inter (norm_vertex i) (norm_vertex j) (norm_vertex k)
+    (norm_vertex l) (v i j (by omega) (by omega) (by omega)) (v k l (by omega) hl (by omega)) hpar
+  have hpos := normSq_sub_one_mul_pos (by omega) (by omega) (by omega) hl (by omega) (by omega)
+    (by omega) (by omega) (by omega) (by omega) hpar hz1 hz2
+  have hprod : ((i : ℝ) - k) * ((i : ℝ) - l) * ((j : ℝ) - k) * ((j : ℝ) - l) < 0 := by
+    have a1 : (i : ℝ) < k := by exact_mod_cast hik
+    have a2 : (k : ℝ) < j := by exact_mod_cast hkj
+    have a3 : (j : ℝ) < l := by exact_mod_cast hjl
+    have : 0 < ((k : ℝ) - i) * ((l : ℝ) - i) * ((j : ℝ) - k) * ((l : ℝ) - j) := by
+      apply mul_pos (mul_pos (mul_pos _ _) _) _ <;> linarith
+    nlinarith
+  have hz : normSq z - 1 < 0 := by
+    by_contra h
+    push Not at h
+    nlinarith
+  obtain ⟨t, rfl⟩ := hz1
+  obtain ⟨s, hs⟩ := hz2
+  have ht := normSq_sub_one (norm_vertex (n := n) i) (norm_vertex (n := n) j) t
+  have hs' := normSq_sub_one (norm_vertex (n := n) k) (norm_vertex (n := n) l) s
+  rw [hs] at hz
+  have hd1 : 0 < normSq (vertex n j - vertex n i) :=
+    normSq_pos.mpr (sub_ne_zero.mpr (v j i (by omega) (by omega) (by omega)))
+  have hd2 : 0 < normSq (vertex n l - vertex n k) :=
+    normSq_pos.mpr (sub_ne_zero.mpr (v l k hl (by omega) (by omega)))
+  have htt : t * (t - 1) < 0 := by
+    by_contra h; push Not at h
+    have : normSq (vertex n i + t * (vertex n j - vertex n i)) - 1 ≥ 0 := by
+      rw [ht]; positivity
+    rw [hs] at this
+    linarith
+  have hss : s * (s - 1) < 0 := by
+    by_contra h; push Not at h
+    have : normSq (vertex n k + s * (vertex n l - vertex n k)) - 1 ≥ 0 := by
+      rw [hs']; positivity
+    linarith
+  refine ⟨t, s, ?_, ?_, ?_, ?_, hs⟩ <;> nlinarith
+
+/-- A real affine function `f(z) = Re (z w̄) - c` cannot alternate in sign along four vertices in
+cyclic order: the chords through the vertices with `f > 0` and through those with `f < 0` would
+cross. -/
+lemma no_alternation {n i k j l : ℕ} (hik : i < k) (hkj : k < j) (hjl : j < l) (hl : l < n)
+    (w : ℂ) (c : ℝ) (hi : 0 < (vertex n i * conj w).re - c) (hj : 0 < (vertex n j * conj w).re - c)
+    (hk : (vertex n k * conj w).re - c < 0) (hl' : (vertex n l * conj w).re - c < 0) : False := by
+  obtain ⟨t, s, ht0, ht1, hs0, hs1, h⟩ := cross_point hik hkj hjl hl
+  have aff : ∀ (a b : ℂ) (t : ℝ), ((a + t * (b - a)) * conj w).re - c =
+      (1 - t) * ((a * conj w).re - c) + t * ((b * conj w).re - c) := by
+    intro a b t
+    simp only [add_mul, sub_mul, mul_assoc, add_re, sub_re, re_ofReal_mul]
+    ring
+  have e1 := aff (vertex n i) (vertex n j) t
+  have e2 := aff (vertex n k) (vertex n l) s
+  rw [h] at e1
+  have : 0 < (1 - t) * ((vertex n i * conj w).re - c) + t * ((vertex n j * conj w).re - c) := by
+    have := mul_pos (sub_pos.mpr ht1) hi
+    have := mul_pos ht0 hj
+    linarith
+  have : (1 - s) * ((vertex n k * conj w).re - c) + s * ((vertex n l * conj w).re - c) < 0 := by
+    have := mul_neg_of_pos_of_neg (sub_pos.mpr hs1) hk
+    have := mul_neg_of_pos_of_neg hs0 hl'
+    linarith
+  linarith
 
 end PolygonLines
