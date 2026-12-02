@@ -133,6 +133,66 @@ theorem sum_eq_of_decomposition {N p : ℕ} (hp : p.Prime) (hN : 0 < N) (hpN : �
   rw [← hA, ← hA]
   exact coeff_eq_of_sum_eq_zero hp hpN hN hω A hsum hi hj
 
+/-- In a minimal relation `S = ∑_b f_b ζ ^ b` that does not lie in a single class, no nonempty
+sub-multiset of a class `f_b` has sum zero. -/
+lemma sub_eq_zero_of_class {N p : ℕ} {ζ : ℂ} {S : Multiset ℂ} (hS : IsMinimal S)
+    {f : ℕ → Multiset ℂ} (hSf : S = ∑ b ∈ range p, (f b).map (· * ζ ^ b))
+    (hf : ∀ b, ∀ c ∈ f b, c ^ N = 1) (hcoset : ¬∀ z ∈ S, ∀ w ∈ S, z ^ N = w ^ N) :
+    ∀ b ∈ range p, ∀ T ≤ f b, T.sum = 0 → T = 0 := by
+  have hle : ∀ b ∈ range p, (f b).map (· * ζ ^ b) ≤ S := by
+    intro b hb
+    rw [hSf]
+    exact single_le_sum (f := fun b => (f b).map (· * ζ ^ b)) (fun _ _ => Multiset.zero_le _) hb
+  intro b hb T hT hT0
+  have hle' : T.map (· * ζ ^ b) ≤ S := (Multiset.map_le_map hT).trans (hle b hb)
+  have hs : (T.map (· * ζ ^ b)).sum = 0 := by
+    rw [Multiset.sum_map_mul_right, Multiset.map_id', hT0, zero_mul]
+  rcases hS.2.2 _ hle' hs with h | h
+  · exact Multiset.map_eq_zero.mp h
+  · exfalso
+    apply hcoset
+    intro z hz' w hw
+    rw [← h] at hz' hw
+    obtain ⟨c, hc, rfl⟩ := Multiset.mem_map.mp hz'
+    obtain ⟨d, hd, rfl⟩ := Multiset.mem_map.mp hw
+    rw [mul_pow, mul_pow, hf b c (Multiset.mem_of_le hT hc), hf b d (Multiset.mem_of_le hT hd)]
+
+/-- If `f` has sum `v` and no nonempty sub-multiset of `f` has sum zero, then `{v} + (-f)` is a
+minimal relation. -/
+lemma isMinimal_cons_neg {f : Multiset ℂ} {v : ℂ} (hsum : f.sum = v)
+    (hsub : ∀ T ≤ f, T.sum = 0 → T = 0) : IsMinimal (v ::ₘ f.map Neg.neg) := by
+  set W := f.map Neg.neg with hWdef
+  have hWsum : W.sum = -v := by rw [hWdef, Multiset.sum_map_neg', hsum]
+  have hW : ∀ U ≤ W, U.sum = 0 → U = 0 := by
+    intro U hU hU0
+    have h1 : U.map Neg.neg ≤ f := by
+      have := Multiset.map_le_map (f := Neg.neg) hU
+      rwa [hWdef, Multiset.map_map, show (Neg.neg ∘ Neg.neg : ℂ → ℂ) = id from
+        funext fun x => neg_neg x, Multiset.map_id] at this
+    have h2 := hsub _ h1 (by rw [Multiset.sum_map_neg', hU0, neg_zero])
+    exact Multiset.map_eq_zero.mp h2
+  refine ⟨Multiset.cons_ne_zero, by rw [Multiset.sum_cons, hWsum, add_neg_cancel], ?_⟩
+  intro U hU hU0
+  by_cases hvU : v ∈ U
+  · right
+    set U' := U.erase v
+    have hU' : U' ≤ W := by
+      have := Multiset.erase_le_erase v hU
+      rwa [Multiset.erase_cons_head] at this
+    have hUU : U = v ::ₘ U' := (Multiset.cons_erase hvU).symm
+    have hU'sum : U'.sum = -v := by
+      rw [hUU, Multiset.sum_cons] at hU0
+      linear_combination hU0
+    have hrest : (W - U').sum = 0 := by
+      have := congrArg Multiset.sum (tsub_add_cancel_of_le hU')
+      rw [Multiset.sum_add, hU'sum, hWsum] at this
+      linear_combination this
+    have h0 := hW _ (Multiset.sub_le_self _ _) hrest
+    have : W = U' := le_antisymm (tsub_eq_zero_iff_le.mp h0) hU'
+    rw [hUU, this]
+  · left
+    exact hW U ((Multiset.le_cons_of_notMem hvU).mp hU) hU0
+
 /-- **Lemma 3 of Poonen and Rubinstein.** -/
 theorem structure_of_minimal {N p : ℕ} (hp : p.Prime) (hN : 0 < N) (hpN : ¬p ∣ N) {ω : ℂ}
     (hω : IsPrimitiveRoot ω (N * p)) {S : Multiset ℂ} (hS : IsMinimal S)
@@ -148,28 +208,7 @@ theorem structure_of_minimal {N p : ℕ} (hp : p.Prime) (hN : 0 < N) (hpN : ¬p 
     exact hS.2.1
   have hv := fun i (hi : i ∈ range p) j (hj : j ∈ range p) =>
     sum_eq_of_decomposition hp hN hpN hω hf hsum0 (mem_range.mp hi) (mem_range.mp hj)
-  have hle : ∀ b ∈ range p, (f b).map (· * (ω ^ N) ^ b) ≤ S := by
-    intro b hb
-    rw [hSf]
-    exact single_le_sum (f := fun b => (f b).map (· * (ω ^ N) ^ b))
-      (fun _ _ => Multiset.zero_le _) hb
-  -- A sub-multiset of one class is not all of `S`.
-  have hcls : ∀ b, ∀ T ≤ f b, T.map (· * (ω ^ N) ^ b) = S → False := by
-    intro b T hT hTS
-    apply hcoset
-    intro z hz' w hw
-    rw [← hTS] at hz' hw
-    obtain ⟨c, hc, rfl⟩ := Multiset.mem_map.mp hz'
-    obtain ⟨d, hd, rfl⟩ := Multiset.mem_map.mp hw
-    rw [mul_pow, mul_pow, hf b c (Multiset.mem_of_le hT hc), hf b d (Multiset.mem_of_le hT hd)]
-  have hsub : ∀ b ∈ range p, ∀ T ≤ f b, T.sum = 0 → T = 0 := by
-    intro b hb T hT hT0
-    have hle' : T.map (· * (ω ^ N) ^ b) ≤ S := (Multiset.map_le_map hT).trans (hle b hb)
-    have hs : (T.map (· * (ω ^ N) ^ b)).sum = 0 := by
-      rw [Multiset.sum_map_mul_right, Multiset.map_id', hT0, zero_mul]
-    rcases hS.2.2 _ hle' hs with h | h
-    · exact Multiset.map_eq_zero.mp h
-    · exact (hcls b T hT h).elim
+  have hsub := sub_eq_zero_of_class hS hSf hf hcoset
   -- Some class has at most one element.
   obtain ⟨b0, hb0, hcard0⟩ : ∃ b ∈ range p, Multiset.card (f b) < 2 := by
     by_contra h
@@ -198,39 +237,8 @@ theorem structure_of_minimal {N p : ℕ} (hp : p.Prime) (hN : 0 < N) (hpN : ¬p 
   have hsumv : ∀ b ∈ range p, (f b).sum = v := by
     intro b hb
     rw [hv b hb b0 hb0, hfv, Multiset.sum_singleton]
-  refine ⟨f, v, hvN, hSf, hf, hsumv, ⟨b0, hb0, hfv⟩, fun b hb => ?_⟩
-  -- `T_b = {v} + (-f_b)` is minimal.
-  set W := (f b).map Neg.neg with hWdef
-  have hWsum : W.sum = -v := by rw [hWdef, Multiset.sum_map_neg', hsumv b hb]
-  have hW : ∀ U ≤ W, U.sum = 0 → U = 0 := by
-    intro U hU hU0
-    have h1 : U.map Neg.neg ≤ f b := by
-      have := Multiset.map_le_map (f := Neg.neg) hU
-      rwa [hWdef, Multiset.map_map, show (Neg.neg ∘ Neg.neg : ℂ → ℂ) = id from
-        funext fun x => neg_neg x, Multiset.map_id] at this
-    have h2 := hsub b hb _ h1 (by rw [Multiset.sum_map_neg', hU0, neg_zero])
-    exact Multiset.map_eq_zero.mp h2
-  refine ⟨Multiset.cons_ne_zero, by rw [Multiset.sum_cons, hWsum, add_neg_cancel], ?_⟩
-  intro U hU hU0
-  by_cases hvU : v ∈ U
-  · right
-    set U' := U.erase v
-    have hU' : U' ≤ W := by
-      have := Multiset.erase_le_erase v hU
-      rwa [Multiset.erase_cons_head] at this
-    have hUU : U = v ::ₘ U' := (Multiset.cons_erase hvU).symm
-    have hU'sum : U'.sum = -v := by
-      rw [hUU, Multiset.sum_cons] at hU0
-      linear_combination hU0
-    have hrest : (W - U').sum = 0 := by
-      have := congrArg Multiset.sum (tsub_add_cancel_of_le hU')
-      rw [Multiset.sum_add, hU'sum, hWsum] at this
-      linear_combination this
-    have h0 := hW _ (Multiset.sub_le_self _ _) hrest
-    have : W = U' := le_antisymm (tsub_eq_zero_iff_le.mp h0) hU'
-    rw [hUU, this]
-  · left
-    exact hW U ((Multiset.le_cons_of_notMem hvU).mp hU) hU0
+  exact ⟨f, v, hvN, hSf, hf, hsumv, ⟨b0, hb0, hfv⟩,
+    fun b hb => isMinimal_cons_neg (hsumv b hb) (hsub b hb)⟩
 
 /-! ### Rotations and common sub-multisets -/
 

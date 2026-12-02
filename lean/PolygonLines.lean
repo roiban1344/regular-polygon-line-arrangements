@@ -3,3 +3,4 @@ import PolygonLines.Galois
 import PolygonLines.PrimeLayer
 import PolygonLines.Mann
 import PolygonLines.Relations
+import PolygonLines.SixthRoots
