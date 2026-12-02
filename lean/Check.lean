@@ -40,3 +40,13 @@ open PolygonLines
 #print axioms concurrent_iff_family
 #print axioms two_mul_b
 #print axioms card_extPoints
+#check @PolygonLines.S3.tighten_sound
+#print axioms PolygonLines.S3.tighten_sound
+#check @PolygonLines.S3.farkas_sound
+#print axioms PolygonLines.S3.farkas_sound
+#check @PolygonLines.S3.exists_kept
+#print axioms PolygonLines.S3.exists_kept
+#check @PolygonLines.S3.conv_sound
+#print axioms PolygonLines.S3.conv_sound
+#check @PolygonLines.S3.concurrent_iff_piece
+#print axioms PolygonLines.S3.concurrent_iff_piece

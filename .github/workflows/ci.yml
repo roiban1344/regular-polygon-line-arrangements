@@ -7,6 +7,9 @@ on:
 jobs:
   lean:
     runs-on: ubuntu-latest
+    env:
+      # The kernel checks of the search (PolygonLines/S3Data) take up to 3.6 GB each: build one file at a time.
+      LEAN_NUM_THREADS: 1
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
