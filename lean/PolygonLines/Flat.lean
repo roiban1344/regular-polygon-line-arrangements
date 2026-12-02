@@ -282,22 +282,34 @@ lemma sum_zipWith_pos : ∀ {ν : List ℤ} {S : List (List ℤ)} {z : List ℤ}
     · have : 0 < a * dot s z := mul_pos (lt_of_le_of_ne ha (Ne.symm ha0)) hs
       linarith
 
+/-- The residual of a vector `(0, …, 0, c)`. -/
+lemma dot_last {d : ℕ} {v : List ℤ} (hl : v.length = d + 1) (hz : allZero (v.take d) = true) (p : Fin d → ℤ)
+    (n : ℕ) : dot v (pn p n) = v.getD d 0 * n := by
+  have hd : v.drop d = [v.getD d 0] := by
+    apply List.ext_getElem (by simp [hl]); intro i h1 h2
+    have : i = 0 := by simp at h2; omega
+    subst this; simp [List.getElem?_eq_getElem (show d < v.length by omega)]
+  rw [show dot v (pn p n) = dot (v.take d ++ [v.getD d 0]) (pn p n) by rw [← hd, List.take_append_drop],
+    pn, dot_append _ _ _ _ (by simp [hl]), dot_allZero _ hz]
+  simp [dot]
+
 /-- **Emptiness on the open simplex (Farkas).** -/
 theorem farkas_sound' {d : ℕ} (hd : 0 < d) {A : List (List ℤ)} (hA : Wf (d + 1) A) {μ ν : List ℤ}
     (h : checkFarkas d A μ ν = true) {n : ℕ} {p : Fin d → ℤ} (hp : p ∈ S3.Lam d n) (hon : OnFlat A n p) :
     False := by
-  simp only [checkFarkas, Bool.and_eq_true, Bool.not_eq_true', beq_iff_eq] at h
-  obtain ⟨⟨⟨hnn, hnz⟩, hl⟩, hz⟩ := h
-  have hz' := dot_allZero (pn p n) hz
+  simp only [checkFarkas, Bool.and_eq_true, Bool.not_eq_true', beq_iff_eq, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨⟨hnn, hnz⟩, hl⟩, hvl⟩, hz⟩, hc⟩ := h
+  have e := dot_last hvl hz p n
   rw [dot_addV _ _ _ (by rw [length_combo _ hA, pn_length]) (by rw [length_combo _ (wf_simplexRows d), pn_length]),
-    dot_combo_zero hA (pn_length p n) hon, zero_add, dot_combo _ _ (pn_length p n) _ (wf_simplexRows d)] at hz'
+    dot_combo_zero hA (pn_length p n) hon, zero_add, dot_combo _ _ (pn_length p n) _ (wf_simplexRows d)] at e
   have hpos := sum_zipWith_pos (ν := ν) (S := simplexRows d) (z := pn p n) (by rw [hl, simplexRows_length])
     (by simpa [allNonneg] using hnn)
     (by
-      by_contra hc; push Not at hc
-      have : allZero ν = true := by simp [allZero]; intro x hx; exact hc x hx
+      by_contra hc'; push Not at hc'
+      have : allZero ν = true := by simp [allZero]; intro x hx; exact hc' x hx
       rw [this] at hnz; exact absurd hnz (by simp))
     (lam_simplex hd hp)
+  have := mul_nonpos_of_nonpos_of_nonneg hc (Nat.cast_nonneg (α := ℤ) n)
   linarith
 
 /-- **Bounds on the open simplex.** -/

@@ -56,10 +56,12 @@ def checkIncons (m : Nat) (A : List (List Int)) (μ : List Int) : Bool :=
   let v := combo m μ A
   v.length == m && allZero (v.take (m - 1)) && v.getD (m - 1) 0 != 0
 
-/-- No positions of the open simplex lie on `A` (Farkas): `Σ μᵢ Aᵢ + Σ νⱼ Sⱼ = 0`, `ν ≥ 0`, `ν ≠ 0`. -/
+/-- No positions of the open simplex lie on `A` (Farkas): `Σ μᵢ Aᵢ + Σ νⱼ Sⱼ = (0, …, 0, c)` with `c ≤ 0`,
+`ν ≥ 0`, `ν ≠ 0`. -/
 def checkFarkas (d : Nat) (A : List (List Int)) (μ ν : List Int) : Bool :=
-  allNonneg ν && !allZero ν && ν.length == d + 1 &&
-    allZero (addV (combo (d + 1) μ A) (combo (d + 1) ν (simplexRows d)))
+  let v := addV (combo (d + 1) μ A) (combo (d + 1) ν (simplexRows d))
+  allNonneg ν && !allZero ν && ν.length == d + 1 && v.length == d + 1 &&
+    allZero (v.take d) && decide (v.getD d 0 ≤ 0)
 
 /-- `t` is nonnegative on the positions of the open simplex on `A`: `t = Σ μᵢ Aᵢ + Σ νⱼ Sⱼ`, `ν ≥ 0`. -/
 def checkBound (d : Nat) (A : List (List Int)) (t μ ν : List Int) : Bool :=
