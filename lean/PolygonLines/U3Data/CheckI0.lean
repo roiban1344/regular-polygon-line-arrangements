@@ -1,0 +1,9 @@
+import PolygonLines.U3Data.Data
+
+/-! Kernel checks of the union of the pieces of three lines (checkIso, 0 to 200). -/
+
+namespace PolygonLines.FL
+
+theorem U3_I_0 : checkIso U3u 0 200 = true := by decide +kernel
+
+end PolygonLines.FL

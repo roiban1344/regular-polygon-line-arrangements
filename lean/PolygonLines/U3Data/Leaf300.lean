@@ -1,0 +1,9 @@
+import PolygonLines.U3Data.SrcLen
+
+/-! Kernel checks of the leaves of three lines, 300 to 375. -/
+
+namespace PolygonLines.FL
+
+theorem U3_LZ_300 : (chunk (S3.U3.zip (U3tgt.zip U3src)) 300 375).all (leafOK2 U3u) = true := by decide +kernel
+
+end PolygonLines.FL

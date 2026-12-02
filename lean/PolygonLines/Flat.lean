@@ -22,6 +22,9 @@ lemma pn_length {d : ℕ} (p : Fin d → ℤ) (n : ℕ) : (pn p n).length = d + 
 /-- `p` lies on the flat `A` at the scale `n`. -/
 def OnFlat {d : ℕ} (A : List (List ℤ)) (n : ℕ) (p : Fin d → ℤ) : Prop := ∀ r ∈ A, dot r (pn p n) = 0
 
+instance onFlat_decidable {d : ℕ} (A : List (List ℤ)) (n : ℕ) : DecidablePred (fun p : Fin d → ℤ => OnFlat A n p) :=
+  fun p => by unfold OnFlat; infer_instance
+
 lemma dot_addV : ∀ (x y z : List ℤ), x.length = z.length → y.length = z.length →
     dot (addV x y) z = dot x z + dot y z
   | [], [], [], _, _ => by simp [dot, addV]

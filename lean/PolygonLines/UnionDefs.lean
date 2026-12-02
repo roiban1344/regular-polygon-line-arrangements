@@ -170,3 +170,31 @@ def checkLeaves (u : UnionData) (U : List (List (List Int)))
     checkSub (u.d + 1) (pointRows u.d q.1 q.2.1) (U.getD q.2.2.1 []) q.2.2.2)
 
 end PolygonLines.FL
+
+namespace PolygonLines.FL
+
+/-- A row of a certificate `D b = Σ μᵢ Aᵢ` (for fast elaboration of data). -/
+structure CRow where
+  D : Int
+  μ : List Int
+
+/-- An isolated point with its source leaf and certificate (for fast elaboration of data). -/
+structure IsoPt where
+  gn : List Int
+  gd : Nat
+  src : Nat
+  cert : List CRow
+
+/-- A leaf target (for fast elaboration of data). -/
+structure TgtEnt where
+  kind : Nat
+  idx : Nat
+  cert : List CRow
+
+def CRow.toPair (c : CRow) : Int × List Int := (c.D, c.μ)
+def IsoPt.toTuple (p : IsoPt) : List Int × Nat × Nat × List (Int × List Int) :=
+  (p.gn, p.gd, p.src, p.cert.map CRow.toPair)
+def TgtEnt.toTuple (t : TgtEnt) : Nat × Nat × List (Int × List Int) :=
+  (t.kind, t.idx, t.cert.map CRow.toPair)
+
+end PolygonLines.FL
