@@ -30,3 +30,5 @@ open PolygonLines
 #print axioms cos_sum_eq_zero_iff
 #check @one_lt_norm_iff
 #print axioms one_lt_norm_iff
+#check @two_mul_b
+#print axioms two_mul_b
