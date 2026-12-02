@@ -28,3 +28,5 @@ open PolygonLines
 #print axioms selfconj_enum
 #check @cos_sum_eq_zero_iff
 #print axioms cos_sum_eq_zero_iff
+#check @one_lt_norm_iff
+#print axioms one_lt_norm_iff
