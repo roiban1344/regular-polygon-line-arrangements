@@ -16,3 +16,5 @@ open PolygonLines
 #print axioms structure_of_minimal
 #check @minimal_two_p
 #print axioms minimal_two_p
+#check @no_minimal_thirty
+#print axioms no_minimal_thirty
