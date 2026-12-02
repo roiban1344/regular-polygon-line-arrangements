@@ -19,3 +19,4 @@ import PolygonLines.Nested
 import PolygonLines.Through
 import PolygonLines.Count
 import PolygonLines.InclExcl
+import PolygonLines.Sines

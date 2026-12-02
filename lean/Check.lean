@@ -34,3 +34,5 @@ open PolygonLines
 #print axioms two_mul_b
 #check @card_extPoints
 #print axioms card_extPoints
+#check @concurrent_iff_sin
+#print axioms concurrent_iff_sin
