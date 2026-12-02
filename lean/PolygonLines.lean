@@ -10,3 +10,5 @@ import PolygonLines.Lists
 import PolygonLines.Enum
 import PolygonLines.Table107Data
 import PolygonLines.Table107
+import PolygonLines.ConjData
+import PolygonLines.Conj

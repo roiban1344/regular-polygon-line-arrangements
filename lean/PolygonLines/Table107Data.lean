@@ -345,6 +345,7 @@ def boundsOK (N : Nat) (L : List (List Nat)) : Bool :=
 theorem L6_ok : boundsOK 6 L6 = true := by decide +kernel
 theorem L30_ok : boundsOK 30 L30 = true := by decide +kernel
 theorem L210_ok : boundsOK 210 L210 = true := by decide +kernel
+theorem L107_ok : boundsOK 2310 L107 = true := by decide +kernel
 
 theorem D30_eq : derived 30 6 5 (12 - (5 - 1)) L6 = D30 := by decide +kernel
 theorem D210_eq : derived 210 30 7 (12 - (7 - 1)) L30 = D210 := by decide +kernel

@@ -22,3 +22,7 @@ open PolygonLines
 #print axioms table1
 #check @table107
 #print axioms table107
+#check @conj_decomp
+#print axioms conj_decomp
+#check @selfconj_enum
+#print axioms selfconj_enum
