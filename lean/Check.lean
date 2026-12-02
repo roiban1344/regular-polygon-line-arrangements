@@ -32,3 +32,5 @@ open PolygonLines
 #print axioms one_lt_norm_iff
 #check @two_mul_b
 #print axioms two_mul_b
+#check @card_extPoints
+#print axioms card_extPoints

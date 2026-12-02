@@ -18,3 +18,4 @@ import PolygonLines.Exterior
 import PolygonLines.Nested
 import PolygonLines.Through
 import PolygonLines.Count
+import PolygonLines.InclExcl
