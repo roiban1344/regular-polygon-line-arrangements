@@ -20,3 +20,5 @@ open PolygonLines
 #print axioms no_minimal_thirty
 #check @table1
 #print axioms table1
+#check @table107
+#print axioms table107
