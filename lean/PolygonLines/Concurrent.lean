@@ -1,5 +1,6 @@
 import PolygonLines.Count
 import PolygonLines.Sines
+import PolygonLines.Families
 
 /-!
 # Concurrency of a nested list, line by line
@@ -47,5 +48,29 @@ theorem concL_iff {n j : ℕ} {u v : Fin j → ℕ} (h : Nested n j u v) (hj : 2
       hpar hz0 hz1 h0' h1'
     rw [this]
     exact ht'
+
+/-- **Three lines and the 118 families.** For vertex pairs `i₁, j₁`, `i₂, j₂`, `i₃, j₃` (each pair
+distinct, the first two lines not parallel), the three lines have a common point if and only if the
+six values `sin (π m_r / n) = cos (π (m_r / n - 1/2))` are those of a member of one of the 118
+families. -/
+theorem concurrent_iff_family {n i₁ j₁ i₂ j₂ i₃ j₃ : ℕ} (h₁ : vertex n i₁ ≠ vertex n j₁)
+    (h₂ : vertex n i₂ ≠ vertex n j₂) (h₃ : vertex n i₃ ≠ vertex n j₃)
+    (hpar : vertex n i₁ * vertex n j₁ ≠ vertex n i₂ * vertex n j₂) :
+    (∃ z, z ∈ lineThrough (vertex n i₁) (vertex n j₁) ∧ z ∈ lineThrough (vertex n i₂) (vertex n j₂) ∧
+        z ∈ lineThrough (vertex n i₃) (vertex n j₃)) ↔
+      ∃ F ∈ families, InFamily F (Finset.univ.val.map fun r =>
+        Real.sin (Real.pi * (mVec i₁ j₁ i₂ j₂ i₃ j₃ r : ℝ) / n)) := by
+  rw [concurrent_iff_sin h₁ h₂ h₃ hpar]
+  set α : Fin 6 → ℚ := fun r => (mVec i₁ j₁ i₂ j₂ i₃ j₃ r : ℚ) / n - 1 / 2 with hα
+  have hcos : ∀ r, Real.cos (Real.pi * (α r : ℝ)) =
+      Real.sin (Real.pi * (mVec i₁ j₁ i₂ j₂ i₃ j₃ r : ℝ) / n) := by
+    intro r
+    rw [hα]
+    push_cast
+    rw [show Real.pi * ((mVec i₁ j₁ i₂ j₂ i₃ j₃ r : ℝ) / n - 1 / 2) =
+      Real.pi * (mVec i₁ j₁ i₂ j₂ i₃ j₃ r : ℝ) / n - Real.pi / 2 by ring, Real.cos_sub_pi_div_two]
+  have := cos_sum_eq_zero_iff α
+  simp only [hcos] at this
+  exact this
 
 end PolygonLines
