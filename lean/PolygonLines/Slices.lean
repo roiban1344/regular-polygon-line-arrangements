@@ -309,7 +309,7 @@ lemma checkPoly_spec (h : checkPoly cs D = true) :
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩ := h
   exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
 
-lemma piece_facts (h : checkPiece cs P = true) :
+lemma piece_facts {P : Piece} (h : checkPiece cs P = true) :
     0 < P.zld ∧ 0 < P.zhd ∧ P.zln * P.zhd < P.zhn * P.zld := by
   simp only [checkPiece, Bool.and_eq_true, decide_eq_true_eq] at h
   exact ⟨h.1.1.1.1.1.1.1.1.1, h.1.1.1.1.1.1.1.1.2, h.1.1.1.1.1.1.1.2⟩
