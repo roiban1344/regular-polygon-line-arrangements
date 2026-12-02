@@ -28,8 +28,8 @@ lies in one class `μ_N ζ_p ^ b`, a rotation puts it among the `N`-th roots. Ot
 (`minimal_two_p`) applies. At the start, Mann's theorem rotates the relation among the `m`-th roots of
 unity with `m` squarefree and all prime factors at most `12`, so that `m ∣ 2310`.
 
-Which relations of each type are minimal, and that there are 107 of them up to rotation, is not part
-of this statement; it is a finite enumeration (`proof/relations.py`).
+The explicit list of 107 relations is derived from this statement in `PolygonLines.Table107`
+(`table107`). `proof/relations.py` compares the numbers of relations of each type with Table 1.
 -/
 
 namespace PolygonLines
