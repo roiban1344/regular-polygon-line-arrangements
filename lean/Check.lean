@@ -26,3 +26,5 @@ open PolygonLines
 #print axioms conj_decomp
 #check @selfconj_enum
 #print axioms selfconj_enum
+#check @cos_sum_eq_zero_iff
+#print axioms cos_sum_eq_zero_iff
