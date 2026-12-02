@@ -11,7 +11,7 @@ This is the step of Poonen and Rubinstein's Lemma 3 that splits a vanishing sum 
 according to a prime. The proof does not use degrees of field extensions. For `k = 1, …, p - 1`, the
 Chinese remainder theorem gives `u ≡ 1 (mod N)` and `u ≡ k (mod p)`; replacing `ω` by `ω ^ u`
 (`aeval_eq_zero_iff`) fixes `ω ^ p` and sends `ζ` to `ζ ^ k`, so `∑ a_i ζ^{ki} = 0`. Summing these
-relations against `ζ^{k(p-j)}` isolates `p a_j = ∑ a_i`.
+relations against `ζ^{k(p-j)}` (`mul_eq_sum_sum`) isolates `p a_j = ∑ a_i`.
 -/
 
 namespace PolygonLines
@@ -35,6 +35,40 @@ lemma pow_eq_pow_of_modEq {ω : ℂ} {m a b : ℕ} (hord : orderOf ω = m) (h : 
     ω ^ a = ω ^ b := by
   rw [← pow_mod_orderOf ω a, ← pow_mod_orderOf ω b, hord]
   exact congrArg (ω ^ ·) h
+
+lemma dvd_sub_add_iff {p i j : ℕ} (hi : i < p) (hj : j < p) : p ∣ p - j + i ↔ i = j := by
+  constructor
+  · rintro ⟨c, hc⟩
+    rcases c with _ | _ | c
+    · omega
+    · have : p * (0 + 1) = p := by ring
+      omega
+    · have : p * (c + 1 + 1) = p * c + 2 * p := by ring
+      omega
+  · rintro rfl
+    simp [Nat.sub_add_cancel hj.le]
+
+/-- **Inversion.** For a primitive `p`-th root `ζ`, `p` prime, the values `B j` are recovered from the
+sums `∑_i B i ζ^{ki}`: `p B_j = ∑_k ζ^{k(p-j)} ∑_i B_i ζ^{ki}`. -/
+lemma mul_eq_sum_sum {p : ℕ} (hp : p.Prime) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ p) (B : ℕ → ℂ) {j : ℕ}
+    (hj : j < p) :
+    (p : ℂ) * B j = ∑ k ∈ range p, ζ ^ (k * (p - j)) * ∑ i ∈ range p, B i * ζ ^ (k * i) := by
+  calc (p : ℂ) * B j = ∑ i ∈ range p, B i * (if p ∣ p - j + i then (p : ℂ) else 0) := by
+        rw [Finset.sum_eq_single j]
+        · simp [Nat.sub_add_cancel hj.le, mul_comm]
+        · intro i hi hij
+          simp [show ¬p ∣ p - j + i from
+            fun hd => hij ((dvd_sub_add_iff (mem_range.mp hi) hj).mp hd)]
+        · intro h'
+          exact absurd (mem_range.mpr hj) h'
+    _ = ∑ i ∈ range p, B i * ∑ k ∈ range p, ζ ^ (k * (p - j + i)) := by
+        simp_rw [sum_pow_mul_eq hp hζ]
+    _ = _ := by
+        simp_rw [Finset.mul_sum]
+        rw [Finset.sum_comm]
+        refine sum_congr rfl (fun k _ => sum_congr rfl (fun i _ => ?_))
+        rw [Nat.mul_add, pow_add]
+        ring
 
 /-- **Splitting by a prime.** If `p ∤ N` and `∑_{i<p} a_i ω^{Ni} = 0` with `a_i = A_i(ω^p)` for
 polynomials `A_i` with rational coefficients, then all `a_i` are equal. -/
@@ -86,41 +120,10 @@ theorem coeff_eq_of_sum_eq_zero {N p : ℕ} (hp : p.Prime) (hpN : ¬p ∣ N) (hN
       rw [show N * p * i = p * (N * i) by ring]
       exact Nat.ModEq.mul_right' (N * i) huk
     simpa [Q, aeval_comp, e1, e2, ha] using hQ'
-  have hdiv : ∀ i < p, ∀ j < p, (p ∣ p - j + i ↔ i = j) := by
-    intro i hi j hj
-    constructor
-    · rintro ⟨c, hc⟩
-      rcases c with _ | _ | c
-      · omega
-      · have : p * (0 + 1) = p := by ring
-        omega
-      · have : p * (c + 1 + 1) = p * c + 2 * p := by ring
-        omega
-    · rintro rfl
-      simp [Nat.sub_add_cancel hj.le]
-  -- Sum the relations against `ζ^{k(p-j)}`.
   have key : ∀ j < p, (p : ℂ) * a j = ∑ i ∈ range p, a i := by
     intro j hj
-    have hsum : ∑ k ∈ range p, (ω ^ N) ^ (k * (p - j)) *
-        ∑ i ∈ range p, a i * (ω ^ N) ^ (k * i) = ∑ i ∈ range p, a i := by
-      rw [sum_congr rfl (fun k hk' => by rw [hk k hk'])]
-      simp [mul_ite, Finset.mem_range.mpr hp.pos]
-    rw [← hsum]
-    calc (p : ℂ) * a j = ∑ i ∈ range p, a i * (if p ∣ p - j + i then (p : ℂ) else 0) := by
-          rw [Finset.sum_eq_single j]
-          · simp [Nat.sub_add_cancel hj.le, mul_comm]
-          · intro i hi hij
-            simp [show ¬p ∣ p - j + i from fun hd => hij ((hdiv i (mem_range.mp hi) j hj).mp hd)]
-          · intro h'
-            exact absurd (mem_range.mpr hj) h'
-      _ = ∑ i ∈ range p, a i * ∑ k ∈ range p, (ω ^ N) ^ (k * (p - j + i)) := by
-          simp_rw [sum_pow_mul_eq hp hζ]
-      _ = _ := by
-          simp_rw [Finset.mul_sum]
-          rw [Finset.sum_comm]
-          refine sum_congr rfl (fun k _ => sum_congr rfl (fun i _ => ?_))
-          rw [Nat.mul_add, pow_add]
-          ring
+    rw [mul_eq_sum_sum hp hζ a hj, sum_congr rfl (fun k hk' => by rw [hk k hk'])]
+    simp [mul_ite, Finset.mem_range.mpr hp.pos]
   have := (key i hi).trans (key j hj).symm
   exact mul_left_cancel₀ (by exact_mod_cast hp.ne_zero) this
 
