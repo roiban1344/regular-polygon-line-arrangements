@@ -19,3 +19,14 @@ Each row is one claim of a paper in this repository.
 | I.5 | The admissible arc lists form the pieces of §6; no 8 lines meet outside the circle | Theorem (computer-assisted) | Paper I §4, §6; `proof/run.py` |
 | I.6 | Closed formulas for V(n), X(n), x_k(n), E(n), F(n) for even n | Theorem (computer-assisted) | Paper I Thm 1.1, §7; `proof/run.py` (all 1260 even residue classes mod 2520); checked independently by `verify/run_all.py` (exact enumeration without the classification: every even n ≤ 120 and n = 168, 180, 210; with `--long` also 420, 840; OEIS A146212, A344899, A344857) |
 | I.7 | An enumeration of the exterior points from the 118 families agrees with the formulas for all even n ≤ 2520 | Numerical | Paper I §8 (not repeated here: it is implied by I.6, whose quasi-polynomials have period 2520) |
+
+## Results of Poonen and Rubinstein used in Paper I
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| PR.1 | Mann's theorem: in a minimal vanishing sum of roots of unity with rational coefficients, all z_i^m are equal for a squarefree m whose prime factors are at most the number of terms ([PR] Lemma 1) | Theorem (formalized) | Lean `mann` |
+| PR.2 | For an odd prime p, the minimal relations among the 2p-th roots of unity are rotations of R_2 and R_p ([PR] Lemma 2) | Theorem (formalized) | Lean `minimal_two_p` |
+| PR.3 | A minimal relation of weight < 2p among the Np-th roots (p ∤ N) not lying in one class μ_N ζ_p^b is (R_p : T_1, …, T_j) with minimal T_i ([PR] Lemma 3) | Theorem (formalized) | Lean `structure_of_minimal` |
+| PR.4 | Every minimal relation of weight ≤ 12 is obtained by repeated use of (R_p : T_1, …, T_j) with p ∈ {2, 3, 5, 7, 11} (the structural part of [PR] Theorem 3) | Theorem (formalized) | Lean `table1`; the case p = 5, weight 10–12 is `no_minimal_thirty` |
+| PR.5 | The number of relations of each type in [PR] Table 1 (107 in all) | Theorem (computer-assisted) | `proof/run.py` step 1 (counts of the construction, compared with Table 1) |
+| PR.6 | Conjugation-stable decompositions ([PR] Lemma 4) | Theorem (not formalized) | [PR] |

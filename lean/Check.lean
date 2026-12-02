@@ -18,3 +18,5 @@ open PolygonLines
 #print axioms minimal_two_p
 #check @no_minimal_thirty
 #print axioms no_minimal_thirty
+#check @table1
+#print axioms table1

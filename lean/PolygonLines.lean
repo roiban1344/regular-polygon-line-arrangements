@@ -5,3 +5,4 @@ import PolygonLines.Mann
 import PolygonLines.Relations
 import PolygonLines.SixthRoots
 import PolygonLines.Thirty
+import PolygonLines.Table1
