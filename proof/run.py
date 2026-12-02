@@ -54,12 +54,12 @@ def L_qp(j: int, E: list) -> QP:
 def main() -> None:
     T = minimal_relations()
     bad = check_table1(T)
-    report("I.5", not bad, f"{len(set().union(*T.values()))} minimal relations of weight <= 12, "
+    report("PR.6", not bad, f"{len(set().union(*T.values()))} minimal relations of weight <= 12, "
            "with the numbers of each type in Table 1 of Poonen--Rubinstein" + (f"; {bad}" if bad else ""))
 
     F = families()
     npar = Counter(len({b for b, c in f if b is not None}) for _, f in F)
-    report("I.5", len(F) == 118 and npar == Counter({0: 89, 1: 24, 2: 4, 3: 1}),
+    report("I.8", len(F) == 118 and npar == Counter({0: 89, 1: 24, 2: 4, 3: 1}),
            f"{len(F)} families of solutions of (2.4); by number of parameters {dict(sorted(npar.items()))}")
 
     report("I.5", check_M3(), "the matrix M3 agrees with the definition of m_r for all nested triples, n = 30")
