@@ -232,4 +232,141 @@ theorem structure_of_minimal {N p : ℕ} (hp : p.Prime) (hN : 0 < N) (hpN : ¬p 
   · left
     exact hW U ((Multiset.le_cons_of_notMem hvU).mp hU) hU0
 
+/-! ### Rotations and common sub-multisets -/
+
+lemma map_mul_map_mul (T : Multiset ℂ) {a b : ℂ} (h : a * b = 1) :
+    (T.map (· * a)).map (· * b) = T := by
+  rw [Multiset.map_map]
+  conv_rhs => rw [← Multiset.map_id' T]
+  exact Multiset.map_congr rfl (fun x _ => by simp only [Function.comp_apply]; rw [mul_assoc, h, mul_one])
+
+lemma sum_map_mul (T : Multiset ℂ) (a : ℂ) : (T.map (· * a)).sum = T.sum * a := by
+  rw [Multiset.sum_map_mul_right, Multiset.map_id']
+
+/-- A rotation of a minimal relation is minimal. -/
+lemma IsMinimal.map_mul {S : Multiset ℂ} (hS : IsMinimal S) {u : ℂ} (hu : u ≠ 0) :
+    IsMinimal (S.map (· * u)) := by
+  refine ⟨fun h => hS.1 (Multiset.map_eq_zero.mp h), by rw [sum_map_mul, hS.2.1, zero_mul],
+    fun T hT hT0 => ?_⟩
+  have h1 : T.map (· * u⁻¹) ≤ S := by
+    have := Multiset.map_le_map (f := (· * u⁻¹)) hT
+    rwa [map_mul_map_mul S (mul_inv_cancel₀ hu)] at this
+  have h2 : (T.map (· * u⁻¹)).sum = 0 := by rw [sum_map_mul, hT0, zero_mul]
+  have h3 := map_mul_map_mul T (inv_mul_cancel₀ hu)
+  rcases hS.2.2 _ h1 h2 with h | h
+  · left; rw [← h3, h, Multiset.map_zero]
+  · right; rw [← h3, h]
+
+/-- If `S = ∑_b f_b ζ ^ b` is minimal and `g_b ≤ f_b` all have the same sum, then `∑_b g_b ζ ^ b` is
+`0` or `S`. -/
+lemma eq_of_common_sum {p : ℕ} (hp : 1 < p) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ p) {S : Multiset ℂ}
+    (hS : IsMinimal S) {f g : ℕ → Multiset ℂ} (hSf : S = ∑ b ∈ range p, (f b).map (· * ζ ^ b))
+    (hg : ∀ b ∈ range p, g b ≤ f b) {c : ℂ} (hc : ∀ b ∈ range p, (g b).sum = c) :
+    ∑ b ∈ range p, (g b).map (· * ζ ^ b) = 0 ∨ ∑ b ∈ range p, (g b).map (· * ζ ^ b) = S := by
+  apply hS.2.2
+  · rw [hSf]
+    exact sum_le_sum (fun b hb => Multiset.map_le_map (hg b hb))
+  · rw [sum_of_sum, sum_congr rfl (fun b hb => by rw [sum_map_mul, hc b hb]), ← mul_sum,
+      hζ.geom_sum_eq_zero hp, mul_zero]
+
+/-- The relation `R_p` rotated by `u`. -/
+def rotR (p : ℕ) (ζ u : ℂ) : Multiset ℂ := ∑ b ∈ range p, {u * ζ ^ b}
+
+lemma sum_singleton_map (p : ℕ) (ζ u : ℂ) :
+    ∑ b ∈ range p, ({u} : Multiset ℂ).map (· * ζ ^ b) = rotR p ζ u := by
+  simp [rotR]
+
+/-- **Lemma 2 of Poonen and Rubinstein.** For an odd prime `p`, a minimal relation among the
+`2p`-th roots of unity is a rotation of `R_2` or of `R_p`. -/
+theorem minimal_two_p {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) {ω : ℂ}
+    (hω : IsPrimitiveRoot ω (2 * p)) {S : Multiset ℂ} (hS : IsMinimal S)
+    (hz : ∀ z ∈ S, z ^ (2 * p) = 1) : (∃ u, S = {u, -u}) ∨ ∃ u, S = rotR p (ω ^ 2) u := by
+  have hpN : ¬p ∣ 2 := fun h => hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h)
+  obtain ⟨f, hSf, hf⟩ := exists_decomposition hp two_pos hpN hω hz
+  have hζ : IsPrimitiveRoot (ω ^ 2) p := hω.pow (Nat.mul_pos two_pos hp.pos) rfl
+  have hpm : ∀ b, ∀ c ∈ f b, c = 1 ∨ c = -1 := fun b c hc => sq_eq_one_iff.mp (hf b c hc)
+  have hle : ∀ b ∈ range p, (f b).map (· * (ω ^ 2) ^ b) ≤ S := by
+    intro b hb
+    rw [hSf]
+    exact single_le_sum (f := fun b => (f b).map (· * (ω ^ 2) ^ b))
+      (fun _ _ => Multiset.zero_le _) hb
+  have hne : (1 : ℂ) ≠ -1 := by norm_num
+  have hrotR : ∀ u, rotR p (ω ^ 2) u ≠ 0 := by
+    intro u h
+    have : ({u * (ω ^ 2) ^ 0} : Multiset ℂ) ≤ rotR p (ω ^ 2) u :=
+      single_le_sum (f := fun b => ({u * (ω ^ 2) ^ b} : Multiset ℂ))
+        (fun _ _ => Multiset.zero_le _) (mem_range.mpr hp.pos)
+    rw [h] at this
+    exact Multiset.singleton_ne_zero _ (le_antisymm this (Multiset.zero_le _))
+  by_cases hA : ∃ b ∈ range p, (1 : ℂ) ∈ f b ∧ (-1 : ℂ) ∈ f b
+  · obtain ⟨b, hb, h1, h2⟩ := hA
+    left
+    refine ⟨(ω ^ 2) ^ b, ?_⟩
+    have hT : ({1, -1} : Multiset ℂ) ≤ f b := by
+      rw [Multiset.le_iff_subset (by simp [hne])]
+      intro x hx
+      simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hx
+      rcases hx with rfl | rfl <;> assumption
+    have hle' := (Multiset.map_le_map (f := (· * (ω ^ 2) ^ b)) hT).trans (hle b hb)
+    rcases hS.2.2 _ hle' (by simp) with h | h
+    · simp at h
+    · rw [← h]
+      simp
+  push Not at hA
+  by_cases hB : ∀ b ∈ range p, (1 : ℂ) ∈ f b
+  · right
+    refine ⟨1, ?_⟩
+    rcases eq_of_common_sum hp.one_lt hζ hS hSf (g := fun _ => {1})
+      (fun b hb => Multiset.singleton_le.mpr (hB b hb)) (c := 1)
+      (fun b _ => Multiset.sum_singleton _) with h | h
+    · exact absurd (by rw [← h, sum_singleton_map]) (hrotR 1)
+    · rw [← h, sum_singleton_map]
+  by_cases hC : ∀ b ∈ range p, (-1 : ℂ) ∈ f b
+  · right
+    refine ⟨-1, ?_⟩
+    rcases eq_of_common_sum hp.one_lt hζ hS hSf (g := fun _ => {-1})
+      (fun b hb => Multiset.singleton_le.mpr (hC b hb)) (c := -1)
+      (fun b _ => Multiset.sum_singleton _) with h | h
+    · exact absurd (by rw [← h, sum_singleton_map]) (hrotR (-1))
+    · rw [← h, sum_singleton_map]
+  exfalso
+  push Not at hB hC
+  obtain ⟨b1, hb1, h1⟩ := hB
+  obtain ⟨b2, hb2, h2⟩ := hC
+  have hsum0 : ∑ b ∈ range p, ((f b).map (· * (ω ^ 2) ^ b)).sum = 0 := by
+    rw [← sum_of_sum, ← hSf]
+    exact hS.2.1
+  have hv : ∀ i ∈ range p, ∀ j ∈ range p, (f i).sum = (f j).sum := fun i hi j hj =>
+    sum_eq_of_decomposition hp two_pos hpN hω hf hsum0 (mem_range.mp hi) (mem_range.mp hj)
+  -- A class without `1` is `-1` repeated; a class without `-1` is `1` repeated.
+  have hneg : ∀ b, (1 : ℂ) ∉ f b → (f b).sum = -(Multiset.card (f b) : ℂ) := by
+    intro b hb
+    have := Multiset.eq_replicate_card.mpr
+      (fun c hc => (hpm b c hc).resolve_left (fun h => hb (h ▸ hc)))
+    rw [this, Multiset.sum_replicate, Multiset.card_replicate, nsmul_eq_mul, mul_neg_one]
+  have hpos : ∀ b, (-1 : ℂ) ∉ f b → (f b).sum = (Multiset.card (f b) : ℂ) := by
+    intro b hb
+    have := Multiset.eq_replicate_card.mpr
+      (fun c hc => (hpm b c hc).resolve_right (fun h => hb (h ▸ hc)))
+    rw [this, Multiset.sum_replicate, Multiset.card_replicate, nsmul_eq_mul, mul_one]
+  have hv0 : (f b1).sum = 0 := by
+    have e := hv b1 hb1 b2 hb2
+    rw [hneg b1 h1, hpos b2 h2] at e
+    have : ((Multiset.card (f b1) + Multiset.card (f b2) : ℕ) : ℂ) = 0 := by
+      push_cast; linear_combination -e
+    have := Nat.cast_eq_zero.mp this
+    rw [hneg b1 h1]
+    simp [show Multiset.card (f b1) = 0 by omega]
+  have hall : ∀ b ∈ range p, f b = 0 := by
+    intro b hb
+    have h0 : (f b).sum = 0 := by rw [hv b hb b1 hb1, hv0]
+    by_cases h1b : (1 : ℂ) ∈ f b
+    · rw [hpos b (hA b hb h1b)] at h0
+      exact Multiset.card_eq_zero.mp (by exact_mod_cast h0)
+    · rw [hneg b h1b, neg_eq_zero] at h0
+      exact Multiset.card_eq_zero.mp (by exact_mod_cast h0)
+  apply hS.1
+  rw [hSf]
+  exact sum_eq_zero (fun b hb => by rw [hall b hb, Multiset.map_zero])
+
 end PolygonLines

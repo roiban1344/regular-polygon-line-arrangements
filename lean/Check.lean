@@ -14,3 +14,5 @@ open PolygonLines
 #print axioms mann
 #check @structure_of_minimal
 #print axioms structure_of_minimal
+#check @minimal_two_p
+#print axioms minimal_two_p
