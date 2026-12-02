@@ -12,3 +12,5 @@ open PolygonLines
 #print axioms coeff_eq_of_sum_eq_zero
 #check @mann
 #print axioms mann
+#check @structure_of_minimal
+#print axioms structure_of_minimal
