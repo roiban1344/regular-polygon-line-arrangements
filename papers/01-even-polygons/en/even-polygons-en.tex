@@ -128,7 +128,7 @@ Steps 1 and 3 are proved by hand. Steps 2, 4 and 5 are exact computations with r
 
 As a check, an exact enumeration of the points from the classification agrees with Theorem~\ref{thm:main} for all even $n\le 2520$; since every quasi-polynomial in the proof has period dividing $2520$, this covers every residue class (Section~\ref{sec:checks}).
 
-\paragraph{Formalization.} The step from geometry to algebra and its consequence, the invariance of the incidences under $v_k\mapsto v_{uk}$, are formalized in Lean~4 with Mathlib (Section~\ref{sec:galois}), and so is Step~2 (Section~\ref{sec:families}). The statement of part~(1) is also written in Lean, as the proposition \lean{PolygonLines.MainStatement}; its proof is not yet formalized.
+\paragraph{Formalization.} The step from geometry to algebra and its consequence, the invariance of the incidences under $v_k\mapsto v_{uk}$, are formalized in Lean~4 with Mathlib (Section~\ref{sec:galois}), and so is Step~2 (Section~\ref{sec:families}). For the points outside the circle, Steps~3--5 are formalized as well: part~(2) and part~(3) for $2\le k\le 7$ are the Lean theorems \lean{card\_extPoints\_formula} and \lean{card\_xk\_formula}, and that no $8$ lines meet outside the circle is \lean{card\_Lset\_ge8}. The data of Steps~4 and~5 (the pieces, their intersections and the counts of their lattice points) are produced by scripts and checked by the Lean kernel. Part~(1) is written in Lean as the proposition \lean{PolygonLines.MainStatement}, and is derived from part~(2) with the interior count of~\cite{PR} as a hypothesis (\lean{mainStatement\_of\_PR}). Part~(4) is not formalized.
 
 \section{Concurrency}\label{sec:concurrency}
 
