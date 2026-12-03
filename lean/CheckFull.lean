@@ -26,3 +26,5 @@ open PolygonLines PolygonLines.FL
 #print axioms card_intersectionPoints
 #check @mainStatement_of_PR
 #print axioms mainStatement_of_PR
+#check @exteriorStatement
+#print axioms exteriorStatement

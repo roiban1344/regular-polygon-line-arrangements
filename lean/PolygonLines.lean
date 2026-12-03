@@ -67,3 +67,4 @@ import PolygonLines.Step
 import PolygonLines.Cover
 import PolygonLines.CountJ
 import PolygonLines.Chain
+import PolygonLines.ExteriorStatement

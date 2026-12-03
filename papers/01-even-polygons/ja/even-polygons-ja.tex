@@ -134,7 +134,7 @@ x_3(n)=\begin{cases} n(n-2)(3n-26)/16, & n\equiv 2\pmod 4,\\ n(n-4)(3n-20)/16, &
 
 検算として、分類から交点を厳密に列挙した結果は、$2520$ 以下のすべての偶数 $n$ で定理~\ref{thm:main} と一致する。証明に現れる準多項式の周期はすべて $2520$ を割るので、これですべての剰余類が確かめられる（第~\ref{sec:checks} 節）。
 
-\paragraph{形式化.} 幾何から代数への移行と、その帰結である付け替え $v_k\mapsto v_{uk}$ での接続関係の不変性は、Lean~4 と Mathlib で形式化した（第~\ref{sec:galois} 節）。ステップ2も形式化した（第~\ref{sec:families} 節）。円の外部の点については、ステップ3〜5も形式化した。主定理の (2) と、$2\le k\le 7$ の場合の (3) は、Lean の定理 \lean{card\_extPoints\_formula} と \lean{card\_xk\_formula} である。円の外部で $8$ 本の直線が1点を通ることがないことは \lean{card\_Lset\_ge8} である。ステップ4と5のデータ（片、その交わり、格子点の個数）はスクリプトで作り、Lean のカーネルで検査した。(1) の主張は Lean の命題 \lean{PolygonLines.MainStatement} として書き、\cite{PR} の内部の交点の個数を仮定として (2) から導いた（\lean{mainStatement\_of\_PR}）。(4) は形式化していない。
+\paragraph{形式化.} 幾何から代数への移行と、その帰結である付け替え $v_k\mapsto v_{uk}$ での接続関係の不変性は、Lean~4 と Mathlib で形式化した（第~\ref{sec:galois} 節）。ステップ2も形式化した（第~\ref{sec:families} 節）。円の外部の点については、ステップ3〜5も形式化した。主定理の (2) と、$2\le k\le 7$ の場合の (3) は、上と同じ形で公式を書いた Lean の定理 \lean{PolygonLines.exteriorStatement} である。円の外部で $8$ 本の直線が1点を通ることがないことは \lean{card\_Lset\_ge8} である。ステップ4と5のデータ（片、その交わり、格子点の個数）はスクリプトで作り、Lean のカーネルで検査した。(1) の主張は Lean の命題 \lean{PolygonLines.MainStatement} として書き、\cite{PR} の内部の交点の個数を仮定として (2) から導いた（\lean{mainStatement\_of\_PR}）。(4) は形式化していない。
 
 \section{共点の条件}\label{sec:concurrency}
 

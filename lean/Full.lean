@@ -7,6 +7,7 @@ import PolygonLines.ClassChecks
 import PolygonLines.Exterior24
 import PolygonLines.XK
 import PolygonLines.MainProof
+import PolygonLines.ExteriorProof
 
 /-!
 # The whole formalization, with the kernel checks of the data
