@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-*Work in progress; not yet released.*
+**Paper I** · [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [Released versions](../../releases)
 
 <p align="center">
 <img src="figures/arrangement-12.png" width="480" alt="The lines through all pairs of vertices of the regular 12-gon, with their intersection points coloured by the number of lines through them">
@@ -141,7 +141,7 @@ Paper II (in preparation) explains this agreement. Relabel the vertices by $k\ma
 
 | Paper | Main statement | Sources |
 |---|---|---|
-| I | For even $n$: the number of intersection points, the number of points outside the circle on exactly $k$ lines, and the numbers of bounded edges and regions | [English](papers/01-even-polygons/en/even-polygons-en.tex), [日本語](papers/01-even-polygons/ja/even-polygons-ja.tex) |
+| I | For even $n$: the number of intersection points, the number of points outside the circle on exactly $k$ lines, and the numbers of bounded edges and regions | PDF: [English](papers/01-even-polygons/en/even-polygons-en.pdf), [日本語](papers/01-even-polygons/ja/even-polygons-ja.pdf); TeX: [English](papers/01-even-polygons/en/even-polygons-en.tex), [日本語](papers/01-even-polygons/ja/even-polygons-ja.tex) |
 | II | Galois conjugation of multiple points; points that stay inside the circle under every conjugation | in preparation |
 
 ## How the results are checked
@@ -197,7 +197,7 @@ lake env lean CheckFull.lean    # the final theorems and their axioms
 | `figures/`, `scripts/figures.py` | Figures and the script that draws them (needs numpy and matplotlib) |
 | `data/oeis/` | OEIS b-files used by `verify/` |
 
-`scripts/build-papers.sh` builds the PDFs with the TeX Live image used in [CI](.github/workflows/ci.yml).
+The PDFs in the repository are release snapshots. `scripts/build-papers.sh` builds the PDFs from the current sources with the TeX Live image used in [CI](.github/workflows/ci.yml).
 
 ## References
 

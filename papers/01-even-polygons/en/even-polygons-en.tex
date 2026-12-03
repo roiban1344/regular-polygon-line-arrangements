@@ -34,13 +34,14 @@
 
 \title{The intersection points of the lines through the vertices\\ of a regular polygon with an even number of sides}
 \author{roiban1344}
-\date{December 2026 (draft)}
+\date{December 2026}
 
+\emergencystretch=2em
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Draw the line through every pair of vertices of a regular $n$-gon. Poonen and Rubinstein counted the intersection points inside the polygon in 1998, and the points outside are known for odd $n$. We give closed formulas for even $n$: the number of intersection points in the whole plane (OEIS A146212), the number of points outside the circumscribed circle met by exactly $k$ lines for each $k$, and the numbers of bounded edges and bounded regions of the arrangement (A344899, A344857). Each is a polynomial in $n$ plus terms $c\,n\,[m\mid n]$ for $m$ among $4,6,12,18,24,30,42,60,84,90,120,210$. At most seven lines pass through a point outside the circle, and seven occur exactly when $30\mid n$, which is the same pattern as for the points inside. The proof combines the classification of vanishing sums of twelve roots of unity by Poonen and Rubinstein with a description of the lines through an exterior point by an inversion, and counts lattice points in rational polytopes; the final step is an exact computation. The invariance of all incidences of the arrangement under the relabelling $k\mapsto uk$ of the vertices, for $u$ coprime to $n$, is formalized in Lean~4, and so is the classification of the vanishing sums of twelve roots of unity used in the proof.
+Draw the line through every pair of vertices of a regular $n$-gon. Poonen and Rubinstein counted the intersection points inside the polygon in 1998, and the points outside are known for odd $n$. We give closed formulas for even $n$: the number of intersection points in the whole plane (OEIS A146212), the number of points outside the circumscribed circle met by exactly $k$ lines for each $k$, and the numbers of bounded edges and bounded regions of the arrangement (A344899, A344857). Each is a polynomial in $n$ plus terms $c\,n\,[m\mid n]$ for $m$ among $4,6,12,18,24,30,42,60,84,90,120,210$. At most seven lines pass through a point outside the circle, and seven occur exactly when $30\mid n$, which is the same pattern as for the points inside. The proof combines the classification of vanishing sums of twelve roots of unity by Poonen and Rubinstein with a description of the lines through an exterior point by an inversion, and counts lattice points in rational polytopes; the final step is an exact computation. The invariance of all incidences of the arrangement under the relabelling $k\mapsto uk$ of the vertices, for $u$ coprime to $n$, is formalized in Lean~4, and so is the classification of the vanishing sums of twelve roots of unity used in the proof. The counts outside the circle are formalized as well, and so is the formula for the total number of points, with the interior count of Poonen and Rubinstein as a hypothesis.
 \end{abstract}
 
 \section{Introduction}

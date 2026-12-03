@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-*作業中。まだリリースしていない。*
+**論文 I** · [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [リリース一覧](../../releases)
 
 <p align="center">
 <img src="figures/arrangement-12.png" width="480" alt="正12角形の頂点の対をすべて結ぶ直線と、通る直線の本数で色分けした交点">
@@ -143,7 +143,7 @@ $n=12$ の場合は、内部も外部も最大値は $4$ である。なお、�
 
 | 論文 | 主な主張 | ソース |
 |---|---|---|
-| I | $n$ が偶数のときの、交点の個数、円の外部でちょうど $k$ 本の直線が通る点の個数、有界な辺と領域の個数 | [English](papers/01-even-polygons/en/even-polygons-en.tex), [日本語](papers/01-even-polygons/ja/even-polygons-ja.tex) |
+| I | $n$ が偶数のときの、交点の個数、円の外部でちょうど $k$ 本の直線が通る点の個数、有界な辺と領域の個数 | PDF: [English](papers/01-even-polygons/en/even-polygons-en.pdf), [日本語](papers/01-even-polygons/ja/even-polygons-ja.pdf)。TeX: [English](papers/01-even-polygons/en/even-polygons-en.tex), [日本語](papers/01-even-polygons/ja/even-polygons-ja.tex) |
 | II | 多重点のガロア共役と、どの共役でも円の内部にとどまる点 | 準備中 |
 
 ## 結果の確かめ方
@@ -199,7 +199,7 @@ lake env lean CheckFull.lean    # 最終的な定理と依存する公理
 | `figures/`, `scripts/figures.py` | 図と、それを描くスクリプト（numpy と matplotlib が必要） |
 | `data/oeis/` | `verify/` が使う OEIS の b-file |
 
-`scripts/build-papers.sh` は、[CI](.github/workflows/ci.yml) と同じ TeX Live のイメージで PDF を作る。
+リポジトリの PDF は、リリースの時点のものである。`scripts/build-papers.sh` は、[CI](.github/workflows/ci.yml) と同じ TeX Live のイメージで、現在のソースから PDF を作る。
 
 ## 文献
 
