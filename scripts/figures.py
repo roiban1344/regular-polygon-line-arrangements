@@ -99,7 +99,7 @@ def fig_arrangement(n, R, name, kmin=2, size=1.0):
         if len(xy):
             ax.plot(xy[:, 0], xy[:, 1], "o", color=COLORS.get(k, "black"), ms=size * (1.6 + 0.9 * min(k - 2, 5)), zorder=3 + k,
                     label=f"{k} lines", ls="none")
-    ax.legend(loc="lower right", fontsize=8, framealpha=0.95, markerscale=1.5 / size)
+    ax.legend(loc="lower right", fontsize=8, framealpha=1, markerscale=1.5 / size).set_zorder(100)
     save(fig, name)
     return counts(pts)
 
@@ -225,8 +225,10 @@ def fig_bose(name):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    c11 = fig_arrangement(11, 2.4, "arrangement-11")
     c12 = fig_arrangement(12, 2.4, "arrangement-12")
     c30 = fig_arrangement(30, 1.9, "arrangement-30", kmin=3, size=0.55)
+    print("n=11 (interior, exterior) by multiplicity:", c11)
     print("n=12 (interior, exterior) by multiplicity:", c12)
     print("n=30 (interior, exterior) by multiplicity:", c30)
     print("galois n=18, a=5:", fig_galois(18, 5, "galois-18"))
