@@ -151,7 +151,7 @@ Paper II (in preparation) explains this agreement. Relabel the vertices by $k\ma
 **1. An exact computation (`proof/`).** The proof of Paper I contains computational steps. The script `proof/run.py` carries them out in exact rational arithmetic, using the Python standard library only. It does the following:
 
 - it rebuilds Table 1 of Poonen and Rubinstein and the $118$ families of solutions;
-- it builds the pieces for $3$ to $8$ lines and their Ehrhart quasi-polynomials;
+- it builds the open polytopes for $3$ to $8$ lines (the sets of arcs of concurrent lines, see Paper I) and their Ehrhart quasi-polynomials;
 - it compares the result with the formulas on every residue class modulo $2520$.
 
 **2. An enumeration (`verify/`).** These scripts enumerate the intersection points exactly, without the classification used in the proof. They then compare the counts with the formulas and with OEIS.

@@ -46,7 +46,7 @@
 \begin{abstract}
 Draw the line through every pair of vertices of a regular $n$-gon. Poonen and Rubinstein counted the intersection points inside the polygon, and for odd $n$ the points in the whole plane are known, because no three of the lines meet away from the vertices. We count the intersection points in the whole plane for even $n$. We give closed formulas for the number of intersection points, for the number of points outside the circumscribed circle on exactly $k$ lines, and for the numbers of bounded edges and bounded regions of the arrangement (OEIS A146212, A344899, A344857). Each formula is a polynomial in $n$ plus terms $c\,n\,\delta_m(n)$, where $\delta_m(n)=1$ if $m\mid n$ and $0$ otherwise, for $m$ among $4,6,12,18,24,30,42,60,84,90,120,210$. At most seven lines pass through a point outside the circle, and the numbers of points outside the circle on six and on seven lines are equal to the corresponding numbers inside.
 
-The proof develops a theory of the lines through a point outside the circle. Such lines meet the circle in nested order, so a set of concurrent lines is described by the arcs between their endpoints. By the classification of vanishing sums of twelve roots of unity, the admissible arcs form finitely many relatively open rational polytopes, which we determine for every number of lines. The counts then follow from Ehrhart quasi-polynomials and an inclusion--exclusion over the points. The determination of the polytopes and their lattice-point counts are exact computations, described in detail. Independently, the counts outside the circle are formalized in Lean~4.
+The proof develops a theory of the lines through a point outside the circle. Such lines meet the circle in nested order, so a set of concurrent lines is described by the arcs between their endpoints. By the classification of vanishing sums of twelve roots of unity, the arcs of concurrent lines form finitely many relatively open rational polytopes, which we determine for every number of lines. The counts then follow from Ehrhart quasi-polynomials and an inclusion--exclusion over the points. The determination of the polytopes and their lattice-point counts are exact computations, described in detail. Independently, the counts outside the circle are formalized in Lean~4.
 \end{abstract}
 
 \tableofcontents
@@ -205,10 +205,10 @@ The proof rests on four observations, which we develop into a theory of the line
 \begin{enumerate}
 \item \emph{Concurrency is a vanishing sum of roots of unity} (Section~\ref{sec:concurrency}). Three lines of $\cA_n$ pass through one point if and only if $\sum_{r=1}^6\cos\pi\alpha_r=0$ for six rational numbers $\alpha_r$ that are linear in the indices of the vertices. By the classification of Poonen and Rubinstein, the rational solutions of this equation form $118$ families (Section~\ref{sec:families}).
 \item \emph{Lines through an exterior point are nested} (Section~\ref{sec:nested}). The lines through a point outside the circle meet the circle in the order $a_1,\dots,a_k,b_k,\dots,b_1$, where $a_r,b_r$ are the two ends of the $r$-th line. So a set of $k$ concurrent lines is described by the $2k$ arcs between consecutive ends. In these coordinates, the condition for three lines becomes linear in each family.
-\item \emph{The admissible arcs form finitely many polytopes} (Section~\ref{sec:pieces}). After division by $n$, the arcs of $k$ concurrent lines lie in finitely many relatively open rational polytopes, independent of $n$. We call them \emph{pieces}. The pieces for $k$ lines are obtained from those for three lines, and there are none for eight lines.
-\item \emph{Counting lattice points} (Section~\ref{sec:counting}). The number of sets of $k$ concurrent lines is the number of lattice points in the dilation by $n$ of a union of pieces. By Ehrhart's theory, this is a quasi-polynomial in $n$. An inclusion--exclusion over the points (Section~\ref{sec:incl-excl}) turns these numbers into $X(n)$ and $x_k(n)$.
+\item \emph{The arcs of concurrent lines form finitely many polytopes} (Section~\ref{sec:pieces}). After division by $n$, the arcs of $k$ concurrent lines lie in finitely many relatively open rational polytopes, independent of $n$. We call them \emph{open polytopes} for short. The open polytopes for $k$ lines are obtained from those for three lines, and there are none for eight lines.
+\item \emph{Counting lattice points} (Section~\ref{sec:counting}). The number of sets of $k$ concurrent lines is the number of lattice points in the dilation by $n$ of a union of open polytopes. By Ehrhart's theory, this is a quasi-polynomial in $n$. An inclusion--exclusion over the points (Section~\ref{sec:incl-excl}) turns these numbers into $X(n)$ and $x_k(n)$.
 \end{enumerate}
-The determination of the families, of the pieces and of the quasi-polynomials is an exact computation with rational numbers. We describe each computation precisely, state its result, and explain why the result proves the claim. The computation is carried out by the script \texttt{proof/run.py} of the accompanying repository in about fifteen minutes. As a by-product, it shows that for odd $n$ no three lines meet outside the circle (Corollary~\ref{cor:odd-exterior}). Section~\ref{sec:checks} lists independent checks. The counts outside the circle and the results they rest on are also formalized in Lean~4 with Mathlib; Appendix~\ref{app:lean} lists the correspondence between the statements of this paper and the Lean theorems.
+The determination of the families, of the open polytopes and of the quasi-polynomials is an exact computation with rational numbers. We describe each computation precisely, state its result, and explain why the result proves the claim. The computation is carried out by the script \texttt{proof/run.py} of the accompanying repository in about fifteen minutes. As a by-product, it shows that for odd $n$ no three lines meet outside the circle (Corollary~\ref{cor:odd-exterior}). Section~\ref{sec:checks} lists independent checks. The counts outside the circle and the results they rest on are also formalized in Lean~4 with Mathlib; Appendix~\ref{app:lean} lists the correspondence between the statements of this paper and the Lean theorems.
 
 \section{Lines through two points of the unit circle}\label{sec:concurrency}
 
@@ -556,10 +556,10 @@ Let $k\ge2$. A \emph{$k$-list} (for $n$) is a $2k$-tuple $g=(g_1,\dots,g_{2k})$ 
 \[
 \ell_r=L(p_{r-1},p_{2k-r})\qquad(r=1,\dots,k).
 \]
-These are the lines \emph{read} from $g$ starting at $a$. The $k$-list is \emph{admissible} if the lines $\ell_1,\dots,\ell_k$ pass through a common point; this does not depend on $a$, since a rotation of the plane maps the lines for $a$ to those for $a+1$. Let $L_k(n)$ be the number of admissible $k$-lists.
+These are the lines \emph{given by} $g$ and the start $a$. The $k$-list is \emph{concurrent} if the lines $\ell_1,\dots,\ell_k$ pass through a common point; this does not depend on $a$, since a rotation of the plane maps the lines for $a$ to those for $a+1$. Let $L_k(n)$ be the number of concurrent $k$-lists.
 \end{definition}
 
-The lines read from a $k$-list have their ends in the nested order of Lemma~\ref{lem:nested}: $\ell_r$ joins the $r$-th and the $r$-th last of the points $p_0,\dots,p_{2k-1}$, which go once around the circle. Their chords do not cross. So, by Lemma~\ref{lem:inside}, the common point of an admissible list lies outside the circle.
+The lines given by a $k$-list have their ends in the nested order of Lemma~\ref{lem:nested}: $\ell_r$ joins the $r$-th and the $r$-th last of the points $p_0,\dots,p_{2k-1}$, which go once around the circle. Their chords do not cross. So, by Lemma~\ref{lem:inside}, the common point of a concurrent list lies outside the circle.
 
 \begin{lemma}\label{lem:parallel-list}
 For a $k$-list $g$, the lines $\ell_1$ and $\ell_2$ are parallel if and only if $g_1=g_{2k-1}$.
@@ -577,23 +577,23 @@ For every $n\ge3$ and $k\ge2$,
 \end{proposition}
 
 \begin{proof}
-Consider the pairs $(\mathcal T,s)$, where $\mathcal T$ is a set of $k$ lines of $\cA_n$ through a common point outside the circle and $s$ is one of the $2k$ ends of these lines such that $\mathcal T$ is read, starting at $s$, from some $k$-list. We count these pairs in two ways.
+Consider the pairs $(\mathcal T,s)$, where $\mathcal T$ is a set of $k$ lines of $\cA_n$ through a common point outside the circle and $s$ is one of the $2k$ ends of these lines such that $\mathcal T$ is the set of lines given by some $k$-list and the start $s$. We count these pairs in two ways.
 
-First, the $k$-list and the start are determined by $(\mathcal T,s)$: going counterclockwise from $s$, the ends $p_0=s,p_1,\dots,p_{2k-1}$ and the arcs $g_t$ between them are determined. Conversely, every admissible $k$-list $g$ and every start $a\in\Z/n$ give such a pair. So there are $nL_k(n)$ pairs.
+First, the $k$-list and the start are determined by $(\mathcal T,s)$: going counterclockwise from $s$, the ends $p_0=s,p_1,\dots,p_{2k-1}$ and the arcs $g_t$ between them are determined. Conversely, every concurrent $k$-list $g$ and every start $a\in\Z/n$ give such a pair. So there are $nL_k(n)$ pairs.
 
-Second, we show that each $\mathcal T$ has exactly two admissible starts. Number the ends as in Lemma~\ref{lem:nested}. Reading from $s=a_1$ gives the nested pairing, and so does reading from $s=b_k$, since the ends then appear as $b_k,\dots,b_1,a_1,\dots,a_k$. Conversely, if $\mathcal T$ is read from $s$, then $s=p_0$ and its predecessor $p_{2k-1}$ are the two ends of $\ell_1$. In the nested order, the only lines whose two ends are adjacent on the circle are the outermost line $a_1b_1$ and the innermost line $a_kb_k$, since $k\ge2$. Hence $s=a_1$ (preceded by $b_1$) or $s=b_k$ (preceded by $a_k$). These two starts are distinct, so there are $2b_k(n)$ pairs.
+Second, we show that each $\mathcal T$ has exactly two possible starts. Number the ends as in Lemma~\ref{lem:nested}. The start $s=a_1$ gives the nested pairing, and so does the start $s=b_k$, since the ends then appear as $b_k,\dots,b_1,a_1,\dots,a_k$. Conversely, if $\mathcal T$ is given by some $k$-list and the start $s$, then $s=p_0$ and its predecessor $p_{2k-1}$ are the two ends of $\ell_1$. In the nested order, the only lines whose two ends are adjacent on the circle are the outermost line $a_1b_1$ and the innermost line $a_kb_k$, since $k\ge2$. Hence $s=a_1$ (preceded by $b_1$) or $s=b_k$ (preceded by $a_k$). These two starts are distinct, so there are $2b_k(n)$ pairs.
 \end{proof}
 
 \subsection{Coordinates for three lines}
 
-We now express the condition of Proposition~\ref{prop:sines} for the three lines read from a $3$-list. We normalize the arcs by $n$ and drop the last one, which is determined by the others.
+We now express the condition of Proposition~\ref{prop:sines} for the three lines given by a $3$-list. We normalize the arcs by $n$ and drop the last one, which is determined by the others.
 
 \begin{definition}\label{def:simplex}
 For $d\ge1$ let $\Delta_d=\{G\in\Rr^d:G_c>0\ (1\le c\le d),\ \sum_cG_c<1\}$ be the open simplex. A $k$-list $g$ for $n$ corresponds to the point $G=(g_1,\dots,g_{2k-1})/n$ of $\Delta_{2k-1}\cap\frac1n\Z^{2k-1}$, and every point of $\Delta_{2k-1}\cap\frac1n\Z^{2k-1}$ comes from exactly one $k$-list. We call $G$ the \emph{normalized} list.
 \end{definition}
 
 \begin{proposition}\label{prop:M3}
-Let $g$ be a $3$-list with normalized list $G\in\Delta_5$, and let $\ell_1,\ell_2,\ell_3$ be the lines read from $g$ starting at $0$. Put $x=M_3G$, where
+Let $g$ be a $3$-list with normalized list $G\in\Delta_5$, and let $\ell_1,\ell_2,\ell_3$ be the lines given by $g$ and the start $0$. Put $x=M_3G$, where
 \[
 M_3=\begin{pmatrix}
 -1&0&-1&-2&-1\\
@@ -624,20 +624,20 @@ which is the first row of $M_3$; the other rows are obtained in the same way. He
 
 The condition~\eqref{eq:sines-G} makes sense for every $G\in\Rr^5$, not only for normalized lists. With $\alpha_r=x_r-\frac12$ it is the equation~\eqref{eq:star}. By Theorem~\ref{thm:families}, its rational solutions are members of the $118$ families. In the coordinates $G$, each family becomes a finite union of affine subspaces, as we show next.
 
-\section{Pieces}\label{sec:pieces}
+\section{Open polytopes}\label{sec:pieces}
 
-\subsection{Flats and pieces}
+\subsection{Affine subspaces and open polytopes}
 
 \begin{definition}\label{def:piece}
-A \emph{flat} in $\Rr^d$ is a nonempty set $\{G\in\Rr^d:AG=h\}$ with a rational matrix $A$ and a rational vector $h$. A \emph{piece} is a nonempty set $W=\Phi\cap\Delta_d$, where $\Phi$ is a flat; its dimension is $\dim\Phi$, which we may take to be the dimension of $W$ by choosing $\Phi$ to be the affine span of $W$.
+A \emph{rational affine subspace} of $\Rr^d$ is a nonempty set $\{G\in\Rr^d:AG=h\}$ with a rational matrix $A$ and a rational vector $h$. If $\Phi$ is a rational affine subspace and $W=\Phi\cap\Delta_d$ is nonempty, we call $W$ an \emph{open polytope}; ``open'' refers to $W$ being open in its affine span. Its dimension is that of its affine span, which we may take as $\Phi$.
 \end{definition}
 
-A piece is a relatively open rational polytope: its closure $\Phi\cap\overline{\Delta_d}$ is a polytope with rational vertices. The intersection of two pieces is again a piece, or empty. Whether a flat meets $\Delta_d$ is decided by computing the vertices of $\Phi\cap\overline{\Delta_d}$: their centroid lies in the relative interior, and a linear inequality that holds strictly somewhere on a convex set holds strictly on its relative interior. So $\Phi\cap\Delta_d\ne\emptyset$ if and only if the centroid lies in $\Delta_d$.
+An open polytope is a relatively open rational polytope: its closure $\Phi\cap\overline{\Delta_d}$ is a polytope with rational vertices. The intersection of two open polytopes is again an open polytope, or empty. Whether an affine subspace $\Phi$ meets $\Delta_d$ is decided by computing the vertices of $\Phi\cap\overline{\Delta_d}$: their centroid lies in the relative interior, and a linear inequality that holds strictly somewhere on a convex set holds strictly on its relative interior. So $\Phi\cap\Delta_d\ne\emptyset$ if and only if the centroid lies in $\Delta_d$.
 
 \subsection{Three lines}
 
 \begin{theorem}\label{thm:pieces}
-There is a set $\mathcal P_3$ of $2614$ pieces in $\Delta_5$ such that, with $U_3=\bigcup\mathcal P_3$, a rational point $G\in\Delta_5$ satisfies~\eqref{eq:sines-G} if and only if $G\in U_3$. By dimension, $\mathcal P_3$ consists of $1$ piece of dimension $3$, $15$ of dimension $2$, $285$ of dimension $1$ and $2313$ points. Consequently, a $3$-list $g$ for $n$ is admissible if and only if its normalized list lies in $U_3\setminus H_3$, where $H_3=\{G_1=G_5\}$.
+There is a set $\mathcal P_3$ of $2614$ open polytopes in $\Delta_5$ such that, with $U_3=\bigcup\mathcal P_3$, a rational point $G\in\Delta_5$ satisfies~\eqref{eq:sines-G} if and only if $G\in U_3$. By dimension, $\mathcal P_3$ consists of $1$ open polytope of dimension $3$, $15$ of dimension $2$, $285$ of dimension $1$ and $2313$ points. Consequently, a $3$-list $g$ for $n$ is concurrent if and only if its normalized list lies in $U_3\setminus H_3$, where $H_3=\{G_1=G_5\}$.
 \end{theorem}
 
 \begin{proof}
@@ -645,16 +645,16 @@ Let $G\in\Delta_5$ be rational and satisfy~\eqref{eq:sines-G}, and let $x=M_3G$.
 \begin{equation}\label{eq:lift}
 x_r=\tfrac12+\varepsilon_r f_{\sigma(r)}(Y)+2t_r\qquad(r=1,\dots,6).
 \end{equation}
-Since $G\in\Delta_5$, the number $x_r=\sum_cM_{rc}G_c$ is a convex combination, with positive weights $G_1,\dots,G_5$ and $1-\sum_cG_c$, of the entries of the $r$-th row of $M_3$ and $0$. So $x_r$ lies in the open interval between the smallest and the largest of these numbers, an interval of length at most $4$, and only finitely many $t_r$ are possible. For fixed $(f,\sigma,\varepsilon,t)$, the set of $x$ of the form~\eqref{eq:lift} with $Y\in\Rr^p$ is an affine subspace. Its intersection with the hyperplane $\sum x_r=0$, mapped back by~\eqref{eq:M3-inverse}, is a flat $\Phi$ or empty. Hence $G$ lies in one of finitely many sets $\Phi\cap\Delta_5$. Conversely, every point $G$ of such a set satisfies~\eqref{eq:sines-G}: for the corresponding $Y\in\Rr^p$, the sum $\sum_r\sin\pi x_r=\sum_r\cos\pi f_{\sigma(r)}(Y)$ vanishes, because the blocks of $f$ vanish for every $Y$. Therefore $U_3$, the union of the nonempty sets $\Phi\cap\Delta_5$, has the stated property.
+Since $G\in\Delta_5$, the number $x_r=\sum_cM_{rc}G_c$ is a convex combination, with positive weights $G_1,\dots,G_5$ and $1-\sum_cG_c$, of the entries of the $r$-th row of $M_3$ and $0$. So $x_r$ lies in the open interval between the smallest and the largest of these numbers, an interval of length at most $4$, and only finitely many $t_r$ are possible. For fixed $(f,\sigma,\varepsilon,t)$, the set of $x$ of the form~\eqref{eq:lift} with $Y\in\Rr^p$ is an affine subspace. Its intersection with the hyperplane $\sum x_r=0$, mapped back by~\eqref{eq:M3-inverse}, is a rational affine subspace $\Phi$ or empty. Hence $G$ lies in one of finitely many sets $\Phi\cap\Delta_5$. Conversely, every point $G$ of such a set satisfies~\eqref{eq:sines-G}: for the corresponding $Y\in\Rr^p$, the sum $\sum_r\sin\pi x_r=\sum_r\cos\pi f_{\sigma(r)}(Y)$ vanishes, because the blocks of $f$ vanish for every $Y$. Therefore $U_3$, the union of the nonempty sets $\Phi\cap\Delta_5$, has the stated property.
 
-The set $\mathcal P_3$ is computed by running through the $118$ families, the $720$ permutations, the $64$ choices of signs and the finitely many $t$, computing $\Phi$, keeping it if it meets $\Delta_5$, and removing repetitions. The result is $2614$ distinct pieces, with the stated dimensions. The last statement follows from Proposition~\ref{prop:M3}.
+The set $\mathcal P_3$ is computed by running through the $118$ families, the $720$ permutations, the $64$ choices of signs and the finitely many $t$, computing $\Phi$, keeping it if it meets $\Delta_5$, and removing repetitions. The result is $2614$ distinct open polytopes, with the stated dimensions. The last statement follows from Proposition~\ref{prop:M3}.
 \end{proof}
 
-The pieces of positive dimension can be described explicitly.
+The open polytopes of positive dimension can be described explicitly.
 \begin{itemize}
-\item The $3$-dimensional piece is $\{G_1=G_5,\ G_2=G_4\}\cap\Delta_5$. By Lemma~\ref{lem:parallel-list} and Corollary~\ref{cor:parallel}, its points are the lists of three pairwise parallel lines. It comes from the three-parameter family: three parallel lines have no finite common point, but the determinant condition~\eqref{eq:sines-G} still holds, since they meet at infinity. It lies in $H_3$.
-\item Six of the $15$ pieces of dimension $2$ lie in the $3$-dimensional piece, and hence in $H_3$. The other nine are listed in Table~\ref{tab:p3-2d}.
-\item Of the $285$ pieces of dimension $1$, $13$ lie in $H_3$. Of the $2313$ points, $21$ lie in $H_3$. Table~\ref{tab:p3-low} lists the denominators.
+\item The $3$-dimensional open polytope is $\{G_1=G_5,\ G_2=G_4\}\cap\Delta_5$. By Lemma~\ref{lem:parallel-list} and Corollary~\ref{cor:parallel}, its points are the lists of three pairwise parallel lines. It comes from the three-parameter family: three parallel lines have no finite common point, but the determinant condition~\eqref{eq:sines-G} still holds, since they meet at infinity. It lies in $H_3$.
+\item Six of the $15$ open polytopes of dimension $2$ lie in the $3$-dimensional open polytope, and hence in $H_3$. The other nine are listed in Table~\ref{tab:p3-2d}.
+\item Of the $285$ open polytopes of dimension $1$, $13$ lie in $H_3$. Of the $2313$ points, $21$ lie in $H_3$. Table~\ref{tab:p3-low} lists the denominators.
 \end{itemize}
 
 \begin{table}[t]
@@ -675,7 +675,7 @@ $2G_1=G_5$, $4G_2+2G_3+G_5=1$, $2G_4+G_5=1$ & $(0,0,\tfrac{1}{2},\tfrac{1}{2},0)
 $G_1=2G_5$, $2G_2+2G_5=1$, $2G_3+4G_4+2G_5=1$ & $(0,\tfrac{1}{2},0,\tfrac{1}{4},0)$, $(0,\tfrac{1}{2},\tfrac{1}{2},0,0)$, $(\tfrac{1}{3},\tfrac{1}{3},0,\tfrac{1}{6},\tfrac{1}{6})$ & $\tfrac{1}{48}$\\
 \bottomrule
 \end{tabular}
-\caption{The nine $2$-dimensional pieces for three lines that do not lie in $H_3$, with the coefficient of $n^2$ in their Ehrhart quasi-polynomial for even $n$ (for odd $n$ this coefficient is $0$). The coefficients add up to $\frac38$, the leading coefficient of $L_3(n)$ in Theorem~\ref{thm:Lk}.}
+\caption{The nine $2$-dimensional open polytopes for three lines that do not lie in $H_3$, with the coefficient of $n^2$ in their Ehrhart quasi-polynomial for even $n$ (for odd $n$ this coefficient is $0$). The coefficients add up to $\frac38$, the leading coefficient of $L_3(n)$ in Theorem~\ref{thm:Lk}.}
 \label{tab:p3-2d}
 \end{table}
 
@@ -694,24 +694,24 @@ number & 1 (1) & 4 (4) & 2 (2) & 12 & 60 & 362 (14) & 216 & 792 & 288 & 144 & 28
 \multicolumn{12}{l}{and $144$ points with denominator $210$.}\\
 \bottomrule
 \end{tabular}
-\caption{The $1$-dimensional pieces for three lines by the period of their Ehrhart quasi-polynomial (the least common multiple of the denominators of their end points), and the points by their denominator. The numbers in parentheses are those lying in $H_3$.}
+\caption{The $1$-dimensional open polytopes for three lines by the period of their Ehrhart quasi-polynomial (the least common multiple of the denominators of their end points), and the points by their denominator. The numbers in parentheses are those lying in $H_3$.}
 \label{tab:p3-low}
 \end{table}
 
 \subsection{More lines}
 
-For $k\ge4$ we reduce the condition for $k$ lines to the condition for three lines. Let $g$ be a $k$-list, and let the ends of the lines read from $g$ be $p_0,\dots,p_{2k-1}$, so that $\ell_r$ joins $a_r=p_{r-1}$ and $b_r=p_{2k-r}$. For $3\le t\le k$, the six ends $a_1,a_2,a_t,b_t,b_2,b_1$ are in nested order, and the arcs between them form the $3$-list
+For $k\ge4$ we reduce the condition for $k$ lines to the condition for three lines. Let $g$ be a $k$-list, and let the ends of the lines given by $g$ be $p_0,\dots,p_{2k-1}$, so that $\ell_r$ joins $a_r=p_{r-1}$ and $b_r=p_{2k-r}$. For $3\le t\le k$, the six ends $a_1,a_2,a_t,b_t,b_2,b_1$ are in nested order, and the arcs between them form the $3$-list
 \[
 \psi_t(g)=\bigl(g_1,\ g_2+\dots+g_{t-1},\ g_t+\dots+g_{2k-t},\ g_{2k-t+1}+\dots+g_{2k-2},\ g_{2k-1},\ g_{2k}\bigr),
 \]
-from which the lines $\ell_1,\ell_2,\ell_t$ are read. On normalized lists, $\psi_t$ induces a linear map $\Psi_t:\Rr^{2k-1}\to\Rr^5$ that maps $\Delta_{2k-1}$ into $\Delta_5$.
+which gives the lines $\ell_1,\ell_2,\ell_t$. On normalized lists, $\psi_t$ induces a linear map $\Psi_t:\Rr^{2k-1}\to\Rr^5$ that maps $\Delta_{2k-1}$ into $\Delta_5$.
 
 \begin{lemma}\label{lem:recursion}
-Let $k\ge4$ and let $g$ be a $k$-list with $g_1\ne g_{2k-1}$. Then $g$ is admissible if and only if the $3$-list $\psi_t(g)$ is admissible for every $t$ with $3\le t\le k$.
+Let $k\ge4$ and let $g$ be a $k$-list with $g_1\ne g_{2k-1}$. Then $g$ is concurrent if and only if the $3$-list $\psi_t(g)$ is concurrent for every $t$ with $3\le t\le k$.
 \end{lemma}
 
 \begin{proof}
-By Lemma~\ref{lem:parallel-list}, $\ell_1$ and $\ell_2$ are not parallel, so they meet in one point $P$. The lines $\ell_1,\dots,\ell_k$ have a common point if and only if every $\ell_t$ passes through $P$, that is, if and only if each triple $\ell_1,\ell_2,\ell_t$ is concurrent. These are the lines read from $\psi_t(g)$.
+By Lemma~\ref{lem:parallel-list}, $\ell_1$ and $\ell_2$ are not parallel, so they meet in one point $P$. The lines $\ell_1,\dots,\ell_k$ have a common point if and only if every $\ell_t$ passes through $P$, that is, if and only if each triple $\ell_1,\ell_2,\ell_t$ is concurrent. These are the lines given by $\psi_t(g)$.
 \end{proof}
 
 \begin{theorem}\label{thm:pieces-k}
@@ -719,7 +719,7 @@ For $k\ge3$ let $H_k=\{G_1=G_{2k-1}\}$ and
 \[
 U_k=\{G\in\Delta_{2k-1}:\Psi_t(G)\in U_3\ \text{for}\ 3\le t\le k\}.
 \]
-Then a $k$-list for $n$ is admissible if and only if its normalized list lies in $U_k\setminus H_k$. For $4\le k\le7$ there is a finite set $\mathcal P_k$ of pieces, none of them contained in $H_k$, with $U_k\setminus H_k=\bigl(\bigcup\mathcal P_k\bigr)\setminus H_k$; Table~\ref{tab:pk} gives their numbers. For $k\ge8$, $U_k\subset H_k$, so there is no admissible $k$-list.
+Then a $k$-list for $n$ is concurrent if and only if its normalized list lies in $U_k\setminus H_k$. For $4\le k\le7$ there is a finite set $\mathcal P_k$ of open polytopes, none of them contained in $H_k$, with $U_k\setminus H_k=\bigl(\bigcup\mathcal P_k\bigr)\setminus H_k$; Table~\ref{tab:pk} gives their numbers. For $k\ge8$, $U_k\subset H_k$, so there is no concurrent $k$-list.
 \end{theorem}
 
 \begin{table}[t]
@@ -734,14 +734,14 @@ dimension $1$ & 285 (13) & 64 & 8 & 0 & 0 & 0\\
 points & 2313 (21) & 780 & 278 & 70 & 10 & 0\\
 \bottomrule
 \end{tabular}
-\caption{The pieces for $k$ lines by dimension (pieces in $H_k$ in parentheses; for $k\ge4$ the pieces in $H_k$ are discarded).}
+\caption{The open polytopes for $k$ lines by dimension (open polytopes in $H_k$ in parentheses; for $k\ge4$ the open polytopes in $H_k$ are discarded).}
 \label{tab:pk}
 \end{table}
 
 \begin{proof}
-The first statement follows from Lemma~\ref{lem:recursion} and Theorem~\ref{thm:pieces}, since $\Psi_t(G)_1=G_1$ and $\Psi_t(G)_5=G_{2k-1}$. A point lies in $U_k$ if and only if it lies in $\bigcap_t\Psi_t^{-1}(W_t)\cap\Delta_{2k-1}$ for some choice of pieces $W_3,\dots,W_k\in\mathcal P_3$. Each such set is a piece or empty, because the preimage of a flat under a linear map is a flat or empty. A point of $H_k$ is never needed, so we may omit the pieces of $\mathcal P_3$ that lie in $H_3$ and discard the resulting pieces that lie in $H_k$.
+The first statement follows from Lemma~\ref{lem:recursion} and Theorem~\ref{thm:pieces}, since $\Psi_t(G)_1=G_1$ and $\Psi_t(G)_5=G_{2k-1}$. A point lies in $U_k$ if and only if it lies in $\bigcap_t\Psi_t^{-1}(W_t)\cap\Delta_{2k-1}$ for some choice of open polytopes $W_3,\dots,W_k\in\mathcal P_3$. Each such set is an open polytope or empty, because the preimage of an affine subspace under a linear map is an affine subspace or empty. A point of $H_k$ is never needed, so we may omit the open polytopes of $\mathcal P_3$ that lie in $H_3$ and discard the resulting open polytopes that lie in $H_k$.
 
-In practice $\mathcal P_k$ is computed recursively. Let $\delta(g)$ be the $(k-1)$-list obtained by deleting the innermost line $\ell_k$; then $\Psi_t(G)$ for $t<k$ is the corresponding map for $k-1$ applied to $\delta(G)$. So $U_k=\{G:\delta(G)\in U_{k-1},\ \Psi_k(G)\in U_3\}$, and $\mathcal P_k$ consists of the nonempty sets $\delta^{-1}(W)\cap\Psi_k^{-1}(W')\cap\Delta_{2k-1}$ with $W\in\mathcal P_{k-1}$ and $W'\in\mathcal P_3$. Only pairs $(W,W')$ whose projections to the arcs of the outer lines $\ell_1,\ell_2$ meet need to be considered. The numbers in Table~\ref{tab:pk} are the result of this computation. For $k=8$ no pair gives a piece outside $H_8$. For $k>8$, $\delta$ maps $U_k\setminus H_k$ into $U_{k-1}\setminus H_{k-1}$, since $\delta(G)_1=G_1$ and $\delta(G)_{2k-3}=G_{2k-1}$, so $U_k\setminus H_k$ is empty by induction.
+In practice $\mathcal P_k$ is computed recursively. Let $\delta(g)$ be the $(k-1)$-list obtained by deleting the innermost line $\ell_k$; then $\Psi_t(G)$ for $t<k$ is the corresponding map for $k-1$ applied to $\delta(G)$. So $U_k=\{G:\delta(G)\in U_{k-1},\ \Psi_k(G)\in U_3\}$, and $\mathcal P_k$ consists of the nonempty sets $\delta^{-1}(W)\cap\Psi_k^{-1}(W')\cap\Delta_{2k-1}$ with $W\in\mathcal P_{k-1}$ and $W'\in\mathcal P_3$. Only pairs $(W,W')$ whose projections to the arcs of the outer lines $\ell_1,\ell_2$ meet need to be considered. The numbers in Table~\ref{tab:pk} are the result of this computation. For $k=8$ no pair gives an open polytope outside $H_8$. For $k>8$, $\delta$ maps $U_k\setminus H_k$ into $U_{k-1}\setminus H_{k-1}$, since $\delta(G)_1=G_1$ and $\delta(G)_{2k-3}=G_{2k-1}$, so $U_k\setminus H_k$ is empty by induction.
 \end{proof}
 
 \begin{corollary}\label{cor:eight}
@@ -749,7 +749,7 @@ For every $n\ge3$, at most seven lines of $\cA_n$ pass through a point outside t
 \end{corollary}
 
 \begin{proof}
-By Theorem~\ref{thm:pieces-k} there is no admissible $k$-list for $k\ge8$, so $b_k(n)=0$ by Proposition~\ref{prop:bL}, and $x_k(n)=0$ by~\eqref{eq:bj-xk}.
+By Theorem~\ref{thm:pieces-k} there is no concurrent $k$-list for $k\ge8$, so $b_k(n)=0$ by Proposition~\ref{prop:bL}, and $x_k(n)=0$ by~\eqref{eq:bj-xk}.
 \end{proof}
 
 \section{Counting lattice points}\label{sec:counting}
@@ -772,7 +772,7 @@ For the closed polytope $\overline W$, this is Ehrhart's theorem~\cite{Ehrhart}.
 
 \subsection{Unions}
 
-The pieces in $\mathcal P_k$ overlap: a point piece may lie on a segment, and two segments may cross. We count the union by M\"obius inversion.
+The open polytopes in $\mathcal P_k$ overlap: a point may lie on a segment, and two segments may cross. We count the union by M\"obius inversion.
 
 \begin{lemma}\label{lem:mobius}
 Let $\cW$ be a finite set of subsets of $\Rr^d$ that is closed under nonempty intersections. Define $c_W$ for $W\in\cW$ by
@@ -786,7 +786,7 @@ starting from the maximal sets. Then $\mathbf 1_{\bigcup\cW}=\sum_{W\in\cW}c_W\m
 Let $x\in\bigcup\cW$. The intersection $W_x$ of all sets of $\cW$ containing $x$ belongs to $\cW$, and a set of $\cW$ contains $x$ if and only if it contains $W_x$. Hence $\sum_Wc_W\mathbf 1_W(x)=c_{W_x}+\sum_{W'\supsetneq W_x}c_{W'}=1$. Outside the union both sides vanish.
 \end{proof}
 
-The intersection of two pieces is a piece or empty, so we can close $\mathcal P_k$ under intersections and apply Lemma~\ref{lem:mobius}. Together with Theorem~\ref{thm:ehrhart}, this shows that $L_k(n)$ is a quasi-polynomial in $n$.
+The intersection of two open polytopes is an open polytope or empty, so we can close $\mathcal P_k$ under intersections and apply Lemma~\ref{lem:mobius}. Together with Theorem~\ref{thm:ehrhart}, this shows that $L_k(n)$ is a quasi-polynomial in $n$.
 
 \subsection{The numbers of concurrent lists}
 
@@ -807,7 +807,7 @@ For each $k$ from $3$ to $7$, the family $\mathcal P_k$ and the family of nonemp
 \[
 L_k(n)=\sum_{W}c_W\,E_W(n)-\sum_{W'}c'_{W'}\,E_{W'}(n),
 \]
-where the first sum runs over the closure of $\mathcal P_k$ and the second over the closure of $\{W\cap H_k\}$. Each $E_W$ with $c_W\ne0$ is determined as follows. For a point, $E_W=\delta_D$. For a piece of dimension $e\ge1$ with period $D$, and for each residue $\rho$ modulo $D$, the values $E_W(n)$ are computed by enumerating the points of $W\cap\frac1n\Z^{d}$ for the first $e+1$ values $n\equiv\rho$, and $Q_\rho$ is the interpolating polynomial; it is checked against the count at one further value. By Theorem~\ref{thm:ehrhart} this determines $E_W$. Summing gives $L_k$ as a quasi-polynomial with period dividing $2520$ ($840$ for $L_5$, $60$ for $L_6$ and $L_7$). On each even residue class modulo $2520$ it agrees with the stated formula as a polynomial in $n$, and on each odd residue class it is the zero polynomial. For $k\ge8$, $U_k=\emptyset$ by Theorem~\ref{thm:pieces-k}.
+where the first sum runs over the closure of $\mathcal P_k$ and the second over the closure of $\{W\cap H_k\}$. Each $E_W$ with $c_W\ne0$ is determined as follows. For a point, $E_W=\delta_D$. For an open polytope of dimension $e\ge1$ with period $D$, and for each residue $\rho$ modulo $D$, the values $E_W(n)$ are computed by enumerating the points of $W\cap\frac1n\Z^{d}$ for the first $e+1$ values $n\equiv\rho$, and $Q_\rho$ is the interpolating polynomial; it is checked against the count at one further value. By Theorem~\ref{thm:ehrhart} this determines $E_W$. Summing gives $L_k$ as a quasi-polynomial with period dividing $2520$ ($840$ for $L_5$, $60$ for $L_6$ and $L_7$). On each even residue class modulo $2520$ it agrees with the stated formula as a polynomial in $n$, and on each odd residue class it is the zero polynomial. For $k\ge8$, $U_k=\emptyset$ by Theorem~\ref{thm:pieces-k}.
 \end{proof}
 
 \begin{corollary}\label{cor:odd-exterior}
@@ -822,11 +822,11 @@ This is the part of Rigby's theorem~\cite{Rigby} that concerns the points outsid
 
 \subsection{The shape of the formulas}
 
-The terms of Theorem~\ref{thm:Lk}, and hence of Theorem~\ref{thm:main}, can be traced back to individual pieces.
+The terms of Theorem~\ref{thm:Lk}, and hence of Theorem~\ref{thm:main}, can be traced back to individual open polytopes.
 \begin{enumerate}
-\item \emph{The quadratic term.} Only pieces of dimension $2$ contribute to the term in $n^2$, and only those not in $H_3$. Their leading coefficients, listed in Table~\ref{tab:p3-2d}, add up to $\frac38$, the coefficient of $n^2$ in $L_3$. For odd $n$ their coefficients of $n^2$ vanish. Through $b_3=\frac n2L_3$, they produce the term $\frac3{16}n^3$ of $x_3(n)$.
-\item \emph{Points.} A point piece with denominator $D$ contributes $\delta_D$. For six and seven lines all pieces are points (Table~\ref{tab:pk}), and their denominators are listed in Table~\ref{tab:points}: $22$ points with denominator $30$ and $48$ with denominator $60$ for six lines, and $2$ and $8$ for seven lines. Since no two of them coincide and none lies in $H_k$, $L_6=22\,\delta_{30}+48\,\delta_{60}$ and $L_7=2\,\delta_{30}+8\,\delta_{60}$. In particular, $x_7(n)=\frac n2L_7(n)$ is $n$ if $n\equiv30\pmod{60}$ and $5n$ if $60\mid n$.
-\item \emph{Large moduli.} For $m\in\{60,84,90,120,210\}$ and every $k$, the coefficient of $\delta_m$ in $L_k$ equals the number of point pieces with denominator $m$ in Table~\ref{tab:points}. These points lie on no piece of positive dimension. The terms $\delta_m$ with $m\ge30$ in Theorem~\ref{thm:main} thus come from isolated configurations of lines, while the terms with $m\le24$ and the term $n\,\delta_6$ also come from pieces of dimension $1$, whose quasi-polynomials combine with those of the points on them.
+\item \emph{The quadratic term.} Only open polytopes of dimension $2$ contribute to the term in $n^2$, and only those not in $H_3$. Their leading coefficients, listed in Table~\ref{tab:p3-2d}, add up to $\frac38$, the coefficient of $n^2$ in $L_3$. For odd $n$ their coefficients of $n^2$ vanish. Through $b_3=\frac n2L_3$, they produce the term $\frac3{16}n^3$ of $x_3(n)$.
+\item \emph{Points.} A point with denominator $D$ contributes $\delta_D$. For six and seven lines all open polytopes are points (Table~\ref{tab:pk}), and their denominators are listed in Table~\ref{tab:points}: $22$ points with denominator $30$ and $48$ with denominator $60$ for six lines, and $2$ and $8$ for seven lines. Since no two of them coincide and none lies in $H_k$, $L_6=22\,\delta_{30}+48\,\delta_{60}$ and $L_7=2\,\delta_{30}+8\,\delta_{60}$. In particular, $x_7(n)=\frac n2L_7(n)$ is $n$ if $n\equiv30\pmod{60}$ and $5n$ if $60\mid n$.
+\item \emph{Large moduli.} For $m\in\{60,84,90,120,210\}$ and every $k$, the coefficient of $\delta_m$ in $L_k$ equals the number of points with denominator $m$ in Table~\ref{tab:points}. These points lie on no open polytope of positive dimension. The terms $\delta_m$ with $m\ge30$ in Theorem~\ref{thm:main} thus come from isolated configurations of lines, while the terms with $m\le24$ and the term $n\,\delta_6$ also come from open polytopes of dimension $1$, whose quasi-polynomials combine with those of the points on them.
 \end{enumerate}
 
 \begin{table}[t]
@@ -842,7 +842,7 @@ $k=6$ & -- & -- & -- & 22 & -- & -- & -- & 48 & -- & -- & -- & --\\
 $k=7$ & -- & -- & -- & 2 & -- & -- & -- & 8 & -- & -- & -- & --\\
 \bottomrule
 \end{tabular}
-\caption{The point pieces for $k$ lines that do not lie in $H_k$, by denominator.}
+\caption{The points (open polytopes of dimension $0$) for $k$ lines that do not lie in $H_k$, by denominator.}
 \label{tab:points}
 \end{table}
 
@@ -890,7 +890,7 @@ The results are checked independently in three ways.
 \begin{enumerate}
 \item \emph{Enumeration without the classification.} The script \texttt{verify/run\_all.py} enumerates all intersection points of $\cA_n$ for even $n\le120$ and $n=168,180,210$ (with the option \texttt{--long} also $n=420,840$) and counts them by the number of lines. It decides whether three lines are concurrent exactly, by testing whether the polynomial $\sum_r(x^{m_r}-x^{-m_r})$ of Proposition~\ref{prop:sines} is divisible by the cyclotomic polynomial $\Phi_{2n}$, so that close but distinct points are never merged. The counts agree with Theorem~\ref{thm:main}. They also agree with the terms of A146212, A344899 and A344857 in OEIS.
 \item \emph{The interior count.} Since the enumeration checks both $V(n)$ and $X(n)$, it also checks $I(n)=V(n)-n-X(n)$ against~\eqref{eq:PR-I} in the same range.
-\item \emph{Formalization.} The counts outside the circle, Theorem~\ref{thm:main}(2) and~(3), are formalized in Lean~4 with Mathlib, together with the results of Sections~\ref{sec:concurrency}--\ref{sec:counting} on which they rest, including Theorems~\ref{thm:PR-table1} and~\ref{thm:PR-lemma4} of Poonen and Rubinstein. In the formalization, the pieces, their intersections and the lattice-point counts are data that are checked by the Lean kernel, and the closed forms of the counts are proved instead of interpolated. Part~(1) is formalized with~\eqref{eq:PR-I} as a hypothesis. Appendix~\ref{app:lean} gives the correspondence.
+\item \emph{Formalization.} The counts outside the circle, Theorem~\ref{thm:main}(2) and~(3), are formalized in Lean~4 with Mathlib, together with the results of Sections~\ref{sec:concurrency}--\ref{sec:counting} on which they rest, including Theorems~\ref{thm:PR-table1} and~\ref{thm:PR-lemma4} of Poonen and Rubinstein. In the formalization, the open polytopes, their intersections and the lattice-point counts are data that are checked by the Lean kernel, and the closed forms of the counts are proved instead of interpolated. Part~(1) is formalized with~\eqref{eq:PR-I} as a hypothesis. Appendix~\ref{app:lean} gives the correspondence.
 \end{enumerate}
 
 \appendix

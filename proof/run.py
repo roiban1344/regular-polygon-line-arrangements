@@ -40,7 +40,7 @@ def report(claim: str, ok: bool, msg: str) -> None:
 
 
 def L_qp(j: int, E: list) -> QP:
-    """L_j(n): lattice points in the union of the pieces, minus those on H_j (l_1 parallel to l_2)."""
+    """L_j(n): lattice points in the union of the open polytopes, minus those on H_j (l_1 parallel to l_2)."""
     d = 2 * j - 1
     U = union_count([e for e in E if len(e) < d], [tuple(r[-1] for r in e) for e in E if len(e) == d], d)
     EH = set()
@@ -67,16 +67,16 @@ def main() -> None:
     P3 = list(pieces3(F))
     dims = Counter(5 - len(E) for E in P3)
     report("I.5", dims == Counter({3: 1, 2: 15, 1: 285, 0: 2313}),
-           f"pieces for 3 lines by dimension {dict(sorted(dims.items(), reverse=True))}")
+           f"open polytopes for 3 lines by dimension {dict(sorted(dims.items(), reverse=True))}")
 
     pieces = {3: P3}
     for j in range(4, 9):
         pieces[j] = next_pieces(pieces[j - 1], j, P3)
         dims = Counter(2 * j - 1 - len(E) for E in pieces[j])
-        report("I.5", True, f"pieces for {j} lines by dimension {dict(sorted(dims.items(), reverse=True))}")
+        report("I.5", True, f"open polytopes for {j} lines by dimension {dict(sorted(dims.items(), reverse=True))}")
         if not pieces[j]:
             break
-    report("I.5", not pieces.get(8, [1]), "no admissible list of 8 lines: at most 7 lines meet outside the circle")
+    report("I.5", not pieces.get(8, [1]), "no concurrent list of 8 lines: at most 7 lines meet outside the circle")
 
     Lq = {j: L_qp(j, E) for j, E in pieces.items() if E}
     report("I.6", True, "periods of L_j: " + ", ".join(f"L_{j}: {q.p}" for j, q in Lq.items()))

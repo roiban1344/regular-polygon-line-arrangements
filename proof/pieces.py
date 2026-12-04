@@ -1,4 +1,4 @@
-"""Pieces: the admissible arc lists of Paper I, Sections 5 and 6 (Theorems 6.2 and 6.4).
+"""Pieces (the open polytopes of Paper I): the arc lists of concurrent lines, Sections 5 and 6 (Theorems 6.2 and 6.4).
 
 A k-list is the list of arcs g_1, ..., g_2k between consecutive endpoints of k lines through an exterior point,
 in the nested order a_1, ..., a_k, b_k, ..., b_1 (counted in edges of the n-gon, so sum g = n). Normalized
