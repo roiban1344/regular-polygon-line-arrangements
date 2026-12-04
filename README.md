@@ -172,7 +172,7 @@ The proof of the counts outside the circle follows Paper I. The lines through a 
 ```sh
 python3 verify/run_all.py          # standard library only, under a minute
 python3 verify/run_all.py --long   # also n = 420 and 840 (about 10 minutes)
-python3 proof/run.py               # standard library only, about 12 minutes, 1.6 GB of memory
+python3 proof/run.py               # standard library only, about 15 minutes, 1.6 GB of memory
 ```
 
 The Lean formalization has two targets. The default target contains the general theorems. The target `Full` adds the kernel checks of the data and the final theorems. Building `Full` takes about 11 hours on one core, and each file builds within 6 GB of memory.

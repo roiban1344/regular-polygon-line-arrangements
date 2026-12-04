@@ -1,4 +1,4 @@
-"""Pieces: the admissible arc lists of Paper I, Sections 5 and 6.
+"""Pieces: the admissible arc lists of Paper I, Sections 5 and 6 (Theorems 6.2 and 6.4).
 
 A k-list is the list of arcs g_1, ..., g_2k between consecutive endpoints of k lines through an exterior point,
 in the nested order a_1, ..., a_k, b_k, ..., b_1 (counted in edges of the n-gon, so sum g = n). Normalized
@@ -167,7 +167,7 @@ def pieces3(families):
     return out
 
 
-# ---------- k >= 4 (Lemma 6.2) ----------
+# ---------- k >= 4 (Lemma 6.3) ----------
 
 def positions(j: int):
     """Positions p_1, ..., p_2j as linear forms in the reduced coordinates G_1, ..., G_{2j-1}."""
@@ -235,7 +235,7 @@ def in_parallel(E, j: int) -> bool:
 
 
 def next_pieces(prev, j: int, p3):
-    """The pieces for j lines from those for j - 1 lines and for 3 lines (Lemma 6.2). Pieces inside H are not
+    """The pieces for j lines from those for j - 1 lines and for 3 lines (Lemma 6.3). Pieces inside H are not
     used: a configuration through a finite point has no parallel pair."""
     d = 2 * j - 1
     prev = [E for E in prev if not in_parallel(E, j - 1)]

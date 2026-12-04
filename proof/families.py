@@ -1,4 +1,4 @@
-"""The solutions of  sum_{r=1}^{6} cos(pi alpha_r) = 0  (Paper I, equation (2.4)), as finitely many families.
+"""The solutions of  sum_{r=1}^{6} cos(pi alpha_r) = 0  (Paper I, equation (2.6)), as finitely many families.
 
 The twelve roots exp(+-i pi alpha_r) form a relation of weight 12 that is stable under complex conjugation.
 By Lemma 4 of Poonen--Rubinstein it decomposes into minimal relations, each of which is either

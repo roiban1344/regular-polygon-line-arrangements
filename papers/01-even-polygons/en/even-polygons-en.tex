@@ -1,11 +1,11 @@
-% The intersection points of the lines through the vertices of a regular polygon with an even number of sides
+% The number of intersection points of the lines through the vertices of a regular n-gon: the case of even n
 % Typesetting: LuaLaTeX (run lualatex two or three times).
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{article}
 
 \usepackage{fontspec}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,array}
+\usepackage{booktabs,array,longtable}
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage[margin=25mm]{geometry}
@@ -21,6 +21,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -30,9 +31,11 @@
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Rr}{\mathbb{R}}
 \newcommand{\lean}[1]{\texttt{#1}}
-\newcommand{\tsec}[2]{\texorpdfstring{#1}{#2}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cW}{\mathcal{W}}
+\DeclareMathOperator{\lcm}{lcm}
 
-\title{The intersection points of the lines through the vertices\\ of a regular polygon with an even number of sides}
+\title{The number of intersection points of the lines\\ through the vertices of a regular $n$-gon:\\ the case of even $n$}
 \author{roiban1344}
 \date{December 2026}
 
@@ -41,29 +44,72 @@
 \maketitle
 
 \begin{abstract}
-Draw the line through every pair of vertices of a regular $n$-gon. Poonen and Rubinstein counted the intersection points inside the polygon in 1998, and the points outside are known for odd $n$. We give closed formulas for even $n$: the number of intersection points in the whole plane (OEIS A146212), the number of points outside the circumscribed circle met by exactly $k$ lines for each $k$, and the numbers of bounded edges and bounded regions of the arrangement (A344899, A344857). Each is a polynomial in $n$ plus terms $c\,n\,[m\mid n]$ for $m$ among $4,6,12,18,24,30,42,60,84,90,120,210$. At most seven lines pass through a point outside the circle, and seven occur exactly when $30\mid n$, which is the same pattern as for the points inside. The proof combines the classification of vanishing sums of twelve roots of unity by Poonen and Rubinstein with a description of the lines through an exterior point by an inversion, and counts lattice points in rational polytopes; the final step is an exact computation. The invariance of all incidences of the arrangement under the relabelling $k\mapsto uk$ of the vertices, for $u$ coprime to $n$, is formalized in Lean~4, and so is the classification of the vanishing sums of twelve roots of unity used in the proof. The counts outside the circle are formalized as well, and so is the formula for the total number of points, with the interior count of Poonen and Rubinstein as a hypothesis.
+Draw the line through every pair of vertices of a regular $n$-gon. Poonen and Rubinstein counted the intersection points inside the polygon, and for odd $n$ the points in the whole plane are known, because no three of the lines meet away from the vertices. We count the intersection points in the whole plane for even $n$. We give closed formulas for the number of intersection points, for the number of points outside the circumscribed circle on exactly $k$ lines, and for the numbers of bounded edges and bounded regions of the arrangement (OEIS A146212, A344899, A344857). Each formula is a polynomial in $n$ plus terms $c\,n\,\delta_m(n)$, where $\delta_m(n)=1$ if $m\mid n$ and $0$ otherwise, for $m$ among $4,6,12,18,24,30,42,60,84,90,120,210$. At most seven lines pass through a point outside the circle, and the numbers of points outside the circle on six and on seven lines are equal to the corresponding numbers inside.
+
+The proof develops a theory of the lines through a point outside the circle. Such lines meet the circle in nested order, so a set of concurrent lines is described by the arcs between their endpoints. By the classification of vanishing sums of twelve roots of unity, the admissible arcs form finitely many relatively open rational polytopes, which we determine for every number of lines. The counts then follow from Ehrhart quasi-polynomials and an inclusion--exclusion over the points. The determination of the polytopes and their lattice-point counts are exact computations, described in detail. Independently, the counts outside the circle are formalized in Lean~4.
 \end{abstract}
+
+\tableofcontents
 
 \section{Introduction}
 
 \subsection{The problem}
 
-Let $n\ge 3$ and let $v_k=e^{2\pi i k/n}$, $k\in\Z/n$, be the vertices of the regular $n$-gon inscribed in the unit circle. For each pair $\{i,j\}$ of distinct vertices let $L(i,j)$ be the whole line through $v_i$ and $v_j$. We call these $\binom n2$ lines the \emph{complete line arrangement} of the $n$-gon. A point of the plane is an \emph{intersection point} if it lies on at least two of the lines. The intersection points are of three kinds: the $n$ vertices, the points inside the circle (intersections of diagonals), and the points outside the circle. We write
+Let $n\ge 3$, let $\zeta=e^{2\pi i/n}$, and let $v_k=\zeta^k$ ($k\in\Z/n$) be the vertices of the regular $n$-gon inscribed in the unit circle. For $i\not\equiv j\pmod n$ let $L(i,j)$ be the whole line through $v_i$ and $v_j$. The $N=\binom n2$ lines $L(i,j)$ form the \emph{complete line arrangement} $\cA_n$ of the $n$-gon. A point $z\in\C$ is an \emph{intersection point} if at least two lines of $\cA_n$ pass through it, and we write $k(z)$ for the number of lines through $z$. Points at infinity are not counted; thus two parallel lines have no intersection point.
+
+A line meets the unit circle in at most two points, and a line of $\cA_n$ meets it exactly in its two vertices. Hence the intersection points on the circle are the $n$ vertices, and $k(v_i)=n-1$. The other intersection points lie inside or outside the circle, and we write
 \[
 V(n)=n+I(n)+X(n)
 \]
-for their number, where $I(n)$ counts the interior points and $X(n)$ the exterior points. Points at infinity are not counted.
+for their total number, where $I(n)$ and $X(n)$ are the numbers of intersection points inside and outside the circle. For $k\ge2$ let $x_k(n)$ be the number of points $z$ outside the circle with $k(z)=k$. Finally, $E(n)$ and $F(n)$ denote the numbers of bounded edges and bounded regions into which the lines of $\cA_n$ cut the plane. Table~\ref{tab:small} lists the first values.
 
-The interior count $I(n)$ is a classical problem. Bol determined all multiple intersections of diagonals in 1936, and Poonen and Rubinstein~\cite{PR} gave the formula for $I(n)$ and for the number of regions of the polygon, through a classification of the ways in which twelve roots of unity can sum to zero. For odd $n$, Rigby~\cite{Rigby} showed that no three lines of the arrangement meet in a point other than a vertex, and from this Sidorenko~\cite{Sidorenko} derived the formulas for $V(n)$, the edges and the regions (OEIS A146212, A344899, A344857). For even $n$ many lines are parallel and many exterior points are met by three or more lines, and the formulas were not known; Ryckelynck and Smoch~\cite{RS} note that the even case is open.
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$n$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+\midrule
+$V(n)$ & 3 & 5 & 15 & 37 & 91 & 145 & 333 & 471 & 891 & 901\\
+$I(n)$ & 0 & 1 & 5 & 13 & 35 & 49 & 126 & 161 & 330 & 301\\
+$X(n)$ & 0 & 0 & 5 & 18 & 49 & 88 & 198 & 300 & 550 & 588\\
+\bottomrule
+\end{tabular}
+\caption{The numbers of intersection points for small $n$.}
+\label{tab:small}
+\end{table}
 
-\subsection{Main theorem}
+\subsection{Known results}
 
-Write $\delta_m(n)=1$ if $m\mid n$ and $\delta_m(n)=0$ otherwise.
+The points inside the circle are the intersection points of the diagonals of the polygon. Bol determined in 1936 which diagonals of a regular polygon can pass through a common point, and Poonen and Rubinstein~\cite{PR} counted these points. With $\delta_m=\delta_m(n)$ equal to $1$ if $m\mid n$ and to $0$ otherwise, they proved that for $n\ge3$
+\begin{equation}\label{eq:PR-I}
+\begin{aligned}
+I(n)={}&\binom n4+\frac{-5n^3+45n^2-70n+24}{24}\,\delta_2-\frac{3n}{2}\,\delta_4+\frac{-45n^2+262n}{6}\,\delta_6+42n\,\delta_{12}+60n\,\delta_{18}\\
+&+35n\,\delta_{24}-38n\,\delta_{30}-82n\,\delta_{42}-330n\,\delta_{60}-144n\,\delta_{84}-96n\,\delta_{90}-144n\,\delta_{120}-96n\,\delta_{210}.
+\end{aligned}
+\end{equation}
+They also gave the number $R(n)$ of regions into which the diagonals cut the polygon, and the number $a_k(n)$ of interior points other than the centre on exactly $k$ diagonals:
+\begin{equation}\label{eq:PR-R}
+\begin{aligned}
+R(n)={}&\frac{n^4-6n^3+23n^2-42n+24}{24}+\frac{-5n^3+42n^2-40n-48}{48}\,\delta_2-\frac{3n}{4}\,\delta_4+\frac{-53n^2+310n}{12}\,\delta_6\\
+&+\frac{49n}{2}\,\delta_{12}+32n\,\delta_{18}+19n\,\delta_{24}-36n\,\delta_{30}-50n\,\delta_{42}-190n\,\delta_{60}-78n\,\delta_{84}\\
+&-48n\,\delta_{90}-78n\,\delta_{120}-48n\,\delta_{210},
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:PR-a}
+a_6(n)=4n\,\delta_{30}-4n\,\delta_{60},\qquad a_7(n)=n\,\delta_{30}+4n\,\delta_{60},\qquad a_k(n)=0\quad(k\ge8),
+\end{equation}
+and similar formulas for $2\le k\le5$. The key step of their proof is algebraic. Three diagonals pass through one point if and only if a certain sum of twelve roots of unity vanishes, and Poonen and Rubinstein classified all such sums.
+
+For odd $n$, Rigby~\cite{Rigby} showed that no three lines of $\cA_n$ pass through a common point other than a vertex. Every intersection point other than a vertex then comes from exactly one pair of lines, and the counts reduce to counting pairs of lines. Sidorenko~\cite{Sidorenko} derived from this the formulas for $V(n)$, $E(n)$ and $F(n)$ for odd $n$ (Proposition~\ref{prop:odd} below).
+
+For even $n$, many lines are parallel, and many points outside the circle lie on three or more lines. The numbers $V(n)$, $E(n)$ and $F(n)$ were known only numerically for small $n$ (OEIS~\cite{OEIS}), and Ryckelynck and Smoch~\cite{RS} note that the even case is open.
+
+\subsection{Main results}
 
 \begin{theorem}\label{thm:main}
 Let $n\ge 4$ be even.
 \begin{enumerate}
-\item The number of intersection points of the complete line arrangement of the regular $n$-gon is
+\item The number of intersection points of $\cA_n$ is
 \begin{align*}
 V(n)={}&\tfrac{1}{24}\bigl(3n^4-35n^3+186n^2-232n+24\bigr)-5n\,\delta_4-\tfrac{4n(15n-86)}{3}\,\delta_6\\
 &+116n\,\delta_{12}+168n\,\delta_{18}+103n\,\delta_{24}-78n\,\delta_{30}-186n\,\delta_{42}-876n\,\delta_{60}\\
@@ -72,20 +118,19 @@ V(n)={}&\tfrac{1}{24}\bigl(3n^4-35n^3+186n^2-232n+24\bigr)-5n\,\delta_4-\tfrac{4
 \item The number of intersection points outside the circle is
 \begin{align*}
 X(n)=n\Bigl[&\tfrac{n^3}{12}-n^2+\tfrac{65n}{12}-\tfrac{15}{2}-\tfrac72\,\delta_4+\bigl(71-\tfrac{25n}{2}\bigr)\delta_6+74\,\delta_{12}+108\,\delta_{18}\\
-&+68\,\delta_{24}-40\,\delta_{30}-104\,\delta_{42}-546\,\delta_{60}-240\,\delta_{84}\\
-&-144\,\delta_{90}-240\,\delta_{120}-144\,\delta_{210}\Bigr].
+&+68\,\delta_{24}-40\,\delta_{30}-104\,\delta_{42}-546\,\delta_{60}-240\,\delta_{84}-144\,\delta_{90}-240\,\delta_{120}-144\,\delta_{210}\Bigr].
 \end{align*}
-\item The number $x_k(n)$ of points outside the circle that lie on exactly $k$ lines is, for $k\ge3$,
+\item The number $x_k(n)$ of points outside the circle on exactly $k$ lines is
 \begin{align*}
-x_3/n={}&\tfrac{3}{16}n^2-2n+\tfrac{13}{4}+\tfrac74\,\delta_4+\bigl(\tfrac{17n}{6}-15\bigr)\delta_6-19\,\delta_{12}-34\,\delta_{18}-30\,\delta_{24}\\
+x_2/n={}&\tfrac{n^3}{12}-\tfrac{19n^2}{16}+\tfrac{89n}{12}-\tfrac{43}{4}-\tfrac{21}{4}\,\delta_4+\bigl(93-\tfrac{33n}{2}\bigr)\delta_6+99\,\delta_{12}+150\,\delta_{18}+98\,\delta_{24}\\
+&-14\,\delta_{30}-116\,\delta_{42}-732\,\delta_{60}-348\,\delta_{84}-216\,\delta_{90}-348\,\delta_{120}-216\,\delta_{210},\\
+x_3/n={}&\tfrac{3n^2}{16}-2n+\tfrac{13}{4}+\tfrac74\,\delta_4+\bigl(\tfrac{17n}{6}-15\bigr)\delta_6-19\,\delta_{12}-34\,\delta_{18}-30\,\delta_{24}\\
 &-37\,\delta_{30}-4\,\delta_{42}+136\,\delta_{60}+108\,\delta_{84}+72\,\delta_{90}+108\,\delta_{120}+72\,\delta_{210},\\
-x_4/n={}&\bigl(\tfrac{11n}{12}-\tfrac{11}{2}\bigr)\delta_6-\tfrac92\,\delta_{12}-8\,\delta_{18}+2\,\delta_{24}+4\,\delta_{30}+8\,\delta_{42}+50\,\delta_{60}\\
-&-6\,\delta_{84}-6\,\delta_{120},\\
+x_4/n={}&\bigl(\tfrac{11n}{12}-\tfrac{11}{2}\bigr)\delta_6-\tfrac92\,\delta_{12}-8\,\delta_{18}+2\,\delta_{24}+4\,\delta_{30}+8\,\delta_{42}+50\,\delta_{60}-6\,\delta_{84}-6\,\delta_{120},\\
 x_5/n={}&\bigl(\tfrac{n}{4}-\tfrac32\bigr)\delta_6-\tfrac32\,\delta_{12}-2\,\delta_{24}+2\,\delta_{30}+8\,\delta_{42}+6\,\delta_{84}+6\,\delta_{120},\\
-x_6/n={}&4\,\delta_{30}-4\,\delta_{60},\qquad x_7/n=\delta_{30}+4\,\delta_{60},\qquad x_k=0\quad(k\ge8),
+x_6/n={}&4\,\delta_{30}-4\,\delta_{60},\qquad x_7/n=\delta_{30}+4\,\delta_{60},\qquad x_k=0\quad(k\ge8).
 \end{align*}
-and $x_2=X-\sum_{k\ge3}x_k$.
-\item The number of bounded edges $E(n)$ and of bounded regions $F(n)$ of the arrangement are
+\item The numbers of bounded edges and bounded regions of $\cA_n$ are
 \begin{align*}
 E(n)={}&\tfrac{n}{8}\bigl(2n^3-21n^2+104n-132\bigr)-\tfrac{15n}{2}\,\delta_4-\tfrac{n(63n-362)}{2}\,\delta_6+182n\,\delta_{12}\\
 &+258n\,\delta_{18}+158n\,\delta_{24}-156n\,\delta_{30}-304n\,\delta_{42}-1372n\,\delta_{60}\\
@@ -97,41 +142,79 @@ F(n)={}&\tfrac{n(n-2)}{24}\bigl(3n^2-22n+82\bigr)-\tfrac{5n}{2}\,\delta_4-\tfrac
 \end{enumerate}
 \end{theorem}
 
-For example $V(4)=5$, $V(6)=37$, $V(12)=901$ and $V(30)=51661$. Figure~\ref{fig:n30} shows the multiple points for $n=30$.
+Parts~(2) and~(3) are new results about the points outside the circle. Parts~(1) and~(4) follow from them and from the formulas~\eqref{eq:PR-I} and~\eqref{eq:PR-R} of Poonen and Rubinstein (Section~\ref{sec:proof}). For example, $V(4)=5$, $V(6)=37$, $V(12)=901$ and $V(30)=51661$, in accordance with OEIS A146212.
+
+\begin{remark}\label{rem:uniform}
+For odd $n$ the corresponding numbers are polynomials (Proposition~\ref{prop:odd}). Like~\eqref{eq:PR-I}, the formulas for both parities can be written as one expression with a term in $\delta_2$. For example, for every $n\ge3$,
+\begin{align*}
+V(n)={}&\frac{n(n^3-7n^2+15n-1)}{8}-\frac{14n^3-141n^2+229n-24}{24}\,\delta_2-5n\,\delta_4-\frac{4n(15n-86)}{3}\,\delta_6\\
+&+116n\,\delta_{12}+168n\,\delta_{18}+103n\,\delta_{24}-78n\,\delta_{30}-186n\,\delta_{42}-876n\,\delta_{60}\\
+&-384n\,\delta_{84}-240n\,\delta_{90}-384n\,\delta_{120}-240n\,\delta_{210},\\
+X(n)={}&\frac{n(n-1)(n-3)(2n-7)}{24}-\frac{n(3n^2-32n+53)}{8}\,\delta_2-\frac{7n}{2}\,\delta_4+n\Bigl(71-\frac{25n}{2}\Bigr)\delta_6+74n\,\delta_{12}\\
+&+108n\,\delta_{18}+68n\,\delta_{24}-40n\,\delta_{30}-104n\,\delta_{42}-546n\,\delta_{60}-240n\,\delta_{84}\\
+&-144n\,\delta_{90}-240n\,\delta_{120}-144n\,\delta_{210}.
+\end{align*}
+\end{remark}
+
+From part~(3) we read off how many lines can pass through a point outside the circle.
 
 \begin{corollary}\label{cor:seven}
-For even $n$, at most seven lines of the arrangement pass through a point outside the circle, and seven lines meet outside the circle if and only if $30\mid n$. The largest number of lines through an exterior point is $3$ if $6\nmid n$, $5$ if $6\mid n$ and $30\nmid n$, and $7$ if $30\mid n$, except for $n=6$ $(2)$ and $n=12$ $(4)$. If $6\nmid n$, the exterior multiple points are all triple points, and
+Let $n\ge4$ be even.
+\begin{enumerate}
+\item At most seven lines of $\cA_n$ pass through a point outside the circle, and seven lines do so for some point if and only if $30\mid n$.
+\item For $n\ne 6,12$, the largest number of lines through a point outside the circle is $3$ if $6\nmid n$ and $n\ge8$, $5$ if $6\mid n$ and $30\nmid n$, and $7$ if $30\mid n$. For $n=6$ it is $2$, for $n=12$ it is $4$, and for $n=4$ there is no intersection point outside the circle.
+\item If $6\nmid n$, every intersection point outside the circle lies on two or three lines, and
 \[
 x_3(n)=\begin{cases} n(n-2)(3n-26)/16, & n\equiv 2\pmod 4,\\ n(n-4)(3n-20)/16, & n\equiv 0\pmod 4.\end{cases}
 \]
+\end{enumerate}
 \end{corollary}
 
-These maximal multiplicities are the same as those found by Poonen and Rubinstein for the interior points other than the centre. In Paper~II of this series we explain the coincidence: the relabelling $v_k\mapsto v_{uk}$ with $u$ coprime to $n$ preserves all incidences of the arrangement (Theorem~\ref{thm:galois}) and moves points between the inside and the outside of the circle; see Figure~\ref{fig:galois}.
+Poonen and Rubinstein found the same pattern for the interior points other than the centre~\cite[Section~1]{PR}: the largest number of diagonals through such a point is $3$, $5$ or $7$ under the same conditions on $n$, with the same exceptions $n=6$ and $n=12$. The agreement goes further. Comparing part~(3) with~\eqref{eq:PR-a} gives the following.
+
+\begin{corollary}\label{cor:six-seven}
+For every even $n\ge4$, $x_6(n)=a_6(n)$ and $x_7(n)=a_7(n)$: there are as many points on exactly six (seven) lines outside the circle as there are points other than the centre on exactly six (seven) diagonals inside.
+\end{corollary}
+
+For $k\le5$ the numbers differ (Table~\ref{tab:n30} and Figure~\ref{fig:n30}). The relabelling $v_k\mapsto v_{uk}$ with $u$ coprime to $n$ preserves which lines pass through a common point (Theorem~\ref{thm:galois}), but it can move a point from inside the circle to outside (Figure~\ref{fig:galois}). This explains part of the agreement; we study it in a separate paper.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+number of lines $k$ & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+inside the circle, $a_k(30)$ & 13800 & 2250 & 420 & 180 & 120 & 30\\
+outside the circle, $x_k(30)$ & 29310 & 4350 & 780 & 240 & 120 & 30\\
+\bottomrule
+\end{tabular}
+\caption{The intersection points of $\cA_{30}$ by the number of lines through them (the centre, on $15$ lines, is not included).}
+\label{tab:n30}
+\end{table}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.62\textwidth]{../../../figures/arrangement-30.pdf}
-\caption{The points met by three or more lines of the complete line arrangement of the regular $30$-gon, coloured by the number of lines. Seven lines meet at $30$ points inside and at $30$ points outside the circle.}
+\caption{The points of $\cA_{30}$ on three or more lines, coloured by the number of lines.}
 \label{fig:n30}
 \end{figure}
 
-\subsection{Method and status of the proof}
+\subsection{Outline of the proof}
 
-The proof has five steps.
+The proof rests on four observations, which we develop into a theory of the lines through a point outside the circle.
 \begin{enumerate}
-\item Three lines through points $a,b$, $c,d$, $e,f$ of the unit circle meet in one point if and only if a sum of twelve terms $\pm$(products of three of the points) vanishes (Section~\ref{sec:concurrency}). For vertices of the $n$-gon this is a vanishing sum of twelve roots of unity, the equation solved by Poonen and Rubinstein.
-\item The solutions form $118$ families, obtained from Poonen--Rubinstein's table of minimal vanishing sums of weight at most $12$ (Section~\ref{sec:families}).
-\item The lines through a point outside the circle meet the circle in a \emph{nested} pattern, because the inversion in the circle about that point orthogonal to the unit circle exchanges the two ends of each line (Section~\ref{sec:nested}). A set of $k$ concurrent lines is thus encoded by $2k$ arc lengths.
-\item The admissible arc lengths form a finite union of relatively open rational polytopes (``pieces''), computed recursively in $k$; for $k=8$ the union is empty (Section~\ref{sec:pieces}).
-\item The number of lattice points in the dilations of these polytopes is a quasi-polynomial in $n$ of period dividing $2520$. Inclusion--exclusion over the points gives $X(n)$ (Section~\ref{sec:counting}).
+\item \emph{Concurrency is a vanishing sum of roots of unity} (Section~\ref{sec:concurrency}). Three lines of $\cA_n$ pass through one point if and only if $\sum_{r=1}^6\cos\pi\alpha_r=0$ for six rational numbers $\alpha_r$ that are linear in the indices of the vertices. By the classification of Poonen and Rubinstein, the rational solutions of this equation form $118$ families (Section~\ref{sec:families}).
+\item \emph{Lines through an exterior point are nested} (Section~\ref{sec:nested}). The lines through a point outside the circle meet the circle in the order $a_1,\dots,a_k,b_k,\dots,b_1$, where $a_r,b_r$ are the two ends of the $r$-th line. So a set of $k$ concurrent lines is described by the $2k$ arcs between consecutive ends. In these coordinates, the condition for three lines becomes linear in each family.
+\item \emph{The admissible arcs form finitely many polytopes} (Section~\ref{sec:pieces}). After division by $n$, the arcs of $k$ concurrent lines lie in finitely many relatively open rational polytopes, independent of $n$. We call them \emph{pieces}. The pieces for $k$ lines are obtained from those for three lines, and there are none for eight lines.
+\item \emph{Counting lattice points} (Section~\ref{sec:counting}). The number of sets of $k$ concurrent lines is the number of lattice points in the dilation by $n$ of a union of pieces. By Ehrhart's theory, this is a quasi-polynomial in $n$. An inclusion--exclusion over the points (Section~\ref{sec:incl-excl}) turns these numbers into $X(n)$ and $x_k(n)$.
 \end{enumerate}
-Steps 1 and 3 are proved by hand. Steps 2, 4 and 5 are exact computations with rational numbers, described in enough detail to be repeated; the script \texttt{proof/run.py} of the repository performs them with the Python standard library, in exact rational arithmetic, in about 12 minutes. We call the result a computer-assisted theorem. Step~2 is also checked in Lean, together with the results of~\cite{PR} it uses: the classification of minimal vanishing sums of weight at most $12$ (Theorem~3 of~\cite{PR}) and the existence of conjugation-stable decompositions (Lemma~4 of~\cite{PR}). Parts~(1) and~(4) also use the interior counts of~\cite{PR}.
+The determination of the families, of the pieces and of the quasi-polynomials is an exact computation with rational numbers. We describe each computation precisely, state its result, and explain why the result proves the claim. The computation is carried out by the script \texttt{proof/run.py} of the accompanying repository in about fifteen minutes. As a by-product, it shows that for odd $n$ no three lines meet outside the circle (Corollary~\ref{cor:odd-exterior}). Section~\ref{sec:checks} lists independent checks. The counts outside the circle and the results they rest on are also formalized in Lean~4 with Mathlib; Appendix~\ref{app:lean} lists the correspondence between the statements of this paper and the Lean theorems.
 
-As a check, an exact enumeration of the points from the classification agrees with Theorem~\ref{thm:main} for all even $n\le 2520$; since every quasi-polynomial in the proof has period dividing $2520$, this covers every residue class (Section~\ref{sec:checks}).
+\section{Lines through two points of the unit circle}\label{sec:concurrency}
 
-\paragraph{Formalization.} The step from geometry to algebra and its consequence, the invariance of the incidences under $v_k\mapsto v_{uk}$, are formalized in Lean~4 with Mathlib (Section~\ref{sec:galois}), and so is Step~2 (Section~\ref{sec:families}). For the points outside the circle, Steps~3--5 are formalized as well: part~(2) and part~(3) for $2\le k\le 7$ are the Lean theorem \lean{PolygonLines.exteriorStatement}, with the formulas written as above, and that no $8$ lines meet outside the circle is \lean{card\_Lset\_ge8}. The data of Steps~4 and~5 (the pieces, their intersections and the counts of their lattice points) are produced by scripts and checked by the Lean kernel. Part~(1) is written in Lean as the proposition \lean{PolygonLines.MainStatement}, and is derived from part~(2) with the interior count of~\cite{PR} as a hypothesis (\lean{mainStatement\_of\_PR}). Part~(4) is not formalized.
+\subsection{Intersection and concurrency}
 
-\section{Concurrency}\label{sec:concurrency}
+We first describe the lines of $\cA_n$ algebraically. Points of the unit circle satisfy $\bar a=a^{-1}$, and this makes the equation of a line through two of them particularly simple.
 
 \begin{lemma}\label{lem:line}
 Let $a\ne b$ be points of the unit circle. A point $z\in\C$ lies on the line through $a$ and $b$ if and only if
@@ -141,15 +224,15 @@ z+ab\,\bar z=a+b.
 \end{lemma}
 
 \begin{proof}
-If $z=a+t(b-a)$ with $t\in\Rr$, then $\bar z=\bar a+t(\bar b-\bar a)=a^{-1}+t(b^{-1}-a^{-1})$ and $z+ab\bar z=a+t(b-a)+b+t(a-b)=a+b$. Conversely, suppose $z+ab\bar z=a+b$ and let $w=(z-a)/(b-a)$. Then
+If $z=a+t(b-a)$ with $t\in\Rr$, then $\bar z=\bar a+t(\bar b-\bar a)=a^{-1}+t(b^{-1}-a^{-1})$, and therefore $z+ab\bar z=a+t(b-a)+b+t(a-b)=a+b$. Conversely, suppose that $z+ab\bar z=a+b$, and let $w=(z-a)/(b-a)$. Multiplying the numerator and the denominator by $ab$ and then using $ab\bar z=a+b-z$, we get
 \[
-\bar w=\frac{\bar z-a^{-1}}{b^{-1}-a^{-1}}=\frac{ab\bar z-b}{a-b}=\frac{a-z}{a-b}=w,
+\bar w=\frac{\bar z-a^{-1}}{b^{-1}-a^{-1}}=\frac{ab\bar z-b}{a-b}=\frac{a-z}{a-b}=w.
 \]
-where the second step multiplies the numerator and the denominator by $ab$, and the third uses $ab\bar z=a+b-z$. So $w$ is real and $z=a+w(b-a)$.
+So $w$ is real, and $z=a+w(b-a)$ lies on the line.
 \end{proof}
 
 \begin{proposition}\label{prop:concurrency}
-Let $a,b,c,d,e,f$ be points of the unit circle with $a\ne b$, $c\ne d$, $e\ne f$.
+Let $a,b,c,d,e,f$ be points of the unit circle with $a\ne b$, $c\ne d$ and $e\ne f$.
 \begin{enumerate}
 \item If $\{a,b\}\ne\{c,d\}$, the lines $ab$ and $cd$ meet if and only if $ab\ne cd$, and then they meet in exactly one point.
 \item If $ab\ne cd$, the three lines $ab$, $cd$, $ef$ pass through one point if and only if
@@ -160,9 +243,9 @@ Let $a,b,c,d,e,f$ be points of the unit circle with $a\ne b$, $c\ne d$, $e\ne f$
 \end{proposition}
 
 \begin{proof}
-By Lemma~\ref{lem:line}, a common point $z$ of the lines $ab$ and $cd$ satisfies $z+ab\bar z=a+b$ and $z+cd\bar z=c+d$; subtracting, $(ab-cd)\bar z=a+b-c-d$.
+By Lemma~\ref{lem:line}, a common point $z$ of the lines $ab$ and $cd$ satisfies $z+ab\bar z=a+b$ and $z+cd\bar z=c+d$. Subtracting, we get $(ab-cd)\bar z=a+b-c-d$.
 
-(1) If $ab=cd$ and the lines meet, then $a+b=c+d$, so $a,b$ and $c,d$ are the roots of the same polynomial $X^2-(a+b)X+ab$, and $\{a,b\}=\{c,d\}$. Suppose $ab\ne cd$. A common point satisfies $\bar z=w$ with $w=(a+b-c-d)/(ab-cd)$, and then $z=a+b-ab\,w$, so there is at most one. Conversely, put $z=a+b-ab\,w$. Since $\bar a=a^{-1}$ and so on, multiplying the numerator and the denominator of $\bar w$ by $abcd$ gives
+(1) Suppose first that $ab=cd$ and that the lines meet. Then $a+b=c+d$, so $a,b$ and $c,d$ are the roots of the same polynomial $X^2-(a+b)X+ab$, and $\{a,b\}=\{c,d\}$. Hence distinct lines with $ab=cd$ do not meet. Suppose next that $ab\ne cd$, and put $w=(a+b-c-d)/(ab-cd)$. A common point satisfies $\bar z=w$ and $z=a+b-ab\,w$, so there is at most one. Conversely, let $z=a+b-ab\,w$. Since $\bar a=a^{-1}$ and so on, multiplying the numerator and the denominator of $\bar w$ by $abcd$ gives
 \[
 \bar w=\frac{a^{-1}+b^{-1}-c^{-1}-d^{-1}}{a^{-1}b^{-1}-c^{-1}d^{-1}}=\frac{bcd+acd-abd-abc}{cd-ab},
 \]
@@ -172,155 +255,834 @@ and therefore
 \]
 So $z+ab\bar z=a+b$ and $z+cd\bar z=a+b-(ab-cd)w=c+d$, and $z$ lies on both lines by Lemma~\ref{lem:line}.
 
-(2) Let $z$ be the common point of $ab$ and $cd$ from~(1), so $(ab-cd)\bar z=a+b-c-d$. Subtracting $z+ef\bar z=e+f$ from $z+ab\bar z=a+b$ shows that $z$ lies on $ef$ if and only if $(ab-ef)\bar z=a+b-e-f$. Multiplying by $ab-cd\ne0$, this is equivalent to $(ab-ef)(a+b-c-d)=(a+b-e-f)(ab-cd)$.
+(2) Let $z$ be the common point of $ab$ and $cd$ from~(1). Subtracting $z+ef\bar z=e+f$ from $z+ab\bar z=a+b$ shows that $z$ lies on $ef$ if and only if $(ab-ef)\bar z=a+b-e-f$. We multiply this equation by $ab-cd\ne0$ and use $(ab-cd)\bar z=a+b-c-d$. The result is~\eqref{eq:concurrency}.
 \end{proof}
+
+For the lines of $\cA_n$ we write $v_iv_j=\zeta^{i+j}$. Proposition~\ref{prop:concurrency}(1) then describes the parallel lines.
+
+\begin{corollary}\label{cor:parallel}
+Two distinct lines $L(i,j)$ and $L(k,l)$ of $\cA_n$ are parallel if and only if $i+j\equiv k+l\pmod n$. If $n$ is even, the $n$ residue classes $s$ of $i+j$ give $n$ classes of parallel lines: $n/2$ classes ($s$ odd) with $n/2$ lines and $n/2$ classes ($s$ even) with $n/2-1$ lines. If $n$ is odd, every class has $(n-1)/2$ lines.
+\end{corollary}
+
+\begin{proof}
+The first statement is Proposition~\ref{prop:concurrency}(1) with $v_iv_j=\zeta^{i+j}$. The lines in the class of $s$ correspond to the unordered pairs $\{i,-i+s\}$ with $i\not\equiv -i+s$, that is, $2i\not\equiv s\pmod n$. If $n$ is odd, $2i\equiv s$ has one solution, so there are $(n-1)/2$ pairs. If $n$ is even, $2i\equiv s$ has two solutions when $s$ is even and none when $s$ is odd, which gives $(n-2)/2$ and $n/2$ pairs.
+\end{proof}
+
+\subsection{Inside and outside the circle}
+
+Whether two lines meet inside or outside the circle depends only on the order of their ends.
+
+\begin{lemma}\label{lem:inside}
+Let $a,b,c,d$ be four distinct points of the unit circle such that the lines $ab$ and $cd$ meet in a point $z$. Then $|z|<1$ if the chords $ab$ and $cd$ cross, and $|z|>1$ otherwise.
+\end{lemma}
+
+\begin{proof}
+The part of the line $ab$ in the closed unit disc is the chord $[a,b]$, and every other point of the line lies outside the disc. If $|z|\le1$, then $z$ lies on both chords. It is not an end of either chord, since the four points are distinct, so the chords cross in $z$, and $|z|<1$. Conversely, if the chords cross, they meet in a point of the open disc, which is $z$.
+\end{proof}
+
+\begin{lemma}\label{lem:no-common-vertex}
+Two distinct lines of $\cA_n$ through a point $z$ outside the circle have no common vertex. In particular, if $k(z)=k$, the $k$ lines through $z$ have $2k$ distinct ends.
+\end{lemma}
+
+\begin{proof}
+Two lines through $z$ and a common vertex $v$ have two common points, since $z\ne v$. So they are equal.
+\end{proof}
+
+\subsection{Twelve roots of unity}
+
+We now rewrite the condition~\eqref{eq:concurrency} for vertices of the $n$-gon. This is the step in which concurrency becomes a question about roots of unity.
 
 Expanding~\eqref{eq:concurrency}, the terms $a^2b$ and $ab^2$ cancel and twelve terms remain:
 \begin{equation}\label{eq:twelve}
 abc+abd+aef+bef+cde+cdf-acd-bcd-abe-abf-cef-def=0 .
 \end{equation}
-The twelve terms form six pairs, each consisting of a product of three of the points and, with the opposite sign, the product of the other three:
-\[
-(abc,-def),\ (abd,-cef),\ (aef,-bcd),\ (bef,-acd),\ (cde,-abf),\ (cdf,-abe).
-\]
-Let the six points be vertices, $a=v_{i_1}$, $b=v_{j_1}$, $c=v_{i_2}$, $d=v_{j_2}$, $e=v_{i_3}$, $f=v_{j_3}$, and divide~\eqref{eq:twelve} by $e^{i\pi(i_1+j_1+i_2+j_2+i_3+j_3)/n}$, a square root of $abcdef$. A pair $(t,-t')$ with $tt'=abcdef$ becomes $e^{i\pi\mu}-e^{-i\pi\mu}=2i\sin(\pi\mu)$, where $\mu$ is ($1/n$ times) the sum of the three indices in $t$ minus the sum of the three in $t'$. With $s_r=i_r+j_r$ and $d_r=i_r-j_r$, the six values of $n\mu$ are
-\[
-m_1,m_2=s_3-s_2\pm d_1,\qquad m_3,m_4=s_1-s_3\pm d_2,\qquad m_5,m_6=s_2-s_1\pm d_3
-\]
-(for example $abc$ against $def$ gives $i_1+j_1+i_2-j_2-i_3-j_3=s_1-s_3+d_2$). Hence the lines $L(i_1,j_1)$, $L(i_2,j_2)$, $L(i_3,j_3)$ with $v_{i_1}v_{j_1}\ne v_{i_2}v_{j_2}$ are concurrent if and only if
-\[
-\sum_{r=1}^{6}\sin\frac{\pi m_r}{n}=0 .
-\]
-Writing $\sin(\pi x)=\cos(\pi(x-\frac12))$ and $\alpha_r=m_r/n-\frac12$, this becomes
-\begin{equation}\label{eq:star}
-\sum_{r=1}^{6}\bigl(e^{i\pi\alpha_r}+e^{-i\pi\alpha_r}\bigr)=0,
+The twelve terms form six pairs. Each pair consists of a product of three of the points and, with the opposite sign, the product of the other three:
+\begin{equation}\label{eq:pairs}
+(abc,def),\quad (abd,cef),\quad (aef,bcd),\quad (bef,acd),\quad (cde,abf),\quad (cdf,abe).
 \end{equation}
-a vanishing sum of twelve roots of unity of the same form as equation~(3) of~\cite{PR}, where the $\alpha_r$ are normalized differently ($\sum\alpha_r=1$ there, $\sum\alpha_r=-3$ here). The difference with the interior case is only in the sign conditions: Poonen and Rubinstein need the six arcs between the endpoints of three crossing chords to be positive, whereas here the chords are nested (Section~\ref{sec:nested}).
 
-\section{Galois conjugation}\label{sec:galois}
+\begin{proposition}\label{prop:sines}
+Let $(i_1,j_1)$, $(i_2,j_2)$, $(i_3,j_3)$ be pairs of indices with $i_r\not\equiv j_r$, and suppose that $L(i_1,j_1)$ and $L(i_2,j_2)$ are distinct and not parallel. Put $s_r=i_r+j_r$ and $d_r=i_r-j_r$, and
+\begin{equation}\label{eq:m}
+\begin{aligned}
+m_1&=s_3-s_2+d_1, & m_3&=s_1-s_3+d_2, & m_5&=s_2-s_1+d_3,\\
+m_2&=s_3-s_2-d_1, & m_4&=s_1-s_3-d_2, & m_6&=s_2-s_1-d_3.
+\end{aligned}
+\end{equation}
+Then the three lines $L(i_r,j_r)$ pass through one point if and only if
+\begin{equation}\label{eq:sines}
+\sum_{r=1}^{6}\sin\frac{\pi m_r}{n}=0 .
+\end{equation}
+\end{proposition}
 
-All conditions in Proposition~\ref{prop:concurrency} are polynomial identities with rational coefficients in the vertices. For the vertices $v_k=\zeta^k$ of the $n$-gon, $\zeta=e^{2\pi i/n}$, such an identity is $P(\zeta)=0$ for a polynomial $P\in\Q[X]$, which holds if and only if the cyclotomic polynomial $\Phi_n$ divides $P$. This does not depend on the primitive $n$-th root of unity chosen.
+\begin{proof}
+Let $a=v_{i_1}$, $b=v_{j_1}$, $c=v_{i_2}$, $d=v_{j_2}$, $e=v_{i_3}$, $f=v_{j_3}$. By Proposition~\ref{prop:concurrency}(2), the lines are concurrent if and only if~\eqref{eq:twelve} holds. Let $S=s_1+s_2+s_3$ and $w=e^{\pi iS/n}$, so that $w^2=abcdef$. Consider a pair $(t,t')$ in~\eqref{eq:pairs}, with $t=\zeta^T$ and $t'=\zeta^{T'}$, where $T$ and $T'$ are the sums of the three indices involved. Then $T+T'=S$, and
+\[
+\frac{t-t'}{w}=e^{\pi i(2T-S)/n}-e^{\pi i(2T'-S)/n}=e^{\pi i\mu}-e^{-\pi i\mu}=2i\sin\pi\mu,\qquad \mu=\frac{T-T'}{n}.
+\]
+The six differences $T-T'$ are the numbers $m_r$. For example, $abc$ against $def$ gives $T-T'=i_1+j_1+i_2-j_2-i_3-j_3=s_1-s_3+d_2=m_3$, and $aef$ against $bcd$ gives $i_1+i_3+j_3-j_1-i_2-j_2=s_3-s_2+d_1=m_1$. Since the first term of each pair in~\eqref{eq:pairs} has the sign $+$ in~\eqref{eq:twelve}, dividing~\eqref{eq:twelve} by $2iw$ gives~\eqref{eq:sines}.
+\end{proof}
 
-\begin{theorem}[formalized]\label{thm:galois}
-Let $n\ge1$ and let $u$ be coprime to $n$. For every finite set $S$ of pairs of vertex indices, such that the two vertices of each pair are distinct and different pairs give different lines, the lines $L(i,j)$, $(i,j)\in S$, pass through one point if and only if the lines $L(ui,uj)$, $(i,j)\in S$, pass through one point.
+Since $\sin\pi x=\cos\pi(x-\frac12)$, the condition~\eqref{eq:sines} becomes, with $\alpha_r=m_r/n-\frac12$,
+\begin{equation}\label{eq:star}
+\sum_{r=1}^{6}\cos\pi\alpha_r=0,\qquad\text{that is,}\qquad \sum_{r=1}^{6}\bigl(e^{\pi i\alpha_r}+e^{-\pi i\alpha_r}\bigr)=0 .
+\end{equation}
+For rational $\alpha_r$, this is a vanishing sum of twelve roots of unity. Poonen and Rubinstein met the same equation for three diagonals (equation~(3) of~\cite{PR}). The difference between the inside and the outside of the circle lies in the order of the ends of the lines, which we study in Section~\ref{sec:nested}.
+
+\subsection{Galois conjugation}
+
+All the conditions above are polynomial identities with rational coefficients in $\zeta$. This has a striking consequence.
+
+\begin{theorem}\label{thm:galois}
+Let $n\ge3$ and let $u$ be an integer coprime to $n$. Let $S$ be a finite set of pairs $(i,j)$ with $i\not\equiv j\pmod n$ that give distinct lines $L(i,j)$. Then the lines $L(i,j)$, $(i,j)\in S$, pass through a common point if and only if the lines $L(ui,uj)$, $(i,j)\in S$, do.
 \end{theorem}
 
-In Lean this is \lean{PolygonLines.common\_point\_iff\_relabel}; Lemma~\ref{lem:line} and Proposition~\ref{prop:concurrency} are \lean{mem\_lineThrough\_iff}, \lean{exists\_mem\_inter\_iff} and \lean{concurrent\_iff}. The theorem depends only on the standard axioms of Lean. Hence $v_k\mapsto v_{uk}$ induces a bijection of the intersection points that preserves the set of lines through each point, and in particular their number. It does not preserve the position of a point relative to the circle (Figure~\ref{fig:galois}).
+\begin{proof}
+Multiplication by $u$ is a bijection of $\Z/n$, so the pairs $(ui,uj)$ again satisfy $ui\not\equiv uj$ and give distinct lines. If $|S|\le1$ there is nothing to prove. If $|S|\ge2$ and all lines of $S$ are pairwise parallel, they have no common point, and by Corollary~\ref{cor:parallel} the same holds after the relabelling, since $i+j\equiv k+l$ implies $ui+uj\equiv uk+ul$. Otherwise choose two non-parallel lines $L(i_1,j_1)$, $L(i_2,j_2)$ of $S$. By Proposition~\ref{prop:concurrency}, the lines of $S$ pass through a common point if and only if~\eqref{eq:concurrency} holds for each further line $L(i_3,j_3)$ of $S$. Each of these conditions, and the condition $v_{i_1}v_{j_1}\ne v_{i_2}v_{j_2}$, has the form $P(\zeta)=0$ or $P(\zeta)\ne0$ for a polynomial $P\in\Z[X]$. Since $\zeta^u$ is also a primitive $n$-th root of unity, both $\zeta$ and $\zeta^u$ are roots of the cyclotomic polynomial $\Phi_n$, which is irreducible over $\Q$. Hence $P(\zeta)=0$ if and only if $\Phi_n\mid P$, if and only if $P(\zeta^u)=0$. Replacing $\zeta$ by $\zeta^u$ replaces $v_i$ by $v_{ui}$, which proves the theorem.
+\end{proof}
+
+Consequently, $v_k\mapsto v_{uk}$ induces a bijection between the sets of lines of $\cA_n$ through the intersection points, and it preserves the number of lines through each point. It does not preserve the position of a point relative to the circle (Figure~\ref{fig:galois}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.9\textwidth]{../../../figures/galois-18.pdf}
-\caption{Five lines of the arrangement of the regular $18$-gon meeting inside the circle (left) and the same five vertex pairs after the relabelling $k\mapsto 5k$, drawn on the star polygon $\{18/5\}$ (right): the lines still meet in one point, now outside the circle.}
+\caption{Five lines of $\cA_{18}$ meeting inside the circle (left), and the same five pairs of indices after the relabelling $k\mapsto 5k$ (right, drawn on the star polygon $\{18/5\}$). The lines still pass through one point, now outside the circle.}
 \label{fig:galois}
 \end{figure}
 
-\section{The families of solutions}\label{sec:families}
+\section{Counting points through sets of lines}\label{sec:incl-excl}
 
-A \emph{relation} is a vanishing sum $\sum a_i\eta_i=0$ of distinct roots of unity $\eta_i$ with positive integer coefficients; its weight is $\sum a_i$, and it is minimal if it has no nonempty proper subrelation. Poonen and Rubinstein proved that, up to rotation, there are $107$ minimal relations of weight at most $12$ (Theorem~3 and Table~1 of~\cite{PR}), and that every relation of weight at most $12$ that is stable under complex conjugation decomposes into minimal relations that are either conjugation-stable or come in conjugate pairs (Lemma~4 of~\cite{PR}). In the repository, Lean checks Theorem~3 of~\cite{PR} in the form that every minimal relation of weight at most $12$ is a rotation of one of $107$ explicit relations (\texttt{PolygonLines.table107}), together with Lemmas~1--3 of~\cite{PR} on which its proof rests, and Lemma~4 of~\cite{PR} (\texttt{PolygonLines.conj\_decomp}). Poonen and Rubinstein check the last case of Lemma~4 with Mathematica; in Lean, the finitely many rotations that occur in this case are checked by a computation in the kernel.
+This section reduces the counts of Theorem~\ref{thm:main} to the numbers of sets of concurrent lines. It uses only elementary combinatorics.
 
-The left side of~\eqref{eq:star} is conjugation-stable. We enumerate its decompositions: a conjugation-stable minimal block may be rotated only by finitely many angles, while a conjugate pair $(T,\bar T)$ may be rotated by an arbitrary angle, which becomes a free parameter. Collecting the combinations of total weight $12$ gives $118$ families of solutions $(\alpha_1,\dots,\alpha_6)$ of~\eqref{eq:star}, each an affine image of a set of rational parameters: one family with three parameters, $4$ with two, $24$ with one and $89$ isolated solutions. In Lean, the statement that the rational solutions of~\eqref{eq:star} are exactly the members of these $118$ families is \texttt{PolygonLines.cos\_sum\_eq\_zero\_iff}; the combinations of blocks are enumerated by a computation that the kernel checks. As a check of this enumeration, imposing the positivity conditions of the interior case recovers exactly the trivial solutions, the four families of Table~3 of~\cite{PR} and the $65$ sporadic solutions of Table~4 of~\cite{PR}.
+\subsection{Inclusion and exclusion}
 
-\section{Lines through an exterior point}\label{sec:nested}
+For $j\ge2$ let $b_j(n)$ be the number of $j$-element sets of lines of $\cA_n$ that pass through a common point outside the circle. Two distinct lines have at most one common point, so each such set determines its point, and
+\begin{equation}\label{eq:bj-xk}
+b_j(n)=\sum_{|z|>1}\binom{k(z)}{j}=\sum_{k\ge j}\binom kj\,x_k(n).
+\end{equation}
+
+\begin{lemma}\label{lem:incl-excl}
+For every $n\ge3$,
+\begin{equation}\label{eq:incl-excl}
+X(n)=\sum_{j\ge2}(-1)^j(j-1)\,b_j(n),\qquad x_k(n)=\sum_{j\ge k}(-1)^{j-k}\binom jk\,b_j(n)\quad(k\ge2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $k\ge2$. From $\sum_{j\ge0}(-1)^j\binom kj=(1-1)^k=0$ and $\sum_{j\ge0}(-1)^jj\binom kj=-k(1-1)^{k-1}=0$, we get $\sum_{j\ge0}(-1)^j(j-1)\binom kj=0$. The terms for $j=0$ and $j=1$ are $-1$ and $0$, so
+\[
+\sum_{j\ge2}(-1)^j(j-1)\binom kj=1 .
+\]
+By~\eqref{eq:bj-xk}, a point on $k$ lines therefore contributes exactly $1$ to the first sum in~\eqref{eq:incl-excl}. For the second formula, substitute~\eqref{eq:bj-xk} and use $\binom jk\binom mj=\binom mk\binom{m-k}{j-k}$, which gives
+\[
+\sum_{j\ge k}(-1)^{j-k}\binom jk\binom mj=\binom mk\sum_{i\ge0}(-1)^i\binom{m-k}{i}=\begin{cases}1,&m=k,\\0,&m\ne k.\end{cases}\qedhere
+\]
+\end{proof}
+
+The sums are finite: $b_j(n)=0$ for $j>N$. In Section~\ref{sec:pieces} we show that $b_j(n)=0$ for $j\ge8$ and every $n$.
+
+\subsection{Pairs of lines}
+
+\begin{lemma}\label{lem:b2}
+For even $n\ge4$,
+\[
+b_2(n)=2\binom n4-\frac n2\biggl[\binom{n/2-1}{2}+\binom{n/2}{2}\biggr]=\frac{n(n-2)(n-4)(2n-3)}{24},
+\]
+and for odd $n\ge3$, $b_2(n)=2\binom n4-n\binom{(n-1)/2}{2}$.
+\end{lemma}
+
+\begin{proof}
+Two distinct lines with a common vertex meet in that vertex, on the circle. Two lines whose four ends are distinct meet inside the circle if their chords cross, and otherwise they meet outside the circle or are parallel (Lemma~\ref{lem:inside}). Every four vertices give three pairs of disjoint chords, and exactly one of them crosses. So there are $2\binom n4$ pairs of lines with four distinct ends whose chords do not cross. Parallel lines are among them: they are disjoint, so their ends are distinct and their chords do not cross. By Corollary~\ref{cor:parallel}, the number of unordered pairs of parallel lines is $\frac n2[\binom{n/2-1}2+\binom{n/2}2]$ for even $n$ and $n\binom{(n-1)/2}2$ for odd $n$. Subtracting gives the formulas.
+\end{proof}
+
+\subsection{Edges and regions}
+
+The numbers $E(n)$ and $F(n)$ are determined by the numbers of lines through the intersection points, by Euler's formula.
+
+\begin{proposition}\label{prop:euler}
+Let $\cA$ be a finite set of lines in the plane, not all parallel, and suppose that each line of $\cA$ contains at least two intersection points. Let $V$ be the number of intersection points, $E$ the number of bounded edges and $F$ the number of bounded regions. Then
+\[
+E=\sum_z k(z)-|\cA|,\qquad F=E-V+1,
+\]
+where the sum runs over the intersection points.
+\end{proposition}
+
+\begin{proof}
+A line containing $p$ intersection points is cut by them into $p-1$ bounded edges and two rays. Summing over the lines, and counting each point $z$ once for each of the $k(z)$ lines through it, gives the formula for $E$.
+
+Let $G$ be the plane graph whose vertices are the intersection points and whose edges are the bounded edges. It is connected. Indeed, the bounded edges on one line form a path through all intersection points on it. Two non-parallel lines share an intersection point. Two parallel lines are both met by a line of another direction, which exists by assumption. By Euler's formula, $G$ has $E-V+2$ faces, one of which is unbounded. It remains to show that the bounded faces of $G$ are exactly the bounded regions of $\cA$. A bounded region is an open convex polygon whose boundary consists of bounded edges and which meets no line of $\cA$; so it is a bounded face of $G$. Conversely, a face of $G$ is a union of regions of $\cA$, edges and rays. A ray starts at an intersection point and goes to infinity without meeting another edge of $G$, so it lies in the unbounded face. A bounded face therefore meets no line of $\cA$ in its interior, and it is a single region.
+\end{proof}
+
+The same argument applied inside the polygon relates the regions counted by Poonen and Rubinstein to the interior points.
+
+\begin{corollary}\label{cor:EF}
+For $n\ge3$,
+\[
+F(n)=R(n)+\sum_{k\ge2}(k-1)\,x_k(n),\qquad E(n)=F(n)+V(n)-1 .
+\]
+\end{corollary}
+
+\begin{proof}
+Inside the polygon, consider the plane graph formed by the $n$ sides and the $D=N-n$ diagonals, with vertices the $n$ vertices of the polygon and the $I(n)$ interior points. It is connected, and its bounded faces are the $R(n)$ regions of the polygon. A diagonal containing $p$ interior points is cut into $p+1$ edges, so the graph has $n+D+\sum_{|z|<1}k(z)$ edges. Euler's formula gives
+\[
+R(n)=\Bigl(n+D+\sum_{|z|<1}k(z)\Bigr)-(n+I(n))+1=1+D+\sum_{|z|<1}\bigl(k(z)-1\bigr).
+\]
+On the other hand, Proposition~\ref{prop:euler} applies to $\cA_n$: each line contains its two vertices. It gives
+\[
+F(n)=E(n)-V(n)+1=1-N+\sum_z\bigl(k(z)-1\bigr).
+\]
+Split the last sum into the vertices, which contribute $n(n-2)$, the interior points, which contribute $R(n)-1-D$, and the exterior points, which contribute $\sum_k(k-1)x_k(n)$. Since $D=N-n$ and $2N=n(n-1)$, we get $F(n)=R(n)+\sum_k(k-1)x_k(n)$.
+\end{proof}
+
+Thus the bounded regions of $\cA_n$ are the $R(n)$ regions inside the polygon together with $\sum_k(k-1)x_k(n)$ regions outside. Each point outside the circle on $k$ lines contributes $k-1$ regions.
+
+\subsection{Odd \texorpdfstring{$n$}{n}}
+
+For odd $n$, Rigby's theorem reduces all counts to Lemma~\ref{lem:b2}. We include the short derivation; it shows the shape of the polynomial parts in Remark~\ref{rem:uniform}.
+
+\begin{proposition}[Rigby, Sidorenko]\label{prop:odd}
+Let $n\ge3$ be odd. Then
+\[
+V(n)=\frac{n(n^3-7n^2+15n-1)}{8},\quad I(n)=\binom n4,\quad X(n)=\frac{n(n-1)(n-3)(2n-7)}{24},
+\]
+\[
+E(n)=\frac{n(n-1)(n^2-6n+11)}{4},\qquad F(n)=\frac{(n-1)^2(n^2-5n+8)}{8}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Rigby's theorem~\cite{Rigby}, $k(z)=2$ for every intersection point $z$ other than a vertex. Every four vertices give one crossing pair of chords, and so $I(n)=\binom n4$. By~\eqref{eq:bj-xk}, $X(n)=x_2(n)=b_2(n)$, which is given by Lemma~\ref{lem:b2}. Then $V(n)=n+I(n)+X(n)$. Finally, $\sum_z(k(z)-1)=n(n-2)+I(n)+X(n)$, and Proposition~\ref{prop:euler} gives $F$ and $E$. Expanding gives the formulas.
+\end{proof}
+
+\section{Vanishing sums of twelve roots of unity}\label{sec:families}
+
+By Proposition~\ref{prop:sines}, concurrency of three lines is the equation~\eqref{eq:star}. In this section we describe all its rational solutions. We use the classification of Poonen and Rubinstein, which we first recall.
+
+\subsection{Relations and their classification}
+
+\begin{definition}\label{def:relation}
+A \emph{relation} is an equation $\sum_i c_i\eta_i=0$ with distinct roots of unity $\eta_i$ and positive integers $c_i$. We identify it with the multiset in which $\eta_i$ occurs $c_i$ times. Its \emph{weight} is $\sum_ic_i$. A relation is \emph{minimal} if no nonempty proper sub-multiset is a relation. Multiplying all $\eta_i$ by a root of unity $\omega$ gives the \emph{rotation} $\omega S$ of a relation $S$, and replacing each $\eta_i$ by $\bar\eta_i$ gives the conjugate relation $\bar S$.
+\end{definition}
+
+Every relation is a sum (as multisets) of minimal relations, by induction on the weight. For a prime $p$, $R_p=\sum_{k=0}^{p-1}e^{2\pi ik/p}$ is a minimal relation of weight $p$. Poonen and Rubinstein build further minimal relations as follows. Given minimal relations $S$ and $T_1,\dots,T_j$, rotate each $T_i$ so that it has exactly one root in common with $S$, the common roots being distinct. Subtracting the rotated $T_i$ from $S$ cancels the common roots, and the remaining terms $-\eta$ are written as $e^{\pi i}\eta$. The result is a relation $(S:T_1,\dots,T_j)$ of weight $w(S)+\sum_i(w(T_i)-2)$.
+
+\begin{theorem}[Poonen and Rubinstein~{\cite[Theorem~3, Table~1]{PR}}]\label{thm:PR-table1}
+Up to rotation, there are exactly $107$ minimal relations of weight at most $12$. They are obtained from $R_2,R_3,R_5,R_7,R_{11}$ by the construction $(S:T_1,\dots,T_j)$, and their types are listed in Table~\ref{tab:table1}.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rl@{\qquad}rl@{\qquad}rl}
+\toprule
+weight & type (number) & weight & type (number) & weight & type (number)\\
+\midrule
+2 & $R_2$ (1) & 9 & $(R_5:4R_3)$ (1) & 11 & $(R_7:(R_5:R_3))$ (6)\\
+3 & $R_3$ (1) & 9 & $(R_7:2R_3)$ (3) & 11 & $R_{11}$ (1)\\
+5 & $R_5$ (1) & 10 & $(R_7:3R_3)$ (5) & 12 & $(R_7:5R_3)$ (3)\\
+6 & $(R_5:R_3)$ (1) & 10 & $(R_7:R_5)$ (1) & 12 & $(R_7:R_5,2R_3)$ (15)\\
+7 & $(R_5:2R_3)$ (2) & 11 & $(R_7:4R_3)$ (5) & 12 & $(R_7:(R_5:R_3),R_3)$ (36)\\
+7 & $R_7$ (1) & 11 & $(R_7:R_5,R_3)$ (6) & 12 & $(R_7:(R_5:2R_3))$ (14)\\
+8 & $(R_5:3R_3)$ (2) & & & 12 & $(R_{11}:R_3)$ (1)\\
+8 & $(R_7:R_3)$ (1) & & & &\\
+\bottomrule
+\end{tabular}
+\caption{The minimal relations of weight at most $12$, up to rotation (Table~1 of~\cite{PR}). Here $kR_3$ stands for $k$ copies of $R_3$.}
+\label{tab:table1}
+\end{table}
+
+In particular, every minimal relation of weight at most $12$ is a rotation of a relation among the $2310$-th roots of unity, since $2310=2\cdot3\cdot5\cdot7\cdot11$. The second result we need concerns the symmetry of~\eqref{eq:star} under complex conjugation.
+
+\begin{theorem}[Poonen and Rubinstein~{\cite[Lemma~4]{PR}}]\label{thm:PR-lemma4}
+Let $S$ be a relation of weight at most $12$ with $\bar S=S$. Then $S$ is a sum of minimal relations each of which either satisfies $\bar T=T$ or occurs together with its conjugate $\bar T$.
+\end{theorem}
+
+\subsection{The families of solutions}
+
+The left side of~\eqref{eq:star} is unchanged if we permute the $\alpha_r$, change the sign of some of them, or add even integers to some of them. We call two $6$-tuples \emph{equivalent} if one is obtained from the other by these operations. The class of $\alpha_r$ modulo sign and $2\Z$ is determined by the pair $\{e^{\pi i\alpha_r},e^{-\pi i\alpha_r}\}$.
+
+\begin{definition}\label{def:family}
+A \emph{family} is a $6$-tuple $f=(f_1,\dots,f_6)$ of functions of parameters $Y=(Y_1,\dots,Y_p)\in\Rr^p$, each of the form $f_r(Y)=c_r$ or $f_r(Y)=Y_b+c_r$ with $c_r\in\Q$. A \emph{member} of the family is a tuple equivalent to $f(Y)$ for some $Y\in\Q^p$.
+\end{definition}
+
+\begin{lemma}\label{lem:stable-rotation}
+Let $S_0$ be a relation among the $2310$-th roots of unity, and let $\omega$ be a root of unity with $\overline{\omega S_0}=\omega S_0$. Then $\omega$ is a $4620$-th root of unity.
+\end{lemma}
+
+\begin{proof}
+From $\bar\omega\bar S_0=\omega S_0$ we get $\bar S_0=\omega^2S_0$. Let $\eta$ be a root of $S_0$. Then $\omega^2\eta$ is a root of $\bar S_0$, so $\omega^2=(\omega^2\eta)\eta^{-1}$ is a $2310$-th root of unity, and $\omega^{4620}=1$.
+\end{proof}
+
+\begin{theorem}\label{thm:families}
+A $6$-tuple of rational numbers satisfies~\eqref{eq:star} if and only if it is a member of one of the $118$ families listed in Appendix~\ref{app:families}. Of these, $89$ have no parameter, $24$ have one parameter, $4$ have two parameters and one has three parameters.
+\end{theorem}
+
+\begin{proof}
+Each family in Appendix~\ref{app:families} is assembled from blocks that are relations (see below). So for every $Y$ the twelve numbers $e^{\pm\pi if_r(Y)}$ form a sum of relations, and $f(Y)$ satisfies~\eqref{eq:star}. Since the left side of~\eqref{eq:star} is invariant under equivalence, every member is a solution.
+
+Conversely, let $\alpha\in\Q^6$ satisfy~\eqref{eq:star}. The twelve roots of unity $e^{\pm\pi i\alpha_r}$, counted with multiplicity, form a relation $S$ of weight $12$ with $\bar S=S$. By Theorem~\ref{thm:PR-lemma4}, $S$ is a sum of blocks of two kinds:
+\begin{enumerate}
+\item[(a)] minimal relations $B$ with $\bar B=B$; by Theorem~\ref{thm:PR-table1}, $B=\omega S_0$ with $S_0$ one of the $107$ relations, and by Lemma~\ref{lem:stable-rotation} there are only finitely many such $B$;
+\item[(b)] pairs $T+\bar T$, where $T=e^{\pi iY}T_0$ with $T_0$ one of the $107$ relations of weight at most $6$ and $Y\in\Q$.
+\end{enumerate}
+The weights add up to $12$: $\sum w(B)+2\sum w(T)=12$. Conversely, the tuple $\alpha$ is determined up to equivalence by the multiset $S$, because $\alpha_r$ modulo sign and $2\Z$ is determined by the pair $\{e^{\pi i\alpha_r},e^{-\pi i\alpha_r}\}$, and the pairs are recovered from $S$ as follows. A block of kind~(b) contributes, for each root $e^{2\pi ie/2310}$ of $T_0$, the entry $Y+2e/2310$. A block of kind~(a) contributes, for each pair of conjugate non-real roots $e^{\pm\pi i\beta}$ in it, the entry $\beta$. The real roots $\pm1$ of all blocks of kind~(a) must pair up, two roots $1$ giving an entry $0$ and two roots $-1$ giving an entry $1$.
+
+Therefore $\alpha$ is equivalent to a tuple assembled in this way. The assembled tuples are enumerated by a finite computation: for each of the $107$ relations $S_0$, the rotations $\omega S_0$ with $\omega^{4620}=1$ that are stable under conjugation; for each $T_0$ of weight at most $6$, the forms $Y+2e/2310$; all combinations of blocks of total weight $12$ in which the real roots pair up. Tuples with different block decompositions can have the same set of members. We identify two assembled tuples if they agree after normalizing the constants modulo sign and $2\Z$ and the forms of each parameter modulo a common shift and sign. There remain the $118$ families of Appendix~\ref{app:families}.
+\end{proof}
+
+The three-parameter family consists of three pairs $R_2$, $\alpha=(Y_1,Y_1+1,Y_2,Y_2+1,Y_3,Y_3+1)$: the six cosines cancel in pairs. We will see that it corresponds to three pairwise parallel lines (Section~\ref{sec:pieces}).
+
+\section{Lines through a point outside the circle}\label{sec:nested}
+
+In this section we describe the sets of lines through a common point outside the circle by the arcs between their ends. This turns the counting problem into a problem about lattice points.
+
+\subsection{The nested order}
 
 \begin{lemma}\label{lem:nested}
-Let $P$ be a point outside the unit circle and let $\ell_1,\dots,\ell_k$ be distinct lines through $P$ that meet the circle in two points each. Then the $2k$ intersection points can be labelled $a_1,\dots,a_k$, $b_1,\dots,b_k$, with $\ell_r\cap(\text{circle})=\{a_r,b_r\}$, so that in the counterclockwise order around the circle they appear as
+Let $P$ be a point outside the unit circle, and let $\ell_1,\dots,\ell_k$ be distinct lines through $P$ that meet the circle in two points each. Then the $2k$ points of intersection with the circle are distinct, and they can be labelled $a_1,\dots,a_k$, $b_1,\dots,b_k$ with $\ell_r\cap(\text{circle})=\{a_r,b_r\}$, so that counterclockwise around the circle they appear in the order
 \[
 a_1,\ a_2,\ \dots,\ a_k,\ b_k,\ \dots,\ b_2,\ b_1 .
 \]
 \end{lemma}
 
 \begin{proof}
-Let $\rho^2=|P|^2-1$ be the power of $P$ with respect to the unit circle. The inversion $\iota$ in the circle of radius $\rho$ about $P$ maps the unit circle to itself, since the two circles are orthogonal, and exchanges the two points of each line through $P$ on the unit circle, since their distances from $P$ multiply to $\rho^2$. On the unit circle, $\iota$ is an orientation-reversing involution whose fixed points are the two points $T,T'$ of tangency from $P$. Each pair $\{a_r,b_r\}$ is exchanged by $\iota$, so it is separated by $\{T,T'\}$. Reading counterclockwise from $T$, let $a_1,\dots,a_k$ be the points met before $T'$, in this order. Since $\iota$ reverses the orientation and fixes $T$ and $T'$, their partners appear after $T'$ in the reverse order $b_k,\dots,b_1$.
+Two distinct lines through $P$ have no other common point, so the $2k$ points are distinct. Let $\rho>0$ with $\rho^2=|P|^2-1$, the power of $P$ with respect to the unit circle, and let $\iota$ be the inversion in the circle $C_P$ of radius $\rho$ about $P$. The circle $C_P$ is orthogonal to the unit circle, because the tangent segments from $P$ have length $\rho$. Hence $\iota$ maps the unit circle to itself. For a line through $P$ meeting the unit circle in $a$ and $b$, the points $a,b$ lie on the same ray from $P$ and $|Pa|\,|Pb|=\rho^2$; so $\iota(a)=b$. On the unit circle, $\iota$ is therefore a continuous involution whose fixed points are the points $T,T'$ of the unit circle on $C_P$, the points of tangency from $P$. A continuous involution of a circle with exactly two fixed points reverses the orientation and exchanges the two arcs between them. Let $A$ be the arc from $T$ counterclockwise to $T'$, and $B$ the other arc. Each pair $\{a_r,b_r\}$ is exchanged by $\iota$, so it has one point on each arc; call $a_r$ the point on $A$. Number the lines so that $a_1,\dots,a_k$ appear in this order on $A$, counterclockwise. Since $\iota$ maps $A$ onto $B$ and reverses the orientation, the points $b_r=\iota(a_r)$ appear on $B$, counterclockwise, in the order $b_k,\dots,b_1$.
 \end{proof}
 
-For a set of $k\ge2$ lines of the arrangement through an exterior point, Lemma~\ref{lem:nested} gives the vertices in the nested order. Let $g_1,\dots,g_{2k}$ be the numbers of edges of the $n$-gon between consecutive vertices in this order, starting from $a_1$; then $g_r\ge1$ and $\sum g_r=n$. We call $(g_1,\dots,g_{2k})$ a \emph{$k$-list}. Starting from $b_k$ instead of $a_1$ gives a second $k$-list for the same configuration, and the two are different: if they were equal, the configuration would be invariant under the rotation by $\pi$, and $P$ would be the centre or a point at infinity. Rotations act freely on the exterior points. Hence, if $L_k(n)$ is the number of $k$-lists for which the $k$ lines meet in a finite point,
-\begin{equation}\label{eq:bk}
-b_k(n)=\tfrac n2\,L_k(n),
-\end{equation}
-where $b_k(n)$ is the number of $k$-element sets of lines of the arrangement that meet in a common exterior point. The first two lines are parallel exactly when $g_1=g_{2k-1}$.
+\subsection{Lists of arcs}
 
-\section{Pieces}\label{sec:pieces}
+\begin{definition}\label{def:list}
+Let $k\ge2$. A \emph{$k$-list} (for $n$) is a $2k$-tuple $g=(g_1,\dots,g_{2k})$ of positive integers with $\sum_tg_t=n$. Given a $k$-list $g$ and a starting index $a\in\Z/n$, put $p_0=a$ and $p_t=a+g_1+\dots+g_t$ for $1\le t\le 2k-1$, and let
+\[
+\ell_r=L(p_{r-1},p_{2k-r})\qquad(r=1,\dots,k).
+\]
+These are the lines \emph{read} from $g$ starting at $a$. The $k$-list is \emph{admissible} if the lines $\ell_1,\dots,\ell_k$ pass through a common point; this does not depend on $a$, since a rotation of the plane maps the lines for $a$ to those for $a+1$. Let $L_k(n)$ be the number of admissible $k$-lists.
+\end{definition}
 
-Divide the arcs by $n$: a $k$-list becomes a point $G=g/n$ of the open simplex $\Delta_{2k}=\{G_r>0,\ \sum G_r=1\}$ with coordinates in $\frac1n\Z$. For $k=3$ the six numbers $m_j$ of Section~\ref{sec:concurrency} are integer linear combinations of the arcs, and this linear map is invertible over $\Q$. Each of the $118$ families of Section~\ref{sec:families}, combined with each assignment of the $\alpha_j$ to the six positions and each choice of signs, gives the set of normalized $3$-lists in a rational affine subspace (a \emph{flat}) intersected with the open simplex. We call these relatively open rational polytopes \emph{pieces}. A $3$-list is admissible if and only if its normalized arcs lie in one of the pieces and the first two lines are not parallel. The pieces for $k=3$ are:
+The lines read from a $k$-list have their ends in the nested order of Lemma~\ref{lem:nested}: $\ell_r$ joins the $r$-th and the $r$-th last of the points $p_0,\dots,p_{2k-1}$, which go once around the circle. Their chords do not cross. So, by Lemma~\ref{lem:inside}, the common point of an admissible list lies outside the circle.
 
-\begin{center}
-\begin{tabular}{lcccc}
-\toprule
-dimension & $3$ & $2$ & $1$ & $0$\\
-\midrule
-number of pieces & $1$ & $15$ & $285$ & $2313$\\
-denominators of vertices & --- & $2,4$ & $2,3,4,6,12$ & see below\\
-\bottomrule
-\end{tabular}
-
-\smallskip
-The points (zero-dimensional pieces) have denominators $6,10,15,18,24,30,42,60,84,90,120,210$.
-\end{center}
-
-The three-dimensional piece is the family of configurations with three pairwise parallel lines, which never meet in a finite point.
-
-\begin{lemma}\label{lem:recursive}
-Let $k\ge4$. A $k$-list is admissible if and only if the $(k-1)$-list obtained by deleting the innermost line $\ell_k$ is admissible and the $3$-list of the lines $\ell_1,\ell_2,\ell_k$ is admissible.
+\begin{lemma}\label{lem:parallel-list}
+For a $k$-list $g$, the lines $\ell_1$ and $\ell_2$ are parallel if and only if $g_1=g_{2k-1}$.
 \end{lemma}
 
 \begin{proof}
-The lines $\ell_1$ and $\ell_2$ are not parallel and determine the point $P$. The first condition says that $\ell_3,\dots,\ell_{k-1}$ pass through $P$, and the second that $\ell_k$ does.
+We have $p_0+p_{2k-1}=2a+n-g_{2k}$ and $p_1+p_{2k-2}=2a+g_1+n-g_{2k}-g_{2k-1}$. By Corollary~\ref{cor:parallel}, the lines are parallel if and only if $g_1\equiv g_{2k-1}\pmod n$. Both numbers lie between $1$ and $n-1$, so this means $g_1=g_{2k-1}$.
 \end{proof}
 
-The $3$-list of $\ell_1,\ell_2,\ell_k$ is a linear function of the $k$-list. Applying Lemma~\ref{lem:recursive} piece by piece gives the pieces for each $k$:
+\begin{proposition}\label{prop:bL}
+For every $n\ge3$ and $k\ge2$,
+\[
+2\,b_k(n)=n\,L_k(n).
+\]
+\end{proposition}
 
-\begin{center}
-\begin{tabular}{lccccc}
+\begin{proof}
+Consider the pairs $(\mathcal T,s)$, where $\mathcal T$ is a set of $k$ lines of $\cA_n$ through a common point outside the circle and $s$ is one of the $2k$ ends of these lines such that $\mathcal T$ is read, starting at $s$, from some $k$-list. We count these pairs in two ways.
+
+First, the $k$-list and the start are determined by $(\mathcal T,s)$: going counterclockwise from $s$, the ends $p_0=s,p_1,\dots,p_{2k-1}$ and the arcs $g_t$ between them are determined. Conversely, every admissible $k$-list $g$ and every start $a\in\Z/n$ give such a pair. So there are $nL_k(n)$ pairs.
+
+Second, we show that each $\mathcal T$ has exactly two admissible starts. Number the ends as in Lemma~\ref{lem:nested}. Reading from $s=a_1$ gives the nested pairing, and so does reading from $s=b_k$, since the ends then appear as $b_k,\dots,b_1,a_1,\dots,a_k$. Conversely, if $\mathcal T$ is read from $s$, then $s=p_0$ and its predecessor $p_{2k-1}$ are the two ends of $\ell_1$. In the nested order, the only lines whose two ends are adjacent on the circle are the outermost line $a_1b_1$ and the innermost line $a_kb_k$, since $k\ge2$. Hence $s=a_1$ (preceded by $b_1$) or $s=b_k$ (preceded by $a_k$). These two starts are distinct, so there are $2b_k(n)$ pairs.
+\end{proof}
+
+\subsection{Coordinates for three lines}
+
+We now express the condition of Proposition~\ref{prop:sines} for the three lines read from a $3$-list. We normalize the arcs by $n$ and drop the last one, which is determined by the others.
+
+\begin{definition}\label{def:simplex}
+For $d\ge1$ let $\Delta_d=\{G\in\Rr^d:G_c>0\ (1\le c\le d),\ \sum_cG_c<1\}$ be the open simplex. A $k$-list $g$ for $n$ corresponds to the point $G=(g_1,\dots,g_{2k-1})/n$ of $\Delta_{2k-1}\cap\frac1n\Z^{2k-1}$, and every point of $\Delta_{2k-1}\cap\frac1n\Z^{2k-1}$ comes from exactly one $k$-list. We call $G$ the \emph{normalized} list.
+\end{definition}
+
+\begin{proposition}\label{prop:M3}
+Let $g$ be a $3$-list with normalized list $G\in\Delta_5$, and let $\ell_1,\ell_2,\ell_3$ be the lines read from $g$ starting at $0$. Put $x=M_3G$, where
+\[
+M_3=\begin{pmatrix}
+-1&0&-1&-2&-1\\
+1&2&1&0&1\\
+-1&-2&-1&0&1\\
+-1&0&1&2&1\\
+1&0&-1&0&-1\\
+1&0&1&0&-1
+\end{pmatrix}.
+\]
+Then $\ell_1,\ell_2,\ell_3$ pass through a common point if and only if $G_1\ne G_5$ and
+\begin{equation}\label{eq:sines-G}
+\sum_{r=1}^6\sin\pi x_r=0 .
+\end{equation}
+The map $G\mapsto M_3G$ is injective, its image is the hyperplane $\sum_rx_r=0$, and on this hyperplane its inverse is
+\begin{equation}\label{eq:M3-inverse}
+G_1=-\tfrac{x_1+x_4}{2},\quad G_5=\tfrac{x_2+x_3}{2},\quad G_3=\tfrac{x_6-x_5}{2},\quad G_2=\tfrac{x_2-x_3}{4}-\tfrac{G_1+G_3}{2},\quad G_4=\tfrac{x_4-x_1}{4}-\tfrac{G_3+G_5}{2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If $G_1=G_5$, the lines $\ell_1$ and $\ell_2$ are parallel (Lemma~\ref{lem:parallel-list}), and the three lines have no common point. Suppose $G_1\ne G_5$. The lines are $L(i_r,j_r)$ with $(i_1,j_1)=(p_0,p_5)$, $(i_2,j_2)=(p_1,p_4)$, $(i_3,j_3)=(p_2,p_3)$, where $p_0=0$ and $p_t=g_1+\dots+g_t$. Substituting into~\eqref{eq:m} gives $m=M_3\,(g_1,\dots,g_5)^{\mathsf T}$. For example,
+\[
+m_1=s_3-s_2+d_1=(p_2+p_3)-(p_1+p_4)+(p_0-p_5)=-g_1-g_3-2g_4-g_5,
+\]
+which is the first row of $M_3$; the other rows are obtained in the same way. Hence $m_r/n=x_r$, and Proposition~\ref{prop:sines} gives the criterion. The entries of each column of $M_3$ add up to zero, so the image lies in the hyperplane $\sum x_r=0$. The formulas~\eqref{eq:M3-inverse} are verified by substituting $x=M_3G$; they show that $M_3$ is injective, and since both spaces have dimension $5$, its image is the whole hyperplane.
+\end{proof}
+
+The condition~\eqref{eq:sines-G} makes sense for every $G\in\Rr^5$, not only for normalized lists. With $\alpha_r=x_r-\frac12$ it is the equation~\eqref{eq:star}. By Theorem~\ref{thm:families}, its rational solutions are members of the $118$ families. In the coordinates $G$, each family becomes a finite union of affine subspaces, as we show next.
+
+\section{Pieces}\label{sec:pieces}
+
+\subsection{Flats and pieces}
+
+\begin{definition}\label{def:piece}
+A \emph{flat} in $\Rr^d$ is a nonempty set $\{G\in\Rr^d:AG=h\}$ with a rational matrix $A$ and a rational vector $h$. A \emph{piece} is a nonempty set $W=\Phi\cap\Delta_d$, where $\Phi$ is a flat; its dimension is $\dim\Phi$, which we may take to be the dimension of $W$ by choosing $\Phi$ to be the affine span of $W$.
+\end{definition}
+
+A piece is a relatively open rational polytope: its closure $\Phi\cap\overline{\Delta_d}$ is a polytope with rational vertices. The intersection of two pieces is again a piece, or empty. Whether a flat meets $\Delta_d$ is decided by computing the vertices of $\Phi\cap\overline{\Delta_d}$: their centroid lies in the relative interior, and a linear inequality that holds strictly somewhere on a convex set holds strictly on its relative interior. So $\Phi\cap\Delta_d\ne\emptyset$ if and only if the centroid lies in $\Delta_d$.
+
+\subsection{Three lines}
+
+\begin{theorem}\label{thm:pieces}
+There is a set $\mathcal P_3$ of $2614$ pieces in $\Delta_5$ such that, with $U_3=\bigcup\mathcal P_3$, a rational point $G\in\Delta_5$ satisfies~\eqref{eq:sines-G} if and only if $G\in U_3$. By dimension, $\mathcal P_3$ consists of $1$ piece of dimension $3$, $15$ of dimension $2$, $285$ of dimension $1$ and $2313$ points. Consequently, a $3$-list $g$ for $n$ is admissible if and only if its normalized list lies in $U_3\setminus H_3$, where $H_3=\{G_1=G_5\}$.
+\end{theorem}
+
+\begin{proof}
+Let $G\in\Delta_5$ be rational and satisfy~\eqref{eq:sines-G}, and let $x=M_3G$. Then $\alpha=x-\frac12$ satisfies~\eqref{eq:star}. By Theorem~\ref{thm:families}, there are a family $f$ with $p$ parameters, a permutation $\sigma$, signs $\varepsilon_r$, integers $t_r$ and $Y\in\Q^p$ with
+\begin{equation}\label{eq:lift}
+x_r=\tfrac12+\varepsilon_r f_{\sigma(r)}(Y)+2t_r\qquad(r=1,\dots,6).
+\end{equation}
+Since $G\in\Delta_5$, the number $x_r=\sum_cM_{rc}G_c$ is a convex combination, with positive weights $G_1,\dots,G_5$ and $1-\sum_cG_c$, of the entries of the $r$-th row of $M_3$ and $0$. So $x_r$ lies in the open interval between the smallest and the largest of these numbers, an interval of length at most $4$, and only finitely many $t_r$ are possible. For fixed $(f,\sigma,\varepsilon,t)$, the set of $x$ of the form~\eqref{eq:lift} with $Y\in\Rr^p$ is an affine subspace. Its intersection with the hyperplane $\sum x_r=0$, mapped back by~\eqref{eq:M3-inverse}, is a flat $\Phi$ or empty. Hence $G$ lies in one of finitely many sets $\Phi\cap\Delta_5$. Conversely, every point $G$ of such a set satisfies~\eqref{eq:sines-G}: for the corresponding $Y\in\Rr^p$, the sum $\sum_r\sin\pi x_r=\sum_r\cos\pi f_{\sigma(r)}(Y)$ vanishes, because the blocks of $f$ vanish for every $Y$. Therefore $U_3$, the union of the nonempty sets $\Phi\cap\Delta_5$, has the stated property.
+
+The set $\mathcal P_3$ is computed by running through the $118$ families, the $720$ permutations, the $64$ choices of signs and the finitely many $t$, computing $\Phi$, keeping it if it meets $\Delta_5$, and removing repetitions. The result is $2614$ distinct pieces, with the stated dimensions. The last statement follows from Proposition~\ref{prop:M3}.
+\end{proof}
+
+The pieces of positive dimension can be described explicitly.
+\begin{itemize}
+\item The $3$-dimensional piece is $\{G_1=G_5,\ G_2=G_4\}\cap\Delta_5$. By Lemma~\ref{lem:parallel-list} and Corollary~\ref{cor:parallel}, its points are the lists of three pairwise parallel lines. It comes from the three-parameter family: three parallel lines have no finite common point, but the determinant condition~\eqref{eq:sines-G} still holds, since they meet at infinity. It lies in $H_3$.
+\item Six of the $15$ pieces of dimension $2$ lie in the $3$-dimensional piece, and hence in $H_3$. The other nine are listed in Table~\ref{tab:p3-2d}.
+\item Of the $285$ pieces of dimension $1$, $13$ lie in $H_3$. Of the $2313$ points, $21$ lie in $H_3$. Table~\ref{tab:p3-low} lists the denominators.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{50mm}p{76mm}c}
 \toprule
-$k$ & $4$ & $5$ & $6$ & $7$ & $8$\\
+equations & vertices of the closure & $n^2$-coeff.\\
 \midrule
-one-dimensional pieces & $64$ & $8$ & $0$ & $0$ & $0$\\
-points & $780$ & $278$ & $70$ & $10$ & $0$\\
+$2G_1+2G_3+2G_5=1$, $2G_2+2G_3+2G_5=1$, $G_4=G_5$ & $(0,0,0,\tfrac{1}{2},\tfrac{1}{2})$, $(0,0,\tfrac{1}{2},0,0)$, $(\tfrac{1}{2},\tfrac{1}{2},0,0,0)$ & $\tfrac{1}{8}$\\
+$2G_1+2G_3+2G_5=1$, $G_2=G_3+2G_5$, $G_4=G_5$ & $(0,\tfrac{1}{2},\tfrac{1}{2},0,0)$, $(\tfrac{1}{3},\tfrac{1}{3},0,\tfrac{1}{6},\tfrac{1}{6})$, $(\tfrac{1}{2},0,0,0,0)$ & $\tfrac{1}{24}$\\
+$2G_1=2G_4+2G_5-1$, $2G_2=2G_4+2G_5-1$, $G_3+G_4+2G_5=1$ & $(0,0,0,0,\tfrac{1}{2})$, $(0,0,\tfrac{1}{2},\tfrac{1}{2},0)$, $(\tfrac{1}{6},\tfrac{1}{6},0,\tfrac{1}{3},\tfrac{1}{3})$ & $\tfrac{1}{24}$\\
+$2G_1=G_5$, $2G_2=G_4$, $2G_3+2G_4+G_5=1$ & $(0,0,\tfrac{1}{2},0,0)$, $(0,\tfrac{1}{4},0,\tfrac{1}{2},0)$, $(\tfrac{1}{6},\tfrac{1}{6},0,\tfrac{1}{3},\tfrac{1}{3})$, $(\tfrac{1}{4},0,\tfrac{1}{4},0,\tfrac{1}{2})$ & $\tfrac{1}{24}$\\
+$G_1=2G_5$, $G_2=2G_4$, $2G_3+4G_4+2G_5=1$ & $(0,0,\tfrac{1}{2},0,0)$, $(0,\tfrac{1}{2},0,\tfrac{1}{4},0)$, $(\tfrac{1}{3},\tfrac{1}{3},0,\tfrac{1}{6},\tfrac{1}{6})$, $(\tfrac{1}{2},0,\tfrac{1}{4},0,\tfrac{1}{4})$ & $\tfrac{1}{24}$\\
+$2G_1+2G_4=1$, $G_2=2G_4$, $G_3+G_4=G_5$ & $(\tfrac{1}{3},\tfrac{1}{3},0,\tfrac{1}{6},\tfrac{1}{6})$, $(\tfrac{1}{2},0,0,0,0)$, $(\tfrac{1}{2},0,\tfrac{1}{4},0,\tfrac{1}{4})$ & $\tfrac{1}{48}$\\
+$2G_1+2G_5=2G_3+1$, $2G_2+2G_5=1$, $G_4+2G_5=1$ & $(0,0,0,0,\tfrac{1}{2})$, $(\tfrac{1}{6},\tfrac{1}{6},0,\tfrac{1}{3},\tfrac{1}{3})$, $(\tfrac{1}{4},0,\tfrac{1}{4},0,\tfrac{1}{2})$ & $\tfrac{1}{48}$\\
+$2G_1=G_5$, $4G_2+2G_3+G_5=1$, $2G_4+G_5=1$ & $(0,0,\tfrac{1}{2},\tfrac{1}{2},0)$, $(0,\tfrac{1}{4},0,\tfrac{1}{2},0)$, $(\tfrac{1}{6},\tfrac{1}{6},0,\tfrac{1}{3},\tfrac{1}{3})$ & $\tfrac{1}{48}$\\
+$G_1=2G_5$, $2G_2+2G_5=1$, $2G_3+4G_4+2G_5=1$ & $(0,\tfrac{1}{2},0,\tfrac{1}{4},0)$, $(0,\tfrac{1}{2},\tfrac{1}{2},0,0)$, $(\tfrac{1}{3},\tfrac{1}{3},0,\tfrac{1}{6},\tfrac{1}{6})$ & $\tfrac{1}{48}$\\
 \bottomrule
 \end{tabular}
-\end{center}
+\caption{The nine $2$-dimensional pieces for three lines that do not lie in $H_3$, with the coefficient of $n^2$ in their Ehrhart quasi-polynomial for even $n$ (for odd $n$ this coefficient is $0$). The coefficients add up to $\frac38$, the leading coefficient of $L_3(n)$ in Theorem~\ref{thm:Lk}.}
+\label{tab:p3-2d}
+\end{table}
 
-Since there is no admissible $8$-list for any $n$, at most seven lines pass through an exterior point, which is the first part of Corollary~\ref{cor:seven}.
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{l*{11}{r}}
+\toprule
+\multicolumn{12}{l}{pieces of dimension $1$}\\
+period & 3 & 4 & 6 & 8 & 12 & 18 & 24 & 30 & 36 & 60 & 72\\
+number & 1 (1) & 5 (1) & 23 (7) & 10 & 70 (4) & 68 & 40 & 24 & 16 & 20 & 8\\
+\midrule
+\multicolumn{12}{l}{points}\\
+denominator & 6 & 10 & 15 & 18 & 24 & 30 & 42 & 60 & 84 & 90 & 120\\
+number & 1 (1) & 4 (4) & 2 (2) & 12 & 60 & 362 (14) & 216 & 792 & 288 & 144 & 288\\
+\multicolumn{12}{l}{and $144$ points with denominator $210$.}\\
+\bottomrule
+\end{tabular}
+\caption{The $1$-dimensional pieces for three lines by the period of their Ehrhart quasi-polynomial (the least common multiple of the denominators of their end points), and the points by their denominator. The numbers in parentheses are those lying in $H_3$.}
+\label{tab:p3-low}
+\end{table}
 
-\section{Counting}\label{sec:counting}
+\subsection{More lines}
 
-A point met by exactly $k$ lines contains $\binom kj$ sets of $j$ concurrent lines. For $k\ge2$ we have $\sum_{j\ge0}(-1)^j\binom kj=(1-1)^k=0$ and $\sum_{j\ge0}(-1)^jj\binom kj=-k(1-1)^{k-1}=0$; subtracting, $\sum_{j\ge0}(-1)^j(j-1)\binom kj=0$, and since the terms for $j=0$ and $j=1$ are $-1$ and $0$, $\sum_{j\ge2}(-1)^j(j-1)\binom kj=1$. So each point is counted exactly once in
-\begin{equation}\label{eq:incl-excl}
-X(n)=\sum_{j=2}^{7}(-1)^j(j-1)\,b_j(n).
-\end{equation}
-For $j=2$: every four vertices give one crossing pair of chords and two non-crossing pairs, and a non-crossing pair meets outside the circle unless the two lines are parallel. For even $n$, the lines $L(i,j)$ with $i+j$ in a fixed residue class modulo $n$ are parallel; there are $n/2$ classes with $n/2$ lines and $n/2$ classes with $n/2-1$ lines. Hence
+For $k\ge4$ we reduce the condition for $k$ lines to the condition for three lines. Let $g$ be a $k$-list, and let the ends of the lines read from $g$ be $p_0,\dots,p_{2k-1}$, so that $\ell_r$ joins $a_r=p_{r-1}$ and $b_r=p_{2k-r}$. For $3\le t\le k$, the six ends $a_1,a_2,a_t,b_t,b_2,b_1$ are in nested order, and the arcs between them form the $3$-list
 \[
-b_2(n)=2\binom n4-\frac n2\left[\binom{n/2-1}{2}+\binom{n/2}{2}\right].
+\psi_t(g)=\bigl(g_1,\ g_2+\dots+g_{t-1},\ g_t+\dots+g_{2k-t},\ g_{2k-t+1}+\dots+g_{2k-2},\ g_{2k-1},\ g_{2k}\bigr),
 \]
-For $j\ge3$ we use~\eqref{eq:bk}. The number $L_j(n)$ is the number of points of $\frac1n\Z^{2j}$ in the union $U_j$ of the pieces, minus those on the parallel hyperplane $H_j=\{G_1=G_{2j-1}\}$. For a relatively open rational polytope $W$, the number $E_W(n)$ of points of $\frac1n\Z^{2j}$ in $W$ is a quasi-polynomial in $n$ of degree $\dim W$ whose period divides the least common multiple of the denominators of the vertices of $\overline W$ (Ehrhart's theorem, which holds for relatively open polytopes by reciprocity). To count the union, we close the set of pieces under intersection and use M\"obius inversion on the resulting poset:
+from which the lines $\ell_1,\ell_2,\ell_t$ are read. On normalized lists, $\psi_t$ induces a linear map $\Psi_t:\Rr^{2k-1}\to\Rr^5$ that maps $\Delta_{2k-1}$ into $\Delta_5$.
+
+\begin{lemma}\label{lem:recursion}
+Let $k\ge4$ and let $g$ be a $k$-list with $g_1\ne g_{2k-1}$. Then $g$ is admissible if and only if the $3$-list $\psi_t(g)$ is admissible for every $t$ with $3\le t\le k$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:parallel-list}, $\ell_1$ and $\ell_2$ are not parallel, so they meet in one point $P$. The lines $\ell_1,\dots,\ell_k$ have a common point if and only if every $\ell_t$ passes through $P$, that is, if and only if each triple $\ell_1,\ell_2,\ell_t$ is concurrent. These are the lines read from $\psi_t(g)$.
+\end{proof}
+
+\begin{theorem}\label{thm:pieces-k}
+For $k\ge3$ let $H_k=\{G_1=G_{2k-1}\}$ and
 \[
-\#\Bigl(\bigcup_W W\cap\tfrac1n\Z^{2j}\Bigr)=\sum_W c_W\,E_W(n),\qquad c_W=1-\sum_{W'\supsetneq W}c_{W'} .
+U_k=\{G\in\Delta_{2k-1}:\Psi_t(G)\in U_3\ \text{for}\ 3\le t\le k\}.
 \]
-(Each point $x$ of the union lies in a smallest set $W_x$ of the closed family, and the sets containing $x$ are exactly the sets containing $W_x$; so the coefficients add up to $1$ at $x$.) The resulting quasi-polynomials have periods dividing $2520$ for $L_3$ and $L_4$, $840$ for $L_5$ and $60$ for $L_6$ and $L_7$. Each $E_W$ is determined in each residue class by $\dim W+1$ exact lattice-point counts and was checked at one further value.
+Then a $k$-list for $n$ is admissible if and only if its normalized list lies in $U_k\setminus H_k$. For $4\le k\le7$ there is a finite set $\mathcal P_k$ of pieces, none of them contained in $H_k$, with $U_k\setminus H_k=\bigl(\bigcup\mathcal P_k\bigr)\setminus H_k$; Table~\ref{tab:pk} gives their numbers. For $k\ge8$, $U_k\subset H_k$, so there is no admissible $k$-list.
+\end{theorem}
 
-Substituting into~\eqref{eq:incl-excl} and comparing with part~(2) of Theorem~\ref{thm:main} as polynomials in each of the $1260$ even residue classes modulo $2520$ proves part~(2); the same computation for each $k$ proves part~(3). Part~(1) follows from $V=n+I+X$ and the formula for $I(n)$ in~\cite{PR}. For part~(4), each line is cut by its intersection points into bounded edges, so $E(n)=\sum_P k_P-\binom n2$, where $k_P$ is the number of lines through $P$ and the sum runs over all intersection points; the sum is computed from part~(3), the interior counts of~\cite{PR} and the $n-1$ lines through each vertex. Finally $F=E-V+1$ by Euler's formula for the bounded part of the arrangement.
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+$k$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$\\
+\midrule
+dimension $3$ & 1 (1) & 0 & 0 & 0 & 0 & 0\\
+dimension $2$ & 15 (6) & 0 & 0 & 0 & 0 & 0\\
+dimension $1$ & 285 (13) & 64 & 8 & 0 & 0 & 0\\
+points & 2313 (21) & 780 & 278 & 70 & 10 & 0\\
+\bottomrule
+\end{tabular}
+\caption{The pieces for $k$ lines by dimension (pieces in $H_k$ in parentheses; for $k\ge4$ the pieces in $H_k$ are discarded).}
+\label{tab:pk}
+\end{table}
 
-\begin{remark}
-Poonen and Rubinstein determine the coefficients of their formulas by evaluating at the $27$ values of $n$ listed in their Lemma~7, after showing that the counts are linear combinations of $28$ given functions; the values were obtained by a floating-point enumeration of the intersection points (with safeguards against rounding errors). The proof above obtains the values instead by exact lattice-point counts in the pieces. A count in closed form, piece by piece (for a one-dimensional piece $\{\alpha<t<\beta\}$ the count is $\lceil\beta n\rceil-1-\lfloor\alpha n\rfloor$), would avoid evaluation at sample values altogether, and is the form planned for a formalization.
-\end{remark}
+\begin{proof}
+The first statement follows from Lemma~\ref{lem:recursion} and Theorem~\ref{thm:pieces}, since $\Psi_t(G)_1=G_1$ and $\Psi_t(G)_5=G_{2k-1}$. A point lies in $U_k$ if and only if it lies in $\bigcap_t\Psi_t^{-1}(W_t)\cap\Delta_{2k-1}$ for some choice of pieces $W_3,\dots,W_k\in\mathcal P_3$. Each such set is a piece or empty, because the preimage of a flat under a linear map is a flat or empty. A point of $H_k$ is never needed, so we may omit the pieces of $\mathcal P_3$ that lie in $H_3$ and discard the resulting pieces that lie in $H_k$.
 
-\section{Checks}\label{sec:checks}
+In practice $\mathcal P_k$ is computed recursively. Let $\delta(g)$ be the $(k-1)$-list obtained by deleting the innermost line $\ell_k$; then $\Psi_t(G)$ for $t<k$ is the corresponding map for $k-1$ applied to $\delta(G)$. So $U_k=\{G:\delta(G)\in U_{k-1},\ \Psi_k(G)\in U_3\}$, and $\mathcal P_k$ consists of the nonempty sets $\delta^{-1}(W)\cap\Psi_k^{-1}(W')\cap\Delta_{2k-1}$ with $W\in\mathcal P_{k-1}$ and $W'\in\mathcal P_3$. Only pairs $(W,W')$ whose projections to the arcs of the outer lines $\ell_1,\ell_2$ meet need to be considered. The numbers in Table~\ref{tab:pk} are the result of this computation. For $k=8$ no pair gives a piece outside $H_8$. For $k>8$, $\delta$ maps $U_k\setminus H_k$ into $U_{k-1}\setminus H_{k-1}$, since $\delta(G)_1=G_1$ and $\delta(G)_{2k-3}=G_{2k-1}$, so $U_k\setminus H_k$ is empty by induction.
+\end{proof}
 
+\begin{corollary}\label{cor:eight}
+For every $n\ge3$, at most seven lines of $\cA_n$ pass through a point outside the circle.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:pieces-k} there is no admissible $k$-list for $k\ge8$, so $b_k(n)=0$ by Proposition~\ref{prop:bL}, and $x_k(n)=0$ by~\eqref{eq:bj-xk}.
+\end{proof}
+
+\section{Counting lattice points}\label{sec:counting}
+
+By Theorem~\ref{thm:pieces}, $L_k(n)$ is the number of points of $\frac1n\Z^{2k-1}$ in $U_k\setminus H_k$. We now count these points.
+
+\subsection{Ehrhart quasi-polynomials}
+
+A function $Q:\Z_{\ge1}\to\Q$ is a \emph{quasi-polynomial} of degree at most $e$ with period $D$ if there are polynomials $Q_0,\dots,Q_{D-1}$ of degree at most $e$ with $Q(n)=Q_\rho(n)$ whenever $n\equiv\rho\pmod D$. For example, $\delta_m(n)$ is a quasi-polynomial of degree $0$ with period $m$.
+
+\begin{theorem}[Ehrhart, Macdonald]\label{thm:ehrhart}
+Let $W\subset\Rr^d$ be a relatively open rational polytope of dimension $e$, and let $D$ be the least common multiple of the denominators of the coordinates of the vertices of its closure. Then
+\[
+E_W(n)=\#\Bigl(W\cap\tfrac1n\Z^d\Bigr)\qquad(n\ge1)
+\]
+is a quasi-polynomial of degree at most $e$ with period $D$.
+\end{theorem}
+
+For the closed polytope $\overline W$, this is Ehrhart's theorem~\cite{Ehrhart}. The relative interior $W$ is obtained from $\overline W$ by removing its proper faces, which are again rational polytopes with vertices among those of $\overline W$, so the statement for $W$ follows by inclusion and exclusion over the faces; alternatively, it is the reciprocity theorem of Ehrhart and Macdonald~\cite{Macdonald}. See~\cite[Chapters~3 and~4]{BR}. For a point $W=\{G\}$, $E_W(n)=\delta_D(n)$, where $D$ is the least common multiple of the denominators of $G$.
+
+\subsection{Unions}
+
+The pieces in $\mathcal P_k$ overlap: a point piece may lie on a segment, and two segments may cross. We count the union by M\"obius inversion.
+
+\begin{lemma}\label{lem:mobius}
+Let $\cW$ be a finite set of subsets of $\Rr^d$ that is closed under nonempty intersections. Define $c_W$ for $W\in\cW$ by
+\[
+c_W=1-\sum_{W'\in\cW,\ W'\supsetneq W}c_{W'} ,
+\]
+starting from the maximal sets. Then $\mathbf 1_{\bigcup\cW}=\sum_{W\in\cW}c_W\mathbf 1_W$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in\bigcup\cW$. The intersection $W_x$ of all sets of $\cW$ containing $x$ belongs to $\cW$, and a set of $\cW$ contains $x$ if and only if it contains $W_x$. Hence $\sum_Wc_W\mathbf 1_W(x)=c_{W_x}+\sum_{W'\supsetneq W_x}c_{W'}=1$. Outside the union both sides vanish.
+\end{proof}
+
+The intersection of two pieces is a piece or empty, so we can close $\mathcal P_k$ under intersections and apply Lemma~\ref{lem:mobius}. Together with Theorem~\ref{thm:ehrhart}, this shows that $L_k(n)$ is a quasi-polynomial in $n$.
+
+\subsection{The numbers of concurrent lists}
+
+\begin{theorem}\label{thm:Lk}
+For even $n\ge4$,
+\begin{align*}
+L_3(n)={}&\tfrac{3}{8}n^2-4n+\tfrac{13}{2}+\tfrac72\,\delta_4+(18n-104)\,\delta_6-104\,\delta_{12}-132\,\delta_{18}-84\,\delta_{24}+228\,\delta_{30}\\
+&+216\,\delta_{42}+792\,\delta_{60}+288\,\delta_{84}+144\,\delta_{90}+288\,\delta_{120}+144\,\delta_{210},\\
+L_4(n)={}&\bigl(\tfrac{13}{3}n-26\bigr)\delta_6-24\,\delta_{12}-16\,\delta_{18}-16\,\delta_{24}+218\,\delta_{30}+96\,\delta_{42}+260\,\delta_{60}+48\,\delta_{84}+48\,\delta_{120},\\
+L_5(n)={}&\bigl(\tfrac{n}{2}-3\bigr)\delta_6-3\,\delta_{12}-4\,\delta_{24}+94\,\delta_{30}+16\,\delta_{42}+120\,\delta_{60}+12\,\delta_{84}+12\,\delta_{120},\\
+L_6(n)={}&22\,\delta_{30}+48\,\delta_{60},\qquad L_7(n)=2\,\delta_{30}+8\,\delta_{60},
+\end{align*}
+and $L_k(n)=0$ for $k\ge8$. For odd $n\ge3$, $L_k(n)=0$ for every $k\ge3$.
+\end{theorem}
+
+\begin{proof}
+For each $k$ from $3$ to $7$, the family $\mathcal P_k$ and the family of nonempty sets $W\cap H_k$, $W\in\mathcal P_k$, are closed under intersections, and the coefficients $c_W$ of Lemma~\ref{lem:mobius} are computed. Then
+\[
+L_k(n)=\sum_{W}c_W\,E_W(n)-\sum_{W'}c'_{W'}\,E_{W'}(n),
+\]
+where the first sum runs over the closure of $\mathcal P_k$ and the second over the closure of $\{W\cap H_k\}$. Each $E_W$ with $c_W\ne0$ is determined as follows. For a point, $E_W=\delta_D$. For a piece of dimension $e\ge1$ with period $D$, and for each residue $\rho$ modulo $D$, the values $E_W(n)$ are computed by enumerating the points of $W\cap\frac1n\Z^{d}$ for the first $e+1$ values $n\equiv\rho$, and $Q_\rho$ is the interpolating polynomial; it is checked against the count at one further value. By Theorem~\ref{thm:ehrhart} this determines $E_W$. Summing gives $L_k$ as a quasi-polynomial with period dividing $2520$ ($840$ for $L_5$, $60$ for $L_6$ and $L_7$). On each even residue class modulo $2520$ it agrees with the stated formula as a polynomial in $n$, and on each odd residue class it is the zero polynomial. For $k\ge8$, $U_k=\emptyset$ by Theorem~\ref{thm:pieces-k}.
+\end{proof}
+
+\begin{corollary}\label{cor:odd-exterior}
+For odd $n$, no three lines of $\cA_n$ pass through a common point outside the circle.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:Lk} and Proposition~\ref{prop:bL}, $b_k(n)=\frac n2L_k(n)=0$ for $k\ge3$.
+\end{proof}
+
+This is the part of Rigby's theorem~\cite{Rigby} that concerns the points outside the circle, obtained here as a by-product of the computation.
+
+\subsection{The shape of the formulas}
+
+The terms of Theorem~\ref{thm:Lk}, and hence of Theorem~\ref{thm:main}, can be traced back to individual pieces.
 \begin{enumerate}
-\item An enumeration of the exterior multiple points directly from the $118$ families, with exact arithmetic, agrees with parts~(2) and~(3) for all even $n$ with $4\le n\le2520$. Every quasi-polynomial above has period dividing $2520$, so every residue class is tested by a value of $n$ larger than the degree.
-\item A floating-point enumeration of all intersection points, independent of the classification, agrees for all even $n\le520$ for which the gap between the largest value treated as zero and the smallest value treated as nonzero is wide. It disagrees for $n=208,496,513,529$, where two distinct points are within about $10^{-11}$ of each other and the enumeration wrongly merges them.
-\item The formulas agree with the known terms of A146212, A344899 and A344857.
-\item The pieces for $k=3$ reproduce the interior classification of~\cite{PR} (Section~\ref{sec:families}), and $L_3(n)$ agrees with a direct enumeration of admissible $3$-lists for $n=4,\dots,198$ and $n=210,240,420,840$.
+\item \emph{The quadratic term.} Only pieces of dimension $2$ contribute to the term in $n^2$, and only those not in $H_3$. Their leading coefficients, listed in Table~\ref{tab:p3-2d}, add up to $\frac38$, the coefficient of $n^2$ in $L_3$. For odd $n$ their coefficients of $n^2$ vanish. Through $b_3=\frac n2L_3$, they produce the term $\frac3{16}n^3$ of $x_3(n)$.
+\item \emph{Points.} A point piece with denominator $D$ contributes $\delta_D$. For six and seven lines all pieces are points (Table~\ref{tab:pk}), and their denominators are listed in Table~\ref{tab:points}: $22$ points with denominator $30$ and $48$ with denominator $60$ for six lines, and $2$ and $8$ for seven lines. Since no two of them coincide and none lies in $H_k$, $L_6=22\,\delta_{30}+48\,\delta_{60}$ and $L_7=2\,\delta_{30}+8\,\delta_{60}$. In particular, $x_7(n)=\frac n2L_7(n)$ is $n$ if $n\equiv30\pmod{60}$ and $5n$ if $60\mid n$.
+\item \emph{Large moduli.} For $m\in\{60,84,90,120,210\}$ and every $k$, the coefficient of $\delta_m$ in $L_k$ equals the number of point pieces with denominator $m$ in Table~\ref{tab:points}. These points lie on no piece of positive dimension. The terms $\delta_m$ with $m\ge30$ in Theorem~\ref{thm:main} thus come from isolated configurations of lines, while the terms with $m\le24$ and the term $n\,\delta_6$ also come from pieces of dimension $1$, whose quasi-polynomials combine with those of the points on them.
 \end{enumerate}
 
-\begin{thebibliography}{9}
-\bibitem{PR} B. Poonen and M. Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156.
+\begin{table}[t]
+\centering
+\begin{tabular}{l*{12}{r}}
+\toprule
+denominator & 12 & 18 & 24 & 30 & 36 & 42 & 48 & 60 & 84 & 90 & 120 & 210\\
+\midrule
+$k=3$ & -- & 12 & 60 & 348 & -- & 216 & -- & 792 & 288 & 144 & 288 & 144\\
+$k=4$ & 2 & 36 & 22 & 252 & 8 & 98 & 6 & 260 & 48 & -- & 48 & --\\
+$k=5$ & -- & 6 & 2 & 100 & 6 & 16 & 4 & 120 & 12 & -- & 12 & --\\
+$k=6$ & -- & -- & -- & 22 & -- & -- & -- & 48 & -- & -- & -- & --\\
+$k=7$ & -- & -- & -- & 2 & -- & -- & -- & 8 & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\caption{The point pieces for $k$ lines that do not lie in $H_k$, by denominator.}
+\label{tab:points}
+\end{table}
+
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $n\ge4$ be even. By Proposition~\ref{prop:bL} and Theorem~\ref{thm:Lk}, $b_j(n)=\frac n2L_j(n)$ for $j\ge3$, and $b_j(n)=0$ for $j\ge8$. By Lemma~\ref{lem:b2}, $b_2(n)=\frac{n^4}{12}-\frac{5n^3}{8}+\frac{17n^2}{12}-n$.
+
+(2) By Lemma~\ref{lem:incl-excl}, $X(n)=b_2(n)+\frac n2\sum_{j=3}^7(-1)^j(j-1)L_j(n)$. By Theorem~\ref{thm:Lk},
+\begin{align*}
+\sum_{j=3}^{7}(-1)^j(j-1)L_j={}&-\tfrac34n^2+8n-13-7\,\delta_4+(142-25n)\,\delta_6+148\,\delta_{12}+216\,\delta_{18}+136\,\delta_{24}\\
+&-80\,\delta_{30}-208\,\delta_{42}-1092\,\delta_{60}-480\,\delta_{84}-288\,\delta_{90}-480\,\delta_{120}-288\,\delta_{210}.
+\end{align*}
+Multiplying by $n/2$ and adding $b_2(n)$ gives part~(2).
+
+(3) By Lemma~\ref{lem:incl-excl}, $x_k(n)=\sum_{j\ge k}(-1)^{j-k}\binom jkb_j(n)$. For $k\ge3$ only $L_3,\dots,L_7$ enter, and for $k=2$ also $b_2$. For example, $x_7=\frac n2L_7=n(\delta_{30}+4\delta_{60})$ and $x_6=\frac n2(L_6-7L_7)=n(4\delta_{30}-4\delta_{60})$. The other formulas follow in the same way; for $k\ge8$, $x_k=0$ since $b_j=0$ for $j\ge8$.
+
+(1) $V(n)=n+I(n)+X(n)$, with $I(n)$ from~\eqref{eq:PR-I} and $X(n)$ from part~(2). For even $n$, $\binom n4+\frac{-5n^3+45n^2-70n+24}{24}=\frac{n^4-11n^3+56n^2-76n+24}{24}$, and adding $n$ and the polynomial part of $X(n)$ gives $\frac1{24}(3n^4-35n^3+186n^2-232n+24)$. The coefficients of $\delta_m$ are added in the same way.
+
+(4) By Corollary~\ref{cor:EF}, $F(n)=R(n)+\sum_k(k-1)x_k(n)$ with $R(n)$ from~\eqref{eq:PR-R} and $x_k(n)$ from part~(3), and $E(n)=F(n)+V(n)-1$. Collecting terms gives the formulas.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:seven}]
+By Theorem~\ref{thm:main}(3), $x_k=0$ for $k\ge8$, and $x_7(n)=n(\delta_{30}+4\delta_{60})$ is positive if and only if $30\mid n$. This is~(1).
+
+If $6\nmid n$, all terms $\delta_m$ with $6\mid m$ vanish, so $x_k(n)=0$ for $k\ge4$, and
+\[
+x_3(n)=n\Bigl(\tfrac{3n^2}{16}-2n+\tfrac{13}4+\tfrac74\delta_4\Bigr),
+\]
+which gives the two cases of~(3). It is positive for $n\ge8$ and zero for $n=4$, and $X(4)=0$.
+
+Let $6\mid n$ and $30\nmid n$. Then $x_6=x_7=0$ and $x_5(n)=n\bigl(\frac n4-\frac32-\frac32\delta_{12}-2\delta_{24}+8\delta_{42}+6\delta_{84}+6\delta_{120}\bigr)$. If $24\mid n$, then $n\ge24$ and $\frac n4-\frac32-\frac32-2\ge1$. If $12\mid n$ but $24\nmid n$, then either $n=12$ or $n\ge36$; for $n\ge36$, $\frac n4-3>0$. Otherwise $n\ge18$ or $n=6$, and for $n\ge18$, $\frac n4-\frac32>0$. So $x_5(n)>0$ except for $n=6,12$. For $n=12$, $x_5=0$ and $x_4(12)=12$; for $n=6$, $x_3=x_4=x_5=0$ and $X(6)=18$. Finally, if $30\mid n$, then $x_7(n)>0$. This proves~(2).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:six-seven}]
+Compare Theorem~\ref{thm:main}(3) for $k=6,7$ with~\eqref{eq:PR-a}.
+\end{proof}
+
+\section{Computations and checks}\label{sec:checks}
+
+The computations in the proofs of Theorems~\ref{thm:families}, \ref{thm:pieces}, \ref{thm:pieces-k} and~\ref{thm:Lk} are carried out by the script \texttt{proof/run.py} of the repository, in exact rational arithmetic with the Python standard library, in about fifteen minutes on one core. Besides the steps of the proof, it reconstructs the $107$ relations of Theorem~\ref{thm:PR-table1} by the construction $(S:T_1,\dots,T_j)$ and compares the number of each type with Table~\ref{tab:table1}. This checks the input of Theorem~\ref{thm:families}.
+
+The results are checked independently in three ways.
+\begin{enumerate}
+\item \emph{Enumeration without the classification.} The script \texttt{verify/run\_all.py} enumerates all intersection points of $\cA_n$ for even $n\le120$ and $n=168,180,210$ (with the option \texttt{--long} also $n=420,840$) and counts them by the number of lines. It decides whether three lines are concurrent exactly, by testing whether the polynomial $\sum_r(x^{m_r}-x^{-m_r})$ of Proposition~\ref{prop:sines} is divisible by the cyclotomic polynomial $\Phi_{2n}$, so that close but distinct points are never merged. The counts agree with Theorem~\ref{thm:main}. They also agree with the terms of A146212, A344899 and A344857 in OEIS.
+\item \emph{The interior count.} Since the enumeration checks both $V(n)$ and $X(n)$, it also checks $I(n)=V(n)-n-X(n)$ against~\eqref{eq:PR-I} in the same range.
+\item \emph{Formalization.} The counts outside the circle, Theorem~\ref{thm:main}(2) and~(3), are formalized in Lean~4 with Mathlib, together with the results of Sections~\ref{sec:concurrency}--\ref{sec:counting} on which they rest, including Theorems~\ref{thm:PR-table1} and~\ref{thm:PR-lemma4} of Poonen and Rubinstein. In the formalization, the pieces, their intersections and the lattice-point counts are data that are checked by the Lean kernel, and the closed forms of the counts are proved instead of interpolated. Part~(1) is formalized with~\eqref{eq:PR-I} as a hypothesis. Appendix~\ref{app:lean} gives the correspondence.
+\end{enumerate}
+
+\appendix
+
+\section{The families of solutions}\label{app:families}
+
+Table~\ref{tab:families} lists the $118$ families of Theorem~\ref{thm:families}. Each family is given by one of its block decompositions: $S$ denotes a minimal relation stable under conjugation, and $\langle T\rangle$ a pair $T+\bar T$; the type of each block is that of Table~\ref{tab:table1}. The six entries are the forms $f_r$; the constants are normalized to $[0,1]$, and the forms of each parameter to a common shift. A tuple $\alpha\in\Q^6$ solves~\eqref{eq:star} if and only if it is obtained from one row by choosing rational values of the parameters, permuting the six entries, changing their signs and adding even integers.
+
+\begingroup
+\small
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{rcll}
+\caption{The $118$ families of solutions of~\eqref{eq:star}: number of parameters $p$, a block decomposition, and the six entries.}\label{tab:families}\\
+\toprule
+& $p$ & blocks & entries\\
+\midrule
+\endfirsthead
+\toprule
+& $p$ & blocks & entries\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & 3 & $\langle R_{2}\rangle+\langle R_{2}\rangle+\langle R_{2}\rangle$ & $Y_{1},\ Y_{1}+1,\ Y_{2},\ Y_{2}+1,\ Y_{3},\ Y_{3}+1$\\
+2 & 2 & $\langle R_{3}\rangle+\langle R_{3}\rangle$ & $Y_{1},\ Y_{1}+\tfrac{2}{3},\ Y_{1}+\tfrac{4}{3},\ Y_{2},\ Y_{2}+\tfrac{2}{3},\ Y_{2}+\tfrac{4}{3}$\\
+3 & 2 & $\langle R_{2}\rangle+\langle R_{3}\rangle+R_{2}$ & $Y_{1},\ Y_{1}+\tfrac{2}{3},\ Y_{1}+\tfrac{4}{3},\ Y_{2},\ Y_{2}+1,\ \tfrac{1}{2}$\\
+4 & 2 & $\langle R_{2}\rangle+\langle R_{2}\rangle+R_{2}+R_{2}$ & $Y_{1},\ Y_{1}+1,\ Y_{2},\ Y_{2}+1,\ 0,\ 1$\\
+5 & 2 & $\langle R_{2}\rangle+\langle R_{2}\rangle+R_{2}+R_{2}$ & $Y_{1},\ Y_{1}+1,\ Y_{2},\ Y_{2}+1,\ \tfrac{1}{2},\ \tfrac{1}{2}$\\
+6 & 1 & $\langle (R_{5}:R_{3})\rangle$ & $Y_{1},\ Y_{1}+\tfrac{1}{15},\ Y_{1}+\tfrac{7}{15},\ Y_{1}+\tfrac{13}{15},\ Y_{1}+\tfrac{19}{15},\ Y_{1}+\tfrac{4}{3}$\\
+7 & 1 & $\langle R_{2}\rangle+(R_{5}:3R_{3})$ & $Y_{1},\ Y_{1}+1,\ \tfrac{1}{15},\ \tfrac{1}{3},\ \tfrac{11}{15},\ \tfrac{4}{5}$\\
+8 & 1 & $\langle R_{2}\rangle+(R_{5}:3R_{3})$ & $Y_{1},\ Y_{1}+1,\ \tfrac{2}{15},\ \tfrac{8}{15},\ \tfrac{3}{5},\ \tfrac{2}{3}$\\
+9 & 1 & $\langle R_{2}\rangle+(R_{7}:R_{3})$ & $Y_{1},\ Y_{1}+1,\ \tfrac{1}{7},\ \tfrac{3}{7},\ \tfrac{2}{3},\ \tfrac{5}{7}$\\
+10 & 1 & $\langle R_{2}\rangle+(R_{5}:3R_{3})$ & $Y_{1},\ Y_{1}+1,\ \tfrac{1}{5},\ \tfrac{4}{15},\ \tfrac{2}{3},\ \tfrac{14}{15}$\\
+11 & 1 & $\langle R_{3}\rangle+(R_{5}:R_{3})$ & $Y_{1},\ Y_{1}+\tfrac{2}{3},\ Y_{1}+\tfrac{4}{3},\ \tfrac{1}{5},\ \tfrac{3}{5},\ \tfrac{2}{3}$\\
+12 & 1 & $\langle R_{2}\rangle+(R_{7}:R_{3})$ & $Y_{1},\ Y_{1}+1,\ \tfrac{2}{7},\ \tfrac{1}{3},\ \tfrac{4}{7},\ \tfrac{6}{7}$\\
+13 & 1 & $\langle R_{2}\rangle+(R_{5}:3R_{3})$ & $Y_{1},\ Y_{1}+1,\ \tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{7}{15},\ \tfrac{13}{15}$\\
+14 & 1 & $\langle R_{3}\rangle+(R_{5}:R_{3})$ & $Y_{1},\ Y_{1}+\tfrac{2}{3},\ Y_{1}+\tfrac{4}{3},\ \tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{4}{5}$\\
+15 & 1 & $\langle R_{5}\rangle+R_{2}$ & $Y_{1},\ Y_{1}+\tfrac{2}{5},\ Y_{1}+\tfrac{4}{5},\ Y_{1}+\tfrac{6}{5},\ Y_{1}+\tfrac{8}{5},\ \tfrac{1}{2}$\\
+16 & 1 & $\langle R_{2}\rangle+R_{3}+R_{5}$ & $Y_{1},\ Y_{1}+1,\ 0,\ \tfrac{2}{5},\ \tfrac{2}{3},\ \tfrac{4}{5}$\\
+17 & 1 & $\langle R_{3}\rangle+R_{3}+R_{3}$ & $Y_{1},\ Y_{1}+\tfrac{2}{3},\ Y_{1}+\tfrac{4}{3},\ 0,\ \tfrac{2}{3},\ \tfrac{2}{3}$\\
+18 & 1 & $\langle R_{2}\rangle+R_{3}+R_{5}$ & $Y_{1},\ Y_{1}+1,\ \tfrac{1}{5},\ \tfrac{1}{3},\ \tfrac{3}{5},\ 1$\\
+19 & 1 & $\langle R_{2}\rangle+R_{2}+(R_{5}:R_{3})$ & $Y_{1},\ Y_{1}+1,\ \tfrac{1}{5},\ \tfrac{1}{2},\ \tfrac{3}{5},\ \tfrac{2}{3}$\\
+20 & 1 & $\langle R_{3}\rangle+R_{3}+R_{3}$ & $Y_{1},\ Y_{1}+\tfrac{2}{3},\ Y_{1}+\tfrac{4}{3},\ \tfrac{1}{3},\ \tfrac{1}{3},\ 1$\\
+21 & 1 & $\langle R_{2}\rangle+R_{2}+(R_{5}:R_{3})$ & $Y_{1},\ Y_{1}+1,\ \tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{1}{2},\ \tfrac{4}{5}$\\
+22 & 1 & $\langle R_{2}\rangle+R_{2}+R_{3}+R_{3}$ & $Y_{1},\ Y_{1}+1,\ 0,\ \tfrac{1}{3},\ \tfrac{2}{3},\ 1$\\
+23 & 1 & $\langle R_{2}\rangle+R_{2}+R_{3}+R_{3}$ & $Y_{1},\ Y_{1}+1,\ 0,\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{2}{3}$\\
+24 & 1 & $\langle R_{3}\rangle+R_{2}+R_{2}+R_{2}$ & $Y_{1},\ Y_{1}+\tfrac{2}{3},\ Y_{1}+\tfrac{4}{3},\ 0,\ \tfrac{1}{2},\ 1$\\
+25 & 1 & $\langle R_{2}\rangle+R_{2}+R_{3}+R_{3}$ & $Y_{1},\ Y_{1}+1,\ \tfrac{1}{3},\ \tfrac{1}{3},\ \tfrac{1}{2},\ 1$\\
+26 & 1 & $\langle R_{3}\rangle+R_{2}+R_{2}+R_{2}$ & $Y_{1},\ Y_{1}+\tfrac{2}{3},\ Y_{1}+\tfrac{4}{3},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2}$\\
+27 & 1 & $\langle R_{2}\rangle+R_{2}+R_{2}+R_{2}+R_{2}$ & $Y_{1},\ Y_{1}+1,\ 0,\ 0,\ 1,\ 1$\\
+28 & 1 & $\langle R_{2}\rangle+R_{2}+R_{2}+R_{2}+R_{2}$ & $Y_{1},\ Y_{1}+1,\ 0,\ \tfrac{1}{2},\ \tfrac{1}{2},\ 1$\\
+29 & 1 & $\langle R_{2}\rangle+R_{2}+R_{2}+R_{2}+R_{2}$ & $Y_{1},\ Y_{1}+1,\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2}$\\
+30 & 0 & $(R_{7}:R_{5},2R_{3})$ & $\tfrac{1}{21},\ \tfrac{1}{5},\ \tfrac{4}{7},\ \tfrac{3}{5},\ \tfrac{13}{21},\ \tfrac{6}{7}$\\
+31 & 0 & $(R_{7}:5R_{3})$ & $\tfrac{1}{21},\ \tfrac{5}{21},\ \tfrac{1}{3},\ \tfrac{13}{21},\ \tfrac{6}{7},\ \tfrac{19}{21}$\\
+32 & 0 & $(R_{7}:5R_{3})$ & $\tfrac{1}{21},\ \tfrac{1}{3},\ \tfrac{11}{21},\ \tfrac{4}{7},\ \tfrac{13}{21},\ \tfrac{17}{21}$\\
+33 & 0 & $(R_{7}:(R_{5}:2R_{3}))$ & $\tfrac{1}{15},\ \tfrac{1}{7},\ \tfrac{3}{7},\ \tfrac{5}{7},\ \tfrac{11}{15},\ \tfrac{4}{5}$\\
+34 & 0 & $(R_{11}:R_{3})$ & $\tfrac{1}{11},\ \tfrac{3}{11},\ \tfrac{5}{11},\ \tfrac{7}{11},\ \tfrac{2}{3},\ \tfrac{9}{11}$\\
+35 & 0 & $(R_{7}:5R_{3})$ & $\tfrac{2}{21},\ \tfrac{1}{7},\ \tfrac{8}{21},\ \tfrac{2}{3},\ \tfrac{16}{21},\ \tfrac{20}{21}$\\
+36 & 0 & $(R_{7}:R_{5},2R_{3})$ & $\tfrac{2}{21},\ \tfrac{1}{7},\ \tfrac{2}{5},\ \tfrac{5}{7},\ \tfrac{16}{21},\ \tfrac{4}{5}$\\
+37 & 0 & $(R_{7}:5R_{3})$ & $\tfrac{2}{21},\ \tfrac{4}{21},\ \tfrac{10}{21},\ \tfrac{2}{3},\ \tfrac{5}{7},\ \tfrac{16}{21}$\\
+38 & 0 & $(R_{7}:(R_{5}:2R_{3}))$ & $\tfrac{2}{15},\ \tfrac{2}{7},\ \tfrac{8}{15},\ \tfrac{4}{7},\ \tfrac{3}{5},\ \tfrac{6}{7}$\\
+39 & 0 & $(R_{7}:R_{5},2R_{3})$ & $\tfrac{1}{7},\ \tfrac{8}{21},\ \tfrac{2}{5},\ \tfrac{3}{7},\ \tfrac{4}{5},\ \tfrac{20}{21}$\\
+40 & 0 & $(R_{7}:(R_{5}:2R_{3}))$ & $\tfrac{1}{7},\ \tfrac{2}{5},\ \tfrac{3}{7},\ \tfrac{7}{15},\ \tfrac{5}{7},\ \tfrac{13}{15}$\\
+41 & 0 & $(R_{11}:R_{3})$ & $\tfrac{2}{11},\ \tfrac{1}{3},\ \tfrac{4}{11},\ \tfrac{6}{11},\ \tfrac{8}{11},\ \tfrac{10}{11}$\\
+42 & 0 & $(R_{7}:5R_{3})$ & $\tfrac{4}{21},\ \tfrac{8}{21},\ \tfrac{3}{7},\ \tfrac{10}{21},\ \tfrac{2}{3},\ \tfrac{20}{21}$\\
+43 & 0 & $(R_{7}:R_{5},2R_{3})$ & $\tfrac{4}{21},\ \tfrac{2}{5},\ \tfrac{3}{7},\ \tfrac{10}{21},\ \tfrac{5}{7},\ \tfrac{4}{5}$\\
+44 & 0 & $(R_{7}:R_{5},2R_{3})$ & $\tfrac{1}{5},\ \tfrac{5}{21},\ \tfrac{2}{7},\ \tfrac{3}{5},\ \tfrac{6}{7},\ \tfrac{19}{21}$\\
+45 & 0 & $(R_{7}:(R_{5}:2R_{3}))$ & $\tfrac{1}{5},\ \tfrac{4}{15},\ \tfrac{2}{7},\ \tfrac{4}{7},\ \tfrac{6}{7},\ \tfrac{14}{15}$\\
+46 & 0 & $(R_{7}:R_{5},2R_{3})$ & $\tfrac{1}{5},\ \tfrac{2}{7},\ \tfrac{11}{21},\ \tfrac{4}{7},\ \tfrac{3}{5},\ \tfrac{17}{21}$\\
+47 & 0 & $(R_{7}:5R_{3})$ & $\tfrac{5}{21},\ \tfrac{2}{7},\ \tfrac{1}{3},\ \tfrac{11}{21},\ \tfrac{17}{21},\ \tfrac{19}{21}$\\
+48 & 0 & $R_{3}+(R_{7}:2R_{3})$ & $0,\ \tfrac{1}{21},\ \tfrac{4}{7},\ \tfrac{13}{21},\ \tfrac{2}{3},\ \tfrac{6}{7}$\\
+49 & 0 & $R_{5}+(R_{5}:2R_{3})$ & $0,\ \tfrac{1}{15},\ \tfrac{2}{5},\ \tfrac{11}{15},\ \tfrac{4}{5},\ \tfrac{4}{5}$\\
+50 & 0 & $R_{3}+(R_{5}:4R_{3})$ & $0,\ \tfrac{1}{15},\ \tfrac{7}{15},\ \tfrac{2}{3},\ \tfrac{11}{15},\ \tfrac{13}{15}$\\
+51 & 0 & $R_{3}+(R_{7}:2R_{3})$ & $0,\ \tfrac{5}{21},\ \tfrac{2}{7},\ \tfrac{2}{3},\ \tfrac{6}{7},\ \tfrac{19}{21}$\\
+52 & 0 & $R_{5}+R_{7}$ & $0,\ \tfrac{2}{7},\ \tfrac{2}{5},\ \tfrac{4}{7},\ \tfrac{4}{5},\ \tfrac{6}{7}$\\
+53 & 0 & $R_{3}+(R_{7}:2R_{3})$ & $0,\ \tfrac{2}{7},\ \tfrac{11}{21},\ \tfrac{4}{7},\ \tfrac{2}{3},\ \tfrac{17}{21}$\\
+54 & 0 & $R_{5}+(R_{5}:2R_{3})$ & $0,\ \tfrac{2}{5},\ \tfrac{2}{5},\ \tfrac{7}{15},\ \tfrac{4}{5},\ \tfrac{13}{15}$\\
+55 & 0 & $R_{2}+(R_{7}:3R_{3})$ & $\tfrac{1}{21},\ \tfrac{1}{3},\ \tfrac{1}{2},\ \tfrac{4}{7},\ \tfrac{13}{21},\ \tfrac{6}{7}$\\
+56 & 0 & $R_{3}+(R_{7}:2R_{3})$ & $\tfrac{2}{21},\ \tfrac{1}{7},\ \tfrac{1}{3},\ \tfrac{5}{7},\ \tfrac{16}{21},\ 1$\\
+57 & 0 & $R_{2}+(R_{7}:3R_{3})$ & $\tfrac{2}{21},\ \tfrac{1}{7},\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{5}{7},\ \tfrac{16}{21}$\\
+58 & 0 & $R_{5}+(R_{5}:2R_{3})$ & $\tfrac{2}{15},\ \tfrac{1}{5},\ \tfrac{8}{15},\ \tfrac{3}{5},\ \tfrac{3}{5},\ 1$\\
+59 & 0 & $R_{3}+(R_{5}:4R_{3})$ & $\tfrac{2}{15},\ \tfrac{4}{15},\ \tfrac{1}{3},\ \tfrac{8}{15},\ \tfrac{14}{15},\ 1$\\
+60 & 0 & $R_{5}+R_{7}$ & $\tfrac{1}{7},\ \tfrac{1}{5},\ \tfrac{3}{7},\ \tfrac{3}{5},\ \tfrac{5}{7},\ 1$\\
+61 & 0 & $R_{3}+(R_{7}:2R_{3})$ & $\tfrac{1}{7},\ \tfrac{1}{3},\ \tfrac{8}{21},\ \tfrac{3}{7},\ \tfrac{20}{21},\ 1$\\
+62 & 0 & $R_{2}+(R_{7}:3R_{3})$ & $\tfrac{1}{7},\ \tfrac{8}{21},\ \tfrac{3}{7},\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{20}{21}$\\
+63 & 0 & $R_{2}+(R_{7}:R_{5})$ & $\tfrac{1}{7},\ \tfrac{2}{5},\ \tfrac{3}{7},\ \tfrac{1}{2},\ \tfrac{5}{7},\ \tfrac{4}{5}$\\
+64 & 0 & $R_{3}+(R_{7}:2R_{3})$ & $\tfrac{4}{21},\ \tfrac{1}{3},\ \tfrac{3}{7},\ \tfrac{10}{21},\ \tfrac{5}{7},\ 1$\\
+65 & 0 & $R_{2}+(R_{7}:3R_{3})$ & $\tfrac{4}{21},\ \tfrac{3}{7},\ \tfrac{10}{21},\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{5}{7}$\\
+66 & 0 & $R_{5}+(R_{5}:2R_{3})$ & $\tfrac{1}{5},\ \tfrac{1}{5},\ \tfrac{4}{15},\ \tfrac{3}{5},\ \tfrac{14}{15},\ 1$\\
+67 & 0 & $(R_{5}:R_{3})+(R_{5}:R_{3})$ & $\tfrac{1}{5},\ \tfrac{1}{5},\ \tfrac{3}{5},\ \tfrac{3}{5},\ \tfrac{2}{3},\ \tfrac{2}{3}$\\
+68 & 0 & $R_{2}+(R_{7}:R_{5})$ & $\tfrac{1}{5},\ \tfrac{2}{7},\ \tfrac{1}{2},\ \tfrac{4}{7},\ \tfrac{3}{5},\ \tfrac{6}{7}$\\
+69 & 0 & $(R_{5}:R_{3})+(R_{5}:R_{3})$ & $\tfrac{1}{5},\ \tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{3}{5},\ \tfrac{2}{3},\ \tfrac{4}{5}$\\
+70 & 0 & $R_{2}+(R_{7}:3R_{3})$ & $\tfrac{5}{21},\ \tfrac{2}{7},\ \tfrac{1}{3},\ \tfrac{1}{2},\ \tfrac{6}{7},\ \tfrac{19}{21}$\\
+71 & 0 & $R_{2}+(R_{7}:3R_{3})$ & $\tfrac{2}{7},\ \tfrac{1}{3},\ \tfrac{1}{2},\ \tfrac{11}{21},\ \tfrac{4}{7},\ \tfrac{17}{21}$\\
+72 & 0 & $(R_{5}:R_{3})+(R_{5}:R_{3})$ & $\tfrac{1}{3},\ \tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{2}{5},\ \tfrac{4}{5},\ \tfrac{4}{5}$\\
+73 & 0 & $R_{2}+R_{2}+(R_{5}:3R_{3})$ & $0,\ \tfrac{1}{15},\ \tfrac{1}{3},\ \tfrac{11}{15},\ \tfrac{4}{5},\ 1$\\
+74 & 0 & $R_{2}+R_{3}+(R_{5}:2R_{3})$ & $0,\ \tfrac{1}{15},\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{11}{15},\ \tfrac{4}{5}$\\
+75 & 0 & $R_{2}+R_{2}+(R_{5}:3R_{3})$ & $0,\ \tfrac{2}{15},\ \tfrac{8}{15},\ \tfrac{3}{5},\ \tfrac{2}{3},\ 1$\\
+76 & 0 & $R_{2}+R_{2}+(R_{7}:R_{3})$ & $0,\ \tfrac{1}{7},\ \tfrac{3}{7},\ \tfrac{2}{3},\ \tfrac{5}{7},\ 1$\\
+77 & 0 & $R_{2}+R_{2}+(R_{5}:3R_{3})$ & $0,\ \tfrac{1}{5},\ \tfrac{4}{15},\ \tfrac{2}{3},\ \tfrac{14}{15},\ 1$\\
+78 & 0 & $R_{2}+R_{5}+R_{5}$ & $0,\ \tfrac{1}{5},\ \tfrac{2}{5},\ \tfrac{3}{5},\ \tfrac{4}{5},\ 1$\\
+79 & 0 & $R_{3}+R_{3}+(R_{5}:R_{3})$ & $0,\ \tfrac{1}{5},\ \tfrac{3}{5},\ \tfrac{2}{3},\ \tfrac{2}{3},\ \tfrac{2}{3}$\\
+80 & 0 & $R_{2}+R_{2}+(R_{7}:R_{3})$ & $0,\ \tfrac{2}{7},\ \tfrac{1}{3},\ \tfrac{4}{7},\ \tfrac{6}{7},\ 1$\\
+81 & 0 & $R_{2}+R_{3}+R_{7}$ & $0,\ \tfrac{2}{7},\ \tfrac{1}{2},\ \tfrac{4}{7},\ \tfrac{2}{3},\ \tfrac{6}{7}$\\
+82 & 0 & $R_{2}+R_{2}+(R_{5}:3R_{3})$ & $0,\ \tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{7}{15},\ \tfrac{13}{15},\ 1$\\
+83 & 0 & $R_{3}+R_{3}+(R_{5}:R_{3})$ & $0,\ \tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{2}{3},\ \tfrac{2}{3},\ \tfrac{4}{5}$\\
+84 & 0 & $R_{2}+R_{5}+R_{5}$ & $0,\ \tfrac{2}{5},\ \tfrac{2}{5},\ \tfrac{1}{2},\ \tfrac{4}{5},\ \tfrac{4}{5}$\\
+85 & 0 & $R_{2}+R_{3}+(R_{5}:2R_{3})$ & $0,\ \tfrac{2}{5},\ \tfrac{7}{15},\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{13}{15}$\\
+86 & 0 & $R_{2}+R_{2}+(R_{5}:3R_{3})$ & $\tfrac{1}{15},\ \tfrac{1}{3},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{11}{15},\ \tfrac{4}{5}$\\
+87 & 0 & $R_{2}+R_{3}+(R_{5}:2R_{3})$ & $\tfrac{2}{15},\ \tfrac{1}{3},\ \tfrac{1}{2},\ \tfrac{8}{15},\ \tfrac{3}{5},\ 1$\\
+88 & 0 & $R_{2}+R_{2}+(R_{5}:3R_{3})$ & $\tfrac{2}{15},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{8}{15},\ \tfrac{3}{5},\ \tfrac{2}{3}$\\
+89 & 0 & $R_{2}+R_{3}+R_{7}$ & $\tfrac{1}{7},\ \tfrac{1}{3},\ \tfrac{3}{7},\ \tfrac{1}{2},\ \tfrac{5}{7},\ 1$\\
+90 & 0 & $R_{2}+R_{2}+(R_{7}:R_{3})$ & $\tfrac{1}{7},\ \tfrac{3}{7},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{5}{7}$\\
+91 & 0 & $R_{2}+R_{5}+R_{5}$ & $\tfrac{1}{5},\ \tfrac{1}{5},\ \tfrac{1}{2},\ \tfrac{3}{5},\ \tfrac{3}{5},\ 1$\\
+92 & 0 & $R_{2}+R_{3}+(R_{5}:2R_{3})$ & $\tfrac{1}{5},\ \tfrac{4}{15},\ \tfrac{1}{3},\ \tfrac{1}{2},\ \tfrac{14}{15},\ 1$\\
+93 & 0 & $R_{2}+R_{2}+(R_{5}:3R_{3})$ & $\tfrac{1}{5},\ \tfrac{4}{15},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{14}{15}$\\
+94 & 0 & $R_{3}+R_{3}+(R_{5}:R_{3})$ & $\tfrac{1}{5},\ \tfrac{1}{3},\ \tfrac{1}{3},\ \tfrac{3}{5},\ \tfrac{2}{3},\ 1$\\
+95 & 0 & $R_{2}+R_{2}+(R_{7}:R_{3})$ & $\tfrac{2}{7},\ \tfrac{1}{3},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{4}{7},\ \tfrac{6}{7}$\\
+96 & 0 & $R_{3}+R_{3}+(R_{5}:R_{3})$ & $\tfrac{1}{3},\ \tfrac{1}{3},\ \tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{4}{5},\ 1$\\
+97 & 0 & $R_{2}+R_{2}+(R_{5}:3R_{3})$ & $\tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{7}{15},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{13}{15}$\\
+98 & 0 & $R_{2}+R_{2}+R_{3}+R_{5}$ & $0,\ 0,\ \tfrac{2}{5},\ \tfrac{2}{3},\ \tfrac{4}{5},\ 1$\\
+99 & 0 & $R_{3}+R_{3}+R_{3}+R_{3}$ & $0,\ 0,\ \tfrac{2}{3},\ \tfrac{2}{3},\ \tfrac{2}{3},\ \tfrac{2}{3}$\\
+100 & 0 & $R_{2}+R_{2}+R_{3}+R_{5}$ & $0,\ \tfrac{1}{5},\ \tfrac{1}{3},\ \tfrac{3}{5},\ 1,\ 1$\\
+101 & 0 & $R_{2}+R_{2}+R_{2}+(R_{5}:R_{3})$ & $0,\ \tfrac{1}{5},\ \tfrac{1}{2},\ \tfrac{3}{5},\ \tfrac{2}{3},\ 1$\\
+102 & 0 & $R_{3}+R_{3}+R_{3}+R_{3}$ & $0,\ \tfrac{1}{3},\ \tfrac{1}{3},\ \tfrac{2}{3},\ \tfrac{2}{3},\ 1$\\
+103 & 0 & $R_{2}+R_{2}+R_{2}+(R_{5}:R_{3})$ & $0,\ \tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{1}{2},\ \tfrac{4}{5},\ 1$\\
+104 & 0 & $R_{2}+R_{2}+R_{3}+R_{5}$ & $0,\ \tfrac{2}{5},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{4}{5}$\\
+105 & 0 & $R_{2}+R_{2}+R_{3}+R_{5}$ & $\tfrac{1}{5},\ \tfrac{1}{3},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{3}{5},\ 1$\\
+106 & 0 & $R_{2}+R_{2}+R_{2}+(R_{5}:R_{3})$ & $\tfrac{1}{5},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{3}{5},\ \tfrac{2}{3}$\\
+107 & 0 & $R_{3}+R_{3}+R_{3}+R_{3}$ & $\tfrac{1}{3},\ \tfrac{1}{3},\ \tfrac{1}{3},\ \tfrac{1}{3},\ 1,\ 1$\\
+108 & 0 & $R_{2}+R_{2}+R_{2}+(R_{5}:R_{3})$ & $\tfrac{1}{3},\ \tfrac{2}{5},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{4}{5}$\\
+109 & 0 & $R_{2}+R_{2}+R_{2}+R_{3}+R_{3}$ & $0,\ 0,\ \tfrac{1}{3},\ \tfrac{2}{3},\ 1,\ 1$\\
+110 & 0 & $R_{2}+R_{2}+R_{2}+R_{3}+R_{3}$ & $0,\ 0,\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{2}{3},\ 1$\\
+111 & 0 & $R_{2}+R_{2}+R_{2}+R_{3}+R_{3}$ & $0,\ \tfrac{1}{3},\ \tfrac{1}{3},\ \tfrac{1}{2},\ 1,\ 1$\\
+112 & 0 & $R_{2}+R_{2}+R_{2}+R_{3}+R_{3}$ & $0,\ \tfrac{1}{3},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{2}{3},\ 1$\\
+113 & 0 & $R_{2}+R_{2}+R_{2}+R_{3}+R_{3}$ & $0,\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{2}{3},\ \tfrac{2}{3}$\\
+114 & 0 & $R_{2}+R_{2}+R_{2}+R_{3}+R_{3}$ & $\tfrac{1}{3},\ \tfrac{1}{3},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2},\ 1$\\
+115 & 0 & $R_{2}+R_{2}+R_{2}+R_{2}+R_{2}+R_{2}$ & $0,\ 0,\ 0,\ 1,\ 1,\ 1$\\
+116 & 0 & $R_{2}+R_{2}+R_{2}+R_{2}+R_{2}+R_{2}$ & $0,\ 0,\ \tfrac{1}{2},\ \tfrac{1}{2},\ 1,\ 1$\\
+117 & 0 & $R_{2}+R_{2}+R_{2}+R_{2}+R_{2}+R_{2}$ & $0,\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2},\ 1$\\
+118 & 0 & $R_{2}+R_{2}+R_{2}+R_{2}+R_{2}+R_{2}$ & $\tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2},\ \tfrac{1}{2}$\\
+
+\end{longtable}
+\endgroup
+
+\section{Correspondence with the Lean formalization}\label{app:lean}
+
+The formalization is in the directory \texttt{lean/} of the repository. The default target contains the general theorems; the target \texttt{Full} adds the kernel checks of the data and the final theorems. The files \texttt{Check.lean} and \texttt{CheckFull.lean} print the statements and their axioms, which are only the standard axioms of Lean. Table~\ref{tab:lean} lists the Lean theorems that correspond to the statements of this paper. They are stated in the formalization's own terms, which differ in details (for example, lists of arcs are indexed by positions of ends, and the parallel case is treated separately).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{p{45mm}p{105mm}}
+\toprule
+this paper & Lean (namespace \texttt{PolygonLines}) \\
+\midrule
+Lemma~\ref{lem:line} & \lean{mem\_lineThrough\_iff}\\
+Proposition~\ref{prop:concurrency} & \lean{exists\_mem\_inter\_iff}, \lean{concurrent\_iff}\\
+Lemma~\ref{lem:inside} & \lean{one\_lt\_norm\_iff}\\
+Proposition~\ref{prop:sines} & \lean{concurrent\_iff\_sin}\\
+Theorem~\ref{thm:galois} & \lean{common\_point\_iff\_relabel}\\
+Lemma~\ref{lem:incl-excl} & \lean{card\_extPoints}, \lean{FL.card\_xk\_eq}\\
+Theorem~\ref{thm:PR-table1} & \lean{table1}, \lean{table107} (and \lean{mann}, \lean{minimal\_two\_p}, \lean{structure\_of\_minimal})\\
+Theorem~\ref{thm:PR-lemma4} & \lean{conj\_decomp}\\
+Theorem~\ref{thm:families} & \lean{cos\_sum\_eq\_zero\_iff}\\
+Lemma~\ref{lem:nested} & \lean{Oriented.exists\_nested}, \lean{Nested.unique}\\
+Proposition~\ref{prop:bL} & \lean{two\_mul\_b}\\
+Proposition~\ref{prop:M3} & \lean{concurrent\_iff\_family}\\
+Theorem~\ref{thm:pieces} & \lean{concurrent\_iff\_piece}\\
+Lemma~\ref{lem:recursion} & \lean{concL\_iff}, \lean{FL.stepJ\_iff}\\
+Theorem~\ref{thm:pieces-k} & \lean{FL.card\_Lset4}, \dots, \lean{FL.card\_Lset7}, \lean{FL.card\_Lset\_ge8}\\
+Lemma~\ref{lem:mobius} & \lean{FL.mobius\_card}\\
+Theorem~\ref{thm:ehrhart} (the cases used) & \lean{FL.E\_point}, \lean{FL.E\_seg}, \lean{FL.E\_poly}, \lean{FL.polyLe\_cntFn}\\
+Theorem~\ref{thm:main}(2), (3) & \lean{exteriorStatement}\\
+Theorem~\ref{thm:main}(1) & \lean{mainStatement\_of\_PR} (with~\eqref{eq:PR-I} as a hypothesis)\\
+Theorem~\ref{thm:main}(4), Proposition~\ref{prop:euler} & not formalized\\
+\bottomrule
+\end{tabular}
+\caption{Statements of this paper and the corresponding Lean theorems.}
+\label{tab:lean}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{BR} M. Beck and S. Robins, \emph{Computing the Continuous Discretely}, 2nd ed., Springer, 2015.
+\bibitem{Ehrhart} E. Ehrhart, Sur les poly\`edres rationnels homoth\'etiques \`a $n$ dimensions, \emph{C. R. Acad. Sci. Paris} 254 (1962), 616--618.
+\bibitem{Macdonald} I. G. Macdonald, Polynomials associated with finite cell-complexes, \emph{J. London Math. Soc. (2)} 4 (1971), 181--192.
+\bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}, sequences A006561, A007678, A146212, A344857, A344899.
+\bibitem{PR} B. Poonen and M. Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156; corrected version arXiv:math/9508209v3.
 \bibitem{Rigby} J. F. Rigby, Multiple intersections of diagonals of regular polygons, and related topics, \emph{Geom. Dedicata} 9 (1980), 207--238.
-\bibitem{Sidorenko} A. Sidorenko, Explicit formulas for odd-indexed terms in A344899, A146212, and A344857, attachment to The On-Line Encyclopedia of Integer Sequences, 2021.
 \bibitem{RS} P. Ryckelynck and L. Smoch, Simuorb: a new method for generating and describing the intersection points of clique-arrangements, arXiv:2509.25234, 2025.
-\bibitem{Mann} H. B. Mann, On linear relations between roots of unity, \emph{Mathematika} 12 (1965), 107--117.
-\bibitem{CJ} J. H. Conway and A. J. Jones, Trigonometric diophantine equations (On vanishing sums of roots of unity), \emph{Acta Arith.} 30 (1976), 229--240.
-\bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, sequences A146212, A344857, A344899.
+\bibitem{Sidorenko} A. Sidorenko, Explicit formulas for odd-indexed terms in A344899, A146212, and A344857, attachment to OEIS A344857, 2021.
 \end{thebibliography}
+
 
 \end{document}

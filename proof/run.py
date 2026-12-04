@@ -4,11 +4,12 @@
 
 Steps (each prints the claim of CLAIMS.md it establishes):
   1. Table 1 of Poonen--Rubinstein: the 107 minimal relations of weight <= 12, by their construction.
-  2. The 118 families of solutions of (2.4).
+  2. The 118 families of solutions of (2.6) (Theorem 4.6).
   3. The pieces for 3 lines (Section 6).
-  4. The pieces for j = 4, ..., 8 lines (Lemma 6.2); none for 8 lines.
-  5. The quasi-polynomials L_j(n), and X(n), x_k(n) from (7.1) and b_j = (n/2) L_j, compared with the formulas
-     of Theorem 1.1 as polynomials on every even residue class modulo the common period.
+  4. The pieces for j = 4, ..., 8 lines (Lemma 6.3, Theorem 6.4); none for 8 lines.
+  5. The quasi-polynomials L_j(n), compared with Theorem 7.3 (and zero for odd n), and X(n), x_k(n) from (3.2)
+     and b_j = (n/2) L_j, compared with the formulas of Theorem 1.1 as polynomials on every even residue class
+     modulo the common period.
 """
 from __future__ import annotations
 
@@ -60,7 +61,7 @@ def main() -> None:
     F = families()
     npar = Counter(len({b for b, c in f if b is not None}) for _, f in F)
     report("I.8", len(F) == 118 and npar == Counter({0: 89, 1: 24, 2: 4, 3: 1}),
-           f"{len(F)} families of solutions of (2.4); by number of parameters {dict(sorted(npar.items()))}")
+           f"{len(F)} families of solutions of (2.6); by number of parameters {dict(sorted(npar.items()))}")
 
     report("I.5", check_M3(), "the matrix M3 agrees with the definition of m_r for all nested triples, n = 30")
     P3 = list(pieces3(F))
@@ -80,6 +81,13 @@ def main() -> None:
     Lq = {j: L_qp(j, E) for j, E in pieces.items() if E}
     report("I.6", True, "periods of L_j: " + ", ".join(f"L_{j}: {q.p}" for j, q in Lq.items()))
     P = lcm(2, *(q.p for q in Lq.values()))
+    bad = [(j, r) for j, q in Lq.items() for r in range(0, P, 2)
+           if any(q(n) != formulas.L(n, j) for n in (r + P * t for t in range(1, 5)))]
+    report("I.11", not bad, f"L_j(n) agrees with Theorem 7.3 for j = 3..7 on all even residue classes mod {P}"
+           + (f"; mismatches {bad[:5]}" if bad else ""))
+    bad = [(j, r) for j, q in Lq.items() for r in range(1, P, 2) if any(q(r + P * t) for t in range(0, 4))]
+    report("I.12", not bad, "L_j(n) = 0 for odd n: no three lines meet outside the circle for odd n"
+           + (f"; nonzero {bad[:5]}" if bad else ""))
 
     def b(j, n):
         if j == 2:

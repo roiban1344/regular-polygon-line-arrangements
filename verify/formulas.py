@@ -1,4 +1,4 @@
-"""The closed formulas of Theorem 1.1 of Paper I (even n >= 4), in exact rational arithmetic."""
+"""The closed formulas of Paper I (even n >= 4), in exact rational arithmetic: Theorem 1.1 and Theorem 7.3."""
 from __future__ import annotations
 
 from fractions import Fraction as F
@@ -61,3 +61,24 @@ def Fr(n: int) -> F:
             - F(n * (69 * n - 398), 6) * d(n, 6)
             + _tail(n, [(12, 66), (18, 90), (24, 55), (30, -78), (42, -118), (60, -496), (84, -204),
                         (90, -120), (120, -204), (210, -120)]))
+
+
+def L(n: int, k: int) -> F:
+    """The number of admissible k-lists (Theorem 7.3 of Paper I), for even n >= 4 and k >= 3."""
+    if k == 3:
+        return (F(3 * n * n, 8) - 4 * n + F(13, 2) + F(7, 2) * d(n, 4) + (18 * n - 104) * d(n, 6)
+                + sum(c * d(n, m) for m, c in [(12, -104), (18, -132), (24, -84), (30, 228), (42, 216), (60, 792),
+                                               (84, 288), (90, 144), (120, 288), (210, 144)]))
+    if k == 4:
+        return ((F(13 * n, 3) - 26) * d(n, 6)
+                + sum(c * d(n, m) for m, c in [(12, -24), (18, -16), (24, -16), (30, 218), (42, 96), (60, 260),
+                                               (84, 48), (120, 48)]))
+    if k == 5:
+        return ((F(n, 2) - 3) * d(n, 6)
+                + sum(c * d(n, m) for m, c in [(12, -3), (24, -4), (30, 94), (42, 16), (60, 120), (84, 12),
+                                               (120, 12)]))
+    if k == 6:
+        return F(22 * d(n, 30) + 48 * d(n, 60))
+    if k == 7:
+        return F(2 * d(n, 30) + 8 * d(n, 60))
+    return F(0)
