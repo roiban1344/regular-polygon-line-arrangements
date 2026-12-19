@@ -1,0 +1,385 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\muinf}{\mu_\infty}
+\title{Moment simplices of roots of unity\\ and finite reflection groups}
+\author{roiban1344}
+\date{December 2026}
+\emergencystretch=2em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the problem of intersections of chords joining roots of unity to simplices on the trigonometric moment curve. A common relative interior point determines a positive definite Toeplitz Hermitian form. If this form remains positive definite under every Galois conjugation, the associated companion matrices generate a finite group. We prove sharp bounds on the number of simplices containing such a point without restricting the denominators of their vertices. After a reduction by the indices of the nonzero moments, the bounds are five in rank two, three in ranks three and four, and two in all higher ranks. The proof uses the classification of finite primitive complex reflection groups. In rank two we also give a spherical interpretation: the number of concurrent chords is a point-stabilizer order in a finite rotation group. An exact quaternion construction produces all seventeen exceptional chord sets from the binary polyhedral groups. In ranks three and four explicit finite Fourier matrices attain the bound and generate reflection subgroups of types $G_{25}$ and $G_{32}$, respectively.
+\end{abstract}
+
+\section{Introduction and main results}
+
+Paper II~\cite{II} classified intersections of chords of a regular polygon for which every cyclotomic conjugate is inside the circumcircle. The proof related a Hermitian form to the finite subgroups of $\mathrm{PGL}_2(\C)$, including the rotation groups of the regular polyhedra. Here we study the underlying incidence problem independently of any fixed polygon, and extend it to arbitrary rank.
+
+Write $\muinf$ for the set of all complex roots of unity. For an integer $r\ge2$, define the trigonometric moment curve
+\[
+ M_r(\lambda)=(\lambda,\lambda^2,\ldots,\lambda^{r-1})\in\C^{r-1},
+ \qquad |\lambda|=1.
+\]
+The ambient space is regarded as a real vector space. For a set $S\subset\muinf$ of $r$ distinct elements let $\Delta_S$ be the simplex with vertices $M_r(\lambda)$, $\lambda\in S$. For $r=2$ these simplices are precisely the chords joining roots of unity.
+
+Let $z=(z_1,\ldots,z_{r-1})$ have coordinates in the union of the cyclotomic fields. Write $z_0=1$, $z_{-j}=\overline{z_j}$ and set
+\begin{equation}\label{eq:toeplitz}
+ H(z)=(z_{j-i})_{0\le i,j<r}.
+\end{equation}
+We call $z$ totally positive definite when $H(z)$ is positive definite at every cyclotomic embedding. Its incidence multiplicity $m_r(z)$ is the number of sets $S$ for which $z$ belongs to the relative interior of $\Delta_S$. In rank two $H(z)$ has determinant $1-|z_1|^2$, so total positive definiteness is exactly total interiority of the chord intersection.
+
+\begin{theorem}\label{thm:main}
+Suppose $r\ge2$ and $z$ is nonzero and totally positive definite. Define
+\[
+ b=\gcd\bigl(r,\{j:z_j\ne0\}\bigr),\quad d=r/b,\quad
+ z'=(z_b,z_{2b},\ldots,z_{(d-1)b}).
+\]
+Then $m_r(z)=m_d(z')$ and
+\[
+ m_d(z')\le
+ \begin{cases}
+ 5,& d=2,\\
+ 3,& d=3,4,\\
+ 2,& d\ge5.
+ \end{cases}
+\]
+Each bound is attained by some $z'$ with $\gcd(d,\{j:z'_j\ne0\})=1$. The origin belongs to infinitely many such simplices, consisting of the spectra of the polynomials $X^r-\eta$, $\eta\in\muinf$.
+\end{theorem}
+
+\begin{corollary}\label{cor:rank}
+For a fixed rank $r$, the largest incidence multiplicity of a nonzero totally positive definite moment vector is
+\[
+ \begin{cases}
+ 5,&2\mid r,\\
+ 3,&2\nmid r,\ 3\mid r,\\
+ 2,&\gcd(r,6)=1.
+ \end{cases}
+\]
+\end{corollary}
+
+In particular the primitive rank-two upper bound five of Paper II persists even when all roots of unity are allowed as endpoints. Its group-theoretic explanation is simpler than the finite count of that paper. In primitive ranks three and four a triple intersection is possible, and the normal closure of the corresponding reflection subgroup is of Shephard--Todd type $G_{25}$ or $G_{32}$. No primitive triple intersection occurs in higher rank.
+
+\section{Moment simplices and companion matrices}\label{sec:moment}
+
+Let $S=\{\lambda_1,\ldots,\lambda_r\}$, and let $A_S$ be the companion matrix of $\prod_{i=1}^r(X-\lambda_i)$, in the convention $A_S e_j=e_{j+1}$ for $0\le j<r-1$. Define the Vandermonde matrix $V$ by $V_{ij}=\lambda_i^j$ ($0\le j<r$). Then
+\[
+ VA_S=\operatorname{diag}(\lambda_i)V.
+\]
+
+\begin{lemma}\label{lem:moment}
+A point $z$ lies in the relative interior of $\Delta_S$ precisely when $H(z)$ is positive definite and $A_S^*H(z)A_S=H(z)$.
+\end{lemma}
+\begin{proof}
+The matrix $V$ is invertible. Since the eigenvalue parameters $\lambda_i$ are distinct and have modulus one, a Hermitian matrix $H$ satisfying $A_S^*HA_S=H$ has the form $V^*\operatorname{diag}(w_i)V$ with real $w_i$. It is positive definite if and only if each $w_i>0$. The $(0,0)$ entry is $\sum w_i$, and the $(j,k)$ entry is $\sum_i w_i\lambda_i^{k-j}$. Therefore its normalized form is $H(z)$ exactly when
+\[
+ \sum_i w_i=1,\qquad z_j=\sum_i w_i\lambda_i^j\quad(1\le j<r).
+\]
+These are the relative interior conditions of the simplex.
+\end{proof}
+
+The simplices in this problem have a useful independence property.
+
+\begin{lemma}\label{lem:radon}
+Any $2r-1$ distinct points of the curve $M_r$ are affinely independent over $\R$. Two distinct $r$-element sets have intersecting relative interiors only if they are disjoint. For disjoint $r$-element sets their relative interiors meet exactly when their elements alternate around the unit circle. In that case their common point is unique.
+\end{lemma}
+\begin{proof}
+A real affine dependence of curve points $M_r(\lambda_j)$ is a relation $\sum_j c_j\lambda_j^k=0$ for all integers $-(r-1)\le k\le r-1$. The consecutive powers form a Vandermonde system after multiplying its columns by $\lambda_j^{r-1}$. Thus any at most $2r-1$ points are independent. If distinct $r$-element sets overlap, their union contains at most $2r-1$ points and equality of strictly positive barycentric combinations would be a nonzero dependence.
+
+For $2r$ distinct roots in cyclic order $t_j=e^{i\theta_j}$, let $f(X)=\prod_j(X-t_j)$. Lagrange interpolation gives
+\[
+ \sum_j \frac{t_j^k}{f'(t_j)}=0\quad (0\le k\le 2r-2).
+\]
+Hence $c_j=t_j^{r-1}/f'(t_j)$ satisfy the dependence equations. To determine their signs, use
+\[
+ f'(t_j)=(2i)^{2r-1}
+ e^{i((r-1)\theta_j+\frac12\sum_\ell\theta_\ell)}
+ \prod_{\ell\ne j}\sin\frac{\theta_j-\theta_\ell}{2}.
+\]
+After a common scalar multiplication, the $c_j$ are nonzero real numbers of alternating signs. The dependence space is one-dimensional by independence of $2r-1$ points. Its two sign classes give the unique partition with a common relative interior point after normalizing each side to have coefficient sum one. This proves the assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:finite}
+For any finite family of at least two distinct spectral sets $S$ with common relative interior point $z$, the group generated by their companion matrices is finite if and only if $z$ is totally positive definite.
+\end{theorem}
+\begin{proof}
+All coefficients of the companion matrices and their inverses are cyclotomic algebraic integers, since their determinants are roots of unity. If every conjugate of $H(z)$ is positive definite, Lemma~\ref{lem:moment} puts every conjugate group inside a conjugate of the unitary group. Its entries are therefore uniformly bounded at every embedding of a common cyclotomic field containing the entries. An algebraic integer in a fixed number field with all conjugates bounded belongs to a finite set, as its monic minimal polynomial has bounded integer coefficients. The matrix group is finite.
+
+Conversely, a finite group at every embedding admits a positive definite common invariant form by averaging. Normalize its $(0,0)$ entry to one. By Lemma~\ref{lem:moment} and Lemma~\ref{lem:radon}, the common normalized invariant form is unique: it gives the unique intersection of the affine spans determined by two disjoint spectral sets. The conjugate of $H(z)$ is also a common normalized invariant Hermitian form. The same uniqueness argument applies to all Hermitian invariant forms, using real signed weights in place of positive weights in Lemma~\ref{lem:moment}. Thus the conjugate form equals the positive definite one.
+\end{proof}
+
+This is a geometric realization of the Beukers--Heckman interlacing criterion~\cite[Theorem 4.8]{BH}. The description by a Toeplitz form also applies to common intersections of more than two moment simplices.
+
+\section{Multiplicity bounds from reflection groups}\label{sec:bounds}
+
+\subsection{Reduction of the moment support}
+
+\begin{lemma}\label{lem:reduce}
+Let $b\mid r$ be such that $z_j=0$ whenever $b\nmid j$. If $H(z)$ is positive definite, then the spectral sets for $z$ are obtained from those for $z'=(z_b,z_{2b},\ldots,z_{r-b})$ by taking all $b$th roots of every spectral element. In particular, for $b<r$ their numbers agree. The form $H(z)$ is totally positive definite if and only if $H(z')$ is.
+\end{lemma}
+\begin{proof}
+The coordinate subspaces $E_a=\operatorname{span}\{e_i:i\equiv a\bmod b\}$ are mutually orthogonal for $H(z)$. Let $A$ be a companion matrix preserving this form. For $1\le j<r$,
+\[
+ \langle e_j,Ae_{r-1}\rangle_{H(z)}
+ =\langle e_{j-1},e_{r-1}\rangle_{H(z)}
+ =z_{r-j}.
+\]
+It vanishes when $b\nmid j$. Therefore the last column lies in $E_0$, and the characteristic polynomial consists of powers with exponents divisible by $b$. In other words it is $f(X^b)$ for a monic degree-$r/b$ polynomial $f$. Its roots are distinct and are all $b$th roots of elements of a set $S'$. Summing the positive weights of Lemma~\ref{lem:moment} over each set of $b$th roots yields the moments $z'$.
+
+Conversely, if $S'$ represents $z'$ with positive weights, divide each weight equally among its $b$th roots. Moments whose index is not a multiple of $b$ vanish, and the others give exactly $z$. These operations are inverse on spectral sets. The subspaces $E_a$ exhibit $H(z)$ as an orthogonal direct sum of $b$ identical matrices $H(z')$ at every embedding. For $b=r$ the column argument gives exactly $X^r-\eta$, with $\eta\in\muinf$, all of which represent the origin.
+\end{proof}
+
+We call the reduced case $\gcd(r,\{j:z_j\ne0\})=1$ primitive. This use of primitivity refers to the support of the moments.
+
+\subsection{The common companion coset}
+
+Consider any finite family of $k\ge2$ spectra representing a totally positive definite $z$. By Theorem~\ref{thm:finite}, their companion matrices generate a finite group $\Gamma$ unitary for $H(z)$.
+
+\begin{lemma}\label{lem:coset}
+The group $\Gamma$ is irreducible. Put $W=\operatorname{span}(e_0,\ldots,e_{r-2})$, and let $K$ be its pointwise stabilizer in $\Gamma$. It is cyclic and acts on the one-dimensional orthogonal complement $W^\perp$. If $A$ is one of the companions, every companion in the family belongs to $AK$, and $\Gamma=\langle A,K\rangle$. In particular $k\le |K|$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:radon}, two distinct companions $A,B$ have disjoint spectra, and $A-B$ has rank one. If a nontrivial proper invariant subspace existed, its orthogonal complement would be invariant as well. In the resulting block diagonal forms, the rank-one difference would vanish on one block, giving a common eigenvalue, a contradiction.
+
+Every element of $K$ is determined by its unitary action on $W^\perp$; hence $K$ embeds into the circle group and is finite cyclic. All companions agree on $W$, mapping $e_j$ to $e_{j+1}$. Their quotients relative to $A$ belong to $K$, proving both assertions.
+\end{proof}
+
+In fact every matrix in $AK$ is itself a valid companion: it maps $e_j$ to $e_{j+1}$ for $j<r-1$, and is of finite order. Its characteristic polynomial equals its minimal polynomial by the cyclic vector $e_0$, so its eigenvalues are distinct roots of unity. Its invariant form is positive definite, giving a simplex by Lemma~\ref{lem:moment}. This coset describes the incidence multiplicity when $\Gamma$ is generated by all spectra of the point.
+
+\subsection{Primitivity when three or more spectra meet}
+
+A finite irreducible group is imprimitive if it permutes the spaces of a nontrivial direct-sum decomposition of its representation. For an irreducible unitary group such a system can be taken orthogonal: the form obtained by summing the restrictions of the invariant form to individual blocks is again invariant, so it is proportional to the original form by Schur's lemma.
+
+\begin{lemma}\label{lem:primitive}
+Suppose $z$ is primitive and $|K|\ge3$ in Lemma~\ref{lem:coset}. Then $\Gamma$ is primitive as a linear group.
+\end{lemma}
+\begin{proof}
+Let $h$ generate $K$, of order $m\ge3$. This is a reflection with fixed hyperplane $W$ and reflecting line $L=W^\perp$. A rank-one reflection permuting an orthogonal block decomposition nontrivially must interchange two one-dimensional blocks and have order two. Indeed on any block moved to a different block its difference from the identity is injective, so the block dimension is one. A cycle of length $\ell$ among lines contributes rank at least $\ell-1$ to the difference, leaving only a transposition. On the transposed two lines rank one forces the product of the off-diagonal entries to be one, giving eigenvalues $1,-1$.
+
+Suppose $\Gamma$ permutes orthogonal blocks $U_0,\ldots,U_{b-1}$ of dimension $c=r/b$, with $b>1$. As $h$ has order at least three it preserves every block, and $L$ is contained in one of them, say $U_0$. Since $\Gamma=\langle A,h\rangle$ acts transitively on the blocks, $A$ permutes them in a single cycle, numbered so that $A U_i=U_{i+1}$.
+
+The unitary operator $A^b$ on $U_0$ has no nonzero eigenvector perpendicular to $L$. If such a vector $v$ existed, $\operatorname{span}(v,Av,\ldots,A^{b-1}v)$ would be a nonzero proper subspace invariant under $A$ and fixed pointwise by $h$, contradicting irreducibility. For $c=1$ the perpendicular vector is already impossible. It follows that $L$ is cyclic for $A^b|_{U_0}$: its nonzero vector has nonzero projection onto every eigenspace, each of which must be one-dimensional.
+
+Write $x=e_0$. For $0\le j\le r-2$, $A^jx=e_j\in L^\perp$. Fix $j_0\in\{0,\ldots,b-2\}$. Projecting these equalities to $U_0$ for the $c$ indices $j=j_0+bt$, $0\le t<c$, shows that
+\[
+ (A^b)^t A^{j_0}\operatorname{proj}_{U_{-j_0}}x\ \perp L
+ \quad (0\le t<c).
+\]
+Cyclicity forces $\operatorname{proj}_{U_{-j_0}}x=0$. All but one block are thus zero in $x$. Consequently $z_j=\langle x,A^jx\rangle_{H(z)}=0$ unless $b\mid j$. This contradicts primitivity of the moment support.
+\end{proof}
+
+\subsection{The complex reflection subgroup}
+
+\begin{lemma}\label{lem:reflection}
+Under the hypotheses of Lemma~\ref{lem:primitive}, let $R$ be the subgroup generated by all $\Gamma$-conjugates of $h$. Then $R$ is a finite irreducible primitive complex reflection group generated by reflections of order $m=|K|$.
+\end{lemma}
+\begin{proof}
+The reflecting lines of the conjugates span the entire representation, because their span is $\Gamma$-invariant. Form the graph on these lines whose edges join nonorthogonal lines. The spans of distinct connected components are orthogonal, and $\Gamma$ permutes them. Irreducibility and primitivity of $\Gamma$ force the graph to be connected.
+
+If $R$ had a proper invariant subspace, its orthogonal complement would also be invariant, and each of its generating rank-one reflections would have its reflecting line in one or the other subspace. This would contradict connectedness. Hence $R$ is irreducible. All its generating reflections have order $m\ge3$, so none can move a block in a system of imprimitivity, by the rank-one argument of Lemma~\ref{lem:primitive}. Such a system would therefore be an invariant direct sum for $R$, impossible.
+\end{proof}
+
+For rank at least three the Shephard--Todd classification~\cite{ST,LT} gives an upper bound three on reflection orders in finite primitive reflection groups. Order three occurs only for the exceptional groups $G_{25},G_{26}$ in rank three and $G_{32}$ in rank four. Here $R$ is generated exclusively by order-three reflections if $m=3$, so all its determinants belong to $\mu_3$. The group $G_{26}$ contains reflections of order two and is excluded. We obtain $m\le3$ in rank three and four, and $m\le2$ in rank at least five. By Lemma~\ref{lem:coset}, the same bounds apply to the number of spectra in any finite family. They consequently apply to the universal number of spectra.
+
+\subsection{Rank two}
+
+In rank two the projective action of the finite group $\Gamma$ of Lemma~\ref{lem:coset} is a group of rotations of the sphere $\mathbb{CP}^1$. Let $p,q$ be the rays of $e_0,e_1$ on that sphere. They are distinct and, for nonzero $z_1$ with $|z_1|<1$, are nonantipodal. Every companion maps $p$ to $q$. Hence their number is bounded by the stabilizer order of $p$ in the finite rotation group. By the cyclic, dihedral and polyhedral classification, a point with stabilizer order greater than five is necessarily a pole of the main axis of a cyclic or dihedral group. Its orbit consists of itself or two antipodal points, whereas $q$ is distinct and nonantipodal. This proves the upper bound five without a count of chord configurations.
+
+Combined with Lemma~\ref{lem:reduce}, these bounds prove the inequalities of Theorem~\ref{thm:main} for all ranks.
+
+\section{Sharpness and examples in ranks three and four}\label{sec:examples}
+
+The bound in rank two is attained by a five-fold intersection with all conjugates inside the circle of a regular 60-gon (Paper II~\cite{II}, or the construction in \S\ref{sec:polyhedral} below).
+
+For ranks three and four we give explicit examples. The eigenvalues and the positive leading principal minors used below are reproduced by the exact cyclotomic-arithmetic script \texttt{verify/moment\_examples.py}. All matrices are unitary. In each case $x,Ax,\ldots,A^{r-1}x$ are a basis and a unitary order-three reflection $h$ fixes the first $r-1$ vectors. Therefore $A,Ah,Ah^2$ are simultaneous companions in this basis for their respective eigenvalue sets; their common moment vector has entries $\langle x,A^j x\rangle$.
+
+\paragraph{Rank three.}
+Let $\omega=\exp(2\pi i/3)$ and take
+\[
+ A=\frac1{\sqrt3}(\omega^{ij})_{0\le i,j<3},\qquad
+ h=\operatorname{diag}(1,1,\omega),\qquad
+ x=\frac1{\sqrt2}(-\omega^2,1,0)^{\mathsf T}.
+\]
+The first two orbit vectors have zero last coordinate, and they are independent since $|\langle x,Ax\rangle|=1/2$. The last coordinate of $A^2x$ is nonzero. The resulting moments are
+\[
+ z=(e^{\pi i/6}/2,\ 1/2).
+\]
+The spectra of $A,Ah,Ah^2$, as indices modulo 36, are
+\[
+ \{0,9,18\},\qquad\{1,13,25\},\qquad\{3,15,33\}.
+\]
+The leading principal minors of $H(z)$ are $1,3/4,3/8$, all positive rational numbers, hence every conjugate form is positive definite. The moment vector is primitive, and the upper bound implies that the multiplicity is exactly three. The reflection subgroup in Lemma~\ref{lem:reflection} is $G_{25}$.
+
+\paragraph{Rank four.}
+The Fourier transform on $\mathbb F_3^2$ restricts to the four-dimensional space of odd functions. In the odd basis corresponding to $(1,0),(0,1),(1,1),(1,-1)$, its matrix is $\kappa M$, where
+\[
+ \kappa=\frac{i}{\sqrt3},\qquad
+ M=\begin{pmatrix}1&0&1&1\\0&1&1&-1\\1&1&-1&0\\1&-1&0&-1\end{pmatrix}.
+\]
+Take
+\[
+ A=\kappa M\operatorname{diag}(1,1,\omega,1),\quad
+ h=\operatorname{diag}(\omega,1,1,1),\quad
+ x=\frac1{\sqrt3}(0,1,\omega^2,-1)^{\mathsf T}.
+\]
+Here $Ax=i e_1$ and $A^2x=-(0,1,1,-1)^{\mathsf T}/\sqrt3$. The first three vectors are independent and have zero first coordinate; the first coordinate of $A^3x$ is $-i(\omega-1)/3\ne0$. The moment vector is
+\[
+ z=\bigl(\kappa,-(2+\omega)/3,\kappa\omega^2\bigr).
+\]
+The three spectra, now indexed modulo 120, are
+\[
+ \{0,30,40,90\},\qquad\{5,35,65,95\},\qquad
+ \{12,36,84,108\}.
+\]
+The leading principal minors are $1,2/3,1/3,1/9$, all positive rationals. Thus this primitive vector is totally positive definite and has multiplicity exactly three. The reflection subgroup is $G_{32}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.93\textwidth]{../../../figures/moment-spectra.pdf}
+\caption{The three spectral sets for each sharp example. The simplices are formed from their images under the moment curve, with a common relative interior point. Each pair of spectra also interlaces on the circle under every cyclotomic conjugation.}
+\label{fig:spectra}
+\end{figure}
+
+\paragraph{Rank at least five.}
+In every rank $r$, the sets $\mu_{r+1}\setminus\{1\}$ and $\mu_r$ give the common moment vector with $z_j=-1/r$ for all $1\le j<r$. For the first spectrum use uniform weights $1/r$. For the second use weight $1/r^2$ at $1$ and $(r+1)/r^2$ at each other element. Both weighted sums give $-1/r$, because the sum of all $j$th powers in either full root set is zero in this range. The Toeplitz form is rational and positive definite; its eigenvalues are $1/r$ and $(r+1)/r$. These spectra can also be realized by the standard representation of the symmetric group on $r+1$ vertices of a regular simplex. In rank at least five the upper bound two is attained.
+
+Lemma~\ref{lem:reduce} lifts these sharp examples by taking all $b$th roots of their spectra. This proves the remaining part of Theorem~\ref{thm:main} and Corollary~\ref{cor:rank}.
+
+\section{The spherical geometry of concurrent chords}\label{sec:polyhedral}
+
+We now return to rank two, but retain the universal arrangement of all roots-of-unity chords. Let $P\ne0$ be a totally interior intersection. There are at most five chords through it by the preceding theorem, so their full companion group $\Gamma$ and its projective image $G$ are finite. The representation is unitary for $H(P)$. Choose an orthonormal realization of this form and let $x,y$ be the unit vectors corresponding to $e_0,e_1$. In particular $\langle x,y\rangle=P$. Denote their rays by $p,q$ on the sphere.
+
+\begin{theorem}\label{thm:sphere}
+The chords through $P$ are in bijection with the projective group elements mapping $p$ to $q$. Their number equals $|G_p|$, the stabilizer order of $p$. Moreover
+\begin{equation}\label{eq:radius}
+ |P|^2=\frac{1+p\cdot q}{2}.
+\end{equation}
+Conversely, take a finite rotation group and two distinct, nonantipodal points of one orbit, with stabilizer order at least two. Its binary lift constructs that many distinct roots-of-unity chords meeting at a totally interior point with squared radius~\eqref{eq:radius}.
+\end{theorem}
+\begin{proof}
+All companions carry $x$ to $y$ and have distinct projective images, since their first columns agree. Conversely if $g\in G$ maps $p$ to $q$, lift it to $U\in\Gamma$ with $Ux=\lambda y$. If $A$ is one fixed companion, then $A^{-1}Ux=\lambda x$. Its finite order implies $\lambda\in\muinf$. Thus $\lambda^{-1}U$ is of finite order and maps $x$ to $y$. In the basis $(x,y)$ it is a companion with distinct roots-of-unity eigenvalues, preserving $H(P)$. It is an incident chord by Lemma~\ref{lem:moment}. The coset of elements taking $p$ to $q$ has cardinality $|G_p|$.
+
+Represent a ray $p$ by the traceless Hermitian matrix $2xx^*-I$ of norm one for the inner product $\tfrac12\operatorname{tr}(ST)$. The scalar product of this matrix with $2yy^*-I$ is $2|\langle x,y\rangle|^2-1$, proving~\eqref{eq:radius}.
+
+For the converse choose a unit vector $x$ on the first ray and choose $y=gx$ for a lift $g$ in the binary group carrying the first ray to the second. The lift of the ray stabilizer is cyclic. If a generator $h$ of this lift satisfies $hx=\lambda x$, the matrices $\lambda^{-j}gh^j$ for representatives modulo the two central signs send $x$ to $y$. The phase $\lambda$ is a root of unity, and the matrices generate a finite group, being contained in the binary group multiplied by a finite scalar group. Their eigenvalues are distinct, since they are nonscalar unitary matrices with cyclic vector $x$. They give distinct chord companions in the basis $(x,y)$, and their common form is positive definite. Theorem~\ref{thm:finite} gives total interiority.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\textwidth]{../../../figures/icosahedron-chords.pdf}
+\caption{Two adjacent vertices of a unit icosahedron give an orbit pair with dot product $1/\sqrt5$ and stabilizer order five. The corresponding five chords of the 60-gon meet at squared radius $(5+\sqrt5)/10$.}
+\label{fig:ico}
+\end{figure}
+
+This explains the squared radii of the five-fold points: a point with stabilizer order five lies on a vertex orbit of the icosahedron. The possible scalar products of distinct nonantipodal vertices are $\pm1/\sqrt5$. They give the two values $(5\pm\sqrt5)/10$ of~\eqref{eq:radius}.
+
+\subsection{The binary polyhedral construction}
+
+The finite rotation groups other than the cyclic and dihedral groups are the tetrahedral, octahedral and icosahedral groups. As proved in Paper II~\cite{II}, if a noncentral intersection generated by a pair of roots-of-unity chords has dihedral projective group, the pair is a kite (a diameter and a perpendicular chord). Thus any intersection admitting a non-kite pair has a polyhedral projective group.
+
+We use the standard unit quaternion realizations of the binary groups $2T,2O,2I$~\cite{ChoiLee}. Write $\varphi=(1+\sqrt5)/2$.
+\begin{itemize}
+\item $2T$, of order 24, consists of the eight signed coordinate vectors in $\R^4$ and the sixteen vectors $(\pm1,\pm1,\pm1,\pm1)/2$.
+\item $2O$, of order 48, adds to $2T$ all permutations of $(\pm1,\pm1,0,0)/\sqrt2$.
+\item $2I$, of order 120, adds to $2T$ the even permutations of $(0,\pm1,\pm\varphi,\pm\varphi^{-1})/2$.
+\end{itemize}
+The last set also gives the vertices of the regular 600-cell in four dimensions.
+
+For a ray with stabilizer of order $m$, choose a generator $h$ of its binary stabilizer of order $2m$ with eigenvalue $e^{\pi i/m}$ on that ray. For $g$ taking the ray to a distinct nonantipodal ray, let $a_j$ be the real part of the quaternion $gh^j$, and write $a_j=\cos(2\pi t_j)$ with $0\le t_j\le1/2$. The spectrum belonging to the $j$th chord of Theorem~\ref{thm:sphere} is
+\begin{equation}\label{eq:angles}
+ \left\{\exp(2\pi i(t_j-j/(2m))),\
+        \exp(2\pi i(-t_j-j/(2m)))\right\},\quad 0\le j<m.
+\end{equation}
+All relevant orders of the binary rotations can be read off their real parts, and each angle in~\eqref{eq:angles} has denominator dividing 120. In particular this produces a normalization of every universal non-kite chord set with all endpoints in $\mu_{120}$.
+
+The squared radius can also be calculated directly from the quaternions. Write $h=(h_0,\mathbf h)$ and $g=(g_0,\mathbf g)$ in scalar and vector parts. The expectation of $g$ on the ray of $h$ is $g_0\pm i(\mathbf h\cdot\mathbf g)/|\mathbf h|$. Hence
+\[
+ |P|^2=g_0^2+\frac{(\mathbf h\cdot\mathbf g)^2}{|\mathbf h|^2}.
+\]
+This is the expression used in the exact computation.
+
+\begin{theorem}\label{thm:catalog}
+Up to rotation by a root of unity, the full chord sets of noncentral totally interior points admitting a non-kite pair comprise seventeen classes. They are listed in Table~\ref{tab:catalog}. There are eight two-fold, six three-fold, one four-fold and two five-fold sets.
+\end{theorem}
+
+\begin{proof}
+Enumerate the three binary groups using their exact quaternion coordinates. For every $m=2,3,4,5$ take each $h$ with scalar part $\cos(\pi/m)$ for which its centralizer has order $2m$. The centralizer corresponds to the full ray stabilizer. Take each $g$ with $ghg^{-1}\notin\{h,h^{-1}\}$, excluding coincident or antipodal rays, and form the chord set~\eqref{eq:angles}. Discard two-chord kites. Each candidate represents an actual totally interior intersection by Theorem~\ref{thm:sphere}. Conversely the full set through any intersection admitting a non-kite pair arises from its own full projective group by that theorem. Thus the maximal candidate sets under inclusion after rotation are all the full sets.
+
+Because every normalized set has endpoints in $\mu_{120}$, a rotation identifying two subsets of at least two chords also belongs to $\mu_{120}$, by comparison of an endpoint of a shared chord. The exact enumeration gives 18 candidate sets modulo rotation, with one proper subset of another. The remaining seventeen are listed in Table~\ref{tab:catalog}. The script \texttt{verify/binary\_polyhedra.py} checks the quaternion arithmetic, eigenvalue angles, concurrence and radii, and independently compares the result with the incidence calculation of Paper II.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{rcccl}
+\toprule
+$d$&Multiplicity&Group&$|P|^2$&Endpoint pairs (modulo $d$)\\
+\midrule
+60&3&$A_5$&$\tfrac{1}{2}+\tfrac{1}{6}\sqrt{5}$&$(0,12),\ (1,31),\ (2,50)$\\
+60&2&$A_5$&$\tfrac{5}{8}+\tfrac{1}{8}\sqrt{5}$&$(0,12),\ (1,41)$\\
+60&5&$A_5$&$\tfrac{1}{2}+\tfrac{1}{10}\sqrt{5}$&$(0,12),\ (2,22),\ (3,33),\ (4,44),\ (6,54)$\\
+20&2&$A_5$&$\tfrac{3}{4}$&$(0,4),\ (1,13)$\\
+30&3&$A_5$&$\tfrac{2}{3}$&$(0,6),\ (2,14),\ (3,23)$\\
+30&3&$A_5$&$\tfrac{2}{3}$&$(0,6),\ (3,13),\ (4,22)$\\
+20&2&$A_5$&$\tfrac{3}{4}$&$(0,4),\ (3,11)$\\
+60&2&$A_5$&$\tfrac{5}{8}+\tfrac{1}{8}\sqrt{5}$&$(0,12),\ (11,31)$\\
+24&3&$S_4$&$\tfrac{2}{3}$&$(0,6),\ (1,13),\ (2,20)$\\
+24&2&$S_4$&$\tfrac{3}{4}$&$(0,6),\ (1,17)$\\
+24&4&$S_4$&$\tfrac{1}{2}$&$(0,6),\ (2,10),\ (3,15),\ (4,20)$\\
+24&2&$S_4$&$\tfrac{3}{4}$&$(0,6),\ (5,13)$\\
+60&5&$A_5$&$\tfrac{1}{2}-\tfrac{1}{10}\sqrt{5}$&$(0,20),\ (4,28),\ (7,37),\ (10,46),\ (14,54)$\\
+12&3&$A_4$&$\tfrac{1}{3}$&$(0,4),\ (1,7),\ (2,10)$\\
+60&2&$A_5$&$\tfrac{5}{8}-\tfrac{1}{8}\sqrt{5}$&$(0,20),\ (7,43)$\\
+60&2&$A_5$&$\tfrac{5}{8}-\tfrac{1}{8}\sqrt{5}$&$(0,20),\ (13,37)$\\
+60&3&$A_5$&$\tfrac{1}{2}-\tfrac{1}{6}\sqrt{5}$&$(0,24),\ (7,37),\ (14,50)$\\
+\bottomrule
+\end{tabular}
+\caption{Universal non-kite chord sets, modulo roots-of-unity rotations. Here $d$ is the smallest denominator after rotation. Three-dimensional dot products and quaternion calculations give the exact radii.}
+\label{tab:catalog}
+\end{table}
+
+This universal list gives a second route to the count formulas of Paper II. For a normalized full set with endpoints in $\mu_{120}$, let $D=\gcd(n,120)$. Partition its endpoints into cosets of $\mu_D$ in $\mu_{120}$. Each coset containing both ends of at least two chords produces one rotation class in the regular $n$-gon, by rotating an endpoint of the coset into $\mu_n$. Distinct cosets produce distinct rotation classes because the point is nonzero. The subset of chords lying wholly in that coset gives its actual multiplicity. If a subset contains a kite pair, its point is already counted by the elementary kite formula. Counting these cosets for all divisors of 120 reproduces every coefficient in the formulas of Paper II. This computation is included in \texttt{verify/binary\_polyhedra.py}.
+
+\section{A finite classification problem in higher rank}
+
+The sharp bound suggests classifying the primitive moment vectors with multiplicity three in ranks three and four, as a higher-rank counterpart of Theorem~\ref{thm:catalog}. The following finiteness result gives a starting point.
+
+\begin{theorem}\label{thm:finitecatalog}
+For each of ranks three and four, there are only finitely many primitive totally positive definite moment vectors of multiplicity three, modulo transformations
+\[
+ (z_1,\ldots,z_{r-1})\longmapsto
+ (\lambda z_1,\ldots,\lambda^{r-1}z_{r-1}),\quad\lambda\in\muinf.
+\]
+\end{theorem}
+\begin{proof}
+For such a vector form the group $\Gamma$ of all its spectra. By the upper bound there are exactly three companions. The group $K$ in Lemma~\ref{lem:coset} has order three: every element of the companion coset gives another valid spectrum, so the coset cannot be larger. Let $h$ generate $K$ and let $R$ be its normal reflection subgroup. By Lemma~\ref{lem:reflection} and the classification, $R$ is conjugate to $G_{25}$ or $G_{32}$, respectively.
+
+Choose a fixed unitary realization of $R$. Its unitary normalizer modulo scalars is finite, because conjugation maps the normalizer to the finite group $\operatorname{Aut}(R)$ and the kernel is scalar by irreducibility. The companion $A$ normalizes $R$ and has finite order. Thus there are finitely many choices of $A$ up to a scalar root of unity: two finite-order representatives of the same projective element differ by a root of unity. There are also finitely many choices of $h\in R$.
+
+The initial vector $x$ of the cyclic frame is perpendicular to $A^{-j}L$ for $0\le j<r-1$, where $L$ is the reflecting line of $h$. A nonzero vector of $L$ is cyclic for $A$, because an eigenvector of $A$ orthogonal to $L$ would span an invariant line for $\langle A,h\rangle=\Gamma$. The $r-1$ perpendicularity conditions therefore determine the ray of $x$ uniquely. The moments $\langle x,A^jx\rangle$ for a unit vector on that ray are determined. Replacing $A$ by $\lambda A$ gives exactly the displayed transformation, which proves finiteness.
+\end{proof}
+
+The explicit enumeration of these finite catalogues, using the complex reflection groups $G_{25}$ and $G_{32}$, remains a natural next problem. It would give a universal higher-dimensional counterpart of the seventeen binary-polyhedral chord sets. The same moment geometry also allows invariant forms of indefinite signature, providing a possible route to intersections whose conjugates leave the relative interiors.
+
+\begin{thebibliography}{99}
+\bibitem{BH} F. Beukers and G. Heckman, Monodromy for the hypergeometric function \({}_nF_{n-1}\), \emph{Invent. Math.} 95 (1989), 325--354. \url{https://doi.org/10.1007/BF01393900}.
+\bibitem{II} roiban1344, Intersection points of regular-polygon line arrangements II: Galois conjugation and finite matrix groups, 2026. \url{https://github.com/roiban1344/regular-polygon-line-arrangements}.
+\bibitem{ST} G. C. Shephard and J. A. Todd, Finite unitary reflection groups, \emph{Canad. J. Math.} 6 (1954), 274--304. \url{https://doi.org/10.4153/CJM-1954-028-3}.
+\bibitem{LT} G. I. Lehrer and D. E. Taylor, \emph{Unitary Reflection Groups}, Cambridge University Press, 2009, Theorem 8.26.
+\bibitem{ChoiLee} J. Choi and J.-H. Lee, Binary icosahedral group and 600-cell, \emph{Symmetry} 10 (2018), 326. \url{https://doi.org/10.3390/sym10080326}.
+\end{thebibliography}
+\end{document}

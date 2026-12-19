@@ -64,9 +64,12 @@ The default target covers general theorems and the three-line classification. `F
 python3 scripts/count_table.py
 python3 scripts/figures.py              # NumPy and Matplotlib
 python3 scripts/explanatory_figures.py  # NumPy and Matplotlib
+python3 scripts/platonic_figures.py     # NumPy and Matplotlib
+python3 verify/binary_polyhedra.py      # Paper III catalogue
+python3 verify/moment_examples.py      # Paper III sharp examples
 scripts/build-papers.sh                 # Docker / LuaLaTeX
 ```
 
-[Data dictionary](../data/README.md) describes the CSV columns and their provenance. The figures for Papers I and II are reproduced by the scripts above. The explanatory geometry figures check their illustrated incidences with the exact concurrency criterion before plotting. The committed PDFs correspond to their accompanying TeX sources at the revision in which they were built; the [CI workflow](../.github/workflows/ci.yml) also builds the current sources and publishes the resulting PDFs as build artifacts.
+[Data dictionary](../data/README.md) describes the CSV columns and their provenance. The figures for Papers I–III are reproduced by the scripts above. The explanatory geometry figures check their illustrated incidences with the exact concurrency criterion before plotting. The committed PDFs correspond to their accompanying TeX sources at the revision in which they were built; the [CI workflow](../.github/workflows/ci.yml) also builds the current sources and publishes the resulting PDFs as build artifacts.
 
 [データ説明](../data/README.md)に CSV の列の意味と生成方法を記載した。図は上記のスクリプトで再生成でき、説明用の幾何図では描画前に共点条件が厳密に検査される。PDF は対応する TeX ソースから組版されたものであり、[CI](../.github/workflows/ci.yml) でも現在のソースが組版される。

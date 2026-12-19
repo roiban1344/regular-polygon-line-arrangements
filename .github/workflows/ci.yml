@@ -45,6 +45,9 @@ jobs:
           diff -u data/monodromy-types.csv /tmp/monodromy-types.csv
           python3 verify/high_multiplicity.py --output /tmp/high-multiplicity-orbits.csv
           diff -u data/high-multiplicity-orbits.csv /tmp/high-multiplicity-orbits.csv
+          python3 verify/binary_polyhedra.py --output /tmp/binary-polyhedral-chords.csv
+          diff -u data/binary-polyhedral-chords.csv /tmp/binary-polyhedral-chords.csv
+          python3 verify/moment_examples.py
 
   paper:
     runs-on: ubuntu-latest
