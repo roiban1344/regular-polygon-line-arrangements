@@ -48,7 +48,7 @@ def main() -> None:
         check("I.6", not bad, f"{fn.__name__}(n) = A{name[1:-4]}(n) for even n in [{min(known)}, {max(known)}]"
               + (f"; mismatches {bad}" if bad else ""))
 
-    # I.6, I.7: exact enumeration, independent of the classification
+    # I.6, I.7: enumeration with exact concurrency tests, independent of the classification
     t = time.time()
     bad = []
     for n in ns:
@@ -60,12 +60,12 @@ def main() -> None:
         for key, val in want.items():
             if T[key] != val:
                 bad.append((n, key, T[key], val))
-        for k in range(3, max(T["x"], default=2) + 2):
+        for k in range(2, max(7, max(T["x"], default=2)) + 1):
             if T["x"].get(k, 0) != formulas.x(n, k):
                 bad.append((n, f"x{k}", T["x"].get(k, 0), formulas.x(n, k)))
         if max(T["x"], default=2) > 7:
             bad.append((n, "more than 7 lines outside"))
-    check("I.6", not bad, f"V, X, x_k, E, F agree with an exact enumeration for even n <= 120 and n in {ns[59:]} "
+    check("I.6", not bad, f"V, X, x_k, E, F agree with the enumeration (exact concurrency tests) for even n <= 120 and n in {ns[59:]} "
           f"({time.time() - t:.0f} s)" + (f"; mismatches {bad[:5]}" if bad else ""))
 
     sys.exit(1 if failures else 0)

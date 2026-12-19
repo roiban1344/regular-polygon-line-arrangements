@@ -8,8 +8,9 @@ Three lines L(i1, j1), L(i2, j2), L(i3, j3), the first two not parallel, pass th
     (m_1, ..., m_6) = (s3 - s2 +- d1, s1 - s3 +- d2, s2 - s1 +- d3),  s_r = i_r + j_r,  d_r = i_r - j_r
 (Paper I, Section 2). With x = exp(pi i / n) the sum is (x^m - x^-m)/(2i) summed over r, so the test is
 whether sum_r (x^{m_r} - x^{-m_r}) is divisible by the cyclotomic polynomial Phi_{2n}; this is done in
-integer arithmetic. Floating point is used only to collect candidate points along a line; the candidates
-are then split into points by the exact test, so close but distinct points are never merged.
+integer arithmetic. Floating point is used to group nearby candidate points along a line. The exact test then separates
+all distinct points in each group. This is an independent enumeration-based check of the formulas;
+the all-n proof is the polytope computation and formalization.
 
 Every line is a rotation of a line L(0, j) with 1 <= j <= n/2. Each point P on k_P lines is counted with
 weight 1/k_P on each of its lines, and the representative line L(0, j) stands for its rotation orbit

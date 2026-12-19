@@ -27,7 +27,14 @@ def X(n: int) -> F:
 
 
 def x(n: int, k: int) -> F:
-    """Points outside the circle on exactly k >= 3 lines."""
+    """Points outside the circle on exactly k >= 2 lines."""
+    if k == 2:
+        v = (F(n**3, 12) - F(19 * n**2, 16) + F(89 * n, 12) - F(43, 4)
+             - F(21, 4) * d(n, 4) + (93 - F(33 * n, 2)) * d(n, 6)
+             + sum(c * d(n, m) for m, c in [(12, 99), (18, 150), (24, 98), (30, -14),
+                                            (42, -116), (60, -732), (84, -348),
+                                            (90, -216), (120, -348), (210, -216)]))
+        return n * v
     if k == 3:
         v = (F(3, 16) * n**2 - 2 * n + F(13, 4) + F(7, 4) * d(n, 4) + (F(17 * n, 6) - 15) * d(n, 6)
              + sum(c * d(n, m) for m, c in [(12, -19), (18, -34), (24, -30), (30, -37), (42, -4), (60, 136),

@@ -35,7 +35,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check the claims with the Python standard library
-        run: python3 verify/run_all.py
+        run: |
+          python3 verify/run_all.py
+          python3 verify/galois_examples.py
+          python3 scripts/count_table.py --output /tmp/polygon-counts.csv
+          diff -u data/counts.csv /tmp/polygon-counts.csv
 
   paper:
     runs-on: ubuntu-latest
