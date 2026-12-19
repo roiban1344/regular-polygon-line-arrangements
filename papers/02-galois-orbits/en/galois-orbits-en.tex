@@ -1,0 +1,386 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\muN}[1]{\mu_{#1}}
+\DeclareMathOperator{\ord}{ord}
+\title{Intersection points of regular-polygon line arrangements II\\[.3em]\large Galois conjugation and finite matrix groups}
+\author{roiban1344}
+\date{December 2026}
+\emergencystretch=2em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\mathcal A_n$ consist of the lines through all pairs of vertices of a regular $n$-gon. Its intersection points are permuted by the Galois action on the cyclotomic field. We classify the noncentral intersection points all of whose Galois conjugates lie inside the circumcircle, and determine their numbers by multiplicity for every $n\ge3$. The key is an invariant Hermitian form for two companion matrices, whose off-diagonal entry is the intersection point itself. Its signature records the position relative to the unit circle. Total interiority is equivalent to finiteness of the generated matrix group, a geometric instance of the rank-two Beukers--Heckman criterion. The classification of finite projective linear groups reduces the configurations to a family of kites and thirty exceptional primitive four-vertex types, with denominators dividing $24$ or $60$. An exact finite count accounts for coincidences between these types and yields explicit formulas, including divisibility by $20$. We also describe the Galois orbits of the six- and seven-fold points and obtain bijections between the corresponding interior and exterior points, orbit by orbit.
+\end{abstract}
+
+\section{Introduction and results}
+
+Identify the plane with $\C$, and let $\zeta_n=\exp(2\pi i/n)$. The arrangement $\mathcal A_n$ is the set of all lines through distinct elements of $\muN n=\{\zeta_n^j:0\le j<n\}$. The multiplicity $k(P)$ of an intersection point $P$ is the number of lines of $\mathcal A_n$ through $P$. The ordinary intersection counts were determined in Paper I~\cite{I} and the work of Poonen and Rubinstein~\cite{PR}. The latter gives the counts inside the circle, including the multiplicities away from the centre. Paper I gives the exterior counts and shows that, for even $n$, the numbers of six- and seven-fold points outside the circle agree with the corresponding numbers inside it, with the centre excluded.
+
+Relabelling the vertices by $j\mapsto uj$ for $u\in(\Z/n\Z)^*$ preserves incidences (Paper I, Theorem 2.7). However, it can change the position of an intersection relative to the unit circle, as Figure~\ref{fig:galois} illustrates. In this paper we examine the resulting Galois action on the arrangement. All interior and exterior point counts in this paper exclude the vertices and centre unless specified otherwise.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.84\textwidth]{../../../figures/galois-18.pdf}
+\caption{The same five concurrent lines, before and after relabelling the vertices of the regular $18$-gon by $j\mapsto5j$. The intersection moves outside the circle.}
+\label{fig:galois}
+\end{figure}
+
+\begin{definition}
+An intersection point $P$ is \emph{totally interior} if every Galois conjugate of $P$ has absolute value less than $1$. Let $T_k(n)$ be the number of noncentral totally interior points of multiplicity $k$, and $T(n)=\sum_{k\ge2}T_k(n)$. If every conjugate has absolute value greater than $1$, the point is \emph{totally exterior}.
+\end{definition}
+
+Two different lines through a nonvertex intersection have four distinct endpoints. For such a pair, the chords cross precisely when their endpoints alternate in cyclic order. Thus total interiority of their intersection is equivalent to alternation under every unit modulo $n$. Normalize the cyclic arc lengths of such a quadrilateral to a primitive tuple $(g_1,g_2,g_3,g_4)/d$ with positive integers $g_i$, $\sum_i g_i=d$ and $\gcd(g_1,g_2,g_3,g_4)=1$. Two tuples are identified under cyclic shifts and reversal. If $d\mid n$, every unit modulo $d$ is the reduction of a unit modulo $n$ by the Chinese remainder theorem, so total interiority depends only on the primitive configuration. A kite is a quadrilateral whose arcs, up to these symmetries, are $(t,t,\frac12-t,\frac12-t)$, where $0<t<\frac12$. Its diagonals are a diameter and a chord perpendicular to it.
+
+\begin{theorem}\label{thm:types}
+For the intersecting diagonals of a four-vertex configuration with noncentral intersection, total interiority holds precisely for the kites and the thirty primitive types given in Appendix~\ref{app:types}. The non-kite types have denominators dividing $24$ or $60$. Of the thirty types modulo dihedral equivalence, ten have Galois orbit size one and twenty have orbit size two.
+
+The associated projective matrix groups are the tetrahedral group $A_4$ for three types, the octahedral group $S_4$ for five types, and the icosahedral group $A_5$ for twenty-two types.
+\end{theorem}
+
+\begin{theorem}\label{thm:counts}
+Let $\delta_m=\mathbf1_{m\mid n}$. For every even $n\ge4$,
+\begin{align*}
+T(n)={}&\frac{n(n-2)}{4}-\frac n2\delta_4\\
+&+n(\delta_6+2\delta_{10}+2\delta_{12}+2\delta_{20}
++\delta_{24}+4\delta_{30}+4\delta_{60}),\\
+T_3(n)={}&2n(\delta_{12}+\delta_{20}+\delta_{30}),\\
+T_4(n)={}&n(\delta_{24}+2\delta_{30}-2\delta_{60}),\\
+T_5(n)={}&2n\delta_{60},\qquad
+T_k(n)=0\quad(k\ge6),\\
+T_2(n)={}&T(n)-T_3(n)-T_4(n)-T_5(n).
+\end{align*}
+For odd $n\ge3$, $T(n)=T_2(n)=6n\delta_{15}$ and $T_k(n)=0$ for $k\ge3$.
+\end{theorem}
+
+The formulas show an arithmetic distinction from Paper I: the divisor $20$ occurs in the totally interior counts. In particular, the maximal multiplicity of a noncentral totally interior point is five, attained whenever $60\mid n$. Some sample values are listed in Table~\ref{tab:sample}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $T(n)$ & $T_2(n)$ & $T_3(n)$ & $T_4(n)$ & $T_5(n)$\\
+\midrule
+12&60&36&24&0&0\\
+15&90&90&0&0&0\\
+20&160&120&40&0&0\\
+24&216&144&48&24&0\\
+30&420&300&60&60&0\\
+60&1740&1260&360&0&120\\
+120&5400&4320&720&120&240\\
+\bottomrule
+\end{tabular}
+\caption{Totally interior points by multiplicity, excluding the centre.}
+\label{tab:sample}
+\end{table}
+
+The equality of the six- and seven-fold counts can be made more precise. We speak of a Galois orbit of rotation classes, so each element of an orbit represents $n$ points.
+
+\begin{theorem}\label{thm:high}
+For $n\equiv30\pmod{60}$ the six-fold points split into two Galois orbits, each comprising two interior and two exterior rotation classes. Every unit $u\equiv\pm4\pmod{15}$ interchanges the interior and exterior points. The seven-fold points form one orbit comprising one class on each side, and every unit $u\equiv\pm2\pmod5$ interchanges them.
+
+For $60\mid n$ there are no six-fold points away from the centre. The seven-fold points split into three Galois orbits, two with two classes on each side and one with one class on each side. On the first two orbits the flipping units are precisely $u\equiv\pm4\pmod{15}$, and on the last they are precisely $u\equiv\pm2\pmod5$. Consequently no single Galois automorphism interchanges all interior and exterior seven-fold points in this case.
+\end{theorem}
+
+The proofs of Theorems~\ref{thm:types}--\ref{thm:counts} use a matrix criterion in \S\ref{sec:matrix}, the finite projective groups in \S\ref{sec:finite}, and a finite incidence count in \S\ref{sec:count}. Theorem~\ref{thm:high} is proved independently from the high-multiplicity configurations in \S\ref{sec:high}.
+
+\section{An invariant Hermitian form}\label{sec:matrix}
+
+Let $a,b,c,e$ be four distinct roots of unity, and suppose that the lines $ab$ and $ce$ meet at $P$. Write $p=ab$, $q=ce$, $s=a+b$ and $t=c+e$. The line equations from Paper I, Lemma 2.1, are
+\begin{equation}\label{eq:line}
+P+p\overline P=s,\qquad P+q\overline P=t.
+\end{equation}
+The lines are nonparallel, so $p\ne q$, and
+\[
+\overline P=\frac{s-t}{p-q},\qquad P=s-p\overline P.
+\]
+Thus $P\in\Q(\zeta_n)$ whenever the endpoints are $n$th roots of unity. Every cyclotomic Galois automorphism commutes with complex conjugation. Applying it to~\eqref{eq:line} gives the line equations of the conjugate intersection, proving that incidence and hence multiplicity are preserved.
+
+Associate with the two chords the companion matrices
+\[
+ A=\begin{pmatrix}0&-p\\1&s\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&-q\\1&t\end{pmatrix}.
+\]
+Their eigenvalues are $a,b$ and $c,e$, respectively. Define the Hermitian matrix
+\begin{equation}\label{eq:H}
+H(P)=\begin{pmatrix}1&P\\\overline P&1\end{pmatrix}.
+\end{equation}
+
+\begin{lemma}\label{lem:H}
+The matrices $A$ and $B$ preserve $H(P)$. They preserve a common positive definite Hermitian form if and only if $|P|<1$.
+\end{lemma}
+\begin{proof}
+The $(1,1)$ entry of $A^*H(P)A$ is $1$, because the first column of $A$ is $(0,1)^{\mathsf T}$. Its $(1,2)$ entry is
+\[
+ (0,1)H(P)\begin{pmatrix}-p\\s\end{pmatrix}=s-p\overline P=P.
+\]
+The $(2,1)$ entry is $\overline P$ by Hermitian symmetry. Since $|\det A|=|p|=1$,
+\[
+\det(A^*H(P)A)=1-|P|^2.
+\]
+The determinant of a Hermitian matrix with the three entries just found is its $(2,2)$ entry minus $|P|^2$. Hence that entry is $1$, and $A^*H(P)A=H(P)$. The proof for $B$ is identical.
+
+Conversely, let $H$ be a common positive definite invariant form. The equalities $Ae_1=Be_1=e_2$ imply $H_{11}=H_{22}>0$. Divide by this diagonal value to write $H=H(z)$. Invariance of the $(1,2)$ entry gives $z+p\bar z=s$ and $z+q\bar z=t$, so $z=P$ by uniqueness of the intersection. The eigenvalues of $H(P)$ are $1+|P|$ and $1-|P|$. Both are positive precisely when $|P|<1$.
+\end{proof}
+
+\begin{theorem}\label{thm:finite}
+The intersection of the chords is totally interior if and only if the group $\langle A,B\rangle$ is finite.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $P$ is totally interior. At every embedding $\sigma:\Q(\zeta_n)\hookrightarrow\C$, the group $\langle \sigma(A),\sigma(B)\rangle$ preserves the positive definite form $H(\sigma(P))$ by Lemma~\ref{lem:H}. If $S_\sigma^*S_\sigma=H(\sigma(P))$, conjugation by $S_\sigma$ puts this group in the unitary group. Thus the entries of $\sigma(g)$ are uniformly bounded for $g\in\langle A,B\rangle$, for each embedding $\sigma$.
+
+All entries of $A,B,A^{-1},B^{-1}$ are algebraic integers in $\Q(\zeta_n)$, since their determinants are roots of unity. An algebraic integer of degree at most $\varphi(n)$ whose conjugates have bounded absolute values belongs to a finite set: the coefficients of its monic minimal polynomial are integer elementary symmetric functions of the conjugates and are uniformly bounded. Consequently there are only finitely many possibilities for the four entries of $g$, and the group is finite.
+
+Conversely, if the group is finite, its image under each $\sigma$ is finite. Averaging the standard positive definite Hermitian form over that finite image gives a common positive definite invariant form. Lemma~\ref{lem:H} implies $|\sigma(P)|<1$ at every embedding.
+\end{proof}
+
+Theorem~\ref{thm:finite} is the rank-two case of the interlacing criterion of Beukers and Heckman~\cite[Theorem 4.8]{BH} for finite hypergeometric groups. The proof above uses the line equation to identify the invariant form explicitly with the intersection. The determinant of the form records the circle position under all embeddings, including the conjugates for which the form has signature $(1,1)$.
+
+\section{The finite projective groups}\label{sec:finite}
+
+The image of $\langle A,B\rangle$ in $\mathrm{PGL}_2(\C)$ is finite for a totally interior point. We use the classical classification of finite subgroups of $\mathrm{PGL}_2(\C)$ into cyclic, dihedral, tetrahedral ($A_4$), octahedral ($S_4$), and icosahedral ($A_5$) groups~\cite{rotations}. Here is the part of the classification that controls the denominators.
+
+A finite unitary matrix group acts by conjugation on the three-dimensional real space of traceless Hermitian matrices, preserving its Euclidean norm. The kernel is the scalar matrices, and the action preserves orientation since $U(2)$ is connected. Thus its projective image is a finite rotation group. For a nontrivial rotation group of order $M$, let $m_1,\ldots,m_r$ be the stabilizer orders of its orbits of poles of nonidentity rotations. Counting pairs (pole, nonidentity rotation fixing it) in two ways gives
+\[
+ \sum_{i=1}^r M(1-1/m_i)=2(M-1),
+ \qquad \sum_{i=1}^r(1-1/m_i)=2-2/M.
+\]
+Each $m_i\ge2$, hence $r=2$ or $3$. If $r=2$, both $m_i=M$, and the group is cyclic. If $r=3$, after ordering, $1/m_1+1/m_2+1/m_3>1$, so the triples are
+\[
+ (2,2,m),\quad(2,3,3),\quad(2,3,4),\quad(2,3,5).
+\]
+The first case gives an index-two cyclic stabilizer of the two poles of an axis; the rotations outside it interchange the poles and have order two. The other cases are the three polyhedral groups. Every nonidentity element belongs to a pole stabilizer, so in these cases every element order divides $6$, $12$, or $30$, respectively.
+
+\begin{lemma}\label{lem:den}
+For a noncentral totally interior intersection, the primitive denominator of its four-vertex configuration divides $24$ or $60$, or the configuration is a kite.
+\end{lemma}
+\begin{proof}
+The matrices $A$ and $B$ have distinct eigenvalues, disjoint from each other. Their difference has rank one. If their projective image were cyclic, the two matrices would commute (both would be scalar multiples of powers of a common matrix). Simultaneous diagonalization would then make $A-B$ have rank one only if they shared an eigenvalue, a contradiction.
+
+Let $C=A^{-1}B$. Since $C-I$ has rank one, its eigenvalues are $1$ and $q/p$. As $C$ is of finite order and $C\ne I$, $q/p\ne1$. The projective orders of $A$, $B$, and $C$ are therefore the orders of $b/a$, $e/c$, and $q/p$, respectively.
+
+Suppose the projective image is dihedral. If both images of $A,B$ lie in its cyclic rotation subgroup, the image is cyclic. If both lie outside, their projective orders are two, giving $b=-a$ and $e=-c$. The two chords are diameters and meet at the centre. If exactly one, say $A$, lies outside, then $C$ also lies outside. Thus $b=-a$ and $q/p=-1$, so $ce=a^2$. The chord $ce$ is perpendicular to the diameter $ab$ and the quadrilateral is a kite.
+
+In the remaining cases let $L=6,12,30$ for the three polyhedral groups. Rotate all vertices so that $a=1$, and write them as $1,\alpha,\beta,\beta\gamma$. The three projective eigenvalue ratios are $\alpha,\gamma,\eta=\beta^2\gamma/\alpha$. Their orders divide $L$. It follows that $\beta^2=\eta\alpha/\gamma\in\muN L$, hence $\beta\in\muN{2L}$. All four vertices lie in $\muN{2L}$ and the primitive denominator divides $2L$. The possibilities $2L=12,24,60$ give the asserted bound.
+\end{proof}
+
+Conversely, a kite is totally interior: after rotating its diameter to the real axis its endpoints are $1,-1,e^{i\theta},e^{-i\theta}$, and the intersection is $\cos\theta$. Under every conjugation the same description holds (up to rotation), with $e^{i\theta}$ replaced by a conjugate root. Distinct endpoints imply $|\cos\theta|<1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:types}]
+By Lemma~\ref{lem:den}, the remaining configurations are obtained by enumerating the primitive arc tuples for the divisors of $24$ or $60$. For each such tuple, its two diagonals are tested for alternation under every unit modulo its denominator. Discard the centre and the kites and take the least representative of the cyclic shifts and reversals. Exactly thirty tuples remain; Appendix~\ref{app:types} gives them with their projective orders and Galois orbit sizes. The computation uses only comparisons of integers, and its implementation is \texttt{verify/totally\_interior.py}.
+
+An element of order five identifies the icosahedral group and an element of order four identifies the octahedral group. In the remaining three cases the unordered triples of projective orders are $(3,3,3)$ or $(2,3,3)$. Any two of the projective images of $A,B,C$ generate the same group, so consider the two elements of order three. In $S_4$ they belong to $A_4$; two three-cycles in $A_5$ whose product has order two or three act on at most four letters (three-cycles with just one letter in common have a five-cycle as product). The group cannot be cyclic or dihedral by the preceding argument. This gives the stated distribution.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.92\textwidth]{../../../figures/totally-interior-types.pdf}
+\caption{The thirty exceptional quadrilaterals. Blue indicates Galois orbit size one modulo dihedral equivalence and red indicates orbit size two.}
+\label{fig:types}
+\end{figure}
+
+\section{Counting distinct totally interior points}\label{sec:count}
+
+A point may be represented by many pairs of chords, so the count of quadrilaterals must be converted into a count of distinct intersections. We first count the points represented by kites.
+
+\begin{lemma}\label{lem:kites}
+The number $K(n)$ of noncentral points represented by kites is zero for odd $n$. For even $n$ it is
+\[
+ K(n)=\frac{n(n-2)}4-\frac n2\delta_4.
+\]
+\end{lemma}
+\begin{proof}
+For even $n$ there are $n/2$ diameters. Relative to any of them the possible kite intersections have signed coordinates $\cos(2\pi s/n)$, where $1\le s<n/2$. These $n/2-1$ coordinates are distinct, and exactly one equals zero if $4\mid n$. Distinct diameters meet only at the centre; hence multiplying by $n/2$ and removing the centre gives the formula.
+\end{proof}
+
+For the non-kite types, the following reduction makes it possible to count all point multiplicities, even after a configuration has been embedded in a much larger polygon.
+
+\begin{lemma}\label{lem:240}
+Let $P\ne0$ be a totally interior intersection represented by a non-kite pair, and rotate that pair so that one endpoint is $1$. All the endpoints of every arrangement line through the normalized $P$ belong to $\muN{240}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:den}, the four endpoints of the normalized pair lie in $\muN{120}$, since $\mathrm{lcm}(24,60)=120$. Fix a line $\ell$ of the pair which is not a diameter; one exists because $P\ne0$. Let $\ell'$ be a different line through $P$. Their endpoints are distinct and their conjugate chords cross at every embedding. If this pair is non-kite, its primitive denominator divides $24$ or $60$. Since $\ell$ has endpoints in $\muN{120}$, every endpoint of the pair is in $\muN{120}$. If the pair is a kite, $\ell'$ is its diameter. For endpoints $x,y$ of $\ell$, the endpoints of $\ell'$ are the two square roots of $xy$, and therefore lie in $\muN{240}$.
+\end{proof}
+
+Put $D=\gcd(n,240)$. Every non-kite totally interior point of $\mathcal A_n$ is a rotation of an intersection generated by one of the thirty types in $\mathcal A_D$ (also allowing reflected types). Lemma~\ref{lem:240} shows that the full line set through the normalized point in $\mathcal A_n$ consists of the lines through it in $\mathcal A_{240}$ with endpoints in $\muN D=\muN n\cap\muN{240}$. In particular its multiplicity equals the multiplicity in $\mathcal A_D$.
+
+Furthermore two normalized points in $\mathcal A_D$ are related by a rotation of $\mathcal A_n$ if and only if they are related by a rotation of $\mathcal A_D$. Indeed, the hypothetical rotation sends a line through the first point to a line through the second. The endpoints of both lines belong to $\muN D$, so the rotation factor, being the ratio of two endpoints, also belongs to $\muN D$. Each rotation orbit in $\mathcal A_n$ contains exactly $n$ points, since the points are nonzero.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+$D=\gcd(n,240)$ & $(T-K)/n$ & $T_3/n$ & $T_4/n$ & $T_5/n$\\
+\midrule
+$1,2,3,4,5,8,16$ & 0 & 0 & 0 & 0\\
+6 & 1 & 0 & 0 & 0\\
+10 & 2 & 0 & 0 & 0\\
+12 & 3 & 2 & 0 & 0\\
+15 & 6 & 0 & 0 & 0\\
+$20,40,80$ & 4 & 2 & 0 & 0\\
+$24,48$ & 4 & 2 & 1 & 0\\
+30 & 7 & 2 & 2 & 0\\
+60 & 15 & 6 & 0 & 2\\
+$120,240$ & 16 & 6 & 1 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Finite incidence counts. The first count is the number of rotation classes generated by non-kite types which are not already represented by a kite. The other columns include all noncentral points of the indicated multiplicity.}
+\label{tab:count}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counts}]
+At each divisor $D$ of $240$, use all exceptional types with denominator dividing $D$. For each type, take an arc representative and its reflected representative. The exact concurrency criterion of Paper I (the sum of six sines expressed by reduction modulo the cyclotomic polynomial) finds all lines through each intersection in $\mathcal A_{240}$. Restrict to endpoints in $\muN D$. Two intersections agree precisely when their full line sets agree, so canonical rotation representatives of those sets remove all duplicates. A representative is already counted by $K(n)$ if its line set contains a diameter and a perpendicular chord: when the diameter starts at vertex $i$, this condition on the chord endpoints $j,l$ is $j+l\equiv2i\pmod D$.
+
+Every noncentral totally interior point with $k\ge3$ is represented by a non-kite type, since at most one of its incident lines can be a diameter, and two other lines form a non-kite pair. Thus all such points are accounted for by the finite calculation. The result is Table~\ref{tab:count}, with no multiplicity above five. The detailed line sets are recorded in \texttt{data/totally-interior-orbits.csv}, generated by the standard-library verifier. Since $\delta_m(n)=\delta_m(D)$ for every $m\mid240$, substitution in the displayed formulas of Theorem~\ref{thm:counts} reproduces each row. Multiplying by $n$ and adding the kite count from Lemma~\ref{lem:kites} proves the theorem.
+\end{proof}
+
+\section{The six- and seven-fold points}\label{sec:high}
+
+The exterior counts of Paper I and the interior counts of Poonen--Rubinstein are
+\[
+ a_6(n)=x_6(n)=4n(\delta_{30}-\delta_{60}),\qquad
+ a_7(n)=x_7(n)=n(\delta_{30}+4\delta_{60}).
+\]
+Both works give the upper bound seven away from the centre. Hence we need consider six-fold points only when $n\equiv30\pmod{60}$ and seven-fold points only when $30\mid n$.
+
+For the base polygons of sizes $30$ and $60$ there are, respectively, four exterior six-fold and one exterior seven-fold rotation classes, and five exterior seven-fold rotation classes. Appendix~\ref{app:high} lists representatives. For each, exact concurrency testing against all lines verifies that the displayed line set is the full set through its point. The sets are distinct rotation classes, so the known counts prove that they exhaust the exterior points at each base polygon.
+
+For every unit of the base polygon, multiply the endpoints by that unit and take the canonical rotation class. The side of the circle is then determined by the alternation of any two intersecting chords. The following table gives the resulting orbits; the corresponding exact line sets and flipping units are recorded in \texttt{data/high-multiplicity-orbits.csv}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccrrl}
+\toprule
+$d$&$k$&Orbit&Inside&Outside&All units flipping this orbit\\
+\midrule
+30&6&1&2&2&$u\equiv\pm4\pmod{15}$\\
+30&6&2&2&2&$u\equiv\pm4\pmod{15}$\\
+30&7&1&1&1&$u\equiv\pm2\pmod5$\\
+60&7&1&2&2&$u\equiv\pm4\pmod{15}$\\
+60&7&2&2&2&$u\equiv\pm4\pmod{15}$\\
+60&7&3&1&1&$u\equiv\pm2\pmod5$\\
+\bottomrule
+\end{tabular}
+\caption{Galois orbits of rotation classes of high-multiplicity points. Inside and outside entries count rotation classes.}
+\label{tab:orbits}
+\end{table}
+
+For completeness, the finite description at the base polygons extends to every multiple as follows.
+
+\begin{proof}[Proof of Theorem~\ref{thm:high}]
+Let $d=30$ if $n\equiv30\pmod{60}$ and $d=60$ if $60\mid n$. Embed the regular $d$-gon into $\mathcal A_n$ and rotate the six- or seven-fold base points by all $n$ rotations. A base seven-fold point remains seven-fold by the global upper bound. If two such points become equal after a rotation in $\mathcal A_n$, their seven incident lines must coincide. In particular they share a line, which has endpoints in the original $\muN d$ and in its rotated copy. The rotation factor is therefore a $d$th root of unity, and the base points were in the same rotation class at $d$. Thus distinct base rotation classes produce disjoint orbits of $n$ points. By the known interior and exterior seven-fold counts these orbits exhaust the seven-fold points.
+
+When $d=30$, a rotated six-fold base point cannot gain a seventh line. Otherwise it coincides with a rotated base seven-fold point just classified, and its six lines form a subset of the latter's seven. A shared line again forces the relative rotation to belong to $\muN d$, contradicting the six-fold multiplicity at the base polygon. Distinct six-fold classes likewise remain disjoint: their lines must share at least five lines if they coincide, by the overall bound seven. The resulting points exhaust the six-fold counts.
+
+The action of a unit of $n$ on base endpoints reduces to its residue modulo $d$, and commutes with taking rotation classes in the sense that $\sigma_u(\zeta_n^rP)=\zeta_n^{ur}\sigma_u(P)$. Every unit of $d$ lifts to a unit of $n$, by the Chinese remainder theorem. Table~\ref{tab:orbits} now proves the assertions. When $60\mid n$, the last orbit and the first two orbits require incompatible residues modulo five for a global flip, so no single automorphism flips all seven-fold points.
+\end{proof}
+
+\section{Further directions}
+
+The invariant form in~\eqref{eq:H} also suggests studying intersections for which every conjugate has signature $(1,1)$, namely totally exterior points. A family with quadratically many such intersections can be constructed explicitly.
+
+\begin{corollary}
+For even $n\ge4$, there are at least $n\lfloor(n-2)/4\rfloor$ totally exterior points.
+\end{corollary}
+\begin{proof}
+For $s=1,\ldots,\lfloor(n-2)/4\rfloor$ put $\theta=2\pi s/n$, so $0<\theta<\pi/2$. Consider the lines through $(1,e^{i\theta})$ and $(-1,e^{-i\theta})$. The line equations give their intersection
+\[
+ P=\frac{1-i\sin\theta}{\cos\theta},\qquad
+ |P|^2=\frac{1+\sin^2\theta}{\cos^2\theta}=\frac{2}{\cos^2\theta}-1.
+\]
+For every unit $u$ modulo $n$, the same formula holds with $\theta$ replaced by $u\theta$, because $u$ is odd. The sine and cosine remain nonzero, since the root $e^{i\theta}$ has order different from $1,2,4$. Thus every conjugate is exterior. The displayed radius is strictly increasing for $0<\theta<\pi/2$, so these rotation orbits are disjoint and each contains $n$ points.
+\end{proof}
+
+Further problems are the complete classification of totally exterior points and the distribution of the proportion of conjugates that lie inside the circle. Since the Galois action permutes the nonvertex points, its mean (including the centre when present) is $I(n)/(I(n)+X(n))$, tending to $1/3$ by the formulas of Paper I. The variance and limiting distribution remain open for this approach. A separate direction is the higher-rank version: classify pairs of sets of roots of unity which interlace under every conjugation, using the finite hypergeometric groups of~\cite{BH}.
+
+\appendix
+\section{The thirty exceptional types}\label{app:types}
+The tuples are primitive arc lengths divided by $d$. The last three columns record the projective orders, Galois orbit size modulo dihedral equivalence and the projective group.
+\begin{center}
+\small
+\begin{longtable}{rcccc}
+\toprule
+$d$ & $(g_1,g_2,g_3,g_4)$ & Orders & Orbit size & Group\\
+\midrule
+\endhead
+6&$(1,1,1,3)$&$(3,3,3)$&1&$A_4$\\
+10&$(1,1,1,7)$&$(5,5,5)$&2&$A_5$\\
+10&$(1,3,3,3)$&$(5,5,5)$&2&$A_5$\\
+12&$(1,2,2,7)$&$(4,3,4)$&1&$S_4$\\
+12&$(1,2,7,2)$&$(4,4,3)$&1&$S_4$\\
+12&$(1,3,3,5)$&$(3,2,3)$&1&$A_4$\\
+12&$(1,3,5,3)$&$(3,3,2)$&1&$A_4$\\
+15&$(1,2,4,8)$&$(5,5,3)$&1&$A_5$\\
+15&$(1,2,8,4)$&$(5,3,5)$&2&$A_5$\\
+15&$(1,4,2,8)$&$(3,5,5)$&2&$A_5$\\
+20&$(1,3,7,9)$&$(5,2,5)$&2&$A_5$\\
+20&$(1,3,9,7)$&$(5,5,2)$&1&$A_5$\\
+20&$(1,7,3,9)$&$(5,2,5)$&2&$A_5$\\
+24&$(1,5,7,11)$&$(4,2,3)$&1&$S_4$\\
+24&$(1,5,11,7)$&$(4,3,2)$&1&$S_4$\\
+24&$(1,7,5,11)$&$(3,2,4)$&1&$S_4$\\
+30&$(1,5,5,19)$&$(5,3,5)$&2&$A_5$\\
+30&$(1,5,19,5)$&$(5,5,3)$&2&$A_5$\\
+30&$(1,9,9,11)$&$(3,5,3)$&2&$A_5$\\
+30&$(1,9,11,9)$&$(3,3,5)$&2&$A_5$\\
+30&$(3,3,7,17)$&$(5,3,3)$&2&$A_5$\\
+30&$(3,7,3,17)$&$(3,3,5)$&2&$A_5$\\
+30&$(5,5,7,13)$&$(3,5,5)$&2&$A_5$\\
+30&$(5,7,5,13)$&$(5,5,3)$&2&$A_5$\\
+60&$(1,11,19,29)$&$(5,2,3)$&2&$A_5$\\
+60&$(1,11,29,19)$&$(5,3,2)$&2&$A_5$\\
+60&$(1,19,11,29)$&$(3,2,5)$&2&$A_5$\\
+60&$(7,13,17,23)$&$(3,2,5)$&2&$A_5$\\
+60&$(7,13,23,17)$&$(3,5,2)$&2&$A_5$\\
+60&$(7,17,13,23)$&$(5,2,3)$&2&$A_5$\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{Exterior representatives of high multiplicity}\label{app:high}
+Each row lists the pairs of vertex indices of the full incident line set, with indices modulo $d$. All other exterior and interior rotation classes follow from the Galois action and the counts.
+\begin{center}
+\small
+\begin{longtable}{ccl}
+\toprule
+$d$ & $k$ & pairs\\
+\midrule
+\endhead
+30&6&$(0,1),\ (2,28),\ (3,23),\ (4,14),\ (5,9),\ (6,7)$\\
+30&6&$(0,2),\ (4,27),\ (5,25),\ (8,18),\ (9,16),\ (11,13)$\\
+30&6&$(0,1),\ (3,26),\ (4,22),\ (5,17),\ (6,13),\ (8,9)$\\
+30&6&$(0,1),\ (3,27),\ (5,22),\ (6,19),\ (8,14),\ (10,11)$\\
+30&7&$(0,3),\ (4,28),\ (5,25),\ (6,21),\ (7,17),\ (8,14),\ (9,12)$\\
+60&7&$(0,2),\ (4,56),\ (6,46),\ (7,37),\ (8,28),\ (10,18),\ (12,14)$\\
+60&7&$(0,4),\ (8,54),\ (10,50),\ (13,43),\ (16,36),\ (18,32),\ (22,26)$\\
+60&7&$(0,2),\ (6,52),\ (8,44),\ (9,39),\ (10,34),\ (12,26),\ (16,18)$\\
+60&7&$(0,2),\ (6,54),\ (10,44),\ (11,41),\ (12,38),\ (16,28),\ (20,22)$\\
+60&7&$(0,6),\ (8,56),\ (10,50),\ (12,42),\ (14,34),\ (16,28),\ (18,24)$\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{BH} F. Beukers and G. Heckman, Monodromy for the hypergeometric function \({}_nF_{n-1}\), \emph{Invent. Math.} 95 (1989), 325--354. \url{https://doi.org/10.1007/BF01393900}.
+\bibitem{I} roiban1344, The number of intersection points of the lines through the vertices of a regular $n$-gon: the case of even $n$, Paper I, 2026. \url{https://github.com/roiban1344/regular-polygon-line-arrangements}.
+\bibitem{PR} B. Poonen and M. Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156; corrected version arXiv:math/9508209v3.
+\bibitem{rotations} P. Etingof, \emph{Groups Around Us}, lecture notes, classification of finite subgroups of $\mathrm{SO}(3)$. \url{https://math.mit.edu/~etingof/groups.pdf}.
+\end{thebibliography}
+\end{document}
