@@ -1,88 +1,62 @@
 # Lines through the vertices of a regular polygon
 
-[日本語](README.ja.md)
+[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II research programme](docs/paper-ii.md)
 
-**Paper I** · [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [Released versions](../../releases)
+Join every pair of vertices of a regular $n$-gon by an entire line. How many distinct intersection points do these lines form in the plane?
 
-<p align="center">
-<img src="figures/arrangement-12.png" width="480" alt="The lines through all pairs of vertices of the regular 12-gon, with their intersection points coloured by the number of lines through them">
-</p>
-
-Take a regular $n$-gon and draw the whole line through every pair of its vertices. How many points are there where two or more of these lines meet?
-
-Inside the polygon, this is a classical question about diagonals. Poonen and Rubinstein answered it in 1998. This repository counts the points in the whole plane, including the points outside the polygon where extended sides and diagonals meet.
-
-The figure shows the case $n=12$. Grey points lie on two lines, and coloured points lie on three or more. The centre lies on all six diameters.
-
-## The question
-
-The $n$ vertices determine $\binom n2$ lines. We call a point of the plane an *intersection point* if it lies on at least two of these lines. Points at infinity are not counted, so parallel lines do not meet. The intersection points are of three kinds:
-
-- the $n$ vertices;
-- the points inside the circumscribed circle, $I(n)$ in number;
-- the points outside the circle, $X(n)$ in number.
-
-The total number is therefore $V(n)=n+I(n)+X(n)$. For small $n$ the numbers are as follows.
-
-| $n$ | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| $V(n)$ | 3 | 5 | 15 | 37 | 91 | 145 | 333 | 471 | 891 | 901 |
-| $I(n)$ | 0 | 1 | 5 | 13 | 35 | 49 | 126 | 161 | 330 | 301 |
-| $X(n)$ | 0 | 0 | 5 | 18 | 49 | 88 | 198 | 300 | 550 | 588 |
-
-Two lines meet at a point other than a vertex unless they share a vertex or are parallel. For $n=11$ there are $880$ such pairs of lines. No three of the lines pass through one point (see below), so $V(11)=11+880=891$. For $n=12$ there are $1335$ such pairs. However, they meet in only $889$ points, because many points lie on three or more lines. Hence $V(12)=12+889=901$.
-
-For even $n$, the hard part is to count these coincidences. As the formulas below show, the answer depends on which of $2, 4, 6, 12, 18, 24, 30, 42, 60, 84, 90, 120, 210$ divide $n$.
-
-## What was known
-
-Throughout, $\delta_m=1$ if $m\mid n$ and $\delta_m=0$ otherwise.
-
-### Odd $n$
-
-Rigby [2] showed that for odd $n$ no three of the lines pass through one point, except at the vertices. Hence every intersection point other than a vertex comes from exactly one pair of lines. Counting these pairs gives
-
-```math
-V(n)=\frac{n(n^3-7n^2+15n-1)}{8},\qquad I(n)=\binom n4,\qquad X(n)=\frac{n(n-1)(n-3)(2n-7)}{24}.
-```
-
-The numbers of bounded edges and bounded regions of the arrangement follow in the same way. Sidorenko [3] gave these formulas:
-
-```math
-E(n)=\frac{n(n-1)(n^2-6n+11)}{4},\qquad F(n)=\frac{(n-1)^2(n^2-5n+8)}{8}.
-```
-
-The sequences $V(n)$, $E(n)$ and $F(n)$ are [A146212](https://oeis.org/A146212), [A344899](https://oeis.org/A344899) and [A344857](https://oeis.org/A344857) in OEIS.
+There are **68,643** intersection points for the regular 29-gon, but only **51,661** for the regular 30-gon. Why can adding vertices decrease the number of intersections? In the even case, many lines are parallel and several lines can meet at the same point. The number of coincidences depends on the divisors of $n$.
 
 <p align="center">
-<img src="figures/arrangement-11.png" width="380" alt="The complete line arrangement of the regular 11-gon: every intersection point lies on exactly two lines">
+  <img src="figures/arithmetic-counts.png" width="850" alt="Total intersection counts for n from 20 to 40, and counts per vertex of exterior points of multiplicity six and seven">
 </p>
 
-### Points inside the circle
+Paper I determines closed formulas for the whole arrangement, completing the even case left open in the work of [Ryckelynck and Smoch (2025)](https://arxiv.org/abs/2509.25234). The exterior formulas are formalized in Lean 4. At most seven lines meet at an exterior point, and the bound is attained precisely for multiples of 30.
 
-Poonen and Rubinstein [1] counted the intersection points of the diagonals for every $n$, including the centre ([A006561](https://oeis.org/A006561)). Their formula covers odd and even $n$ at once:
+<p align="center">
+  <img src="figures/seven-lines.png" width="480" alt="Seven lines of the regular 30-gon meeting outside the unit circle, with numbered endpoints">
+</p>
+
+*Seven lines meet at an exterior point of the regular 30-gon. Their endpoint pairs are given in the figure and in Paper I.*
+
+## Read the research
+
+| Paper | Subject | Material |
+|---|---|---|
+| I | Intersection counts for even $n$ | [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) |
+| II | Galois orbits and points that remain inside the circle under every conjugation | [Research programme](docs/paper-ii.md) (in preparation) |
+
+- For the main theorems, see §1 of Paper I and [the count table](data/README.md).
+- For the geometric idea, see the worked example below and §§5–7 of Paper I.
+- For the computational and formal proofs, see [the reproduction guide](docs/reproduction.md) and [the claim index](CLAIMS.md).
+- [Released versions](../../releases) record the published snapshots.
+
+## The arrangement and its counts
+
+The $n$ vertices determine $\binom n2$ lines. The intersection points on the unit circle are precisely the vertices. Let $I(n)$ and $X(n)$ count intersection points inside and outside the circle, respectively, and let $x_k(n)$ count exterior points incident with exactly $k$ lines. Then
 
 ```math
-\begin{aligned}
-I(n)={}&\binom n4-\frac{5n^3-45n^2+70n-24}{24}\,\delta_2-\frac{3n}{2}\,\delta_4-\frac{45n^2-262n}{6}\,\delta_6\\
-&+42n\,\delta_{12}+60n\,\delta_{18}+35n\,\delta_{24}-38n\,\delta_{30}-82n\,\delta_{42}\\
-&-330n\,\delta_{60}-144n\,\delta_{84}-96n\,\delta_{90}-144n\,\delta_{120}-96n\,\delta_{210}.
-\end{aligned}
+V(n)=n+I(n)+X(n),\qquad X(n)=\sum_{k=2}^{7}x_k(n).
 ```
 
-They also counted the regions into which the diagonals cut the polygon ([A007678](https://oeis.org/A007678)), and the interior points on exactly $k$ diagonals for each $k$.
 
-The key step of their proof is algebraic. Three diagonals pass through one point exactly when a certain sum of twelve roots of unity vanishes. Poonen and Rubinstein classified all such sums. As a consequence, at most seven diagonals pass through a point other than the centre.
+Here are selected values. $E(n)$ counts bounded edges and $F(n)$ counts bounded regions. The [complete CSV table](data/counts.csv) covers $3\le n\le2520$.
 
-### Even $n$, the whole plane
+| $n$ | $I(n)$ | $X(n)$ | $V(n)$ | $E(n)$ | $F(n)$ |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 1 | 0 | 5 | 8 | 4 |
+| 6 | 13 | 18 | 37 | 78 | 42 |
+| 11 | 330 | 550 | 891 | 1,815 | 925 |
+| 12 | 301 | 588 | 901 | 2,052 | 1,152 |
+| 29 | 23,751 | 44,863 | 68,643 | 137,634 | 68,992 |
+| 30 | 16,801 | 34,830 | 51,661 | 115,230 | 63,570 |
+| 60 | 405,181 | 811,380 | 1,216,621 | 2,535,060 | 1,318,440 |
+| 210 | 76,524,421 | 152,446,980 | 228,971,611 | 460,938,870 | 231,967,260 |
 
-For even $n$, the number of points outside the circle was not known. Ryckelynck and Smoch [4] mention this case as open.
+## Main results of Paper I
 
-## Results of this repository
+The interior count was obtained by Poonen and Rubinstein (1998). Rigby's theorem implies that for odd $n$, every nonvertex intersection point has multiplicity two. Sidorenko (2021) gave the formulas for the whole arrangement in that case. The new result is the exterior count and multiplicity distribution for even $n$, from which the total count and the counts of bounded edges and regions follow.
 
-### Paper I: the formulas for even $n$
-
-Paper I gives $V(n)$ for even $n$. Together with the formula for odd $n$, it can be written in the same form as the formula of Poonen and Rubinstein. For every $n\ge3$,
+Write $\delta_m(n)=1$ when $m\mid n$ and $0$ otherwise. Combining the even and odd cases, for every $n\ge3$ the total is
 
 ```math
 \begin{aligned}
@@ -93,7 +67,7 @@ V(n)={}&\frac{n(n^3-7n^2+15n-1)}{8}-\frac{14n^3-141n^2+229n-24}{24}\,\delta_2\\
 \end{aligned}
 ```
 
-Likewise, the number of points outside the circle is
+The exterior count for every $n\ge3$ is
 
 ```math
 \begin{aligned}
@@ -104,100 +78,84 @@ X(n)={}&\frac{n(n-1)(n-3)(2n-7)}{24}-\frac{n(3n^2-32n+53)}{8}\,\delta_2\\
 \end{aligned}
 ```
 
-Paper I also counts the points outside the circle on exactly $k$ lines for each $k$, and the bounded edges and bounded regions of the arrangement.
+These are quasi-polynomials with common period $2520$. Each residue class of $n$ gives a polynomial. The terms with large divisors arise from isolated geometric configurations, while positive-dimensional families of concurrent lines contribute higher-degree terms.
 
-### Inside and outside the circle
+### Multiplicity inside and outside the circle
 
-Outside the circle, at most seven lines pass through a point. Moreover, seven lines meet at a point exactly when $30\mid n$. This bound is the same as the bound of Poonen and Rubinstein for the points inside the circle.
+For even $n\ge8$, the maximal exterior multiplicity agrees with the maximal interior multiplicity away from the centre.
 
-The agreement goes further than the bound. Let $n\ge8$ be even, $n\ne12$. Then the largest number of lines through a point is the same inside the circle (apart from the centre) and outside:
+| Condition | Maximum |
+|---|---:|
+| $6\nmid n$ | 3 |
+| $6\mid n$, $30\nmid n$, $n\ne12$ | 5 |
+| $n=12$ | 4 |
+| $30\mid n$ | 7 |
 
-- $3$ if $6\nmid n$;
-- $5$ if $6\mid n$ but $30\nmid n$;
-- $7$ if $30\mid n$.
+For $n=4$ there are no exterior points, and for $n=6$ the maximum exterior multiplicity is 2. In particular,
 
-For $n=12$, it is $4$ on both sides. (The statement for the outside is in Paper I; the statement for the inside follows from the counts of Poonen and Rubinstein.) Even the numbers of such points can agree. For $n=30$, the points are distributed as follows.
-
-| Lines through the point | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|
-| Points inside the circle (not the centre) | 2250 | 420 | 180 | 120 | 30 |
-| Points outside the circle | 4350 | 780 | 240 | 120 | 30 |
-
-<p align="center">
-<img src="figures/arrangement-30.png" width="480" alt="The points of the 30-gon where three or more lines meet, coloured by the number of lines">
-</p>
-
-The figure shows these points for $n=30$, coloured by the number of lines.
-
-### Paper II: why inside and outside agree
-
-Paper II (in preparation) explains this agreement. Relabel the vertices by $k\mapsto uk$, where $u$ is an integer coprime to $n$. Then lines that pass through a common point still do so after the relabelling. However, the common point may move from inside the circle to outside. In the figure below, five lines pass through a point inside the $18$-gon (left). After the relabelling $k\mapsto 5k$, the same five lines pass through a point outside the circle (right).
-
-<p align="center">
-<img src="figures/galois-18.png" width="640" alt="Five lines through a point inside the regular 18-gon, and the same five lines through a point outside the circle after relabelling the vertices by k to 5k">
-</p>
-
-### The papers
-
-| Paper | Main statement | Sources |
-|---|---|---|
-| I | For even $n$: the number of intersection points, the number of points outside the circle on exactly $k$ lines, and the numbers of bounded edges and regions | PDF: [English](papers/01-even-polygons/en/even-polygons-en.pdf), [日本語](papers/01-even-polygons/ja/even-polygons-ja.pdf); TeX: [English](papers/01-even-polygons/en/even-polygons-en.tex), [日本語](papers/01-even-polygons/ja/even-polygons-ja.tex) |
-| II | Galois conjugation of multiple points; points that stay inside the circle under every conjugation | in preparation |
-
-## How the results are checked
-
-[CLAIMS.md](CLAIMS.md) lists every claim with its status: proved by hand, computer-assisted, formalized in Lean, or checked numerically. The results of Paper I are checked in three independent ways.
-
-**1. An exact computation (`proof/`).** The proof of Paper I contains computational steps. The script `proof/run.py` carries them out in exact rational arithmetic, using the Python standard library only. It does the following:
-
-- it rebuilds Table 1 of Poonen and Rubinstein and the $118$ families of solutions;
-- it builds the open polytopes for $3$ to $8$ lines (the sets of arcs of concurrent lines, see Paper I) and their Ehrhart quasi-polynomials;
-- it compares the result with the formulas on every residue class modulo $2520$.
-
-**2. An enumeration (`verify/`).** These scripts enumerate the intersection points exactly, without the classification used in the proof. They then compare the counts with the formulas and with OEIS.
-
-**3. A formalization in Lean 4 with Mathlib (`lean/`).** The following results are formalized.
-
-- **From geometry to algebra.** Whether several lines pass through one point is a polynomial condition at a root of unity. As a consequence, relabelling the vertices by $k\mapsto uk$ keeps every incidence (`PolygonLines.common_point_iff_relabel`).
-- **Vanishing sums of roots of unity.** These are the results used by Poonen and Rubinstein and by Paper I: Mann's theorem (`PolygonLines.mann`), Lemmas 2–4 and Table 1 of Poonen and Rubinstein (`PolygonLines.table107`, `PolygonLines.conj_decomp`), and the $118$ families of Paper I (`PolygonLines.cos_sum_eq_zero_iff`). The case that Poonen and Rubinstein checked with Mathematica is checked by the Lean kernel.
-- **The counts outside the circle.** For every even $n\ge4$, $X(n)$ and the numbers of points on exactly $k$ lines are given by the formulas of Paper I. In particular, no $8$ lines meet outside the circle. The statement, with the formulas written as in the paper, is `PolygonLines.ExteriorStatement`. Its proof is `PolygonLines.exteriorStatement`.
-- **The main statement.** The formula for $V(n)$ with even $n$ (`PolygonLines.MainStatement`) is proved with the interior count $I(n)$ of Poonen and Rubinstein as a hypothesis (`PolygonLines.mainStatement_of_PR`).
-
-Two parts are not formalized: the interior count $I(n)$ itself, and the numbers of edges and regions.
-
-The proof of the counts outside the circle follows Paper I. The lines through a point outside the circle meet the circle in nested order. Therefore, the sets of lines through a common point correspond to the lattice points of finitely many rational polytopes. On each residue class $n=2520t+\rho$, the number of these lattice points is a polynomial in $t$. The polytopes, the certificates of their properties and the counts are written as data in Lean files. The Lean kernel checks them (`decide +kernel`; `native_decide` is not used).
-
-## Running the checks
-
-```sh
-python3 verify/run_all.py          # standard library only, under a minute
-python3 verify/run_all.py --long   # also n = 420 and 840 (about 10 minutes)
-python3 proof/run.py               # standard library only, about 15 minutes, 1.6 GB of memory
+```math
+x_6(n)=4n(\delta_{30}-\delta_{60}),\qquad x_7(n)=n(\delta_{30}+4\delta_{60}).
 ```
 
-The Lean formalization has two targets. The default target contains the general theorems. The target `Full` adds the kernel checks of the data and the final theorems. Building `Full` takes about 11 hours on one core, and each file builds within 6 GB of memory.
+Both formulas agree with Poonen and Rubinstein's interior counts after the centre is excluded. At $n=30$ the distribution illustrates the comparison.
 
-```sh
-cd lean
-lake exe cache get              # download the compiled Mathlib
-lake build                      # the default target
-lake env lean Check.lean        # its statements and axioms
-lake build Full
-lake env lean CheckFull.lean    # the final theorems and their axioms
+| $k$ | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---:|---:|---:|---:|---:|---:|
+| Interior (excluding centre) | 13,800 | 2,250 | 420 | 180 | 120 | 30 |
+| Exterior | 29,310 | 4,350 | 780 | 240 | 120 | 30 |
+
+<p align="center">
+  <img src="figures/arrangement-30.png" width="460" alt="Interior and exterior multiple points of the regular 30-gon coloured by multiplicity">
+</p>
+
+## Why lattice points appear
+
+Lines concurrent outside the circle meet it in nested order $a_1,a_2,\ldots,a_k,b_k,\ldots,b_2,b_1$. Their configuration is recorded by the integer arc lengths $g_1,\ldots,g_{2k}$ between consecutive endpoints. Dividing them by $n$ gives rational coordinates $G$.
+
+<p align="center">
+  <img src="figures/geometry-to-lattice.png" width="850" alt="Three concurrent lines of the 12-gon alongside the lattice points of a two-dimensional polytope; parallel lists are crossed out">
+</p>
+
+For the three lines on the left, the arc list is $(1,1,3,2,2,3)$. Its normalized coordinates lie in the two-dimensional polytope
+
+```math
+G=(u,u,v,w,w),\qquad u,v,w>0,\qquad u+v+w=\tfrac12.
 ```
 
-## Repository layout
+For even $n$, the number of lattice points in this open polytope dilated by $n$ is $\binom{n/2-1}{2}$. The condition $u=w$ must be excluded because the first two lines are parallel. At $n=12$ there are ten lattice points, two of which lie on this diagonal. The remaining eight are concurrent arc lists from this one polytope.
+
+The proof generalizes this example. Concurrency of three lines reduces to a rational trigonometric equation whose solutions consist of 118 families. Linear constraints from these families give 2,614 polytopes before removing parallel cases. The construction for more lines yields ten isolated configurations for seven lines and no admissible configurations for eight. Ehrhart theory counts lattice points in the polytopes, Möbius inversion handles overlaps, and binomial inversion recovers the intersection counts.
+
+## Paper II — Galois orbits
+
+Relabelling the vertices by $k\mapsto uk$ with $\gcd(u,n)=1$ preserves incidences and multiplicities. This Galois action can move a point across the circle, as illustrated for $n=18$, $u=5$.
+
+<p align="center">
+  <img src="figures/galois-18.png" width="720" alt="Five concurrent lines inside an 18-gon and their exterior conjugate under multiplication by five">
+</p>
+
+The upcoming research investigates orbit-by-orbit explanations of the multiplicity identities and the classification of intersections whose conjugates all stay inside the circle. The [research programme](docs/paper-ii.md) states the established starting point, testable conjectures and the remaining proof problems.
+
+## Reproduce the results
+
+```sh
+python3 verify/run_all.py        # independent enumeration-based check
+python3 scripts/count_table.py   # regenerate the CSV using the closed formulas
+python3 proof/run.py             # exact rational computation of the proof
+```
+
+The exterior formulas are proved in Lean as `PolygonLines.exteriorStatement` (target `Full`). The total count theorem `PolygonLines.mainStatement_of_PR` uses the interior formula of Poonen and Rubinstein as a hypothesis. See [CLAIMS.md](CLAIMS.md) for the status of each result and the [reproduction guide](docs/reproduction.md) for build commands and proof dependencies.
 
 | Path | Contents |
 |---|---|
-| `papers/` | LaTeX sources, one directory per paper and language |
-| `verify/` | Checks of the claims by exact enumeration, with the Python standard library |
-| `proof/` | The computational steps of the proof of Paper I |
-| `lean/` | Lean 4 formalization |
-| `figures/`, `scripts/figures.py` | Figures and the script that draws them (needs numpy and matplotlib) |
-| `data/oeis/` | OEIS b-files used by `verify/` |
-
-The PDFs in the repository are release snapshots. `scripts/build-papers.sh` builds the PDFs from the current sources with the TeX Live image used in [CI](.github/workflows/ci.yml).
+| [papers/](papers/) | Bilingual papers and TeX sources |
+| [data/](data/) | Formula-generated count table and OEIS reference files |
+| [figures/](figures/) | Illustrations and graphs |
+| [scripts/](scripts/) | Regeneration of the figures, data and PDFs |
+| [proof/](proof/) | Exact rational polytope and quasi-polynomial computation |
+| [verify/](verify/) | Enumeration-based checks and closed formulas |
+| [lean/](lean/) | Lean 4 / Mathlib proofs and certificates |
+| [docs/](docs/) | Research programme and reproduction guide |
 
 ## References
 

@@ -44,14 +44,23 @@
 \maketitle
 
 \begin{abstract}
-Draw the line through every pair of vertices of a regular $n$-gon. Poonen and Rubinstein counted the intersection points inside the polygon, and for odd $n$ the points in the whole plane are known, because no three of the lines meet away from the vertices. We count the intersection points in the whole plane for even $n$. We give closed formulas for the number of intersection points, for the number of points outside the circumscribed circle on exactly $k$ lines, and for the numbers of bounded edges and bounded regions of the arrangement (OEIS A146212, A344899, A344857). Each formula is a polynomial in $n$ plus terms $c\,n\,\delta_m(n)$, where $\delta_m(n)=1$ if $m\mid n$ and $0$ otherwise, for $m$ among $4,6,12,18,24,30,42,60,84,90,120,210$. At most seven lines pass through a point outside the circle, and the numbers of points outside the circle on six and on seven lines are equal to the corresponding numbers inside.
+Consider the arrangement of all lines determined by pairs of vertices of a regular $n$-gon. The number of interior intersection points was determined by Poonen and Rubinstein, and formulas for the whole plane were known when $n$ is odd. We resolve the even case, giving closed formulas for all finite intersection points, the exterior points incident with exactly $k$ lines, and the bounded edges and regions (OEIS A146212, A344899 and A344857). Each formula is a polynomial in $n$ plus polynomial correction terms multiplied by divisibility indicators $\delta_m(n)=\mathbf{1}_{m\mid n}$ for $m\in\{4,6,12,18,24,30,42,60,84,90,120,210\}$, with common period $2520$. At most seven lines meet at an exterior point. For multiplicities six and seven, the exterior counts equal the corresponding interior counts with the centre excluded.
 
-The proof develops a theory of the lines through a point outside the circle. Such lines meet the circle in nested order, so a set of concurrent lines is described by the arcs between their endpoints. By the classification of vanishing sums of twelve roots of unity, the arcs of concurrent lines form finitely many relatively open rational polytopes, which we determine for every number of lines. The counts then follow from Ehrhart quasi-polynomials and an inclusion--exclusion over the points. The determination of the polytopes and their lattice-point counts are exact computations, described in detail. Independently, the counts outside the circle are formalized in Lean~4.
+The proof uses the nested cyclic order of the endpoints of lines concurrent outside the circle. Normalized arc lengths reduce the concurrency conditions to a finite union of rational affine subspaces via the classification of vanishing sums of twelve roots of unity. Lattice points in the resulting polytopes are counted by Ehrhart theory and Möbius inversion, and binomial inversion recovers the intersection counts. The polytope classification and lattice-point computations use exact rational arithmetic. A Lean~4 formalization of the exterior count formulas is also provided.
 \end{abstract}
 
 \tableofcontents
 
 \section{Introduction}
+
+Extending the diagonals of a regular polygon to entire lines reveals a striking arithmetic dependence. For the regular $29$-gon there are $68\,643$ intersection points, whereas the regular $30$-gon has only $51\,661$. The decrease is caused by parallel pairs and by many sets of three or more lines meeting at a single point. Furthermore, the counts of exterior points of multiplicities six and seven change sharply with divisibility by $30$ and $60$ (Figure~\ref{fig:arithmetic}). The relation between this geometry and the arithmetic of $n$ is the subject of this paper.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../../../figures/arithmetic-counts.pdf}
+\caption{Total intersection count $V(n)$ (left), and exterior counts of multiplicities six and seven divided by $n$ (right), evaluated from Theorem~\ref{thm:main} and Proposition~\ref{prop:odd}.}
+\label{fig:arithmetic}
+\end{figure}
 
 \subsection{The problem}
 
@@ -176,7 +185,7 @@ Poonen and Rubinstein found the same pattern for the interior points other than 
 For every even $n\ge4$, $x_6(n)=a_6(n)$ and $x_7(n)=a_7(n)$: there are as many points on exactly six (seven) lines outside the circle as there are points other than the centre on exactly six (seven) diagonals inside.
 \end{corollary}
 
-For $k\le5$ the numbers differ (Table~\ref{tab:n30} and Figure~\ref{fig:n30}). The relabelling $v_k\mapsto v_{uk}$ with $u$ coprime to $n$ preserves which lines pass through a common point (Theorem~\ref{thm:galois}), but it can move a point from inside the circle to outside (Figure~\ref{fig:galois}). This explains part of the agreement; we study it in a separate paper.
+For $k\le5$ the numbers need not agree (Table~\ref{tab:n30} and Figure~\ref{fig:n30}). The relabelling $v_k\mapsto v_{uk}$ with $u$ coprime to $n$ preserves which lines pass through a common point (Theorem~\ref{thm:galois}), but it can move a point from inside the circle to outside (Figure~\ref{fig:galois}). The Galois action on interior and exterior points, and the classification of points whose conjugates all remain inside the circle, are subjects for a subsequent paper.
 
 \begin{table}[t]
 \centering
@@ -199,11 +208,18 @@ outside the circle, $x_k(30)$ & 29310 & 4350 & 780 & 240 & 120 & 30\\
 \label{fig:n30}
 \end{figure}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=.6\textwidth]{../../../figures/seven-lines.pdf}
+\caption{Seven lines concurrent outside the regular $30$-gon, with vertex pairs $(1,16),(0,20),(23,29),(25,28),(2,12),(3,9),(4,7)$.}
+\label{fig:seven}
+\end{figure}
+
 \subsection{Outline of the proof}
 
 The proof rests on four observations, which we develop into a theory of the lines through a point outside the circle.
 \begin{enumerate}
-\item \emph{Concurrency is a vanishing sum of roots of unity} (Section~\ref{sec:concurrency}). Three lines of $\cA_n$ pass through one point if and only if $\sum_{r=1}^6\cos\pi\alpha_r=0$ for six rational numbers $\alpha_r$ that are linear in the indices of the vertices. By the classification of Poonen and Rubinstein, the rational solutions of this equation form $118$ families (Section~\ref{sec:families}).
+\item \emph{Concurrency is a vanishing sum of roots of unity} (Section~\ref{sec:concurrency}). Three lines of $\cA_n$, the first two nonparallel, pass through one point if and only if $\sum_{r=1}^6\cos\pi\alpha_r=0$ for six rational numbers $\alpha_r$ that are linear in the indices of the vertices. By the classification of Poonen and Rubinstein, the rational solutions of this equation form $118$ families (Section~\ref{sec:families}).
 \item \emph{Lines through an exterior point are nested} (Section~\ref{sec:nested}). The lines through a point outside the circle meet the circle in the order $a_1,\dots,a_k,b_k,\dots,b_1$, where $a_r,b_r$ are the two ends of the $r$-th line. So a set of $k$ concurrent lines is described by the $2k$ arcs between consecutive ends. In these coordinates, the condition for three lines becomes linear in each family.
 \item \emph{The arcs of concurrent lines form finitely many polytopes} (Section~\ref{sec:pieces}). After division by $n$, the arcs of $k$ concurrent lines lie in finitely many relatively open rational polytopes, independent of $n$. We call them \emph{open polytopes} for short. The open polytopes for $k$ lines are obtained from those for three lines, and there are none for eight lines.
 \item \emph{Counting lattice points} (Section~\ref{sec:counting}). The number of sets of $k$ concurrent lines is the number of lattice points in the dilation by $n$ of a union of open polytopes. By Ehrhart's theory, this is a quasi-polynomial in $n$. An inclusion--exclusion over the points (Section~\ref{sec:incl-excl}) turns these numbers into $X(n)$ and $x_k(n)$.
@@ -358,7 +374,7 @@ This section reduces the counts of Theorem~\ref{thm:main} to the numbers of sets
 
 For $j\ge2$ let $b_j(n)$ be the number of $j$-element sets of lines of $\cA_n$ that pass through a common point outside the circle. Two distinct lines have at most one common point, so each such set determines its point, and
 \begin{equation}\label{eq:bj-xk}
-b_j(n)=\sum_{|z|>1}\binom{k(z)}{j}=\sum_{k\ge j}\binom kj\,x_k(n).
+b_j(n)=\sum_{\substack{z:\,|z|>1\\ k(z)\ge2}}\binom{k(z)}{j}=\sum_{k\ge j}\binom kj\,x_k(n).
 \end{equation}
 
 \begin{lemma}\label{lem:incl-excl}
@@ -380,6 +396,17 @@ By~\eqref{eq:bj-xk}, a point on $k$ lines therefore contributes exactly $1$ to t
 \end{proof}
 
 The sums are finite: $b_j(n)=0$ for $j>N$. In Section~\ref{sec:pieces} we show that $b_j(n)=0$ for $j\ge8$ and every $n$.
+
+For example, for $n=12$, Theorem~\ref{thm:Lk} and Proposition~\ref{prop:bL} give $b_3=144$ and $b_4=12$. Together with $b_2=840$ from Lemma~\ref{lem:b2},
+\[
+\begin{aligned}
+x_4&=12,\\
+x_3&=144-4\cdot12=96,\\
+x_2&=840-3\cdot144+6\cdot12=480,\\
+X(12)&=840-2\cdot144+3\cdot12=588.
+\end{aligned}
+\]
+A point incident with four lines is counted six times among the pairs, and its contribution to the intersection count is one.
 
 \subsection{Pairs of lines}
 
@@ -423,9 +450,9 @@ F(n)=R(n)+\sum_{k\ge2}(k-1)\,x_k(n),\qquad E(n)=F(n)+V(n)-1 .
 \end{corollary}
 
 \begin{proof}
-Inside the polygon, consider the plane graph formed by the $n$ sides and the $D=N-n$ diagonals, with vertices the $n$ vertices of the polygon and the $I(n)$ interior points. It is connected, and its bounded faces are the $R(n)$ regions of the polygon. A diagonal containing $p$ interior points is cut into $p+1$ edges, so the graph has $n+D+\sum_{|z|<1}k(z)$ edges. Euler's formula gives
+Inside the polygon, consider the plane graph formed by the $n$ sides and the $D=N-n$ diagonals, with vertices the $n$ vertices of the polygon and the $I(n)$ interior points. It is connected, and its bounded faces are the $R(n)$ regions of the polygon. A diagonal containing $p$ interior points is cut into $p+1$ edges, so the graph has $n+D+\sum_{\substack{z:\,|z|<1\\ k(z)\ge2}} k(z)$ edges. Euler's formula gives
 \[
-R(n)=\Bigl(n+D+\sum_{|z|<1}k(z)\Bigr)-(n+I(n))+1=1+D+\sum_{|z|<1}\bigl(k(z)-1\bigr).
+R(n)=\Bigl(n+D+\sum_{\substack{z:\,|z|<1\\ k(z)\ge2}} k(z)\Bigr)-(n+I(n))+1=1+D+\sum_{\substack{z:\,|z|<1\\ k(z)\ge2}}\bigl(k(z)-1\bigr).
 \]
 On the other hand, Proposition~\ref{prop:euler} applies to $\cA_n$: each line contains its two vertices. It gives
 \[
@@ -645,7 +672,7 @@ Let $G\in\Delta_5$ be rational and satisfy~\eqref{eq:sines-G}, and let $x=M_3G$.
 \begin{equation}\label{eq:lift}
 x_r=\tfrac12+\varepsilon_r f_{\sigma(r)}(Y)+2t_r\qquad(r=1,\dots,6).
 \end{equation}
-Since $G\in\Delta_5$, the number $x_r=\sum_cM_{rc}G_c$ is a convex combination, with positive weights $G_1,\dots,G_5$ and $1-\sum_cG_c$, of the entries of the $r$-th row of $M_3$ and $0$. So $x_r$ lies in the open interval between the smallest and the largest of these numbers, an interval of length at most $4$, and only finitely many $t_r$ are possible. For fixed $(f,\sigma,\varepsilon,t)$, the set of $x$ of the form~\eqref{eq:lift} with $Y\in\Rr^p$ is an affine subspace. Its intersection with the hyperplane $\sum x_r=0$, mapped back by~\eqref{eq:M3-inverse}, is a rational affine subspace $\Phi$ or empty. Hence $G$ lies in one of finitely many sets $\Phi\cap\Delta_5$. Conversely, every point $G$ of such a set satisfies~\eqref{eq:sines-G}: for the corresponding $Y\in\Rr^p$, the sum $\sum_r\sin\pi x_r=\sum_r\cos\pi f_{\sigma(r)}(Y)$ vanishes, because the blocks of $f$ vanish for every $Y$. Therefore $U_3$, the union of the nonempty sets $\Phi\cap\Delta_5$, has the stated property.
+Since $G\in\Delta_5$, the number $x_r=\sum_cM_{rc}G_c$ is a convex combination, with positive weights $G_1,\dots,G_5$ and $1-\sum_cG_c$, of the entries of the $r$-th row of $M_3$ and $0$. Thus $x_r$ lies in the open interval between the smallest and the largest of these numbers. Each $Y_b$ may be chosen in $[0,2)$: replacing $Y_b$ by $Y_b-2q$ and replacing $t_r$ by $t_r+\varepsilon_r q$ for every entry containing $Y_b$ leaves~\eqref{eq:lift} unchanged. Both $x_r$ and $f_{\sigma(r)}(Y)$ are then bounded, so only finitely many $t_r$ need to be considered. In the implementation, the first position $r_0$ containing each parameter is used as the new variable $x_{r_0}$, and the other positions are written as $x_r=\pm x_{r_0}+c$; the bounded coordinate intervals give finitely many choices for $c$. For fixed $(f,\sigma,\varepsilon,t)$, the set of $x$ of the form~\eqref{eq:lift} with $Y\in\Rr^p$ is an affine subspace. Its intersection with the hyperplane $\sum x_r=0$, mapped back by~\eqref{eq:M3-inverse}, is a rational affine subspace $\Phi$ or empty. Hence $G$ lies in one of finitely many sets $\Phi\cap\Delta_5$. Conversely, every point $G$ of such a set satisfies~\eqref{eq:sines-G}: for the corresponding $Y\in\Rr^p$, the sum $\sum_r\sin\pi x_r=\sum_r\cos\pi f_{\sigma(r)}(Y)$ vanishes, because the blocks of $f$ vanish for every $Y$. Therefore $U_3$, the union of the nonempty sets $\Phi\cap\Delta_5$, has the stated property.
 
 The set $\mathcal P_3$ is computed by running through the $118$ families, the $720$ permutations, the $64$ choices of signs and the finitely many $t$, computing $\Phi$, keeping it if it meets $\Delta_5$, and removing repetitions. The result is $2614$ distinct open polytopes, with the stated dimensions. The last statement follows from Proposition~\ref{prop:M3}.
 \end{proof}
@@ -770,6 +797,40 @@ is a quasi-polynomial of degree at most $e$ with period $D$.
 
 For the closed polytope $\overline W$, this is Ehrhart's theorem~\cite{Ehrhart}. The relative interior $W$ is obtained from $\overline W$ by removing its proper faces, which are again rational polytopes with vertices among those of $\overline W$, so the statement for $W$ follows by inclusion and exclusion over the faces; alternatively, it is the reciprocity theorem of Ehrhart and Macdonald~\cite{Macdonald}. See~\cite[Chapters~3 and~4]{BR}. For a point $W=\{G\}$, $E_W(n)=\delta_D(n)$, where $D$ is the least common multiple of the denominators of $G$.
 
+\subsection*{Example: lattice points of a two-dimensional polytope}
+Consider the polytope $W$ in the first row of Table~\ref{tab:p3-2d}. Its equations can be rewritten as
+\[
+G=(u,u,v,w,w),\qquad u,v,w>0,\qquad u+v+w=\tfrac12.
+\]
+Since $\sum_c G_c=1-v<1$, these conditions imply $G\in\Delta_5$. The entries of $x=M_3G$ can be grouped as
+\[
+\begin{aligned}
+x_1&=-\tfrac12-2w,& x_6&=\tfrac12-2w,\\
+x_2&=\tfrac12+2u,& x_5&=-\tfrac12+2u,\\
+x_3&=-\tfrac12-2u+2w,& x_4&=\tfrac12-2u+2w.
+\end{aligned}
+\]
+The two entries of each pair differ by $1$, so their sines cancel in~\eqref{eq:sines-G}.
+
+The lattice condition is $nu,nv,nw\in\Z_{>0}$. If $n$ is odd, the equation $nu+nv+nw=n/2$ has no integer solutions. For even $n$, counting the compositions of $n/2$ into three positive integers yields
+\[
+E_W(n)=\binom{n/2-1}{2}
+=\tfrac18 n^2-\tfrac34 n+1\qquad(n\ge4,\ 2\mid n).
+\]
+The parallel condition $G_1=G_5$ corresponds to $u=w$. Since $2nu+nv=n/2$ with $nu,nv\ge1$,
+\[
+\#\bigl(W\cap H_3\cap\tfrac1n\Z^5\bigr)
+=\left\lfloor\frac{n-2}{4}\right\rfloor\qquad(2\mid n).
+\]
+The difference gives the number of concurrent $3$-lists in $W$, which for $n=12$ is $10-2=8$ (Figure~\ref{fig:lattice}). Overlaps with the other polytopes are handled by the inversion formula in the next subsection.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../../../figures/geometry-to-lattice.pdf}
+\caption{Three concurrent lines and their arc list (left). The list $g=(1,1,3,2,2,3)$ with start $0$ determines $L(0,9),L(1,7),L(2,5)$. The lattice points of $W$ for $n=12$ are shown on the right: the eight blue points are concurrent lists, and the two orange crosses are parallel lists.}
+\label{fig:lattice}
+\end{figure}
+
 \subsection{Unions}
 
 The open polytopes in $\mathcal P_k$ overlap: a point may lie on a segment, and two segments may cross. We count the union by M\"obius inversion.
@@ -807,7 +868,7 @@ For each $k$ from $3$ to $7$, the family $\mathcal P_k$ and the family of nonemp
 \[
 L_k(n)=\sum_{W}c_W\,E_W(n)-\sum_{W'}c'_{W'}\,E_{W'}(n),
 \]
-where the first sum runs over the closure of $\mathcal P_k$ and the second over the closure of $\{W\cap H_k\}$. Each $E_W$ with $c_W\ne0$ is determined as follows. For a point, $E_W=\delta_D$. For an open polytope of dimension $e\ge1$ with period $D$, and for each residue $\rho$ modulo $D$, the values $E_W(n)$ are computed by enumerating the points of $W\cap\frac1n\Z^{d}$ for the first $e+1$ values $n\equiv\rho$, and $Q_\rho$ is the interpolating polynomial; it is checked against the count at one further value. By Theorem~\ref{thm:ehrhart} this determines $E_W$. Summing gives $L_k$ as a quasi-polynomial with period dividing $2520$ ($840$ for $L_5$, $60$ for $L_6$ and $L_7$). On each even residue class modulo $2520$ it agrees with the stated formula as a polynomial in $n$, and on each odd residue class it is the zero polynomial. For $k\ge8$, $U_k=\emptyset$ by Theorem~\ref{thm:pieces-k}.
+where the first sum runs over the closure of $\mathcal P_k$ and the second over the closure of $\{W\cap H_k\}$. Each $E_W$ with $c_W\ne0$ is determined as follows. For a point, $E_W=\delta_D$. For an open polytope of dimension $e\ge1$ with period $D$, and for each residue $\rho$ modulo $D$, the values $E_W(n)$ are computed by enumerating the points of $W\cap\frac1n\Z^{d}$ for the first $e+1$ values $n\equiv\rho$, and $Q_\rho$ is the interpolating polynomial; it is checked against the count at one further value. By Theorem~\ref{thm:ehrhart}, $E_W$ is a polynomial of degree at most $e$ on the residue class. Two polynomials of degree at most $e$ agreeing at $e+1$ distinct arguments are identical, so the interpolation determines $E_W$ exactly. The extra value checks the implementation. Summing gives $L_k$ as a quasi-polynomial with period dividing $2520$ ($840$ for $L_5$, $60$ for $L_6$ and $L_7$). On each even residue class modulo $2520$ it agrees with the stated formula as a polynomial in $n$, and on each odd residue class it is the zero polynomial. For $k\ge8$, $U_k\setminus H_k=\emptyset$ by Theorem~\ref{thm:pieces-k}.
 \end{proof}
 
 \begin{corollary}\label{cor:odd-exterior}
@@ -826,7 +887,7 @@ The terms of Theorem~\ref{thm:Lk}, and hence of Theorem~\ref{thm:main}, can be t
 \begin{enumerate}
 \item \emph{The quadratic term.} Only open polytopes of dimension $2$ contribute to the term in $n^2$, and only those not in $H_3$. Their leading coefficients, listed in Table~\ref{tab:p3-2d}, add up to $\frac38$, the coefficient of $n^2$ in $L_3$. For odd $n$ their coefficients of $n^2$ vanish. Through $b_3=\frac n2L_3$, they produce the term $\frac3{16}n^3$ of $x_3(n)$.
 \item \emph{Points.} A point with denominator $D$ contributes $\delta_D$. For six and seven lines all open polytopes are points (Table~\ref{tab:pk}), and their denominators are listed in Table~\ref{tab:points}: $22$ points with denominator $30$ and $48$ with denominator $60$ for six lines, and $2$ and $8$ for seven lines. Since no two of them coincide and none lies in $H_k$, $L_6=22\,\delta_{30}+48\,\delta_{60}$ and $L_7=2\,\delta_{30}+8\,\delta_{60}$. In particular, $x_7(n)=\frac n2L_7(n)$ is $n$ if $n\equiv30\pmod{60}$ and $5n$ if $60\mid n$.
-\item \emph{Large moduli.} For $m\in\{60,84,90,120,210\}$ and every $k$, the coefficient of $\delta_m$ in $L_k$ equals the number of points with denominator $m$ in Table~\ref{tab:points}. These points lie on no open polytope of positive dimension. The terms $\delta_m$ with $m\ge30$ in Theorem~\ref{thm:main} thus come from isolated configurations of lines, while the terms with $m\le24$ and the term $n\,\delta_6$ also come from open polytopes of dimension $1$, whose quasi-polynomials combine with those of the points on them.
+\item \emph{Large moduli.} For $m\in\{60,84,90,120,210\}$ and every $k$, the coefficient of $\delta_m$ in $L_k$ equals the number of points with denominator $m$ in Table~\ref{tab:points}. These points lie on no open polytope of positive dimension. The terms corresponding to these moduli in Theorem~\ref{thm:main} thus arise from isolated configurations of lines, while the terms with $m\le24$ and the term $n\,\delta_6$ also come from open polytopes of dimension $1$, whose quasi-polynomials combine with those of the points on them.
 \end{enumerate}
 
 \begin{table}[t]
@@ -859,11 +920,28 @@ Let $n\ge4$ be even. By Proposition~\ref{prop:bL} and Theorem~\ref{thm:Lk}, $b_j
 \end{align*}
 Multiplying by $n/2$ and adding $b_2(n)$ gives part~(2).
 
-(3) By Lemma~\ref{lem:incl-excl}, $x_k(n)=\sum_{j\ge k}(-1)^{j-k}\binom jkb_j(n)$. For $k\ge3$ only $L_3,\dots,L_7$ enter, and for $k=2$ also $b_2$. For example, $x_7=\frac n2L_7=n(\delta_{30}+4\delta_{60})$ and $x_6=\frac n2(L_6-7L_7)=n(4\delta_{30}-4\delta_{60})$. The other formulas follow in the same way; for $k\ge8$, $x_k=0$ since $b_j=0$ for $j\ge8$.
+(3) By Lemma~\ref{lem:incl-excl}, $x_k(n)=\sum_{j\ge k}(-1)^{j-k}\binom jkb_j(n)$. For $k\ge3$ only $L_3,\dots,L_7$ enter, and for $k=2$ also $b_2$. For example, $x_7=\frac n2L_7=n(\delta_{30}+4\delta_{60})$ and $x_6=\frac n2(L_6-7L_7)=n(4\delta_{30}-4\delta_{60})$. The other four linear combinations are
+\[
+\begin{aligned}
+\frac{x_5}{n}&=\tfrac12(L_5-6L_6+21L_7),\\
+\frac{x_4}{n}&=\tfrac12(L_4-5L_5+15L_6-35L_7),\\
+\frac{x_3}{n}&=\tfrac12(L_3-4L_4+10L_5-20L_6+35L_7),\\
+\frac{x_2}{n}&=\frac{b_2}{n}+\tfrac12(-3L_3+6L_4-10L_5+15L_6-21L_7).
+\end{aligned}
+\]
+Substituting Theorem~\ref{thm:Lk}, for instance, gives the coefficient $-5/8-3(3/8)/2=-19/16$ of $n^2$ in $x_2/n$, and the coefficient $(-3\cdot228+6\cdot218-10\cdot94+15\cdot22-21\cdot2)/2=-14$ of $\delta_{30}$. In addition, for $k\ge8$, $x_k=0$ since $b_j=0$ for $j\ge8$.
 
-(1) $V(n)=n+I(n)+X(n)$, with $I(n)$ from~\eqref{eq:PR-I} and $X(n)$ from part~(2). For even $n$, $\binom n4+\frac{-5n^3+45n^2-70n+24}{24}=\frac{n^4-11n^3+56n^2-76n+24}{24}$, and adding $n$ and the polynomial part of $X(n)$ gives $\frac1{24}(3n^4-35n^3+186n^2-232n+24)$. The coefficients of $\delta_m$ are added in the same way.
+(1) $V(n)=n+I(n)+X(n)$, with $I(n)$ from~\eqref{eq:PR-I} and $X(n)$ from part~(2). For even $n$, $\binom n4+\frac{-5n^3+45n^2-70n+24}{24}=\frac{n^4-11n^3+56n^2-76n+24}{24}$, and adding $n$ and the polynomial part of $X(n)$ gives $\frac1{24}(3n^4-35n^3+186n^2-232n+24)$. For example, the coefficient of $\delta_6$ is $(-45n^2+262n)/6+n(71-25n/2)=-4n(15n-86)/3$, and the coefficient of $\delta_{60}$ is $-330n-546n=-876n$. Each remaining coefficient is obtained by adding the corresponding two coefficients.
 
-(4) By Corollary~\ref{cor:EF}, $F(n)=R(n)+\sum_k(k-1)x_k(n)$ with $R(n)$ from~\eqref{eq:PR-R} and $x_k(n)$ from part~(3), and $E(n)=F(n)+V(n)-1$. Collecting terms gives the formulas.
+(4) By Corollary~\ref{cor:EF}, $F(n)=R(n)+\sum_k(k-1)x_k(n)$ with $R(n)$ from~\eqref{eq:PR-R} and $x_k(n)$ from part~(3), and $E(n)=F(n)+V(n)-1$. The binomial theorem gives $\sum_{j=2}^k(-1)^j\binom kj=k-1$. Applying~\eqref{eq:bj-xk} yields
+\[
+\begin{aligned}
+S(n)&=\sum_{k=2}^7(k-1)x_k(n)\\
+&=b_2-b_3+b_4-b_5+b_6-b_7\\
+&=b_2+\tfrac n2(-L_3+L_4-L_5+L_6-L_7).
+\end{aligned}
+\]
+For example, the coefficient of $\delta_6$ in $S/n$ is $\frac12[-(18n-104)+(13n/3-26)-(n/2-3)]=-\frac{85}{12}n+\frac{81}{2}$. Adding the coefficient $(-53n^2+310n)/12$ in $R(n)$ yields $-n(69n-398)/6$ in $F(n)$. The other coefficients are obtained from $F=R+S$ and then $E=F+V-1$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:seven}]
@@ -886,10 +964,10 @@ Compare Theorem~\ref{thm:main}(3) for $k=6,7$ with~\eqref{eq:PR-a}.
 
 The computations in the proofs of Theorems~\ref{thm:families}, \ref{thm:pieces}, \ref{thm:pieces-k} and~\ref{thm:Lk} are carried out by the script \texttt{proof/run.py} of the repository, in exact rational arithmetic with the Python standard library, in about fifteen minutes on one core. Besides the steps of the proof, it reconstructs the $107$ relations of Theorem~\ref{thm:PR-table1} by the construction $(S:T_1,\dots,T_j)$ and compares the number of each type with Table~\ref{tab:table1}. This checks the input of Theorem~\ref{thm:families}.
 
-The results are checked independently in three ways.
+Two complementary checks are provided.
 \begin{enumerate}
-\item \emph{Enumeration without the classification.} The script \texttt{verify/run\_all.py} enumerates all intersection points of $\cA_n$ for even $n\le120$ and $n=168,180,210$ (with the option \texttt{--long} also $n=420,840$) and counts them by the number of lines. It decides whether three lines are concurrent exactly, by testing whether the polynomial $\sum_r(x^{m_r}-x^{-m_r})$ of Proposition~\ref{prop:sines} is divisible by the cyclotomic polynomial $\Phi_{2n}$, so that close but distinct points are never merged. The counts agree with Theorem~\ref{thm:main}. They also agree with the terms of A146212, A344899 and A344857 in OEIS.
-\item \emph{The interior count.} Since the enumeration checks both $V(n)$ and $X(n)$, it also checks $I(n)=V(n)-n-X(n)$ against~\eqref{eq:PR-I} in the same range.
+\item \emph{Enumeration without the classification.} The script \texttt{verify/run\_all.py} enumerates all intersection points of $\cA_n$ for even $n\le120$ and $n=168,180,210$ (with the option \texttt{--long} also $n=420,840$) and counts them by the number of lines. It decides whether three lines are concurrent exactly, by testing whether the polynomial $\sum_r(x^{m_r}-x^{-m_r})$ of Proposition~\ref{prop:sines} is divisible by the cyclotomic polynomial $\Phi_{2n}$. Candidate points are grouped by approximate location, and the exact concurrency test separates distinct points within each group. The counts agree with Theorem~\ref{thm:main}. They also agree with the terms of A146212, A344899 and A344857 in OEIS.
+Since the enumeration checks both $V(n)$ and $X(n)$, it also checks $I(n)=V(n)-n-X(n)$ against~\eqref{eq:PR-I} in the same range.
 \item \emph{Formalization.} The counts outside the circle, Theorem~\ref{thm:main}(2) and~(3), are formalized in Lean~4 with Mathlib, together with the results of Sections~\ref{sec:concurrency}--\ref{sec:counting} on which they rest, including Theorems~\ref{thm:PR-table1} and~\ref{thm:PR-lemma4} of Poonen and Rubinstein. In the formalization, the open polytopes, their intersections and the lattice-point counts are data that are checked by the Lean kernel, and the closed forms of the counts are proved instead of interpolated. Part~(1) is formalized with~\eqref{eq:PR-I} as a hypothesis. Appendix~\ref{app:lean} gives the correspondence.
 \end{enumerate}
 

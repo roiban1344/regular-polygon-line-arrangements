@@ -101,10 +101,10 @@ def main() -> None:
                   for n in (r + P * t for t in range(1, 7)))]
     report("I.6", not bad, f"X(n) agrees with Theorem 1.1 (2) on all {P // 2} even residue classes mod {P}"
            + (f"; mismatches {bad[:5]}" if bad else ""))
-    bad = [(k, r) for r in range(0, P, 2) for k in range(3, 9)
+    bad = [(k, r) for r in range(0, P, 2) for k in range(2, 9)
            if any(sum((-1) ** (j - k) * comb(j, k) * b(j, n) for j in range(k, J + 1)) != formulas.x(n, k)
                   for n in (r + P * t for t in range(1, 6)))]
-    report("I.6", not bad, f"x_k(n) agrees with Theorem 1.1 (3) for k = 3..8 on all even residue classes mod {P}"
+    report("I.6", not bad, f"x_k(n) agrees with Theorem 1.1 (3) for k = 2..8 on all even residue classes mod {P}"
            + (f"; mismatches {bad[:5]}" if bad else ""))
     sys.exit(1 if failures else 0)
 

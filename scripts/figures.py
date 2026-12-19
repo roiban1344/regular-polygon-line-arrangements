@@ -8,6 +8,7 @@ and the counts are compared with the closed formulas of Paper I before drawing.
 """
 from __future__ import annotations
 
+import csv
 import math
 import os
 from collections import defaultdict
@@ -18,6 +19,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from count_table import row
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures")
 COLORS = {2: "#9a9a9a", 3: "#2a6fdb", 4: "#e07b00", 5: "#2e9e44", 6: "#c0392b", 7: "#7b2cbf"}
@@ -90,6 +92,11 @@ def save(fig, name):
 
 def fig_arrangement(n, R, name, kmin=2, size=1.0):
     pts = multiple_points(n)
+    c = counts(pts)
+    expected = row(n)
+    assert sum(v[0] for v in c.values()) == expected["I"]
+    assert all(c.get(k, (0, 0))[1] == expected[f"x{k}"] for k in range(2, 8))
+    assert sum(v[1] for v in c.values()) == expected["X"]
     fig, ax = plt.subplots(figsize=(6, 6))
     setup(ax, R)
     draw_lines(ax, n, R)
@@ -145,19 +152,18 @@ def galois_orbit(S, d):
 
 def sporadic_types():
     """The 30 sporadic totally interior types (arcs as fractions of the circle)."""
-    T = {6: [(1, 1, 1, 3)], 10: [(1, 1, 1, 7), (1, 3, 3, 3)],
-         12: [(1, 2, 2, 7), (1, 2, 7, 2), (1, 3, 3, 5), (1, 3, 5, 3)],
-         15: [(1, 2, 4, 8), (1, 2, 8, 4), (1, 4, 2, 8)],
-         20: [(1, 3, 7, 9), (1, 3, 9, 7), (1, 7, 3, 9)],
-         24: [(1, 5, 7, 11), (1, 5, 11, 7), (1, 7, 5, 11)],
-         30: [(1, 5, 5, 19), (1, 5, 19, 5), (1, 9, 9, 11), (1, 9, 11, 9), (3, 3, 7, 17), (3, 7, 3, 17),
-              (5, 5, 7, 13), (5, 7, 5, 13)],
-         60: [(1, 11, 19, 29), (1, 11, 29, 19), (1, 19, 11, 29), (7, 13, 17, 23), (7, 13, 23, 17), (7, 17, 13, 23)]}
+    path = os.path.join(OUT, "..", "data", "galois-types.csv")
     out = []
-    for d, L in T.items():
-        for arcs in L:
-            S = [0, arcs[0], arcs[0] + arcs[1], arcs[0] + arcs[1] + arcs[2]]
-            out.append((d, arcs, S, len(galois_orbit(S, d))))
+    with open(path, encoding="utf-8") as stream:
+        for record in csv.DictReader(stream):
+            if record["kind"] != "sporadic":
+                continue
+            d = int(record["d"])
+            arcs = tuple(int(record[f"g{i}"]) for i in range(1, 5))
+            S = [0, arcs[0], sum(arcs[:2]), sum(arcs[:3])]
+            orbit = len(galois_orbit(S, d))
+            assert orbit == int(record["orbit_size"])
+            out.append((d, arcs, S, orbit))
     return out
 
 
@@ -191,7 +197,7 @@ def fig_types(name):
         for i in S:
             ax.plot(*vertex(i, d), "o", color="black", ms=3)
         ax.set_title(f"d={d}  ({', '.join(map(str, arcs))})", fontsize=8)
-    fig.text(0.5, 0.06, "blue: Galois-stable (defined over Q);  red: Galois orbit of size 2 (defined over Q(√5))",
+    fig.text(0.5, 0.06, "Blue: orbit size 1;  red: orbit size 2 (quadratic character modulo 5)",
              ha="center", fontsize=9)
     save(fig, name)
 
