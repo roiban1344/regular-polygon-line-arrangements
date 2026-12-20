@@ -58,6 +58,8 @@ jobs:
           python3 verify/separated_chords.py
           python3 verify/costas_separation.py --output /tmp/separated-rank-six-types.csv
           diff -u data/separated-rank-six-types.csv /tmp/separated-rank-six-types.csv
+          python3 verify/rank_five_separation.py --output /tmp/separated-rank-five-types.csv
+          diff -u data/separated-rank-five-types.csv /tmp/separated-rank-five-types.csv
           python3 verify/hodge_length_obstructions.py
       - name: Exact Fermat-character incidence computations
         run: |

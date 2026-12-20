@@ -119,7 +119,8 @@ python3 proof/interior_direct.py --output data/pr-direct-coefficients.csv
 ## Papers VII and VIII / 論文 VII・VIII
 
 - [separated-rank-six-types.csv](separated-rank-six-types.csv) — both rotation/colour-exchange types of rank-six totally separated configurations, with their Galois orbit index and primitive denominator.
+- [separated-rank-five-types.csv](separated-rank-five-types.csv) — all 57 rotation/colour-exchange types with primitive denominator, both residue sets, Galois orbit number, rotation stabilizer order and whether the pair extends to rank six (1 or 0).
 - [surface-generation-coefficients.csv](surface-generation-coefficients.csv) — all finite divisor correction coefficients for the rank formulas, with or without lifts.
 - [surface-generation-ranks.csv](surface-generation-ranks.csv) — formal signed Hodge rank and surface-generated ranks (fixed and allowing lifts) for degrees 2–250. Reproducible by `verify/surface_generation.py`.
 
-階数6の分離配置の全回転・色交換同値類と、曲面指標の生成する部分群の階数公式の補正係数および次数2〜250での有理階数を収録した。
+階数5・6の分離配置の全回転・色交換同値類と、曲面指標の生成する部分群の階数公式の補正係数および次数2〜250での有理階数を収録した。

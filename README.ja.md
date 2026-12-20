@@ -28,7 +28,7 @@
 | IV | ガロア符号とフェルマー曲面 | [日本語 PDF](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [English PDF](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [例外指標の目録](data/fermat-exceptional-characters.csv) |
 | V | Poonen–Rubinstein の公式の直接導出 | [日本語 PDF](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [English PDF](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [係数表](data/pr-direct-coefficients.csv) |
 | VI | フェルマー指標と高階超幾何局所系のホッジ数 | [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [幅の分布](data/hodge-width-distribution.csv) |
-| VII | 階数6の分離配置と Welch–Ruzsa の Sidon 集合 | [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [目録](data/separated-rank-six-types.csv) |
+| VII | 階数6の分離配置と Welch–Ruzsa の Sidon 集合 | [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [階数6の目録](data/separated-rank-six-types.csv) · [階数5の目録](data/separated-rank-five-types.csv) |
 | VIII | フェルマー曲面によるホッジ指標加群の生成の全次数分類 | [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [階数表](data/surface-generation-ranks.csv) |
 
 - [図解による読書案内](docs/reading-guide.ja.md)では、正多角形の弦からホッジ理論までの研究の流れを説明する。
@@ -255,6 +255,8 @@ Poonen と Rubinstein は、内部交点数の公式の形を制限した後、�
 
 <p align="center"><img src="figures/costas-rank-six.png" width="735" alt="有限体F7上のWelchのグラフと同じ残基の正42角形の配置"></p>
 
+階数5も完全分類され、最小分母20、24、30、42、60の57個の回転・色交換同値類と10個のガロア軌道が得られる。総数は $n([20\mid n]+[24\mid n]+4[30\mid n]+36[42\mid n]+2[60\mid n])$ である。分母42の配置はすべて一意に階数6へ拡張でき、拡張可能な配置はこれらに限られる。
+
 ## 論文 VIII — 曲面指標で全生成できる次数
 
 フェルマー曲面の完全分類を用いて、曲面由来のホッジ指標の部分群の階数をすべての次数について決定した。$2^a3^b$、素数、素数の2倍のほか、固定次数で全生成される次数は15、20、21、28、30、42、60、66、78、84で尽くされる。持ち上げを許すと33と39が加わる。また Welch–Ruzsa の配置から得た弦対と2、3分布関係により、次数6、20、42のホッジ指標加群が全生成されることを示した。これは明示した代数的構成による生成の分類であり、高次元のサイクルの一般の代数性はさらに研究する課題である。
@@ -277,6 +279,7 @@ python3 proof/interior_direct.py
 python3 verify/hodge_matchings.py --widths-output /tmp/widths.csv --characters-output /tmp/characters.csv
 python3 verify/separated_chords.py
 python3 verify/costas_separation.py --output /tmp/separated-rank-six-types.csv
+python3 verify/rank_five_separation.py --output /tmp/separated-rank-five-types.csv
 python3 verify/surface_generation.py --coefficients-output /tmp/surface-coefficients.csv --ranks-output /tmp/surface-ranks.csv
 python3 verify/hodge_length_obstructions.py
 ```

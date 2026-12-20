@@ -121,6 +121,7 @@ The mathematical and exact-computation proofs in Papers IV and V have not yet be
 |---|---|---|---|
 | VII.1 | Two rotation types of totally separated rank-six configurations, one Galois orbit, primitive denominator 42, count $n[42\mid n]$ | Theorem (computer-assisted) | Paper VII §1–2, `verify/costas_separation.py`, exact catalogue |
 | VII.2 | Welch–Ruzsa difference sets for odd primes >=11 cannot fit in an open semicircle | Theorem | Paper VII §3, Dirichlet-kernel positivity |
+| VII.3 | Complete rank-five classification, count formula and unique rank-six extension at denominator 42 | Theorem (computer-assisted) | Paper VII §4, `verify/rank_five_separation.py` |
 | VIII.1 | Exact rational deficiencies for surface-character generation, fixed degree and arbitrary lifts | Theorem (computer-assisted) | Paper VIII Theorem 1.1, representation-theoretic reduction and `verify/surface_generation.py` |
 | VIII.2 | Complete classification of full integral generation in both settings | Theorem (computer-assisted) | Paper VIII Theorem 1.2, finite arithmetic bounds, Smith normal forms and Aoki's exceptional generation |
 | VIII.3 | Welch configurations and 2-, 3-distributions generate integrally in degrees 6, 20, 42 | Theorem (computer-assisted) | Paper VIII §5, exact Smith checks |

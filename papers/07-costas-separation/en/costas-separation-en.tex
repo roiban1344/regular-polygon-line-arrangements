@@ -11,6 +11,7 @@
 \maketitle
 \begin{abstract}
 We classify pairs of six-point sets on a regular polygon which occupy separate circular arcs in every cyclotomic conjugate. There are exactly two rotation types up to colour exchange, forming one Galois orbit, of primitive denominator 42. This extremal configuration coincides with the Welch Costas array and Ruzsa cyclic Sidon set constructed from $\mathbb F_7$. Using nonnegativity of a Fourier polynomial we prove that the corresponding construction for any odd prime $p\ge11$ cannot lie in an open semicircle, even for one conjugate.
+We also completely classify rank-five configurations, obtaining ten Galois orbits and a divisor formula for their number.
 \end{abstract}
 \section{Classification of rank-six separated configurations}
 Two disjoint sets of equally many polygon vertices are \emph{separated} when each colour occupies one of two disjoint circular arcs. Call them totally separated when every cyclotomic conjugate is separated. We represent angles by $\mathbb Q/\mathbb Z$, with one full turn equal to one. Paper VI~\cite{VI} proved that each set of a totally separated configuration has at most six vertices.
@@ -98,8 +99,61 @@ Evaluate at $\theta=3\pi/N$ and write $a=\theta/2$. The right side becomes $p-\c
 For the last inequality multiply by $3\pi$, use $\pi<4$ and $(p-1)^2\ge8p+12$ for $p\ge11$. This contradicts nonnegativity.
 \end{proof}
 The Fourier proof is independent of the rank bound in Paper VI. The arithmetic of the extremal example is thus explained by the finite-field construction and an obstruction to semicircular containment.
+\section{Classification of rank-five separated configurations}
+\begin{theorem}[Computer-assisted]\label{thm:five}
+Totally separated configurations of five points in each colour have 57 rotation types up to colour exchange, comprising ten Galois orbits. Their numbers by primitive denominator $d$ are as follows. The last column gives the number of configurations in the regular $n$-gon divided by $n$, provided $d\mid n$.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$d$&Rotation types&Galois orbits&Coefficient\\\midrule
+20&2&1&1\\
+24&2&1&1\\
+30&7&3&4\\
+42&42&4&36\\
+60&4&1&2\\\bottomrule
+\end{tabular}
+\end{center}
+In particular the total number, with the colours unordered, is
+\[
+ n\bigl([20\mid n]+[24\mid n]+4[30\mid n]+36[42\mid n]+2[60\mid n]\bigr).
+\]
+Every rank-five configuration of primitive denominator 42 extends uniquely to a rank-six configuration by adjoining one point of each colour. These are exactly the rank-five configurations that extend to rank six.
+\end{theorem}
+\begin{proof}
+Let $E$ be the set of 479 special first-chord lengths from the proof of Theorem~\ref{thm:extreme}. Fix a chord $(0,x)$ in the first colour. If $x\notin E$, the five points of the second colour must be contained in the unique generic class
+\[
+ G(x)=\{-x,1/2,x/2+1/4,x/2+3/4,x+1/2,2x\}\pmod1.
+\]
+Since the diameter admits only classes of size at most four, at least one of the antipodal pair $x/2+1/4,x/2+3/4$ must be omitted. Therefore $-x$ and $2x$ both belong to the second colour. Put $t=3x\bmod 1$, the oriented length of their chord. If $t\in E$, then $x$ belongs to the finite set of preimages of $E$ under multiplication by three. Otherwise $t\ne0$ and the first colour must lie in $-x+G(t)$. In particular, $0$ belongs to this class. Thus, writing $t=3x-k$ with $k\in\{0,1,2\}$, there is an affine endpoint function $f(t)=st+c$ of $G(t)$ such that
+\[
+ (3s-1)x+c-sk\equiv0\pmod1 .
+\]
+The possible slopes are $-1,0,1/2,1,2$. None makes $3s-1$ vanish. On each interval $[k/3,(k+1)/3)$ the equation has finitely many rational solutions. Hence all chord lengths are constrained by the union of $E$, the preimages just described (including zero as a possible value of $t$ for convenience), and the solutions of these affine congruences.
+
+This union contains 1463 lengths in $(0,1)$, of which 1462 have an equivalence class of size at least five. Apply the same refinement search as in Section 1 with a threshold of five. Exact enumeration visits 2687 nodes and yields 440 normalized ordered solutions. Normalizing by rotation and colour exchange and then by unit multiplication gives the types in the table. Each type contributes $n/h$ configurations, where $h$ is the order of its rotation stabilizer as an unordered colour pair. Summing $1/h$ by denominator gives the last column. All 57 representatives are separately verified in every conjugate.
+
+Deleting one point of each colour from the two rank-six rotation types, then normalizing, produces exactly the 42 rank-five rotation types of denominator 42 in the table. The rank-six count is $n$ if $42\mid n$, so there are $36n$ such deletions counted with their parent configuration. The rank-five count for this denominator is also $36n$, and every such configuration occurs among the deletions. Equality gives uniqueness of the parent. The computations, including the equality of the deletion and rank-five catalogues, are reproduced by \texttt{verify/rank\_five\_separation.py}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rll}\toprule
+$d$&$A$&$B$\\\midrule
+20&$\{0,1,3,7,9\}$&$\{10,11,13,17,19\}$\\
+24&$\{0,1,5,7,11\}$&$\{12,13,17,19,23\}$\\
+30&$\{0,1,8,12,14\}$&$\{15,16,23,27,29\}$\\
+30&$\{0,2,5,8,10\}$&$\{11,15,20,25,29\}$\\
+30&$\{0,2,5,10,14\}$&$\{15,17,20,25,29\}$\\
+42&$\{0,1,3,11,16\}$&$\{21,22,24,32,37\}$\\
+42&$\{0,1,3,11,16\}$&$\{21,22,24,32,41\}$\\
+42&$\{0,1,3,11,16\}$&$\{21,22,24,37,41\}$\\
+42&$\{0,1,3,11,16\}$&$\{21,22,32,37,41\}$\\
+60&$\{0,1,11,19,29\}$&$\{30,31,41,49,59\}$\\
+\bottomrule
+\end{tabular}
+\caption{Representatives of the ten rank-five Galois orbits. The entries are residues modulo the primitive denominator $d$.}
+\end{table}
 \section{Further questions}
-Complete classification of totally separated configurations at intermediate ranks and the distribution of semicircular widths of other cyclic Sidon constructions are natural geometric problems. Paper VIII shows how the matching characters of the extremal rank-six configuration participate in generating the Hodge-character module for Fermat varieties of degree 42 in all dimensions.
+Complete classification of totally separated configurations of ranks three and four and the distribution of semicircular widths of other cyclic Sidon constructions are natural geometric problems. Paper VIII shows how the matching characters of the extremal rank-six configuration participate in generating the Hodge-character module for Fermat varieties of degree 42 in all dimensions.
 \begin{thebibliography}{99}
 \bibitem{IV} Paper IV of this series, \emph{Galois signatures and Fermat surfaces} (2026).
 \bibitem{VI} Paper VI of this series, \emph{Fermat characters, matchings and Hodge numbers of hypergeometric local systems} (2026).

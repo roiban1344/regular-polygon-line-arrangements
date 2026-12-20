@@ -106,12 +106,13 @@ The rank-seven exclusion uses the complete rank-two Aoki–Shioda catalogue of P
 
 ```sh
 python3 verify/costas_separation.py --output /tmp/separated-rank-six-types.csv
+python3 verify/rank_five_separation.py --output /tmp/separated-rank-five-types.csv
 python3 verify/hodge_length_obstructions.py
 python3 -m pip install python-flint==0.8.0
 python3 verify/surface_generation.py --coefficients-output /tmp/surface-generation-coefficients.csv --ranks-output /tmp/surface-generation-ranks.csv
 python3 scripts/costas_surface_figures.py  # NumPy and Matplotlib
 ```
 
-The rank-six enumeration uses the rank-two catalogue and the generic maximum equivalence class containing a diameter. The surface generation computation uses exact integer ranks, Smith normal forms, and finite divisor Möbius inversion; the representation-theoretic reduction of Paper VIII justifies the finite support for all degrees. Short length obstructions are verified by an exact encoding of conjugate profiles. CI compares the three generated tables with the committed CSV files.
+The rank-five and rank-six enumerations use the rank-two catalogue and the generic maximum equivalence class containing a diameter. The rank-five finite reduction additionally solves affine congruences, and the verifier checks that the denominator-42 types are exactly the deletions from rank six. The surface generation computation uses exact integer ranks, Smith normal forms, and finite divisor Möbius inversion; the representation-theoretic reduction of Paper VIII justifies the finite support for all degrees. Short length obstructions are verified by an exact encoding of conjugate profiles. CI compares the four generated tables with the committed CSV files.
 
-階数6の配置の列挙は論文 IV の弦対の完全分類に基づく。曲面指標の階数計算は厳密な整数行列の階数・Smith 標準形・有限な約数メビウス反転を用いる。符号商の分解による有限域への還元は論文 VIII に証明した。
+階数5・6の配置の列挙は論文 IV の弦対の完全分類に基づく。階数5の有限域への還元には一次合同式を用いる。分母42の配置が階数6の配置から各色1点を除いたものに一致することも検証する。曲面指標の階数計算は厳密な整数行列の階数・Smith 標準形・有限な約数メビウス反転を用いる。符号商の分解による有限域への還元は論文 VIII に証明した。
