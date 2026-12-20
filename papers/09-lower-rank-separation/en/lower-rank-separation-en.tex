@@ -1,6 +1,8 @@
 \documentclass[a4paper,11pt]{article}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,placeins}
 \usepackage[margin=25mm]{geometry}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
+\setlength{\intextsep}{9pt plus 2pt minus 3pt}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
@@ -12,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We complete the classification of two equally sized, disjoint sets of regular polygon vertices which lie on separate circular arcs under every cyclotomic conjugation. At rank four there are 639 rotation types up to colour exchange, forming 101 Galois orbits. At rank three there is exactly one one-parameter family, together with 3590 exceptional rotation types forming 421 Galois orbits. The family has an elementary description by half-turns. We derive exact divisor formulas for the counts at both ranks and compute the possible extensions to higher ranks. The rank-six configurations of Paper VII form a packing in which three points of a single colour determine the entire configuration. This follows directly from the Sidon property of the associated Welch--Ruzsa sets.
+We complete the classification of two equally sized, disjoint sets of regular polygon vertices which lie on separate circular arcs under every cyclotomic conjugation. At rank four there are 639 rotation types up to colour exchange, forming 101 Galois orbits. At rank three there is exactly one one-parameter family, together with 3590 exceptional rotation types forming 421 Galois orbits. The family has an elementary description by half-turns. We derive exact divisor formulas for the counts at both ranks and compute the possible extensions to higher ranks. The rank-six configurations of Paper VII form a packing in which three points of a single colour determine the entire configuration. This follows directly from the Sidon property of the associated Welch--Ruzsa sets. We also classify unequal colour sizes and obtain the sharp bounds 34, 9, 6, 6, 6 for smaller sizes 2 through 6, respectively.
 \end{abstract}
 
 \section{Classification and enumerative formulas}
@@ -75,7 +77,7 @@ Total&3590&421&&639&101&\\\bottomrule
 For $0<t<1/2$, the points of $A_t$ other than 0 lie strictly between 0 and $1/2$, and their partners in $B_t$ lie strictly between $1/2$ and 1. The same argument, with the other semicircle, applies for $1/2<t<1$. Any cyclotomic conjugate of the six points multiplies $t$ by a unit of an even modulus, and fixes $1/2$. The configuration is therefore totally separated. The four excluded parameters are exactly those producing repeated endpoints.
 
 \begin{figure}[ht]
-\centering\includegraphics[width=.96\linewidth]{../../../figures/rank-three-family.pdf}
+\centering\includegraphics[width=.90\linewidth]{../../../figures/rank-three-family.pdf}
 \caption{Three members of the half-turn family. The points $t$ and $1/2-t$ remain symmetric about the quarter-turn. The two colours occupy opposite circular arcs.}
 \end{figure}
 
@@ -231,9 +233,134 @@ An example with a change of primitive denominator is
 Its two rank-five extensions require a regular 20-gon, as in Figure~\ref{fig:lift}. The new denominator arises from the geometry of the extension even though the original configuration is already defined over a smaller polygon.
 
 \begin{figure}[ht]
-\centering\includegraphics[width=.96\linewidth]{../../../figures/rank-four-degree-lift.pdf}
+\centering\includegraphics[width=.90\linewidth]{../../../figures/rank-four-degree-lift.pdf}
 \caption{A rank-four configuration on the 10-gon and both extensions on the 20-gon. Open markers are the added vertices.}
 \label{fig:lift}
+\end{figure}
+
+\section{Unequal colour sizes: complete counts and sharp bounds}
+Allow the two colours to have different sizes $r<s$. The separation condition is unchanged. Write $C_{r,s}(n)$ for the number of such configurations on the regular $n$-gon, without ordering the colours. In a configuration with unequal sizes the smaller colour is intrinsically distinguished.
+
+\begin{theorem}[Computer-assisted]\label{thm:asymmetric}
+For configurations with sizes $r\le s$, the largest possible size $s$ for a fixed $r\ge2$ is
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+$r$&2&3&4&5&6\\\midrule
+Maximum&34&9&6&6&6\\\bottomrule
+\end{tabular}
+\end{center}
+All bounds are sharp. Every unequal configuration with $r\ge3$ has one of finitely many types up to rotation. Its count is
+\[
+ C_{r,s}(n)=n\sum_d c_{r,s,d}\dd_d(n),
+\]
+with the coefficients and numbers of types given in Table~\ref{tab:asymmetric}. For $r=2$ and $s\ge3$,
+\begin{equation}\label{eq:asymmetric-two}
+ \frac{C_{2,s}(n)}{n}
+ =\frac n4\left(\left(3\binom4s+\binom6s\right)\dd_2
+                   +2\binom4s\dd_3\right)+\sum_d c_{2,s,d}\dd_d .
+\end{equation}
+The 286 nonzero coefficients $c_{2,s,d}$, over 29 denominators, are recorded in the accompanying CSV table. In particular
+\[
+ C_{2,34}(n)=n\dd_{360}(n),\qquad
+ C_{3,9}(n)=9n\dd_{60}(n),\qquad
+ C_{4,6}(n)=n(\dd_{20}+\dd_{24}+4\dd_{30}+30\dd_{42}+2\dd_{60}).
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{r|rrrrrr|rr|r}\toprule
+&\multicolumn{6}{c|}{$r=3$}&\multicolumn{2}{c|}{$r=4$}&$r=5$\\
+$d\backslash s$&4&5&6&7&8&9&5&6&6\\\midrule
+10&4&0&0&0&0&0&0&0&0\\
+12&31&5&0&0&0&0&0&0&0\\
+14&8&0&0&0&0&0&0&0&0\\
+18&96&18&0&0&0&0&0&0&0\\
+20&216&76&12&0&0&0&14&1&0\\
+24&324&140&36&4&0&0&14&1&0\\
+30&957&447&127&17&0&0&52&4&0\\
+42&1446&666&190&24&0&0&180&30&12\\
+60&1450&1240&813&347&85&9&28&2&0\\\midrule
+Types&4532&2592&1178&392&85&9&288&38&12\\
+Orbits&486&280&133&49&13&2&35&7&1\\\bottomrule
+\end{tabular}
+\caption{Linear coefficients $c_{r,s,d}$ and numbers of rotation types and Galois orbits for all unequal sizes $3\le r<s$.}
+\label{tab:asymmetric}
+\end{table}
+
+\begin{proof}[Proof for $r\ge3$]
+Fix the smaller colour $A$ and an $r$-element subset $B_0$ of the larger colour. For every chord $(a_i,a_j)$ of $A$, the Galois arc-membership equivalence class containing $B_0$ is unique. Intersect these classes, after translating them into the original coordinates. Their intersection $B^*$ is the unique largest second colour containing $B_0$ that is totally separated from $A$. All completions of the balanced pair $(A,B_0)$ are subsets of $B^*$.
+
+For $r=4,5,6$ the balanced catalogues are finite. For $r=3$, if $|B|\ge4$, at most one of its three-element subsets can have $B_0=A+1/2$. Thus some subset $B_0$ gives an exceptional balanced type, outside the half-turn family \eqref{eq:family}. Consequently the finite exceptional catalogue suffices in this case as well.
+
+Apply the intersection construction to both choices of the smaller colour in every relevant balanced type. There are 575 resulting maximal types at $r=3$ whose larger colour has more than three vertices: the multiplicities for sizes $4,5,6,7,8,9$ are $338,130,58,36,4,9$. At $r=4$ there are 60 maximal types of larger size five and 38 of size six; at $r=5$ there are 12 of size six. No rank-six colour admits an extension to size seven. Taking all subsets of the larger colours and normalizing by rotations yields Table~\ref{tab:asymmetric}. Every maximal type is checked directly in all conjugates, and summing inverse rotation stabilizers by primitive denominator gives the coefficients. The calculation is reproduced by \texttt{verify/asymmetric\_separation.py}.
+\end{proof}
+
+\subsection{Two vertices in the smaller colour}
+With the smaller chord fixed as $(0,x)$, the larger colour lies in one Galois arc-membership class. If $x=k/n\notin E$, the generic four- and six-member classes described in Section 3 are exhaustive for larger sizes at least three. Here a formal member $f(x)=ax+b$ belongs to the regular $n$-gon precisely when $ak+bn$ is an integer.
+
+First count the formal classes for all $k=1,\ldots,n-1$, allowing coincidences at special lengths temporarily. The class $G_0$ has four members when $n$ is even, and two additional members when $k+n/2$ is even. Hence it gives $n\dd_2/2-\dd_4$ classes of size six and $(n/2-1)\dd_2+\dd_4$ of size four. The two $G_{1,j}$ classes have four members when $3\mid n$ and $k+jn$ is even. They contribute $(n-1)\dd_3-\dd_6$ size-four classes. The three $G_{2,j}$ classes have four members when $n$ is even and $k\equiv jn\pmod3$. They contribute $(n-1)\dd_2-2\dd_6$ additional size-four classes. In other cases the formal class size is at most two. Thus the totals of sizes four and six are
+\begin{align*}
+ L_4(n)&=(3\dd_2/2+\dd_3)n-2\dd_2+\dd_4-\dd_3-3\dd_6,\\
+ L_6(n)&=n\dd_2/2-\dd_4.
+\end{align*}
+Each formal class of size $j$ contributes $\binom js$ choices of the larger colour. There are $n$ rotations and two orientations of the smaller chord, giving the factor $n/2$.
+
+At the 479 special lengths we must subtract the formal and add the actual class counts. These corrections admit a compact exact computation. For a class $G$ at fixed length $x$, expand the polynomial
+\[
+ T_{\operatorname{den}(x)}\prod_{y\in G}(1+T_{\operatorname{den}(y)}z),
+ \qquad T_dT_e=T_{\operatorname{lcm}(d,e)}
+\]
+in the semigroup algebra of positive integers under least common multiple. Here $\operatorname{den}$ denotes the denominator of a rational angle; multiple formal occurrences are included separately when subtracting the generic count. The coefficient of $T_dz^s$ counts subsets of cardinality $s$ with least common denominator $d$ including the chord. Such a subset is present in the regular $n$-gon exactly when $d\mid n$. Sum the difference of these polynomials over all special lengths, multiply by $n/2$, and collect the constant terms of $L_4,L_6$. This proves \eqref{eq:asymmetric-two} and gives all the recorded coefficients by exact integer arithmetic.
+
+The two largest classes have size 34 at lengths $1/6$ and $5/6$; the next largest has size 18 (from the same catalogue). In fact the class at $1/6$ has an elementary arithmetic description, developed below. Its largest denominator in the sense of simultaneous realization is 360, so $C_{2,34}(n)=n[360\mid n]$. Formula \eqref{eq:asymmetric-two} and the finite counts of Table~\ref{tab:asymmetric} were independently checked using circular gaps at selected degrees through 360.
+
+\subsection{The arithmetic of the extremal 34- and 9-member classes}
+Fix the smaller chord $(0,1/6)$. Consider the class of angles $y=a/d$ in lowest terms that are always on the long-arc side of this chord. Conjugation by a unit congruent to $-1$ modulo 6 is reduced to the case of a unit congruent to $1$ by negation. By the Chinese remainder theorem, the latter condition means
+\begin{equation}\label{eq:least}
+ \frac{b}{d}>\frac16
+ \quad\text{for every }1\le b<d,\ \gcd(b,d)=1,\ b\equiv a\pmod{\gcd(d,6)} .
+\end{equation}
+Thus the class is controlled by the least reduced residue in a prescribed congruence class.
+
+For $\gcd(d,6)=1$ or 2 the least residue is 1, so $d<6$. For $\gcd(d,6)=3$ the least residue is 1 or 2, according to $a\bmod3$, giving denominators 3 and 9. For $\gcd(d,6)=6$, the residue class 1 is excluded by \eqref{eq:least}. In residue class 5, the least coprime positive integer congruent to 5 modulo 6 is the least prime $\ell\equiv5\bmod6$ not dividing $d$. Indeed every integer coprime to 6 in this class has a prime factor in the same class. Condition \eqref{eq:least} becomes $d<6\ell$. If $5\nmid d$, then $\ell=5$ and $d=6,12,18,24$. If $5\mid d$ but $11\nmid d$, the possibilities are $d=30,60$. In the remaining case let $P$ be the product of distinct primes congruent to 5 modulo 6 dividing $d$. It divides $d/6$ and is at least 55. If $P\equiv1\bmod6$, use $P-2$; otherwise use $P-6$. Either is positive, congruent to 5 modulo 6, less than $P$, and relatively prime to $P$. It has a prime factor $\equiv5\bmod6$ that does not divide $d$ and is strictly less than $d/6$, contradicting \eqref{eq:least}.
+
+The class therefore has the following 34 members, grouped by denominator:
+\begin{center}
+\begin{tabular}{rl|rl}\toprule
+$d$&Numerators&$d$&Numerators\\\midrule
+2&1&3&1, 2\\
+4&1, 3&5&1, 2, 3, 4\\
+6&5&9&2, 5, 8\\
+12&5, 11&18&5, 11, 17\\
+24&5, 11, 17, 23&30&11, 17, 23, 29\\
+60&\multicolumn{3}{l}{11, 17, 23, 29, 41, 47, 53, 59}\\\bottomrule
+\end{tabular}
+\end{center}
+Their least common denominator is $2^3\cdot3^2\cdot5=360$. In particular put
+\[
+ m(n)=\dd_2+2\dd_3+2\dd_4+4\dd_5+\dd_6+3\dd_9+
+        2\dd_{12}+3\dd_{18}+4\dd_{24}+4\dd_{30}+8\dd_{60}.
+\]
+As there are no other classes of size exceeding 18, we have the shorter formula
+\[
+ C_{2,s}(n)=n\dd_6\binom{m(n)}s,\qquad 19\le s\le34 .
+\]
+For $31\le s\le34$ this simplifies further to $n\binom{34}s\dd_{360}(n)$.
+
+At sizes $(3,9)$ the finite catalogue gives two Galois orbits, represented modulo 60 by
+\[
+\begin{array}{ll}
+ A=\{0,4,10\},&B=\{17,22,24,30,34,40,47,50,58\},\\
+ A=\{0,10,20\},&B=\{22,25,30,34,40,46,50,55,58\}.
+\end{array}
+\]
+The second representative has a particularly direct construction. Rotate by $-1/6$ so that $A=\{-1/6,0,1/6\}$. Every conjugation preserves $A$ as a set. Take $B$ to consist of all primitive roots of orders 2, 3, 4 and 5, represented by their angles. Their angles and all conjugates lie strictly between $1/6$ and $5/6$. Since $\varphi(2)+\varphi(3)+\varphi(4)+\varphi(5)=9$, this gives precisely a 3+9 configuration. Its primitive denominator is 60.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.90\linewidth]{../../../figures/asymmetric-extremal.pdf}
+\caption{Sharp unequal examples: 2+34 on the 360-gon, 3+9 on the 60-gon, and 5+6 on the 42-gon.}
 \end{figure}
 
 \FloatBarrier

@@ -138,3 +138,5 @@ The mathematical and exact-computation proofs in Papers IV and V have not yet be
 | IX.3 | Any three monochromatic vertices determine the rank-six configuration containing them; exact count of its rank-r deletions | Theorem (given VII.1) | Paper IX §4, Sidon property |
 | IX.4 | Finite-field packing for every prime power q >=4; pair incidences, triple coverage 2/(q-2), block intersection numbers | Theorem | Paper IX §4, finite-field interpolation and double counting |
 | IX.5 | Complete extensions to rank four and five; unique rank-six extension and denominator changes | Theorem (computer-assisted) | Paper IX §4, catalogue incidence computation |
+| IX.6 | Complete unequal-size separation counts and sharp maximum larger sizes 34, 9, 6, 6, 6 | Theorem (computer-assisted) | Paper IX §5, `verify/asymmetric_separation.py`; balanced-catalogue extensions and exact subset counts |
+| IX.7 | Arithmetic description of the 34-member class at chord length 1/6 and a 3+9 construction from roots of orders 2–5 | Theorem | Paper IX §5, least coprime residues and a Galois-invariant triple |

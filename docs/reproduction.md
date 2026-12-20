@@ -127,3 +127,13 @@ python3 scripts/lower_rank_figures.py  # NumPy and Matplotlib
 The lower-rank verifier exhausts the possible affine endpoint selections, solves their congruences over the rationals, reduces the remaining configurations to the 479 special chord lengths, and checks every finite representative in all conjugates. It separately computes extension profiles using the higher-rank catalogues. The optional `--check-polygons` degrees are verified independently using the circular gaps of each conjugate. CI compares the three generated CSV files with the committed catalogues.
 
 階数3・4について一次関数の端点の選び方を尽くし、合同式を有理数で解いて残る配置を479個の弦長に還元する。有限型について全共役で直接照合する。さらに高階の目録から拡張数を計算する。`--check-polygons` で指定した次数について、各共役の円弧の隙間を用いた独立な列挙でも検証する。
+
+### Unequal sizes / 二色の点数が異なる場合
+
+```sh
+python3 verify/asymmetric_separation.py --output-dir /tmp/asymmetric-types --check-polygons
+```
+
+The verifier completes the larger colour by intersecting arc-membership classes, using the balanced catalogues generated above. For a smaller colour of size two, it computes the generic degree-dependent class counts and exact least-common-denominator subset corrections at the special lengths. The optional independent checks count unequal configurations directly from the common circular gaps at selected polygon sizes through 360.
+
+点数の多い側を弧所属の同値類の共通部分から補完する。少ない側が2点の場合には、一般型の類の個数と特殊弦長における部分集合の最小分母別の寄与を厳密に計算する。正360角形までのいくつかの次数では、円弧の隙間による独立な計数も行う。

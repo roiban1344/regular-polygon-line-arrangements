@@ -30,7 +30,7 @@
 | VI | フェルマー指標と高階超幾何局所系のホッジ数 | [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [幅の分布](data/hodge-width-distribution.csv) |
 | VII | 階数6の分離配置と Welch–Ruzsa の Sidon 集合 | [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [階数6の目録](data/separated-rank-six-types.csv) · [階数5の目録](data/separated-rank-five-types.csv) |
 | VIII | フェルマー曲面によるホッジ指標加群の生成の全次数分類 | [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [階数表](data/surface-generation-ranks.csv) |
-| IX | 階数3・4の完全分類、半回転族と Sidon 集合による充填 | [日本語 PDF](papers/09-lower-rank-separation/ja/lower-rank-separation-ja.pdf) · [English PDF](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf) · [階数3の例外型](data/separated-rank-three-exceptional-types.csv) · [階数4の目録](data/separated-rank-four-types.csv) |
+| IX | 階数3・4と不等点数の完全分類、Sidon 集合による充填 | [日本語 PDF](papers/09-lower-rank-separation/ja/lower-rank-separation-ja.pdf) · [English PDF](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf) · [階数3の例外型](data/separated-rank-three-exceptional-types.csv) · [階数4の目録](data/separated-rank-four-types.csv) · [不等点数の計数](data/asymmetric-separation-coefficients.csv) |
 
 - [図解による読書案内](docs/reading-guide.ja.md)では、正多角形の弦からホッジ理論までの研究の流れを説明する。
 - 定理と公式の全体像は、論文 I の第1節および[個数表](data/README.md)。
@@ -274,6 +274,10 @@ Poonen と Rubinstein は、内部交点数の公式の形を制限した後、�
 
 <p align="center"><img src="figures/rank-four-degree-lift.png" width="735" alt="正10角形上の階数4の配置と、正20角形における二つの階数5への拡張"></p>
 
+二色の点数が異なる場合も完全に計数した。少ない側が2、3、4、5、6点のとき、他方の点数の鋭い上限はそれぞれ **34、9、6、6、6** である。2点と34点、3点と9点の配置の最小分母はそれぞれ360、60であり、個数は $n[360\mid n]$、$9n[60\mid n]$ となる。3点・9点の一つの達成例は、$A=\{-1/6,0,1/6\}$ とし、$B$ を位数2から5までの原始一の冪根の角度すべてで構成したものである。
+
+<p align="center"><img src="figures/asymmetric-extremal.png" width="735" alt="正360角形・正60角形・正42角形の点数の異なる上限達成配置"></p>
+
 ## 結果の再現
 
 ```sh
@@ -292,6 +296,7 @@ python3 verify/separated_chords.py
 python3 verify/costas_separation.py --output /tmp/separated-rank-six-types.csv
 python3 verify/rank_five_separation.py --output /tmp/separated-rank-five-types.csv
 python3 verify/lower_rank_separation.py --output-dir /tmp/lower-rank-types --check-polygons 10 21 42 60
+python3 verify/asymmetric_separation.py --output-dir /tmp/asymmetric-types --check-polygons
 python3 verify/surface_generation.py --coefficients-output /tmp/surface-coefficients.csv --ranks-output /tmp/surface-ranks.csv
 python3 verify/hodge_length_obstructions.py
 ```

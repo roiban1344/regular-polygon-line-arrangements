@@ -30,7 +30,7 @@ Paper I determines closed formulas for the whole arrangement, completing the eve
 | VI | Fermat characters and higher-rank hypergeometric Hodge numbers | [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [Width data](data/hodge-width-distribution.csv) |
 | VII | Rank-six separation and the Welch–Ruzsa Sidon set | [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [Rank-six catalogue](data/separated-rank-six-types.csv) · [Rank-five catalogue](data/separated-rank-five-types.csv) |
 | VIII | Complete degree classification for generating Hodge characters from Fermat surfaces | [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [Rank data](data/surface-generation-ranks.csv) |
-| IX | Finite and infinite families of ranks three and four; Sidon packing | [English PDF](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf) · [日本語 PDF](papers/09-lower-rank-separation/ja/lower-rank-separation-ja.pdf) · [Rank-three catalogue](data/separated-rank-three-exceptional-types.csv) · [Rank-four catalogue](data/separated-rank-four-types.csv) |
+| IX | Finite and infinite families, unequal sizes and Sidon packing | [English PDF](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf) · [日本語 PDF](papers/09-lower-rank-separation/ja/lower-rank-separation-ja.pdf) · [Rank-three catalogue](data/separated-rank-three-exceptional-types.csv) · [Rank-four catalogue](data/separated-rank-four-types.csv) · [Unequal-size counts](data/asymmetric-separation-coefficients.csv) |
 
 - [Illustrated reading guide (日本語)](docs/reading-guide.ja.md) explains the progression from chords to Hodge structures.
 - For the main theorems, see §1 of Paper I and [the count table](data/README.md).
@@ -274,6 +274,10 @@ The Sidon property implies that any three points of one colour of a rank-six con
 
 <p align="center"><img src="figures/rank-four-degree-lift.png" width="735" alt="A rank-four configuration on a regular 10-gon and two rank-five extensions on the 20-gon"></p>
 
+When the colours have different sizes, the maximum larger size for smaller sizes 2, 3, 4, 5, 6 is respectively **34, 9, 6, 6, 6**. The extremal pairs of sizes 2+34 and 3+9 have primitive denominators 360 and 60, and their exact counts are $n[360\mid n]$ and $9n[60\mid n]$. All unequal-size counts are also determined. For 3+9, one construction takes $A=\{-1/6,0,1/6\}$ and $B$ to consist of all primitive roots of orders 2 through 5, in angle coordinates.
+
+<p align="center"><img src="figures/asymmetric-extremal.png" width="735" alt="Extremal unequal configurations on polygons of sizes 360, 60 and 42"></p>
+
 ## Reproduce the results
 
 ```sh
@@ -292,6 +296,7 @@ python3 verify/separated_chords.py
 python3 verify/costas_separation.py --output /tmp/separated-rank-six-types.csv
 python3 verify/rank_five_separation.py --output /tmp/separated-rank-five-types.csv
 python3 verify/lower_rank_separation.py --output-dir /tmp/lower-rank-types --check-polygons 10 21 42 60
+python3 verify/asymmetric_separation.py --output-dir /tmp/asymmetric-types --check-polygons
 python3 verify/surface_generation.py --coefficients-output /tmp/surface-coefficients.csv --ranks-output /tmp/surface-ranks.csv
 python3 verify/hodge_length_obstructions.py
 ```

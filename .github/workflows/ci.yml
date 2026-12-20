@@ -64,6 +64,10 @@ jobs:
           diff -u data/separated-rank-three-exceptional-types.csv /tmp/lower-rank-types/separated-rank-three-exceptional-types.csv
           diff -u data/separated-rank-three-family-extensions.csv /tmp/lower-rank-types/separated-rank-three-family-extensions.csv
           diff -u data/separated-rank-four-types.csv /tmp/lower-rank-types/separated-rank-four-types.csv
+          python3 verify/asymmetric_separation.py --output-dir /tmp/asymmetric-types --check-polygons
+          diff -u data/asymmetric-separation-coefficients.csv /tmp/asymmetric-types/asymmetric-separation-coefficients.csv
+          diff -u data/asymmetric-separation-maximal-types.csv /tmp/asymmetric-types/asymmetric-separation-maximal-types.csv
+          diff -u data/asymmetric-separation-type-counts.csv /tmp/asymmetric-types/asymmetric-separation-type-counts.csv
           python3 verify/hodge_length_obstructions.py
       - name: Exact Fermat-character incidence computations
         run: |
