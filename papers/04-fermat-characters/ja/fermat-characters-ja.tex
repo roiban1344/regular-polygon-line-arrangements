@@ -1,0 +1,245 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheoremstyle{jplain}{\topsep}{\topsep}{\normalfont}{}{\bfseries}{}{1em}{}
+\theoremstyle{jplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\numberwithin{equation}{section}
+\newcommand{\U}{(\mathbb Z/n\mathbb Z)^\times}
+\title{弦交点のガロア符号とフェルマー曲面のホッジ指標}
+\author{roiban1344}
+\date{2026年12月}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+1の冪根を結ぶ直線の交点のうち、すべての円分共役が単位円の外部に位置する点を分類する。順序付き弦対からフェルマー曲面の指標への明示的な対応を構成し、全共役が円外にある条件が、非分解指標のすべての共役がホッジ型 $(1,1)$ に属することと同値であることを示す。青木・塩田による分類を用いることで、三つの無限族および101個の例外的なガロア軌道が得られる。これらから共点配置を完全に分類し、任意の正多角形に対する重複度別の個数公式を導く。全共役円外点数の二次の項は $(3\delta_2(n)+\delta_3(n))n^2$ であり、重複度3以上の全弦集合は1の冪根による回転を除いて173型である。また、共役が円内にある割合を McMullen の三角形に関する分岐密度と同一視し、弦対に関する分散の厳密な計算式を導く。
+\end{abstract}
+
+\section{主結果}
+正 $n$ 角形（$n\ge3$）の頂点の対をすべて直線で結ぶ。円分体のガロア作用 $i\mapsto ui$（$u\in\U$）は共点性を保つ。頂点以外の有限交点 $P$ について、すべての共役が単位円の外部にあるとき、\textbf{全共役円外}であるという。重複度がちょうど $k$ の全共役円外点数を $T^-_k(n)$、その総数を $T^-(n)$ とし、$B^-_j(n)=\sum_{k\ge j}\binom{k}{j}T^-_k(n)$ とおく。$\delta_d(n)=[d\mid n]$ と書く。
+
+\begin{theorem}\label{thm:counts}
+任意の $n\ge3$ に対して
+\begin{align*}
+T^-_3/n={}&5\delta_{12}+2\delta_{14}+12\delta_{18}+10\delta_{20}
++14\delta_{24}+32\delta_{30}+56\delta_{42}+28\delta_{60}+8\delta_{78},\\
+T^-_4/n={}&2\delta_{30}+2\delta_{42}-2\delta_{60},\\
+T^-_5/n={}&2\delta_{30}+2\delta_{60},\qquad T^-_k=0\quad(k\ge6).
+\end{align*}
+総数は
+\begin{align*}
+T^-/n={}&(3\delta_2+\delta_3)n-6\delta_2-3\delta_3-6\delta_4-12\delta_6-6\delta_8-6\delta_{10}\\
+&+8\delta_{12}+2\delta_{14}+24\delta_{15}+30\delta_{18}+58\delta_{20}
++36\delta_{21}+86\delta_{24}+30\delta_{28}\\
+&+190\delta_{30}+54\delta_{36}+48\delta_{40}+376\delta_{42}
++48\delta_{48}+548\delta_{60}+90\delta_{66}\\
+&+36\delta_{72}+80\delta_{78}+198\delta_{84}+72\delta_{90}
++216\delta_{120}+72\delta_{156}+72\delta_{180}
+\end{align*}
+である。従って $T^-_2=T^--T^-_3-T^-_4-T^-_5$ となる。
+\end{theorem}
+
+フェルマー曲面 $X_n:Z_0^n+Z_1^n+Z_2^n+Z_3^n=0$（$\mathbb P^3_{\mathbb C}$ 内）のピカール数を $\rho(X_n)$ とする。
+\begin{theorem}\label{thm:picard}
+次の恒等式が成立する。
+\[
+\boxed{\rho(X_n)=1+3(n-1)(n-2)+\delta_2(n)+\frac{8}{n}B^-_2(n).}
+\]
+\end{theorem}
+
+\section{弦対とフェルマー曲面の指標との対応}
+角度は1周を1とする $\mathbb Q/\mathbb Z$ の元で表す。回転と端点の順序付けにより二弦の端点角を $(0,x)$ と $(y,z)$ に正規化し、
+\begin{equation}\label{eq:character}
+(b_0,b_1,b_2,b_3)=(y,x-y,z-x,-z)
+\end{equation}
+とおく。これは二弦から交互に端点を選び、$0,y,x,z,0$ の順に移動したときの有向弧長である。四成分の和は零であり、逆変換は $x=b_0+b_1,\ y=b_0,\ z=-b_3$ となる。従ってこの変換は三次元トーラスの整数係数の同型であり、原始分母を保つ。
+
+四頂点が相異なり二弦が平行でない条件は、各 $b_i$ および各二成分の和 $b_i+b_j$（$i\ne j$）が $\mathbb Q/\mathbb Z$ において非零であることと同値である。単独成分が零になる場合には二つの弦の端点が一致する。二成分の和が零になる三つの分割は、それぞれ一方の弦の端点の一致、または二弦の端点角の和の一致に対応する。最後の場合は二弦の平行性を表す。
+
+小数部分を $\{b\}$ で表す。$0<y<x<z<1$ の順序であれば式~\eqref{eq:character} の四つの小数部分の和は1、逆順の $0<z<x<y<1$ であれば3となる。残る四つの順序では和は2である。円内で二弦が交わるのは端点が交互に並ぶ最初の二つの場合である。この判定は端点角の単元倍によるガロア作用と両立する。
+
+従って原始分母を $n$ とする全共役円外の弦対は、$(\mathbb Z/n)^4$ の元 $(a_i)=(nb_i)$ のうち $a_i\ne0$、$\sum a_i=0$、$a_i+a_j\ne0$（$i\ne j$）であり、かつ
+\[
+ \sum_{i=0}^{3}\{u a_i/n\}=2 \qquad (u\in\U)
+\]
+を満たすものに対応する。この条件はフェルマー曲面 $X_n$ の非分解ホッジ指標の条件に一致する。Ran および塩田による原始コホモロジーの指標分解とホッジ類の記述は、青木~\cite[pp.~23--25]{Aoki} に述べられている。
+
+\begin{proof}[定理~\ref{thm:picard} の証明]
+ピカール数はホッジ指標の個数に1を加えた値である。分解指標は四成分が反対符号の二組に分けられるものをいう。四つの位置の二組への分割は三通りであり、各分割は $(n-1)^2$ 個の指標を与える。二分割の共通部分は各々 $n-1$ 個の元を含み、三分割すべての共通部分の元は $\delta_2(n)$ 個である。包除原理によって分解指標の個数は $3(n-1)(n-2)+\delta_2(n)$ となる。
+
+式~\eqref{eq:character} により、正規化した順序付きの弦対と非分解ホッジ指標は一対一に対応する。一つの弦対について弦の順序と各弦の端点の順序を選ぶ方法は8通りあり、各正規化弦対は第一端点の選択により $n$ 個の配置を与える。従って非分解指標数は $8B^-_2(n)/n$ であり、恒等式が得られる。
+\end{proof}
+
+\section{三つの標準族と101個の例外軌道}
+
+青木~\cite[p.~25, 定理 C]{Aoki} および塩田~\cite{Shioda} は原始非分解ホッジ指標を完全に分類している。有理数による記述は寺杣~\cite[定理1.2、付録A]{Terasoma} に再掲されている。三つの標準族は成分の置換を除き、次のように表される（成分は法1）。
+\begin{align}
+ &(2t,-t,1/2-t,1/2),\label{eq:family-a}\\
+ &(-3t,t,t+1/3,t+2/3),\label{eq:family-b}\\
+ &(4t,-2t,1/4-t,3/4-t).\label{eq:family-c}
+\end{align}
+例外的な指標の原始分母は180以下である。
+
+すべての置換に式~\eqref{eq:character} の逆変換を施すと、それぞれ12、8、12個の正規化弦対の一次元族が得られる。第一の標準族は弦および端点の順序交換によって4個と8個の二軌道に分かれる。最後の標準族も8個と4個の二軌道に分かれる。
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{clcc}
+\toprule
+系列 & 端点角の代表 $(0,x),(y,z)$ & 直線族数 & 実現条件\\
+\midrule
+A & $(0,t),(-t,1/2)$ &4& $2\mid n$\\
+B & $(0,t),(-t,t+1/2)$ &8& $2\mid n$\\
+C & $(0,2t+1/3),(t,1/3-t)$ &8& $3\mid n$\\
+D & $(0,2t),(-2t,t+1/4)$ または $(0,3t),(-t,2t+1/2)$ &12& $2\mid n$\\
+\bottomrule
+\end{tabular}
+\caption{正規化した全共役円外の弦対の一次元族。退化する配置は除く。実現条件は一次元族が1の $n$ 乗根の格子と交わる条件であり、パラメータの原点は必要に応じて移動する。}
+\label{tab:families}
+\end{table}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../../../figures/totally-exterior-families.pdf}
+\caption{四つの系列の代表例。青と橙色の弦を延長した直線が円外の点 $P$ で交わる。すべての共役でも円外の点が得られる。}
+\end{figure}
+
+例外型は独立に列挙した。分母 $m$ と第一の弦 $(0,x)$ を固定する。各頂点 $y$ について、$0<uy\bmod m<ux\bmod m$ となる単元 $u$ の集合をビット集合で記録する。二弦 $(0,x),(y,z)$ が全共役で円外において交わる条件は、二つの集合が一致し、かつ二弦が平行でないことである。判定は単元倍で不変であるから、$x$ は $m$ の真の約数に限って調べればよい。正規角の分母が180以下なら逆変換で得られる弦対の分母は360以下であり、この範囲の厳密な列挙によりすべてを得られる。
+
+得られた非分解指標は、成分の置換を除くと924個、単元倍も除くと101軌道である。分母ごとの個数は寺杣の付録Aと一致する。分母180を超える例外型が存在しないことは青木の定理 C から従う。従ってこの目録は完全である。データは \texttt{data/fermat-exceptional-characters.csv} に収録した。成分の順序を入れると、例外的な指標は22,080個となる。
+
+\section{交点数の計算}
+\subsection{二弦の組}
+$\mathbb Z^3$ を法とする一次元族 $c+\mathbb Rv$（$v$ は原始整数ベクトル）は、円周上の1の $n$ 乗根の格子と交わればちょうど $n$ 個の格子点を含む。その条件を求めるため $a\cdot v=1$ を満たす整数ベクトル $a$ を取り、$c$ を $c-(a\cdot c)v$ に置き換える。このベクトルの最小分母が $n$ を割ることが必要十分である。表~\ref{tab:families} の32族については分母2が24族、分母3が8族となる。
+
+族同士の交点の計数の重複、および端点の一致や平行性による退化配置を一次合同式によって求める。$s$ 個の族が交わる非退化点の補正係数は $1-s$、退化点では $-s$ である。各補正点はその原始分母が $n$ を割るときに寄与する。これに前節の例外指標を分母ごとに加え、$n/8$ 倍すれば $B^-_2(n)$ を得る。特に重複と退化によって生じる補正は、$n/8$ 倍する前の順序付き弦対の個数として
+\[
+ -48\delta_2-24\delta_3-48\delta_4-96\delta_6
+ -48\delta_8-48\delta_{10}-48\delta_{12}
+\]
+である。したがって全ての寄与を有限個の指示関数によって厳密に記述できる。
+
+\subsection{全弦集合}
+全共役円外の三重点以上には、例外指標をもつ弦対が含まれる場合と、全弦対が一次元族に属する場合とがある。
+
+前者では、交点を決める二弦を固定する。第一の弦を $(0,x)$ とすると、他の弦も第一の弦と全共役円外の対を形成する。例外型の目録から候補を求めることができ、また表~\ref{tab:families} の各族の第一の弦の端点角 $x$ は非定数の一次式であるため、$x$ を固定したときの候補も有限個となる。端点 $a,b$ をもつ直線の方程式 $P+ab\overline P=a+b$ を用い、三直線の共点性を厳密な円分体演算によって判定する。こうして各交点を通る全弦集合を得る。
+
+後者では、第一の弦を共有する二つの一次元族 $F,G$ のパラメータを $t,s$ とすると、第一の弦が一致する条件は $x_F(t)=x_G(s)$（法1）である。これは整数の傾き $v_F,v_G\ne0$ と定数 $c$ を用いて $s=(v_Ft+c+k)/v_G$ と書ける。$k$ を法 $|v_G|$ で一巡させればパラメータの分岐を尽くす。第三の弦の端点も $t$ の有理一次式となる。共点条件を表す行列式を展開すると $T=e^{2\pi it/M}$ の Laurent 多項式となる（$M$ は傾きの分母を払う数）。係数は円分体に属する。三弦が相異なる場合にはこの多項式が恒等的に零とはならないことを厳密な有限計算によって確認した。
+
+最低次の単項式で割り、係数体上のガロア共役の積を取ると非零の整数係数多項式 $f(T)$ が得られる。有理数 $t$ に対して共点性が成立するならば、$T$ の位数 $m$ について $\Phi_m\mid f$ である。従って $\varphi(m)\le\deg f$。不等式 $\varphi(m)\ge\sqrt{m/2}$ により $m\le2(\deg f)^2$ であり、調べるべき位数が有限個に制限される。円分多項式の因子を列挙し、他の共役に由来する余分な解を除くため、元の共点条件によって再検査する。
+
+三弦が相異なる1984の分岐を検査した結果、一次元族の組合せから追加の弦をもつ73個の弦対の回転類が得られた。例外指標に由来する弦対と合わせ、各点を通る全弦集合を構成した。全共役円外の重複度3以上の全弦集合の完全な分類は
+\[
+\begin{array}{c|rrr}
+\text{重複度}&3&4&5\\\hline
+\text{全弦集合の回転類}&167&2&4
+\end{array}
+\]
+となる。従って一次元族の一般の交点の重複度は2である。全173型を \texttt{data/totally-exterior-multiple-types.csv} に収録した。
+
+\subsection{有限の正多角形での計数と二項反転}
+全弦集合の端点を $\mu_D$ に属するように正規化し、その端点を $\mu_{\gcd(n,D)}$ の剰余類に分ける。ある剰余類に両端点が属する弦がちょうど $k$ 本あれば、$k\ge2$ のとき正 $n$ 角形における重複度 $k$ の点の回転類が一つ生じる。交点は非零であるため、異なる剰余類に対応する回転類は互いに異なる。逆に、すべての重複度3以上の交点は目録内のいずれかの全弦集合のこのような部分集合から得られる。
+
+したがって各全弦集合の $B^-_j/n$（$j\ge3$）への寄与は $\gcd(n,D)$ の関数である。$D$ の約数の包含順序に関するメビウス反転によって、これを $\delta_d(n)$（$d\mid D$）の線形結合として直接求める。二弦の組の個数と合わせ、二項反転
+\[
+ T^-_k=\sum_{j\ge k}(-1)^{j-k}\binom jk B^-_j
+\]
+を行うことで定理~\ref{thm:counts} が得られる。計算は \texttt{verify/fermat\_exterior.py} に収録した。各係数は \texttt{data/totally-exterior-coefficients.csv} に示されている。
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $T^-$ & $T^-_2$ & $T^-_3$ & $T^-_4$ & $T^-_5$\\
+\midrule
+15 & 540 & 540 & 0 & 0 & 0\\
+30 & 9210 & 8130 & 960 & 60 & 60\\
+60 & 62100 & 57360 & 4500 & 0 & 240\\
+78 & 28938 & 28314 & 624 & 0 & 0\\
+120 & 194280 & 183120 & 10680 & 0 & 480\\
+\bottomrule
+\end{tabular}
+\caption{全共役円外点の個数の例。円分体演算による交点座標の直接計算と一致する。}
+\end{table}
+
+\section{三角形の幾何学と符号の密度}
+論文 II の不変形式の行列式 $1-|P|^2$ は、三角形のモジュライ空間と関係する。
+
+\begin{lemma}\label{lem:triangles}
+$\beta=z-y,\ \gamma=y+z-x,\ a=(x,\gamma,1-\beta)$ とし、
+\[
+ Q(a)=\begin{pmatrix}
+ 1&-\cos\pi a_3&-\cos\pi a_2\\
+ -\cos\pi a_3&1&-\cos\pi a_1\\
+ -\cos\pi a_2&-\cos\pi a_1&1
+ \end{pmatrix}
+\]
+とおくと、$\det Q(a)=\sin^2(\pi\gamma)(1-|P|^2)$ が成立する。
+\end{lemma}
+\begin{proof}
+二弦の直線方程式は
+\[
+ \operatorname{Re}(e^{-\pi ix}P)=\cos\pi x,\qquad
+ \operatorname{Re}(e^{-\pi i(y+z)}P)=\cos\pi\beta
+\]
+である。$e^{-\pi ix}P=U+iV$ とおけば $U=\cos\pi x$、
+$U\cos\pi\gamma+V\sin\pi\gamma=\cos\pi\beta$ となる。$V$ を消去して行列式を展開すれば等式が得られる。
+\end{proof}
+従って交点が円内にある場合に行列式は正、円外の場合に負となり、これは McMullen~\cite[定理4.2--4.3]{McMullen} の球面三角形と双曲三角形の判定に一致する。
+
+$L=\{a\in\mathbb Z^3:\sum_i a_i\in2\mathbb Z\}$ とすると、上のアフィン変換は $(\mathbb R/\mathbb Z)^3$ から $\mathbb R^3/L$ への同型である。線形部分の行列式は $-2$ であり、$\mathbb Z^3$ の像が $L$ となる。逆変換は
+\[
+ x=a_1,\quad y=(a_1+a_2+a_3-1)/2,\quad z=(a_1+a_2-a_3+1)/2
+\]
+で与えられる。法 $n$ の単元を法 $\operatorname{lcm}(n,2)$ の奇数の単元に持ち上げれば、このアフィン変換は法 $L$ で単元倍と可換になる。単元の制限写像は全射である。従って共役が円内にある割合 $\sigma(P)$ は、対応する三角形の分岐密度（ramification density）に一致する。
+
+この変換を通じて論文 II の30型の四頂点配置を McMullen の第6節にある球面型の14型に対応させられる。さらに式~\eqref{eq:family-a}--\eqref{eq:family-c} の三つの標準指標族に対応する三角形の角度空間の直線の代表は
+\[
+ (0,1/2,1/2)+t(1,1,2),\quad
+ (0,1/3,1/3)+t(1,-1,1),\quad
+ (0,1/4,3/4)+t(2,-3,-3)
+\]
+である。後二つは McMullen の著者公開稿（2024年7月版）の定理6.1に掲げられた双曲型の直線に追加される。本稿の分類は青木・塩田の定理と明示的な変換から独立に従う。三角形に関する論文の出版版本文との照合は未了である。
+
+\begin{corollary}
+$\sigma(P)$ の可能な値の集合の閉包は、有理数からなる可算集合であり、0と1は孤立点である。頂点以外の交点を一様に選ぶと、$n\to\infty$ で $\sigma(P)$ は $1/3$ に確率収束する。
+\end{corollary}
+\begin{proof}
+正の分岐密度をもつ角データは非退化でいずれの角座標も整数でなく、逆変換によって有効な有限交点を与える。密度0も一次元族によって実現される。従って密度の値の集合は三角形の場合と一致し、McMullen の定理1.1から前半の主張が従う。同論文の系1.4により、任意の固定した $\varepsilon>0$ に対して $|\sigma-1/3|>\varepsilon$ となる角データは有限個の真の閉部分群に含まれる。その逆像は正規化弦対のトーラスにおける有限個の真の torsion coset であり、$n$ 乗根の格子上の点数は $O_\varepsilon(n^2)$ である。回転を戻すと高々 $O_\varepsilon(n^3)$ 個の交点を与える。論文 I によれば頂点以外の交点数は $\sim n^4/8$ であるから主張を得る。
+\end{proof}
+
+\subsection{分散の厳密な計算式}
+相異なる順序付き四頂点を一様に取り、最初の二点と最後の二点をそれぞれ結んだ弦対を考える。平行の場合の $\sigma$ は零とする。このとき平均は厳密に $1/3$ である。
+
+回転で第一端点を0とし、$1\le x<n,\ u\in\U$ とする。$q_x=\lfloor ux/n\rfloor$、$r_x=ux\bmod n$ とおくと、開弧 $(0,x)$ に属しかつ単元倍で開弧 $(0,r_x)$ に移る頂点数は
+\[
+ c_x=(x-1)(1-q_x)+2\sum_{y=1}^{x-1}\lfloor uy/n\rfloor
+\]
+となる。実際、$q_x-\lfloor uy/n\rfloor-\lfloor u(x-y)/n\rfloor$ は繰上がりの有無を表し、繰上がりがないことが $0<uy\bmod n<r_x$ の条件に一致する。
+
+残りの $n-2$ 個の頂点を二つの弧への所属で分けると、四群の大きさは $c_x,\ x-1-c_x,\ r_x-1-c_x,\ n-x-r_x+c_x$ となる。残りの二頂点が両方の所属において異なる群に入る場合に、もとの弦対と共役の弦対がともに円内で交差する。従ってその順序付きの個数は
+\[
+ C_u=2\sum_{x=1}^{n-1}\big[c_x(n-x-r_x+c_x)+(x-1-c_x)(r_x-1-c_x)\big].
+\]
+$\sigma^2$ の平均を取り、二つの単元の一方で変数変換を行うと
+\[
+ \operatorname{Var}(\sigma)=
+ \frac{\sum_{u\in\U}C_u}{\varphi(n)(n-1)(n-2)(n-3)}-\frac19.
+\]
+となる。床関数の部分和を順に更新すると $O(n\varphi(n))$ 回の整数演算で計算できる。厳密な計算と直接列挙の照合は \texttt{verify/triangle\_orbits.py} に収録した。実際の交点を一様に取る場合との差は、平行な弦対および共点による重複した弦対の総数が $O(n^3)$ であることから、全変動距離で $O(1/n)$ である。
+
+論文 III の高階の問題にも等分布による考察を適用できる。階数 $r$ の互いに素な二スペクトルについて、円周上で交互に並ぶラベル順序の割合は $2/\binom{2r}{r}$ であり、これは典型的な共役の交互性の割合となる。高次元フェルマー多様体のホッジ型とモーメント形式の符号との関係をさらに調べることが今後の課題である。
+
+\begin{thebibliography}{99}
+\bibitem{Aoki} N. Aoki, On some arithmetic problems related to the Hodge cycles on the Fermat varieties, \emph{Math. Ann.} 266 (1983), 23--54; erratum 267 (1984), 572. \url{https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0266/LOG_0007.pdf}.
+\bibitem{Shioda} T. Shioda, On the Picard number of a Fermat surface, \emph{J. Fac. Sci. Univ. Tokyo Sect. IA Math.} 28 (1981), 725--734.
+\bibitem{Terasoma} T. Terasoma, Period integral of open Fermat surfaces and special values of hypergeometric functions, 2018. \url{https://arxiv.org/abs/1801.01251}.
+\bibitem{McMullen} C. T. McMullen, Galois orbits in the moduli space of all triangles, \emph{J. Math. Soc. Japan} 77 (2025), 31--56. \url{https://doi.org/10.2969/jmsj/91439143}. 著者公開稿 \url{https://people.math.harvard.edu/~ctm/papers/home/text/papers/bilu/bilu.pdf}.
+\bibitem{PR} B. Poonen and M. Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156. \url{https://arxiv.org/abs/math/9508209}.
+\end{thebibliography}
+\end{document}

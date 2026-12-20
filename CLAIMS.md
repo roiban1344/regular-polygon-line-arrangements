@@ -74,3 +74,29 @@ Each row identifies a mathematical claim and its evidence. The preliminary resul
 | III.8 | The primitive triple-point vectors in ranks 3 and 4 form finite sets up to root-of-unity rotations | Theorem | Paper III §6, normalizer and cyclic-vector argument |
 
 The results of Paper III use mathematical proofs and exact computations. The Lean formalization currently concerns Paper I and the incidence statements described above.
+
+## Paper IV — Fermat characters and totally exterior intersections
+
+[English manuscript](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [日本語論文](papers/04-fermat-characters/ja/fermat-characters-ja.pdf)
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| IV.1 | Normalized totally exterior chord pairs correspond to nondecomposable Hodge characters of the Fermat surface | Theorem | Paper IV §2, fractional-part identity |
+| IV.2 | The Picard number is $1+3(n-1)(n-2)+\delta_2(n)+8B^-_2(n)/n$ | Theorem | Paper IV Theorem 1.2, character count |
+| IV.3 | Three standard character families yield 32 affine chord-pair circles, and the exceptional configurations form 101 Galois orbits with primitive denominator at most 180 | Theorem (Aoki–Shioda classification with exact conversion and enumeration) | Paper IV §3; [verify/triangle_orbits.py](verify/triangle_orbits.py), [verify/fermat_exterior.py](verify/fermat_exterior.py), [data/fermat-exceptional-characters.csv](data/fermat-exceptional-characters.csv) |
+| IV.4 | There are 173 universal full totally exterior chord sets of multiplicity at least three, with multiplicities 3, 4 and 5 in 167, 2 and 4 rotation classes | Theorem (computer-assisted) | Paper IV §4; exact norm and cyclotomic-factor calculation in [verify/fermat_exterior.py](verify/fermat_exterior.py), [data/totally-exterior-multiple-types.csv](data/totally-exterior-multiple-types.csv) |
+| IV.5 | The formulas for $T^-_k(n)$ and $T^-(n)$ hold for all $n\ge3$ | Theorem (computer-assisted) | Paper IV Theorem 1.1 and §4; [data/totally-exterior-coefficients.csv](data/totally-exterior-coefficients.csv) |
+| IV.6 | Interior conjugate fraction equals triangle ramification density; it concentrates at 1/3 for a uniform nonvertex intersection | Theorem | Paper IV §5, McMullen's equidistribution theorem and explicit angle transformation |
+| IV.7 | An exact floor-sum variance formula for ordered distinct chord pairs | Theorem | Paper IV §5.1; verified by direct enumeration in [verify/triangle_orbits.py](verify/triangle_orbits.py) |
+
+## Paper V — Direct interior coefficients
+
+[English manuscript](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [日本語論文](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf)
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| V.1 | The positive rational arc-list flats for 3–8 noncentral concurrent interior diagonals have the dimension distributions in Table 1; the eighth list is empty | Theorem (computer-assisted) | Paper V §2; [proof/interior_direct.py](proof/interior_direct.py), using PR Theorem 4 as the triple classification |
+| V.2 | All relevant lattice counts are obtained from positive compositions, point indicators and the direct interval-count formula | Theorem | Paper V §3 |
+| V.3 | Direct lattice counting yields every coefficient of the noncentral interior multiplicity distributions, interior total, and interior region count | Theorem (computer-assisted) | Paper V §4; [proof/interior_direct.py](proof/interior_direct.py), [data/pr-direct-coefficients.csv](data/pr-direct-coefficients.csv) |
+
+The mathematical and exact-computation proofs in Papers IV and V have not yet been formalized in Lean. The existing formalized total-count theorem continues to take the Poonen–Rubinstein interior formula as a hypothesis.

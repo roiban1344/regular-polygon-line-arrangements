@@ -65,11 +65,25 @@ python3 scripts/count_table.py
 python3 scripts/figures.py              # NumPy and Matplotlib
 python3 scripts/explanatory_figures.py  # NumPy and Matplotlib
 python3 scripts/platonic_figures.py     # NumPy and Matplotlib
+python3 scripts/fermat_figures.py       # NumPy and Matplotlib
 python3 verify/binary_polyhedra.py      # Paper III catalogue
 python3 verify/moment_examples.py      # Paper III sharp examples
 scripts/build-papers.sh                 # Docker / LuaLaTeX
 ```
 
-[Data dictionary](../data/README.md) describes the CSV columns and their provenance. The figures for Papers I–III are reproduced by the scripts above. The explanatory geometry figures check their illustrated incidences with the exact concurrency criterion before plotting. The committed PDFs correspond to their accompanying TeX sources at the revision in which they were built; the [CI workflow](../.github/workflows/ci.yml) also builds the current sources and publishes the resulting PDFs as build artifacts.
+[Data dictionary](../data/README.md) describes the CSV columns and their provenance. The figures for Papers I–V are reproduced by the scripts above. The explanatory geometry figures check their illustrated incidences with the exact concurrency criterion before plotting. The committed PDFs correspond to their accompanying TeX sources at the revision in which they were built; the [CI workflow](../.github/workflows/ci.yml) also builds the current sources and publishes the resulting PDFs as build artifacts.
 
 [データ説明](../data/README.md)に CSV の列の意味と生成方法を記載した。図は上記のスクリプトで再生成でき、説明用の幾何図では描画前に共点条件が厳密に検査される。PDF は対応する TeX ソースから組版されたものであり、[CI](../.github/workflows/ci.yml) でも現在のソースが組版される。
+
+## Papers IV and V / 論文 IV・V
+
+```sh
+python3 -m pip install python-flint==0.8.0
+python3 verify/triangle_orbits.py --max-denominator 180
+python3 verify/fermat_exterior.py
+python3 proof/interior_direct.py
+```
+
+The Fermat-surface classification uses Aoki's primitive denominator bound and the exact enumeration of angle data. The cyclotomic polynomial norm and concurrence checks use python-flint. The direct interior proof takes the three-chord classification of Poonen and Rubinstein as its input and uses the Python standard library. The CSV files are compared against regenerated outputs in CI.
+
+論文 IV の散発型の分母上限には青木の定理を用いる。多項式のノルムおよび共点性は python-flint による厳密演算で確認する。論文 V の直接計数では Poonen–Rubinstein の三弦配置の分類を入力とし、Python 標準ライブラリのみを使用する。CI では再生成した CSV と収録された表の一致を確認する。

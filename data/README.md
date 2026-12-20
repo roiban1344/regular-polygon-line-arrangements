@@ -77,3 +77,34 @@ python3 verify/moment_examples.py
 The first script constructs the catalogue from exact quaternion coordinates and checks Paper II's count formulas. The second checks the rank-three and rank-four sharp examples in exact cyclotomic arithmetic.
 
 第一のスクリプトは厳密な四元数演算により目録を構成し、論文 II の計数公式との一致を確認する。第二のスクリプトは階数3および4で上限を達成する例を厳密な円分体演算により検証する。
+
+## Paper IV — Fermat characters / フェルマー曲面の指標
+
+| File | Meaning / 意味 |
+|---|---|
+| [exceptional-triangle-orbits.csv](exceptional-triangle-orbits.csv) | The 101 exceptional triangle-data Galois orbits, with normalized angle numerators and orbit size modulo signed permutations / 例外的な三角形の角データ101軌道。正規角の分子と、符号付き置換を除いた軌道の大きさ |
+| [fermat-exceptional-characters.csv](fermat-exceptional-characters.csv) | The corresponding nondecomposable Hodge characters, with primitive denominator, four integer residues, and Galois orbit size modulo entry permutations / 対応する非分解ホッジ指標。原始分母、四成分の整数剰余、成分の置換を除いたガロア軌道の大きさ |
+| [totally-exterior-multiple-types.csv](totally-exterior-multiple-types.csv) | All 173 universal totally exterior full chord sets of multiplicity at least three, normalized modulo roots-of-unity rotations. `d` is the smallest denominator, `incident_lines` gives endpoint pairs modulo d / 全共役円外の重複度3以上の全弦集合173型。最小分母 d と法 d の端点の対 |
+| [totally-exterior-coefficients.csv](totally-exterior-coefficients.csv) | Coefficients of $B^-_j/n$ (`Bj`), $T^-_k/n$ (`Ek`) and $T^-/n$ (`E`). Each row contributes $(\text{n_coefficient}\cdot n+\text{constant})\delta_{\text{divisor}}(n)$ / 各計数関数を n で割った式の指示関数ごとの一次係数および定数項 |
+
+Regenerate both catalogues and the derived coefficients with the following commands. The bound 180 is the primitive denominator bound proved by Aoki. The angle search enumerates chord denominators up to 360, because of the inverse angle map.
+
+青木による原始分母の上限180を用いる。角度データからの逆変換を考慮し、弦対について分母360までを列挙する。
+
+```sh
+python3 verify/triangle_orbits.py --max-denominator 180 --output data/exceptional-triangle-orbits.csv
+python3 -m pip install python-flint==0.8.0
+python3 verify/fermat_exterior.py --characters-output data/fermat-exceptional-characters.csv --catalogue data/totally-exterior-multiple-types.csv --coefficients data/totally-exterior-coefficients.csv
+```
+
+## Paper V — Direct interior coefficients / 内部交点公式の直接導出
+
+[pr-three-chord-types.json](pr-three-chord-types.json) contains the 65 positive rational sporadic configurations of Poonen--Rubinstein's Table 4, in the order $U,V,W,X,Y,Z$. These rational configurations are an input to the calculation, together with the four parameterized and trivial families of their Theorem 4.
+
+[pr-direct-coefficients.csv](pr-direct-coefficients.csv) records the coefficients of the directly derived polynomials. The quantity `b3/n` means the number of unordered concurrent triples of noncentral interior diagonals divided by $n$. Analogous names are used for other incidence counts and multiplicities. Each row gives the coefficient polynomial multiplying the indicated divisor indicator. `I` and `R` are the full interior count and interior region count.
+
+論文 V では Poonen–Rubinstein の表4の散発的な三弦配置65型を入力とする（弧長は $U,V,W,X,Y,Z$ の順序）。係数表には、各重複度の計数関数と内部交点・領域数の係数を収録している。各行は指示関数 $\delta_d(n)$ に掛かる多項式を表す。
+
+```sh
+python3 proof/interior_direct.py --output data/pr-direct-coefficients.csv
+```
