@@ -22,7 +22,7 @@ The target is an exhaustive analogue of the [17-type binary-polyhedral catalogue
 | Question | Starting point | Goal |
 |---|---|---|
 | Pair intersections in arbitrary rank | Two interlacing spectra give a finite hypergeometric group | Translate the finite-group classification into a classification of two-simplex configurations, including infinite imprimitive families |
-| Indefinite forms | The normalized common invariant form can be evaluated at embeddings where the positive-weight representation ceases to hold | Classify signatures and investigate the distribution of conjugate configurations |
+| Indefinite forms | The normalized common invariant form can be evaluated at embeddings where the positive-weight representation ceases to hold | Use the correspondence with Fermat-surface characters in [Paper IV](../papers/04-fermat-characters/en/fermat-characters-en.pdf) as a starting point for higher-rank signature distributions |
 | Other point sets | The moment-curve argument uses distinct unit-modulus eigenvalues and cyclic vectors | Characterize the analogous common moment sets for spectra in other arithmetic classes |
 | Formal verification | All constructions rely on Vandermonde identities, invariant forms, and a reflection-group classification | Formalize the reduction and finite-group criteria, and produce certificates for the finite catalogues |
 

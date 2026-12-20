@@ -1,6 +1,6 @@
 # Lines through the vertices of a regular polygon
 
-[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf)
+[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [Paper IV (PDF)](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [Paper V (PDF)](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf)
 
 Join every pair of vertices of a regular $n$-gon by an entire line. How many distinct intersection points do these lines form in the plane?
 
@@ -25,6 +25,8 @@ Paper I determines closed formulas for the whole arrangement, completing the eve
 | I | Intersection counts for even $n$ | [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) |
 | II | Galois orbits and totally interior points | [English PDF](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [日本語 PDF](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [Further research](docs/paper-ii.md) |
 | III | Moment simplices and finite reflection groups | [English PDF](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [日本語 PDF](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [Further research](docs/paper-iii.md) |
+| IV | Galois signatures and Fermat surfaces | [English PDF](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [日本語 PDF](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [Exceptional characters](data/fermat-exceptional-characters.csv) |
+| V | Direct coefficient derivation of Poonen–Rubinstein | [English PDF](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [日本語 PDF](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [Coefficients](data/pr-direct-coefficients.csv) |
 
 - For the main theorems, see §1 of Paper I and [the count table](data/README.md).
 - For the geometric idea, see the worked example below and §§5–7 of Paper I.
@@ -194,6 +196,46 @@ The upper bounds follow from the classification of finite primitive complex refl
 
 Each colour labels a simplex. The three simplices have a unique common relative interior point under every Galois conjugation. [Paper III](papers/03-moment-simplices/en/moment-simplices-en.pdf) proves the bound and finiteness of the primitive triple-intersection catalogues in ranks three and four. The [research programme](docs/paper-iii.md) describes how to compute those catalogues.
 
+## Paper IV — Chord intersections and Fermat surfaces
+
+Normalize a pair of chords to have endpoint angles $(0,x),(y,z)$ in turns. The four successive differences
+
+```math
+(b_0,b_1,b_2,b_3)=(y,x-y,z-x,-z)
+```
+
+give a character of the Fermat surface $X_n: Z_0^n+Z_1^n+Z_2^n+Z_3^n=0$. The fractional parts of its four entries add up to 2 at every conjugation exactly when the valid chord pair meets outside the circle in every conjugation. The Aoki–Shioda classification of Hodge characters then gives 32 affine families and 101 exceptional Galois orbits, all exceptional primitive denominators at most 180.
+
+<p align="center"><img src="figures/totally-exterior-families.png" width="840" alt="Four families of chord pairs whose extended lines intersect outside the circle under every conjugation"></p>
+
+There is an exact relation between the Picard number of the surface and the number $B^-_2(n)$ of unordered pairs of lines meeting at a totally exterior point.
+
+```math
+\rho(X_n)=1+3(n-1)(n-2)+\delta_2(n)+\frac{8}{n} B^-_2(n).
+```
+
+The full exterior classification gives 173 universal configurations of multiplicity at least three (167 of multiplicity 3, two of multiplicity 4 and four of multiplicity 5). It yields the exact point counts, including the leading term
+
+```math
+T^-(n)=(3\delta_2(n)+\delta_3(n))n^2+O(n).
+```
+
+The [complete coefficients](data/totally-exterior-coefficients.csv) and [full multiple-point catalogue](data/totally-exterior-multiple-types.csv) are available. Paper IV also identifies the fraction of interior conjugates with the ramification density in the moduli space of triangles studied by McMullen (2025), proving concentration at $1/3$ for a uniformly chosen intersection. The complete derivation is in [Paper IV](papers/04-fermat-characters/en/fermat-characters-en.pdf).
+
+## Paper V — Deriving every coefficient of the interior formula
+
+Poonen and Rubinstein determined the coefficients of the interior formula from finitely many polygon counts after establishing restrictions on its form. Using their classification of three concurrent diagonals, Paper V constructs the larger configurations by exact affine intersections. Positive compositions and floor and ceiling functions count the lattice points directly. Möbius and binomial inversion then give the coefficients without polynomial interpolation.
+
+<p align="center"><img src="figures/pr-coefficient-contributions.png" width="730" alt="Signed incidence contributions to the interior count coefficients for divisors 30 and 60"></p>
+
+For example, let $b_j$ count sets of $j$ diagonals meeting at a noncentral interior point. The coefficient of $n\delta_{30}$ in $I(n)$ is obtained by summing the signed contributions of $b_3,\ldots,b_7$,
+
+```math
+-2\cdot96+3\cdot95-4\cdot45+5\cdot11-6\cdot1=-38.
+```
+
+All the coefficients of the interior count, region count and multiplicity distributions agree with the original formulas. See [Paper V](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) and the [coefficient table](data/pr-direct-coefficients.csv).
+
 ## Reproduce the results
 
 ```sh
@@ -204,9 +246,12 @@ python3 verify/totally_interior.py
 python3 verify/high_multiplicity.py
 python3 verify/binary_polyhedra.py
 python3 verify/moment_examples.py
+python3 verify/triangle_orbits.py --max-denominator 180
+python3 verify/fermat_exterior.py  # python-flint
+python3 proof/interior_direct.py
 ```
 
-The exterior formulas are proved in Lean as `PolygonLines.exteriorStatement` (target `Full`). The total count theorem `PolygonLines.mainStatement_of_PR` uses the interior formula of Poonen and Rubinstein as a hypothesis. See [CLAIMS.md](CLAIMS.md) for the status of each result and the [reproduction guide](docs/reproduction.md) for build commands and proof dependencies.
+The exterior formulas are proved in Lean as `PolygonLines.exteriorStatement` (target `Full`). The total count theorem `PolygonLines.mainStatement_of_PR` uses the interior formula of Poonen and Rubinstein as a hypothesis. Papers IV and V add exact Python computations, using python-flint for the cyclotomic-field calculations in Paper IV. See [CLAIMS.md](CLAIMS.md) for the status of each result and the [reproduction guide](docs/reproduction.md) for build commands and proof dependencies.
 
 | Path | Contents |
 |---|---|

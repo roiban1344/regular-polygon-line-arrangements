@@ -1,0 +1,192 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\title{A direct coefficient derivation of the\\ Poonen--Rubinstein formula}
+\author{roiban1344}
+\date{December 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+Poonen and Rubinstein determined the number of interior intersection points of regular-polygon diagonals by first proving restrictions on the form of the answer and then determining the coefficients from counts at finitely many polygon sizes. Starting from their classification of triples of concurrent diagonals, we give a direct derivation of every coefficient. The intersection of rational affine spaces constructs the configurations of four to eight diagonals. Their normalized arc lists are counted by positive compositions, integer points of rational intervals and zero-dimensional contributions. M\"obius inversion on the inclusion and divisor posets yields the periodic polynomial coefficients directly. The calculation independently reproduces the multiplicity distribution, maximum multiplicity and formulas for both the interior intersection count and the number of regions.
+\end{abstract}
+
+\section{Result and scope}
+
+Let $I(n)$ be the number of interior intersection points of the diagonals of a regular $n$-gon and let $R(n)$ count the regions within the polygon. Write $\delta_d=\delta_d(n)=[d\mid n]$. The Poonen--Rubinstein formula~\cite[Theorem 1]{PR} (with the coefficient in the corrected arXiv version) is
+\begin{align*}
+I(n)={}&\binom n4+\frac{-5n^3+45n^2-70n+24}{24}\delta_2
+ -\frac{3n}{2}\delta_4+\frac{-45n^2+262n}{6}\delta_6\\
+ &+42n\delta_{12}+60n\delta_{18}+35n\delta_{24}-38n\delta_{30}-82n\delta_{42}\\
+ &-330n\delta_{60}-144n\delta_{84}-96n\delta_{90}-144n\delta_{120}-96n\delta_{210}.
+\end{align*}
+
+We use as input their Theorem 4, which lists the positive rational arc configurations of three concurrent diagonals. The direct calculation below derives the configurations of larger sets, the maximum multiplicity and every coefficient of the formula. The count at each stage is obtained as a function of $n$ rather than from sample values of $I(n)$. In particular this provides an interior counterpart of the open-polytope approach of Paper I.
+
+\section{Arc configurations}
+
+Label a set of $j$ diagonals through a common interior point by their cyclically ordered endpoints
+\[
+ a_1,\ldots,a_j,b_1,\ldots,b_j,
+\]
+with the $i$th diagonal joining $a_i$ to $b_i$. Such an ordering holds because the diagonals are pairwise crossing. In fact, starting at an endpoint of one diagonal, its other endpoint must separate the remaining endpoints into two blocks each containing exactly one endpoint of every other diagonal. The order of the endpoints in the second block must agree with that in the first, since every pair crosses.
+
+Let $g_1,\dots,g_{2j}$ be the successive arc lengths measured as fractions of a complete turn, and put $G=(g_1,\ldots,g_{2j-1})$. They satisfy
+\[
+ G\in\Delta_j=\{G_i>0,\ \sum G_i<1\},\qquad g_{2j}=1-\sum G_i.
+\]
+The vertices of an $n$-gon give exactly the points of the grid $\frac1n\mathbb Z^{2j-1}$ in this open simplex. The centre is characterized, for a concurrent configuration, by its first two diagonals both being diameters; this imposes two linear equations on $G$.
+
+For $j=3$, Poonen and Rubinstein's Theorem 4 gives three kinds of solutions for $(U,V,W;X,Y,Z)$, with cyclic gaps $(U,X,V,Y,W,Z)$:
+\begin{enumerate}
+\item $U+V+W=1/2$, where $(X,Y,Z)$ is a permutation of $(U,V,W)$;
+\item the four one-parameter families of their Table 3;
+\item the 65 exceptional points in their Table 4.
+\end{enumerate}
+Permute the entries of each triple, and interchange the triples. For the one-parameter families, intersect the affine line with $\Delta_3$; positivity of all six coordinates implements exactly the allowed parameter interval. For the exceptional points, we use the rational coordinates in Table 4, recorded in \texttt{data/pr-three-chord-types.json}. Thus the complete set is a finite union of rational flats intersected with the open simplex. All flats contained in the centre locus are removed.
+
+\begin{lemma}\label{lem:step}
+For $j\ge4$, a positive $2j$-gap list represents concurrent diagonals if and only if the lists for the first $j-1$ diagonals and for the first, second and last diagonals both represent concurrent diagonals.
+\end{lemma}
+\begin{proof}
+Each of the two lists is obtained by deleting endpoints and adding the intervening gaps, hence by a linear map of the reduced coordinates. If the original diagonals are concurrent, both subconfigurations are concurrent. Conversely their first two diagonals coincide, and because their four endpoints alternate, they have a unique interior intersection. Both sets of diagonals pass through that intersection, which proves the converse.
+\end{proof}
+
+For every pair of flats from the previous stage and the triple stage, pull back their defining equations by these two linear maps and perform exact rational row reduction. The images on the first two diagonals must intersect, which permits a finite candidate filter before taking the pullbacks. Retain the resulting flat exactly when it meets the open simplex and is not contained in the centre locus. For a flat $F$, the intersection with the closed simplex is a bounded polytope. It can be computed by solving the linear equations for each possible set of active inequalities. Its vertex centroid is in the open simplex if and only if the flat meets the open simplex. This provides an exact positivity test.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Number of diagonals & Two-dimensional flats & Lines & Points\\
+\midrule
+3 &5&288&4392\\
+4 &0&152&2644\\
+5 &0&40&1326\\
+6 &0&0&420\\
+7 &0&0&70\\
+8 &0&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Distinct reduced arc-list flats by dimension (excluding flats contained in the centre locus). A flat that is not contained in this locus can still meet it. The subsequent count deletes those lattice points.}
+\label{tab:flats}
+\end{table}
+
+The exact calculation produces Table~\ref{tab:flats}. In particular, the empty eighth stage proves that at most seven diagonals meet at any noncentral interior point. No classification of arrangements of four or more diagonals is assumed in this calculation.
+
+\section{Direct lattice counting}\label{sec:count}
+Let $W=F\cap\Delta_j$ for one of the flats produced above. Every such flat has dimension at most two. For a point $p$, its contribution is $\delta_D(n)$, where $D$ is the least common denominator of its coordinates.
+
+The only two-dimensional flats are the trivial triple families. Their arcs are permutations of three positive variables, each used twice, and the three variables sum to $1/2$. Their lattice count is therefore exactly
+\[
+ \delta_2(n)\binom{n/2-1}{2},
+\]
+where the expression for the binomial coefficient is its quadratic polynomial for even $n\ge 4$.
+
+\begin{lemma}\label{lem:line}
+Let $W$ be the intersection of a rational affine line and an open simplex, with $W$ nonempty. Choose a primitive integer direction vector $v$ and write the line as $p+\mathbb Rv$. Choose $c\in\mathbb Z^d$ with $c\cdot v=1$ and put $p'=p-(c\cdot p)v$. Let $D$ be the denominator of $p'$, and let $(\alpha,\beta)$ be the parameter interval determined by the simplex inequalities, using the representation $p'+tv$. Then
+\[
+ \#(nW\cap\mathbb Z^d)
+  =\delta_D(n)\bigl(\lceil n\beta\rceil-\lfloor n\alpha\rfloor-1\bigr).
+\]
+\end{lemma}
+\begin{proof}
+On the dilated line write $g=np'+tv$. If $g$ is integral, $t=c\cdot g$ is integral since $c\cdot p'=0$. It follows that $np'$ is integral. Conversely these two integrality conditions imply $g\in\mathbb Z^d$. The condition on $p'$ is $D\mid n$. Every simplex inequality gives a strict linear inequality on $t$, and their intersection is $n\alpha<t<n\beta$. Counting the integers strictly between these endpoints proves the formula.
+\end{proof}
+
+Now close the family of positive-dimensional flats under intersection in the open simplex with the centre locus removed. If a flat lies entirely in the centre locus, its contribution is zero. For each positive-dimensional flat $W$ in this closure, assign the weight
+\[
+ c_W=1-\sum_{W'\supsetneq W}c_{W'} .
+\]
+The indicator of the union away from the centre equals the corresponding weighted sum: at any point of the union the flats containing it have a smallest member, the weight of which corrects all the weights of larger members. For a zero-dimensional flat $p$, including a point of the original exceptional list, its weight is $1-\sum_{W\ni p}c_W$. Points in the centre are discarded. For each positive-dimensional flat its grid count is the formula above minus the same formula on its intersection with the centre locus, if nonempty.
+
+Every term is thus a constant times a denominator indicator, a quadratic composition count, or a rational-interval count of Lemma~\ref{lem:line}. Each interval count can be expanded directly in $n$ on the residue classes modulo $\operatorname{lcm}(D,\operatorname{den}\alpha,\operatorname{den}\beta)$, by replacing the fractional parts in its ceiling and floor by the fractional parts of the residue times the corresponding endpoint. No interpolation of a counting function is needed.
+
+The resulting periodic coefficients depend only on $\gcd(n,P)$, with a common period $P$ dividing 2520. The calculation checks this property coefficient by coefficient. For any one of the resulting coefficient functions $c(r)$, its expansion into $\delta_d$, $d\mid P$, is the divisor-poset M\"obius inversion
+\[
+ c(r)=\sum_{d\mid\gcd(r,P)}c_d,\qquad
+ c_d=c(d)-\sum_{\substack{e\mid d\\e<d}}c_e .
+\]
+Here the coefficients of the polynomials on the residue classes have already been derived by the lattice count. This last conversion changes their basis to the divisibility indicators.
+
+\section{All multiplicity coefficients}
+Let $a_k(n)$ count noncentral interior points of exact multiplicity $k$, and let $b_j(n)=\sum_{k\ge j}\binom{k}{j}a_k(n)$. If $L_j(n)$ denotes the number of the reduced arc lists constructed above on the grid, excluding the centre, then
+\[
+ b_j(n)=\frac{n}{2j}L_j(n),\qquad j\ge3 .
+\]
+Indeed the first vertex has $n$ choices, and every actual set of $j$ diagonals has exactly $2j$ choices of its distinguished first endpoint. Also
+\[
+ b_2(n)=\binom n4-\delta_2(n)\binom{n/2}{2}.
+\]
+Table~\ref{tab:coefficients} gives the derived coefficients of $b_j/n$; the full coefficient table including $a_k/n$, $I$ and $R$ is included in \texttt{data/pr-direct-coefficients.csv}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rccccc}
+\toprule
+Indicator & $b_3/n$ & $b_4/n$ & $b_5/n$ & $b_6/n$ & $b_7/n$\\
+\midrule
+$\delta_2$ & $5n^2/48-n+19/12$ &0&0&0&0\\
+$\delta_4$ & $3/4$&0&0&0&0\\
+$\delta_6$ & $6n-106/3$ & $11n/6-11$ & $n/4-3/2$ &0&0\\
+$\delta_{12}$ & $-33$ & $-10$ & $-3/2$ &0&0\\
+$\delta_{18}$ & $-36$ & $-4$ &0&0&0\\
+$\delta_{24}$ & $-24$ & $-7$ & $-2$ &0&0\\
+$\delta_{30}$ &96&95&45&11&1\\
+$\delta_{42}$ &72&26&4&0&0\\
+$\delta_{60}$ &264&114&60&24&4\\
+$\delta_{84}$ &96&24&6&0&0\\
+$\delta_{90}$ &48&0&0&0&0\\
+$\delta_{120}$ &96&24&6&0&0\\
+$\delta_{210}$ &48&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of the divisibility indicators in the derived incidence polynomials. All unlisted coefficients vanish.}
+\label{tab:coefficients}
+\end{table}
+
+Binomial inversion and the Euler relation give
+\[
+ a_k=\sum_{j=k}^7(-1)^{j-k}\binom{j}{k}b_j,\qquad
+ I=\delta_2+\sum_{j=2}^7(-1)^j(j-1)b_j,
+\]
+\[
+ R=1+\frac{n(n-3)}{2}+\delta_2\left(\frac n2-1\right)
+     +\sum_{k=2}^7(k-1)a_k .
+\]
+Inserting the coefficients from Table~\ref{tab:coefficients} recovers every coefficient of Theorems 1 and 2 in Poonen--Rubinstein~\cite{PR}; the identities are compared as rational polynomials on the divisor-indicator basis.
+
+For example, the contribution of the denominator-30 zero-dimensional correction to $L_3$ is 576, and those to $L_4,L_5,L_6,L_7$ are 760, 450, 132 and 14, respectively. Dividing by $2j$ gives $96,95,45,11,1$. The coefficient of $n\delta_{30}$ in $I(n)$ is accordingly
+\[
+ -2\cdot96+3\cdot95-4\cdot45+5\cdot11-6\cdot1=-38.
+\]
+The corresponding coefficient of $n\delta_{60}$ is
+\[
+ -2\cdot264+3\cdot114-4\cdot60+5\cdot24-6\cdot4=-330.
+\]
+Figure~\ref{fig:coefficients} illustrates these two computations.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\textwidth]{../../../figures/pr-coefficient-contributions.pdf}
+\caption{Signed contributions of the incidence counts to the coefficients of $n\delta_{30}$ and $n\delta_{60}$ in the interior intersection count.}
+\label{fig:coefficients}
+\end{figure}
+
+\begin{theorem}
+The Poonen--Rubinstein intersection and region formulas, and the entire noncentral interior multiplicity distribution, follow from the classification of concurrent triples and the direct lattice counts above.
+\end{theorem}
+
+The finite computation is provided in \texttt{proof/interior\_direct.py}, with no polynomial interpolation routine used. This derivation also confirms the bound of seven independently of the original determination of the tame coefficients. A further question is how the individual contributions in this census can be described through the triangle data and Fermat-surface characters of Paper IV, in particular for points whose Galois conjugates change sides of the circle.
+
+\begin{thebibliography}{9}
+\bibitem{PR} B. Poonen and M. Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156. \url{https://arxiv.org/abs/math/9508209}.
+\end{thebibliography}
+\end{document}

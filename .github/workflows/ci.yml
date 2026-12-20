@@ -48,6 +48,17 @@ jobs:
           python3 verify/binary_polyhedra.py --output /tmp/binary-polyhedral-chords.csv
           diff -u data/binary-polyhedral-chords.csv /tmp/binary-polyhedral-chords.csv
           python3 verify/moment_examples.py
+          python3 verify/triangle_orbits.py --paper-ii-catalogue data/monodromy-types.csv --max-denominator 180 --output /tmp/exceptional-triangle-orbits.csv
+          diff -u data/exceptional-triangle-orbits.csv /tmp/exceptional-triangle-orbits.csv
+          python3 proof/interior_direct.py --output /tmp/pr-direct-coefficients.csv
+          diff -u data/pr-direct-coefficients.csv /tmp/pr-direct-coefficients.csv
+      - name: Exact Fermat-character incidence computations
+        run: |
+          python3 -m pip install python-flint==0.8.0
+          python3 verify/fermat_exterior.py --characters-output /tmp/fermat-exceptional-characters.csv --catalogue /tmp/totally-exterior-multiple-types.csv --coefficients /tmp/totally-exterior-coefficients.csv
+          diff -u data/fermat-exceptional-characters.csv /tmp/fermat-exceptional-characters.csv
+          diff -u data/totally-exterior-multiple-types.csv /tmp/totally-exterior-multiple-types.csv
+          diff -u data/totally-exterior-coefficients.csv /tmp/totally-exterior-coefficients.csv
 
   paper:
     runs-on: ubuntu-latest

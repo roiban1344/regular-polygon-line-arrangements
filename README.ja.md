@@ -1,6 +1,6 @@
 # 正多角形の頂点を結ぶ直線配置
 
-[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf)
+[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 V（PDF）](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf)
 
 正 $n$ 角形の相異なる二頂点を通る直線をすべて引いたとき、平面内には何個の交点が生じるだろうか。
 
@@ -25,6 +25,8 @@
 | I | 偶数の場合の交点数 | [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) |
 | II | 交点のガロア軌道と、すべての共役が円内にある配置 | [日本語 PDF](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [English PDF](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [今後の研究](docs/paper-ii.ja.md) |
 | III | モーメント単体と有限鏡映群 | [日本語 PDF](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [English PDF](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [今後の研究](docs/paper-iii.ja.md) |
+| IV | ガロア符号とフェルマー曲面 | [日本語 PDF](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [English PDF](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [例外指標の目録](data/fermat-exceptional-characters.csv) |
+| V | Poonen–Rubinstein の公式の直接導出 | [日本語 PDF](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [English PDF](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [係数表](data/pr-direct-coefficients.csv) |
 
 - 定理と公式の全体像は、論文 I の第1節および[個数表](data/README.md)。
 - 証明の幾何学的な発想は、後述の具体例および論文 I の第5〜7節。
@@ -195,6 +197,46 @@ M_r(\lambda)=(\lambda,\lambda^2,\ldots,\lambda^{r-1}),\qquad \lambda\in\mu_\inft
 
 各色は一つの単体に対応し、三つの単体はどのガロア共役においても相対内部に共通点をもつ。[論文 III](papers/03-moment-simplices/ja/moment-simplices-ja.pdf)ではこの上限を証明するとともに、階数3・4の原始的な三重交点の型が有限個であることを示した。[今後の研究課題](docs/paper-iii.ja.md)ではその完全分類に向けた手順を述べる。
 
+## 論文 IV — 弦交点とフェルマー曲面
+
+二弦の端点角を $(0,x),(y,z)$ に正規化すると、四つの有向弧長
+
+```math
+(b_0,b_1,b_2,b_3)=(y,x-y,z-x,-z)
+```
+
+がフェルマー曲面 $X_n: Z_0^n+Z_1^n+Z_2^n+Z_3^n=0$ の指標を与える。全共役で円外にある条件が非分解ホッジ指標の条件と一致し、青木・塩田の分類によって32個の弦対の一次元族と101個の例外軌道が得られる。例外型の原始分母は180以下である。
+
+<p align="center"><img src="figures/totally-exterior-families.png" width="840" alt="すべての共役で円外に交点をもつ弦対の四系列"></p>
+
+この対応により、曲面のピカール数と、全共役円外点で交わる二直線の組の個数 $B^-_2(n)$ の間に次の恒等式が成立する。
+
+```math
+\rho(X_n)=1+3(n-1)(n-2)+\delta_2(n)+\frac{8}{n} B^-_2(n).
+```
+
+重複度3以上の全弦集合は1の冪根による回転を除いて173型（3重点167型、4重点2型、5重点4型）に分類された。任意の $n$ に対する全共役円外点の個数の公式が得られ、二次の項は
+
+```math
+T^-(n)=(3\delta_2(n)+\delta_3(n))n^2+O(n)
+```
+
+である。[係数表](data/totally-exterior-coefficients.csv)および[高重複度の全弦集合](data/totally-exterior-multiple-types.csv)を参照されたい。さらに McMullen (2025) の三角形のモジュライ空間における分岐密度との同一視により、共役が円内になる割合の分布が1/3に集中することも示した。[論文 IV](papers/04-fermat-characters/ja/fermat-characters-ja.pdf)に証明を記載した。
+
+## 論文 V — Poonen–Rubinstein の内部交点公式の係数を直接求める
+
+Poonen と Rubinstein は、内部交点数の公式の形を制限した後、有限個の頂点数に対する交点数から各係数を決定した。論文 V では同論文の三弦の共点配置の分類から高重複度の配置を構成し、正整数の組成および有理端点をもつ区間の格子点数を閉形式で計算した。メビウス反転と二項反転によって係数が多項式補間を用いずに得られる。
+
+<p align="center"><img src="figures/pr-coefficient-contributions.png" width="730" alt="内部交点数の30と60の約数条件に対応する係数への共点対角線の組の寄与"></p>
+
+例えば非中心の円内の点で交わる $j$ 本の対角線の組の個数を $b_j$ とすると、$I(n)$ における $n\delta_{30}$ の係数は $b_3,\ldots,b_7$ の寄与から
+
+```math
+-2\cdot96+3\cdot95-4\cdot45+5\cdot11-6\cdot1=-38
+```
+
+と求まる。内部交点数、領域数および重複度別の公式の全係数について一致を確認した。[論文 V](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf)および[全係数表](data/pr-direct-coefficients.csv)に計数の詳細を示した。
+
 ## 結果の再現
 
 ```sh
@@ -205,9 +247,12 @@ python3 verify/totally_interior.py
 python3 verify/high_multiplicity.py
 python3 verify/binary_polyhedra.py
 python3 verify/moment_examples.py
+python3 verify/triangle_orbits.py --max-denominator 180
+python3 verify/fermat_exterior.py  # python-flint
+python3 proof/interior_direct.py
 ```
 
-円外の公式は Lean における `PolygonLines.exteriorStatement`（ターゲット `Full`）として証明されている。全交点数の定理 `PolygonLines.mainStatement_of_PR` は、Poonen と Rubinstein の内部の公式を仮定とする。各結果の証明状況は [CLAIMS.md](CLAIMS.md) を、ビルドコマンドと証明の依存関係は[再現手順](docs/reproduction.md)を参照されたい。
+円外の公式は Lean における `PolygonLines.exteriorStatement`（ターゲット `Full`）として証明されている。全交点数の定理 `PolygonLines.mainStatement_of_PR` は、Poonen と Rubinstein の内部の公式を仮定とする。論文 IV の円分体計算には python-flint を使用する。各結果の証明状況は [CLAIMS.md](CLAIMS.md) を、ビルドコマンドと証明の依存関係は[再現手順](docs/reproduction.md)を参照されたい。
 
 | パス | 内容 |
 |---|---|

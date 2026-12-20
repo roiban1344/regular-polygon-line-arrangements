@@ -1,0 +1,260 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\delta}
+\newcommand{\U}{(\mathbb Z/n\mathbb Z)^\times}
+\title{Galois signatures of chord intersections\\ and Hodge characters of Fermat surfaces}
+\author{roiban1344}
+\date{December 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the intersections of lines joining roots of unity for which every cyclotomic conjugate lies outside the unit circle. An explicit correspondence identifies an ordered pair of chords with a character of the Fermat surface of the same degree. Total exteriority is equivalent to the character being nondecomposable and of Hodge type $(1,1)$ under all conjugations. The classification of Aoki and Shioda gives three affine families and 101 exceptional Galois orbits. We use these data to determine all incidences and derive exact multiplicity counts for every regular polygon. The number of totally exterior points has leading term $(3\delta_2(n)+\delta_3(n))n^2$. There are 173 rotation types of universal totally exterior points of multiplicity at least three. We also identify the fraction of conjugates inside the circle with the ramification density of triangles studied by McMullen, and derive a finite formula for the variance of this fraction over chord pairs.
+\end{abstract}
+
+\section{Main results}
+
+Join every pair of vertices of the regular $n$-gon, $n\ge3$, by an entire line. The cyclotomic Galois action relabels the vertices by $i\mapsto ui$ for $u\in\U$ and preserves incidences. A finite nonvertex intersection $P$ is totally exterior if every conjugate lies outside the unit circle. Write $T^-_k(n)$ for the number of such points of multiplicity exactly $k$, $T^-(n)$ for their total, and $B^-_j(n)=\sum_{k\ge j}\binom{k}{j}T^-_k(n)$ for the number of concurrent $j$-subsets of lines through totally exterior points. Set $\delta_d(n)=[d\mid n]$.
+
+\begin{theorem}\label{thm:counts}
+For every $n\ge3$,
+\begin{align*}
+T^-_3/n={}&5\delta_{12}+2\delta_{14}+12\delta_{18}+10\delta_{20}
++14\delta_{24}+32\delta_{30}+56\delta_{42}+28\delta_{60}+8\delta_{78},\\
+T^-_4/n={}&2\delta_{30}+2\delta_{42}-2\delta_{60},\\
+T^-_5/n={}&2\delta_{30}+2\delta_{60},\qquad T^-_k=0\quad(k\ge6).
+\end{align*}
+The total is
+\begin{align*}
+T^-/n={}&(3\delta_2+\delta_3)n-6\delta_2-3\delta_3-6\delta_4-12\delta_6-6\delta_8-6\delta_{10}\\
+&+8\delta_{12}+2\delta_{14}+24\delta_{15}+30\delta_{18}+58\delta_{20}
++36\delta_{21}+86\delta_{24}+30\delta_{28}\\
+&+190\delta_{30}+54\delta_{36}+48\delta_{40}+376\delta_{42}
++48\delta_{48}+548\delta_{60}+90\delta_{66}\\
+&+36\delta_{72}+80\delta_{78}+198\delta_{84}+72\delta_{90}
++216\delta_{120}+72\delta_{156}+72\delta_{180}.
+\end{align*}
+In particular $T^-_2=T^--T^-_3-T^-_4-T^-_5$.
+\end{theorem}
+
+The finite data underlying these formulas are connected with an invariant from surface theory. Let
+\[
+ X_n:\quad Z_0^n+Z_1^n+Z_2^n+Z_3^n=0\quad\text{in }\mathbb P^3_{\mathbb C}
+\]
+be the Fermat surface of degree $n$, and let $\rho(X_n)$ denote its Picard number.
+\begin{theorem}\label{thm:picard}
+We have
+\[
+ \boxed{\rho(X_n)=1+3(n-1)(n-2)+\delta_2(n)+\frac{8}{n}B^-_2(n).}
+\]
+\end{theorem}
+
+\section{Chord pairs as characters of Fermat surfaces}\label{sec:character}
+
+Measure angles in turns, with values in $\mathbb Q/\mathbb Z$. Rotate and order a pair of chords so that their endpoints are $(0,x)$ and $(y,z)$. Define
+\begin{equation}\label{eq:character}
+ (b_0,b_1,b_2,b_3)=(y,x-y,z-x,-z).
+\end{equation}
+These are the successive oriented angle differences along the tour $0,y,x,z,0$. Their sum vanishes. The inverse is $x=b_0+b_1$, $y=b_0$, $z=-b_3$, so the transformation is an integral isomorphism of the three-dimensional tori.
+
+Four distinct endpoints and a finite intersection require all $b_i$ and all pair sums $b_i+b_j$ ($i\ne j$) to be nonzero in $\mathbb Q/\mathbb Z$. Indeed the individual entries correspond to the four possible cross-chord endpoint identifications, while the three complementary pair sums correspond to the two chord lengths and the difference of sums of endpoints. The last difference vanishes precisely for parallel lines.
+
+For an angle $b$, use $\{b\}$ for its representative in $[0,1)$. With distinct endpoints, the sum of the four representatives in \eqref{eq:character} is 1, 2 or 3. It is 1 when $0<y<x<z<1$, and 3 when $0<z<x<y<1$. In the other four orders it is 2. The first two orders are exactly the alternating orders, in which the chords cross inside the circle. This criterion is preserved under applying any unit to the angles.
+
+Consequently a totally exterior pair is identified with a character
+\[
+ (a_0,a_1,a_2,a_3)\in(\mathbb Z/n)^4,\quad a_i\ne0,\quad
+ \sum a_i=0,\quad a_i+a_j\ne0\ (i\ne j),
+\]
+such that $\sum_i\{ua_i/n\}=2$ for every $u\in\U$. Here $a_i=nb_i$. This is exactly the condition defining a nondecomposable Hodge character of the Fermat surface $X_n$. We use the classical character description of its primitive cohomology and Hodge classes due to Ran and Shioda, as stated in Aoki~\cite{Aoki}, pp.~23--25.
+
+\begin{proof}[Proof of Theorem~\ref{thm:picard}]
+The Picard number is 1 plus the number of Hodge characters. A decomposable character has its four nonzero entries paired into opposite numbers. There are three possible matchings of the four positions, each giving $(n-1)^2$ characters. The intersection of two such families has $n-1$ members; the intersection of all three has $\delta_2(n)$ members. Inclusion--exclusion yields $3(n-1)(n-2)+\delta_2(n)$ decomposable characters.
+
+An ordered normalized chord pair corresponds to one nondecomposable character by \eqref{eq:character}. Each actual unordered pair of chords has eight choices of an order for the chords and their endpoints. There are $n$ choices of the first vertex for each ordered normalized pair. Thus the number of nondecomposable Hodge characters is $8B^-_2(n)/n$, giving the claimed equality.
+\end{proof}
+
+\section{The three standard families and 101 exceptional orbits}
+
+Theorem C of Aoki~\cite{Aoki}, p.~25, together with the finite list originating in Shioda~\cite{Shioda}, classifies the primitive nondecomposable Hodge characters. We use the rational-angle formulation given in Terasoma~\cite[Theorem 1.2 and Appendix A]{Terasoma}. Up to permutation, the three standard families are
+\begin{align}
+ &(2t,-t,\tfrac12-t,\tfrac12),\label{eq:family-a}\\
+ &(-3t,t,t+\tfrac13,t+\tfrac23),\label{eq:family-b}\\
+ &(4t,-2t,\tfrac14-t,\tfrac34-t).\label{eq:family-c}
+\end{align}
+All entries here and below are taken modulo one. The exceptional primitive denominators do not exceed 180.
+
+Applying the inverse of \eqref{eq:character} to all permutations gives 12, 8 and 12 distinct affine circles respectively. For the first family, relabelling the two chords and their endpoints gives two orbits of 4 and 8 circles. Table~\ref{tab:families} gives representatives; all permutations of the characters are included in the count. The last family can be expressed using either of its two chord relabelling orbits, of sizes 8 and 4.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{clcc}
+\toprule
+Family & Representative endpoints $(0,x),(y,z)$ & Circles & Condition\\
+\midrule
+A & $(0,t),(-t,1/2)$ &4& $2\mid n$\\
+B & $(0,t),(-t,t+1/2)$ &8& $2\mid n$\\
+C & $(0,2t+1/3),(t,1/3-t)$ &8& $3\mid n$\\
+D & $(0,2t),(-2t,t+1/4)$ or $(0,3t),(-t,2t+1/2)$ &12& $2\mid n$\\
+\bottomrule
+\end{tabular}
+\caption{Affine families of normalized chord pairs. Degenerate pairs are excluded. The condition is that the circle meet the grid of $n$th roots of unity; its parameter can be shifted before imposing this condition.}
+\label{tab:families}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../../../figures/totally-exterior-families.pdf}
+\caption{Examples from the four families of chord pairs. The blue and gold chords, extended as lines, meet at the exterior point $P$. All conjugate pairs have exterior intersections.}
+\end{figure}
+
+We also independently computed the exceptional list. For fixed $m$ and first chord $(0,x)$, assign to each remaining vertex $y$ the bit mask of units $u$ for which $0<uy\bmod m<ux\bmod m$. The pair $(0,x),(y,z)$ is totally exterior if and only if the two bit masks agree and the pair is nonparallel. Since unit multiplication preserves this equality, it suffices to take $x$ from the proper divisors of $m$. An angle triple with denominator at most 180 has inverse chord coordinates of denominator at most 360, so the entire list can be constructed in this range using integers.
+
+The resulting nondecomposable character catalogue, modulo coordinate permutations and then units, comprises 101 orbits, with 924 multisets of entries before the unit quotient. Its counts by denominator agree with Appendix A of Terasoma. All primitive denominators above 180 are excluded by Aoki's theorem, which establishes completeness. The catalogue is provided in the file \texttt{data/fermat-exceptional-characters.csv}. There are 22,080 ordered exceptional characters before the coordinate permutation quotient.
+
+\section{Computing the incidence counts}\label{sec:proof}
+
+\subsection{Pairs}
+A connected affine circle $c+\mathbb R v$ modulo $\mathbb Z^3$, with $v$ a primitive integer vector, meets the grid $(\frac1n\mathbb Z/\mathbb Z)^3$ in $n$ points precisely when its translate in the quotient by the circle has order dividing $n$. To check the order, choose an integer vector $a$ with $a\cdot v=1$ and replace $c$ by $c-(a\cdot c)v$. The least common denominator of this vector is the order. For Table~\ref{tab:families} these denominators are 2 (24 circles) and 3 (8 circles).
+
+The finite intersections of distinct circles and their degenerate points are found by solving linear congruences in the parameters. At each valid point in an intersection of $s$ circles the correction to the sum of their indicators is $1-s$, whereas at a degenerate intersection it is $-s$. Each fixed corrected point contributes precisely for multiples of its denominator. Adding the exceptional characters of \S3, then multiplying by $n/8$, gives $B^-_2$. In this calculation the corrections from circle overlaps and degeneracies, before division by 8, are
+\[
+ -48\delta_2-24\delta_3-48\delta_4-96\delta_6
+ -48\delta_8-48\delta_{10}-48\delta_{12}.
+\]
+The other terms are obtained by summing the ordered exceptional characters at their primitive denominators. Thus this entire calculation uses divisibility indicators and exact finite counts.
+
+\subsection{Full incident line sets}
+Any totally exterior point with at least three incident lines has one of two descriptions. It has an exceptional incident pair, or every incident pair belongs to the affine circles in Table~\ref{tab:families}. In the first case we fix the pair and reconstruct the full set. In the second case we show how to find all exceptional parameter values giving an extra chord.
+
+Fix a first chord $(0,x)$ of a known incident pair. Every other chord through the same point must also form a totally exterior pair with the first. The finite exceptional catalogue gives all such possibilities from exceptional characters. A standard-family pair is obtained by imposing the given value of $x$ on a circle in Table~\ref{tab:families}. In each of the 32 parameterizations the first chord length has nonzero slope, giving only finitely many possibilities. We test concurrence by the exact cyclotomic determinant of the three line equations
+\[
+ P+ab\overline P=a+b
+\]
+for endpoints $a,b$.
+
+It remains to find the points with additional chords arising entirely from the affine circles. Let $t$ be the parameter of a pair from circle $F$ and $s$ the parameter of a second pair from circle $G$, with the same first chord. The congruence $x_F(t)=x_G(s)$ modulo one gives finitely many branches
+\[
+ s=(v_Ft+c+k)/v_G,
+\]
+where $v_F,v_G$ are the nonzero integer slopes and $k$ runs over residues modulo $|v_G|$. The determinant for the three chords on each branch is a Laurent polynomial in $T=e^{2\pi i t/M}$ with coefficients in a fixed cyclotomic field, where $M$ clears the denominators of the slopes. Apart from repeated chords, all of these polynomials are nonzero, as checked by exact coefficient arithmetic.
+
+For each branch remove the monomial with the lowest exponent, and take the product of the conjugate polynomials over the coefficient field. This norm is a nonzero polynomial $f(T)$ with integer coefficients. If $t$ is rational and concurrence holds, the order $m$ of $T$ satisfies $\Phi_m\mid f$, so $\varphi(m)\le\deg f$. The elementary bound $\varphi(m)\ge\sqrt{m/2}$ gives $m\le2(\deg f)^2$. We test the cyclotomic divisors within this explicit finite range and then check the original determinant at the resulting parameters to eliminate any roots contributed only by other conjugates.
+
+There are 1,984 branches with three distinct affine chord functions. The calculation yields 73 exceptional rotation classes of pairs from the affine circles admitting a third chord. Combining these pairs with the exceptional character pairs and reconstructing all incident lines gives the following complete catalogue of universal totally exterior points of multiplicity at least three, modulo rotations by roots of unity.
+\[
+\begin{array}{c|rrr}
+\text{Multiplicity}&3&4&5\\\hline
+\text{Full line sets}&167&2&4
+\end{array}
+\]
+In particular a generic point of any of the affine circles has just two incident chords. The list of 173 full line sets is provided in \texttt{data/totally-exterior-multiple-types.csv}.
+
+\subsection{Restriction to a regular polygon and inversion}
+Normalize a full exceptional set to have endpoints in $\mu_D$. For a given $n$, partition its endpoints into cosets of $\mu_{\gcd(n,D)}$ in $\mu_D$. A coset containing both endpoints of exactly $k$ chords gives a rotation class of points of multiplicity $k$ in the $n$-gon, provided $k\ge2$. The point is nonzero, so distinct cosets give distinct rotation classes. Conversely every point with at least three lines comes from one such coset of a full set in the catalogue.
+
+The contribution of a full set to $B^-_j/n$, $j\ge3$, is therefore a function of $\gcd(n,D)$. The expansion of such a function as a sum of $\delta_d(n)$ for $d\mid D$ is obtained by ordinary M\"obius inversion on the divisor poset. Together with the pair count, binomial inversion
+\[
+ T^-_k=\sum_{j\ge k}(-1)^{j-k}\binom{j}{k}B^-_j
+\]
+gives Theorem~\ref{thm:counts}. The complete calculation is in \texttt{verify/fermat\_exterior.py}. The coefficients are in \texttt{data/totally-exterior-coefficients.csv}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $T^-$ & $T^-_2$ & $T^-_3$ & $T^-_4$ & $T^-_5$\\
+\midrule
+15 & 540 & 540 & 0 & 0 & 0\\
+30 & 9210 & 8130 & 960 & 60 & 60\\
+60 & 62100 & 57360 & 4500 & 0 & 240\\
+78 & 28938 & 28314 & 624 & 0 & 0\\
+120 & 194280 & 183120 & 10680 & 0 & 480\\
+\bottomrule
+\end{tabular}
+\caption{Exact counts, also checked by computing actual intersection coordinates in cyclotomic fields.}
+\end{table}
+
+\section{Triangle geometry and signature densities}
+
+The invariant form of Paper II has determinant $1-|P|^2$. It has a geometric counterpart in the moduli space of triangles.
+
+\begin{lemma}\label{lem:triangles}
+Set $\beta=z-y$, $\gamma=y+z-x$ and $a=(x,\gamma,1-\beta)$. With
+\[
+ Q(a)=\begin{pmatrix}
+ 1&-\cos\pi a_3&-\cos\pi a_2\\
+ -\cos\pi a_3&1&-\cos\pi a_1\\
+ -\cos\pi a_2&-\cos\pi a_1&1
+ \end{pmatrix},
+\]
+we have $\det Q(a)=\sin^2(\pi\gamma)(1-|P|^2)$.
+\end{lemma}
+\begin{proof}
+The chord equations in real coordinates are
+\[
+ \operatorname{Re}(e^{-\pi ix}P)=\cos\pi x,\qquad
+ \operatorname{Re}(e^{-\pi i(y+z)}P)=\cos\pi\beta.
+\]
+Write $e^{-\pi ix}P=U+iV$. Then $U=\cos\pi x$ and
+$U\cos\pi\gamma+V\sin\pi\gamma=\cos\pi\beta$. Eliminating $V$ and expanding the determinant gives the identity.
+\end{proof}
+The sign is thus positive for an interior point and negative for an exterior point. By McMullen~\cite[Theorems 4.2--4.3]{McMullen}, these signs distinguish spherical from hyperbolic triangles.
+
+Let $L=\{a\in\mathbb Z^3:\sum_i a_i\in2\mathbb Z\}$. The above affine map is an isomorphism $(\mathbb R/\mathbb Z)^3\to\mathbb R^3/L$; its linear part has determinant $-2$ and maps $\mathbb Z^3$ onto $L$. Its inverse is
+\[
+ x=a_1,\quad y=(a_1+a_2+a_3-1)/2,\quad z=(a_1+a_2-a_3+1)/2.
+\]
+A unit can be lifted to an odd unit modulo $\operatorname{lcm}(n,2)$; the affine map commutes with this action modulo $L$. The unit reduction maps are surjective. In particular the fraction $\sigma(P)$ of conjugates inside the circle equals the ramification density of the corresponding triangle.
+
+This map identifies the 30 four-vertex types of Paper II with the 14 normalized spherical angle types in McMullen's \S6. The rotation group interpretations of Papers II and III provide incidence information about these types. The inverse images of the three standard character families of \eqref{eq:family-a}--\eqref{eq:family-c} in angle space have representatives
+\[
+ (0,1/2,1/2)+t(1,1,2),\quad
+ (0,1/3,1/3)+t(1,-1,1),\quad
+ (0,1/4,3/4)+t(2,-3,-3).
+\]
+The latter two lines are additional to the hyperbolic line listed in Theorem 6.1 of McMullen's author-posted manuscript (July 2024 version). The theorem-level classification here follows from the earlier Aoki--Shioda theorem and the explicit transformations; the final typeset version of the triangle paper has not been compared.
+
+\begin{corollary}
+The closure of the possible values of $\sigma(P)$ is a countable set of rational numbers, with 0 and 1 isolated. For a point chosen uniformly among the nonvertex intersections, $\sigma(P)$ converges in probability to $1/3$ as $n\to\infty$.
+\end{corollary}
+\begin{proof}
+Every positive ramification density comes from nondegenerate data with nonintegral angle coordinates and hence a valid finite chord intersection by the inverse map. Density zero is realized by the affine families. Thus the spectrum coincides with McMullen's spectrum, and the first claim follows from his Theorem 1.1. By his Corollary 1.4, for each fixed $\varepsilon>0$, the locus $|\sigma-1/3|>\varepsilon$ lies in a finite union of proper closed subgroups in angle space. Their inverse images are finitely many proper torsion cosets in the normalized chord torus. They contain $O_\varepsilon(n^2)$ normalized chord pairs on the $n$-grid, hence at most $O_\varepsilon(n^3)$ points after rotations. Paper I gives $\sim n^4/8$ nonvertex points.
+\end{proof}
+
+\subsection{An exact variance formula}
+For the uniform distribution on four distinct ordered vertices, pairing the first two and last two, define $\sigma$ also for parallel pairs by assigning zero. Its mean is $1/3$. By rotation put the first vertex at 0. For $1\le x<n$ and $u\in\U$, put $q_x=\lfloor ux/n\rfloor$, $r_x=ux\bmod n$. The number of remaining vertices $y$ belonging to both open arcs $(0,x)$ and $(0,r_x)$ after multiplication by $u$ in the second case is
+\[
+ c_x=(x-1)(1-q_x)+2\sum_{y=1}^{x-1}\lfloor uy/n\rfloor.
+\]
+Indeed $q_x-\lfloor uy/n\rfloor-\lfloor u(x-y)/n\rfloor$ indicates a carry, and absence of a carry is equivalent to the second arc condition when $0<y<x$.
+
+Classify the remaining $n-2$ vertices by the two arc membership bits. Their class sizes are $c_x$, $x-1-c_x$, $r_x-1-c_x$ and $n-x-r_x+c_x$. For simultaneous crossing of the original and conjugate pair the two remaining vertices must differ in both bits. The number of ordered choices, summed over $x$, is
+\[
+ C_u=2\sum_{x=1}^{n-1}\big[c_x(n-x-r_x+c_x)+(x-1-c_x)(r_x-1-c_x)\big].
+\]
+Averaging $\sigma^2$ and changing variables by one of the two units gives
+\[
+ \operatorname{Var}(\sigma)=
+ \frac{\sum_{u\in\U}C_u}{\varphi(n)(n-1)(n-2)(n-3)}-\frac19.
+\]
+Updating the floor sum incrementally gives an $O(n\varphi(n))$ integer-arithmetic procedure. The script \texttt{verify/triangle\_orbits.py} checks the finite formula against direct enumeration. The distribution obtained by uniformly weighting actual points differs from the chord-pair distribution by $O(1/n)$ in total variation, since the number of parallel or redundant pairs is $O(n^3)$ by Paper I and the Poonen--Rubinstein formula.
+
+For the higher-rank problem of Paper III, the same equidistribution argument applies to two disjoint spectra of $r$ roots: the alternating cyclic label orders have relative measure $2/\binom{2r}{r}$. This gives the typical interlacing density. A more detailed relationship between the Hodge types of higher-dimensional Fermat varieties and the signatures of the moment forms remains to be investigated.
+
+\begin{thebibliography}{99}
+\bibitem{Aoki} N. Aoki, On some arithmetic problems related to the Hodge cycles on the Fermat varieties, \emph{Math. Ann.} 266 (1983), 23--54; erratum 267 (1984), 572. \url{https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0266/LOG_0007.pdf}.
+\bibitem{Shioda} T. Shioda, On the Picard number of a Fermat surface, \emph{J. Fac. Sci. Univ. Tokyo Sect. IA Math.} 28 (1981), 725--734.
+\bibitem{Terasoma} T. Terasoma, Period integral of open Fermat surfaces and special values of hypergeometric functions, 2018. \url{https://arxiv.org/abs/1801.01251}.
+\bibitem{McMullen} C. T. McMullen, Galois orbits in the moduli space of all triangles, \emph{J. Math. Soc. Japan} 77 (2025), 31--56. \url{https://doi.org/10.2969/jmsj/91439143}. Author's manuscript: \url{https://people.math.harvard.edu/~ctm/papers/home/text/papers/bilu/bilu.pdf}.
+\bibitem{PR} B. Poonen and M. Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156. \url{https://arxiv.org/abs/math/9508209}.
+\end{thebibliography}
+\end{document}
