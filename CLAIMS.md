@@ -1,6 +1,6 @@
 # Claims
 
-Each row identifies a mathematical claim and its evidence. The preliminary results and conjectures of Paper II are linked to the research programme.
+Each row identifies a mathematical claim and its evidence. Claim IDs V.* and IX.* are retained for historical references and now belong to Papers I and VII respectively. The preliminary results and conjectures of Paper II are linked to the research programme.
 
 - **Theorem (formalized)**: proved in the paper, and the proof is checked by Lean 4 with Mathlib.
 - **Theorem (formalized, given [PR])**: as above, except that one result of Poonen and Rubinstein, not formalized here, is a hypothesis of the Lean theorem.
@@ -9,7 +9,7 @@ Each row identifies a mathematical claim and its evidence. The preliminary resul
 - **Finite-range check**: verified in the stated range by computation.
 - **Conjecture**: supported by the evidence named.
 
-## Paper I: the intersection points for even n
+## Paper I: intersection counts and direct interior coefficients
 
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
@@ -27,6 +27,11 @@ Each row identifies a mathematical claim and its evidence. The preliminary resul
 | I.12 | For odd n, no three lines meet at a point outside the circle (the part of Rigby's theorem on exterior points) | Theorem (computer-assisted) | Paper I Cor 7.4, from I.11; known from [Rigby] |
 | I.13 | The bounded regions satisfy F(n) = R(n) + Σ_k (k−1) x_k(n), where R(n) is the number of regions inside the polygon; and E = F + V − 1 | Theorem | Paper I Prop 3.3, Cor 3.4 (Euler's formula) |
 | I.14 | For even n ≥ 4, the numbers of exterior points on exactly 6 and 7 lines equal the numbers of interior points (other than the centre) on exactly 6 and 7 diagonals | Theorem (computer-assisted) | Paper I Cor 1.4: I.6 compared with the formulas of [PR] for a_6, a_7 |
+| V.1 | The positive rational arc-list flats for 3–8 noncentral concurrent interior diagonals have the dimension distributions in the interior flat table; the eighth list is empty | Theorem (computer-assisted) | Paper I §10.1; [proof/interior_direct.py](proof/interior_direct.py), using PR Theorem 4 as the triple classification |
+| V.2 | All relevant lattice counts are obtained from positive compositions, point indicators and the direct interval-count formula | Theorem | Paper I §10.2 |
+| V.3 | Direct lattice counting yields every coefficient of the noncentral interior multiplicity distributions, interior total, and interior region count | Theorem (computer-assisted) | Paper I §10.3; [proof/interior_direct.py](proof/interior_direct.py), [data/pr-direct-coefficients.csv](data/pr-direct-coefficients.csv) |
+
+The interior derivation uses exact Python computations and the classification of concurrent triples. The Lean total-count theorem takes the Poonen–Rubinstein interior formula as a hypothesis.
 
 ## Results of Poonen and Rubinstein used in Paper I
 
@@ -89,18 +94,6 @@ The results of Paper III use mathematical proofs and exact computations. The Lea
 | IV.6 | Interior conjugate fraction equals triangle ramification density; it concentrates at 1/3 for a uniform nonvertex intersection | Theorem | Paper IV §5, McMullen's equidistribution theorem and explicit angle transformation |
 | IV.7 | An exact floor-sum variance formula for ordered distinct chord pairs | Theorem | Paper IV §5.1; verified by direct enumeration in [verify/triangle_orbits.py](verify/triangle_orbits.py) |
 
-## Paper V — Direct interior coefficients
-
-[English manuscript](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [日本語論文](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf)
-
-| ID | Claim | Status | Evidence |
-|---|---|---|---|
-| V.1 | The positive rational arc-list flats for 3–8 noncentral concurrent interior diagonals have the dimension distributions in Table 1; the eighth list is empty | Theorem (computer-assisted) | Paper V §2; [proof/interior_direct.py](proof/interior_direct.py), using PR Theorem 4 as the triple classification |
-| V.2 | All relevant lattice counts are obtained from positive compositions, point indicators and the direct interval-count formula | Theorem | Paper V §3 |
-| V.3 | Direct lattice counting yields every coefficient of the noncentral interior multiplicity distributions, interior total, and interior region count | Theorem (computer-assisted) | Paper V §4; [proof/interior_direct.py](proof/interior_direct.py), [data/pr-direct-coefficients.csv](data/pr-direct-coefficients.csv) |
-
-The mathematical and exact-computation proofs in Papers IV and V have not yet been formalized in Lean. The existing formalized total-count theorem continues to take the Poonen–Rubinstein interior formula as a hypothesis.
-
 ## Paper VI: matching characters and higher-rank Hodge structures
 
 [English manuscript](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [日本語論文](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf)
@@ -113,30 +106,30 @@ The mathematical and exact-computation proofs in Papers IV and V have not yet be
 | VI.4 | Rational Hodge class dimension via balanced ordered closed walks; formula for opposite-pair characters | Theorem | Paper VI §5, Shioda's character decomposition and multinomial counting |
 | VI.5 | Ordered Hodge character counts for degrees 2–30 in ranks two and three | Finite-range check | `verify/hodge_matchings.py`, `data/fermat-hodge-walk-counts.csv`; rank two compared to Paper IV |
 
-## Papers VII and VIII: Costas separation and surface generation
+## Paper VII: complete separation classification and Sidon sets
 
-[Paper VII](papers/07-costas-separation/en/costas-separation-en.pdf) · [Paper VIII](papers/08-surface-generation/en/surface-generation-en.pdf)
+[Paper VII](papers/07-costas-separation/en/costas-separation-en.pdf)
 
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
 | VII.1 | Two rotation types of totally separated rank-six configurations, one Galois orbit, primitive denominator 42, count $n[42\mid n]$ | Theorem (computer-assisted) | Paper VII §1–2, `verify/costas_separation.py`, exact catalogue |
 | VII.2 | Welch–Ruzsa difference sets for odd primes >=11 cannot fit in an open semicircle | Theorem | Paper VII §3, Dirichlet-kernel positivity |
 | VII.3 | Complete rank-five classification, count formula and unique rank-six extension at denominator 42 | Theorem (computer-assisted) | Paper VII §4, `verify/rank_five_separation.py` |
+| IX.1 | Rank three: one half-turn family and 3590 exceptional types (421 Galois orbits); rank four: 639 types (101 Galois orbits) | Theorem (computer-assisted) | Paper VII §5–7, affine congruences and `verify/lower_rank_separation.py` |
+| IX.2 | Exact counts for ranks three and four | Theorem (computer-assisted) | Paper VII §5–6; half-turn family count proved by hand |
+| IX.3 | Any three monochromatic vertices determine the rank-six configuration containing them; exact count of its rank-r deletions | Theorem (given VII.1) | Paper VII §8, Sidon property |
+| IX.4 | Finite-field packing for every prime power q >=4; pair incidences, triple coverage 2/(q-2), block intersection numbers | Theorem | Paper VII §8, finite-field interpolation and double counting |
+| IX.5 | Complete extensions to rank four and five; unique rank-six extension and denominator changes | Theorem (computer-assisted) | Paper VII §8, catalogue incidence computation |
+| IX.6 | Complete unequal-size separation counts and sharp maximum larger sizes 34, 9, 6, 6, 6 | Theorem (computer-assisted) | Paper VII §9, `verify/asymmetric_separation.py`; balanced-catalogue extensions and exact subset counts |
+| IX.7 | Arithmetic description of the 34-member class at chord length 1/6 and a 3+9 construction from roots of orders 2–5 | Theorem | Paper VII §9, least coprime residues and a Galois-invariant triple |
+
+## Paper VIII: Fermat surface generation
+
+[Paper VIII](papers/08-surface-generation/en/surface-generation-en.pdf)
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
 | VIII.1 | Exact rational deficiencies for surface-character generation, fixed degree and arbitrary lifts | Theorem (computer-assisted) | Paper VIII Theorem 1.1, representation-theoretic reduction and `verify/surface_generation.py` |
 | VIII.2 | Complete classification of full integral generation in both settings | Theorem (computer-assisted) | Paper VIII Theorem 1.2, finite arithmetic bounds, Smith normal forms and Aoki's exceptional generation |
 | VIII.3 | Welch configurations and 2-, 3-distributions generate integrally in degrees 6, 20, 42 | Theorem (computer-assisted) | Paper VIII §5, exact Smith checks |
 | VIII.4 | Exact length-seven obstructions at four displayed fixed degrees; retraction under prime extensions congruent to one | Theorem (computer-assisted for length certificates) | Paper VIII §6, `verify/hodge_length_obstructions.py`; prime-lift retraction proved by hand |
-
-## Paper IX: The finite-to-infinite transition in separated configurations
-
-[Paper IX](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf)
-
-| ID | Claim | Status | Evidence |
-|---|---|---|---|
-| IX.1 | Rank three: one half-turn family and 3590 exceptional types (421 Galois orbits); rank four: 639 types (101 Galois orbits) | Theorem (computer-assisted) | Paper IX §1–3, affine congruences and `verify/lower_rank_separation.py` |
-| IX.2 | Exact counts for ranks three and four | Theorem (computer-assisted) | Paper IX §1–2; half-turn family count proved by hand |
-| IX.3 | Any three monochromatic vertices determine the rank-six configuration containing them; exact count of its rank-r deletions | Theorem (given VII.1) | Paper IX §4, Sidon property |
-| IX.4 | Finite-field packing for every prime power q >=4; pair incidences, triple coverage 2/(q-2), block intersection numbers | Theorem | Paper IX §4, finite-field interpolation and double counting |
-| IX.5 | Complete extensions to rank four and five; unique rank-six extension and denominator changes | Theorem (computer-assisted) | Paper IX §4, catalogue incidence computation |
-| IX.6 | Complete unequal-size separation counts and sharp maximum larger sizes 34, 9, 6, 6, 6 | Theorem (computer-assisted) | Paper IX §5, `verify/asymmetric_separation.py`; balanced-catalogue extensions and exact subset counts |
-| IX.7 | Arithmetic description of the 34-member class at chord length 1/6 and a 3+9 construction from roots of orders 2–5 | Theorem | Paper IX §5, least coprime residues and a Galois-invariant triple |

@@ -1,6 +1,6 @@
 # 正多角形の頂点を結ぶ直線配置
 
-[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 V（PDF）](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [論文 VI（PDF）](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [論文 VII（PDF）](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [論文 VIII（PDF）](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [論文 IX（PDF）](papers/09-lower-rank-separation/ja/lower-rank-separation-ja.pdf)
+[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 VI（PDF）](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [論文 VII（PDF）](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [論文 VIII（PDF）](papers/08-surface-generation/ja/surface-generation-ja.pdf)
 
 正 $n$ 角形の相異なる二頂点を通る直線をすべて引いたとき、平面内には何個の交点が生じるだろうか。
 
@@ -22,15 +22,15 @@
 
 | 論文 | テーマ | 資料 |
 |---|---|---|
-| I | 偶数の場合の交点数 | [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) |
+| I | 交点数の公式と内部公式の直接導出 | [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) · [係数表](data/pr-direct-coefficients.csv) |
 | II | 交点のガロア軌道と、すべての共役が円内にある配置 | [日本語 PDF](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [English PDF](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [今後の研究](docs/paper-ii.ja.md) |
 | III | モーメント単体と有限鏡映群 | [日本語 PDF](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [English PDF](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [今後の研究](docs/paper-iii.ja.md) |
 | IV | ガロア符号とフェルマー曲面 | [日本語 PDF](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [English PDF](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [例外指標の目録](data/fermat-exceptional-characters.csv) |
-| V | Poonen–Rubinstein の公式の直接導出 | [日本語 PDF](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [English PDF](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [係数表](data/pr-direct-coefficients.csv) |
 | VI | フェルマー指標と高階超幾何局所系のホッジ数 | [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [幅の分布](data/hodge-width-distribution.csv) |
-| VII | 階数6の分離配置と Welch–Ruzsa の Sidon 集合 | [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [階数6の目録](data/separated-rank-six-types.csv) · [階数5の目録](data/separated-rank-five-types.csv) |
+| VII | 全共役分離配置の完全分類と Welch–Ruzsa の Sidon 集合 | [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [階数6の目録](data/separated-rank-six-types.csv) · [階数5の目録](data/separated-rank-five-types.csv) · [階数3の例外型](data/separated-rank-three-exceptional-types.csv) · [階数4の目録](data/separated-rank-four-types.csv) · [不等点数の計数](data/asymmetric-separation-coefficients.csv) |
 | VIII | フェルマー曲面によるホッジ指標加群の生成の全次数分類 | [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [階数表](data/surface-generation-ranks.csv) |
-| IX | 階数3・4と不等点数の完全分類、Sidon 集合による充填 | [日本語 PDF](papers/09-lower-rank-separation/ja/lower-rank-separation-ja.pdf) · [English PDF](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf) · [階数3の例外型](data/separated-rank-three-exceptional-types.csv) · [階数4の目録](data/separated-rank-four-types.csv) · [不等点数の計数](data/asymmetric-separation-coefficients.csv) |
+
+旧論文 V は論文 I に、旧論文 IX は論文 VII に統合した。参照の継続性のため、既存の論文番号と主張 ID を維持する。
 
 - [図解による読書案内](docs/reading-guide.ja.md)では、正多角形の弦からホッジ理論までの研究の流れを説明する。
 - 定理と公式の全体像は、論文 I の第1節および[個数表](data/README.md)。
@@ -133,6 +133,20 @@ G=(u,u,v,w,w),\qquad u,v,w>0,\qquad u+v+w=\tfrac12.
 
 証明ではこの例を一般化する。3本の直線の共点条件は有理数を変数とする三角方程式に帰着され、その解は118個の族に分類される。各族から得られる一次条件を整理すると、平行条件を除く前に2,614個の多面体が得られる。さらに直線の本数を増やすと、7本の場合には孤立した10個の配置となり、8本の場合には共点配置が存在しない。Ehrhart 理論による格子点の計数、Möbius 反転による重複の処理、および二項反転を通じて交点数の公式が導かれる。
 
+### 論文 I — Poonen–Rubinstein の内部交点公式の係数を直接求める
+
+Poonen と Rubinstein は、内部交点数の公式の形を制限した後、有限個の頂点数に対する交点数から各係数を決定した。論文 I では同論文の三弦の共点配置の分類から高重複度の配置を構成し、正整数の組成および有理端点をもつ区間の格子点数を閉形式で計算した。メビウス反転と二項反転によって係数が多項式補間を用いずに得られる。
+
+<p align="center"><img src="figures/pr-coefficient-contributions.png" width="730" alt="内部交点数の30と60の約数条件に対応する係数への共点対角線の組の寄与"></p>
+
+例えば非中心の円内の点で交わる $j$ 本の対角線の組の個数を $b_j$ とすると、$I(n)$ における $n\delta_{30}$ の係数は $b_3,\ldots,b_7$ の寄与から
+
+```math
+-2\cdot96+3\cdot95-4\cdot45+5\cdot11-6\cdot1=-38
+```
+
+と求まる。内部交点数、領域数および重複度別の公式の全係数について一致を確認した。[論文 I](papers/01-even-polygons/ja/even-polygons-ja.pdf)および[全係数表](data/pr-direct-coefficients.csv)に計数の詳細を示した。
+
 ## 論文 II — ガロア軌道
 
 頂点番号を $k\mapsto uk$（$\gcd(u,n)=1$）と付け替えても、直線の共点性が保たれる。このガロア作用は交点の重複度を保存する一方、交点を円の内側から外側へ移す場合がある。
@@ -228,20 +242,6 @@ T^-(n)=(3\delta_2(n)+\delta_3(n))n^2+O(n)
 
 である。[係数表](data/totally-exterior-coefficients.csv)および[高重複度の全弦集合](data/totally-exterior-multiple-types.csv)を参照されたい。さらに McMullen (2025) の三角形のモジュライ空間における分岐密度との同一視により、共役が円内になる割合の分布が1/3に集中することも示した。[論文 IV](papers/04-fermat-characters/ja/fermat-characters-ja.pdf)に証明を記載した。
 
-## 論文 V — Poonen–Rubinstein の内部交点公式の係数を直接求める
-
-Poonen と Rubinstein は、内部交点数の公式の形を制限した後、有限個の頂点数に対する交点数から各係数を決定した。論文 V では同論文の三弦の共点配置の分類から高重複度の配置を構成し、正整数の組成および有理端点をもつ区間の格子点数を閉形式で計算した。メビウス反転と二項反転によって係数が多項式補間を用いずに得られる。
-
-<p align="center"><img src="figures/pr-coefficient-contributions.png" width="730" alt="内部交点数の30と60の約数条件に対応する係数への共点対角線の組の寄与"></p>
-
-例えば非中心の円内の点で交わる $j$ 本の対角線の組の個数を $b_j$ とすると、$I(n)$ における $n\delta_{30}$ の係数は $b_3,\ldots,b_7$ の寄与から
-
-```math
--2\cdot96+3\cdot95-4\cdot45+5\cdot11-6\cdot1=-38
-```
-
-と求まる。内部交点数、領域数および重複度別の公式の全係数について一致を確認した。[論文 V](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf)および[全係数表](data/pr-direct-coefficients.csv)に計数の詳細を示した。
-
 ## 論文 VI — 円周上の完全マッチングとホッジ数
 
 二組の $r$ 頂点について、青から橙へ、橙から青へという二つの完全マッチングを選ぶ。有向弧長から次元 $2r-2$ のフェルマー多様体の指標が得られる。これらの指標のホッジ型から構成した多項式の根の重複度は、超幾何局所系のすべてのホッジ数を復元する。全共役で二組の頂点が別々の円弧に収まる配置の階数は高々6であり、上限は正42角形で達成される。
@@ -250,7 +250,7 @@ Poonen と Rubinstein は、内部交点数の公式の形を制限した後、�
 
 [論文 VI](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) に証明とホッジ幅の確率分布の公式を記載した。[図解による読書案内](docs/reading-guide.ja.md) では弦の交点からホッジ構造に至る一連の対応を紹介する。
 
-## 論文 VII — 42の有限体的な構造
+## 論文 VII — 全共役分離配置の完全分類と42の有限体的な構造
 
 階数6の全共役分離配置は回転・色交換を除いて2型、ガロア作用まで含めるとただ1型である。この配置は有限体 $\mathbb F_7$ の原始根の指数グラフを中国剰余定理で円周上に移した Welch–Ruzsa の巡回 Sidon 集合に一致する。さらに奇素数 $p\ge11$ ではこの構成が開半円に収まることをフーリエ多項式の非負性により排除した。
 
@@ -258,13 +258,7 @@ Poonen と Rubinstein は、内部交点数の公式の形を制限した後、�
 
 階数5も完全分類され、最小分母20、24、30、42、60の57個の回転・色交換同値類と10個のガロア軌道が得られる。総数は $n([20\mid n]+[24\mid n]+4[30\mid n]+36[42\mid n]+2[60\mid n])$ である。分母42の配置はすべて一意に階数6へ拡張でき、拡張可能な配置はこれらに限られる。
 
-## 論文 VIII — 曲面指標で全生成できる次数
-
-フェルマー曲面の完全分類を用いて、曲面由来のホッジ指標の部分群の階数をすべての次数について決定した。$2^a3^b$、素数、素数の2倍のほか、固定次数で全生成される次数は15、20、21、28、30、42、60、66、78、84で尽くされる。持ち上げを許すと33と39が加わる。また Welch–Ruzsa の配置から得た弦対と2、3分布関係により、次数6、20、42のホッジ指標加群が全生成されることを示した。これは明示した代数的構成による生成の分類であり、高次元のサイクルの一般の代数性はさらに研究する課題である。
-
-<p align="center"><img src="figures/surface-generation-deficiency.png" width="735" alt="次数ごとの曲面指標部分群の階数の不足と、持ち上げによる改善"></p>
-
-## 論文 IX — 有限個の型から無限族へ
+### 有限個の型から無限族へ
 
 階数4の配置は639個の回転・色交換同値類、101個のガロア軌道に分類される。階数3ではただ一つの1パラメータ族 $A_t=\{0,t,1/2-t\}$、$B_t=A_t+1/2$ が現れ、さらに3590型（421ガロア軌道）が存在する。このため偶数 $n$ において階数3の配置数は $n$ の二次のオーダーとなる。階数4から6の配置数は一次のオーダーである。
 
@@ -277,6 +271,12 @@ Poonen と Rubinstein は、内部交点数の公式の形を制限した後、�
 二色の点数が異なる場合も完全に計数した。少ない側が2、3、4、5、6点のとき、他方の点数の鋭い上限はそれぞれ **34、9、6、6、6** である。2点と34点、3点と9点の配置の最小分母はそれぞれ360、60であり、個数は $n[360\mid n]$、$9n[60\mid n]$ となる。3点・9点の一つの達成例は、$A=\{-1/6,0,1/6\}$ とし、$B$ を位数2から5までの原始一の冪根の角度すべてで構成したものである。
 
 <p align="center"><img src="figures/asymmetric-extremal.png" width="735" alt="正360角形・正60角形・正42角形の点数の異なる上限達成配置"></p>
+
+## 論文 VIII — 曲面指標で全生成できる次数
+
+フェルマー曲面の完全分類を用いて、曲面由来のホッジ指標の部分群の階数をすべての次数について決定した。$2^a3^b$、素数、素数の2倍のほか、固定次数で全生成される次数は15、20、21、28、30、42、60、66、78、84で尽くされる。持ち上げを許すと33と39が加わる。また Welch–Ruzsa の配置から得た弦対と2、3分布関係により、次数6、20、42のホッジ指標加群が全生成されることを示した。これは明示した代数的構成による生成の分類であり、高次元のサイクルの一般の代数性はさらに研究する課題である。
+
+<p align="center"><img src="figures/surface-generation-deficiency.png" width="735" alt="次数ごとの曲面指標部分群の階数の不足と、持ち上げによる改善"></p>
 
 ## 結果の再現
 

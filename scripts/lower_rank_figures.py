@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figures for Paper IX, using the explicit rank-three family and rank-four catalogue."""
+"""Figures for Paper VII, using the explicit rank-three family and rank-four catalogue."""
 
 from math import pi
 from pathlib import Path

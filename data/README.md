@@ -97,13 +97,13 @@ python3 -m pip install python-flint==0.8.0
 python3 verify/fermat_exterior.py --characters-output data/fermat-exceptional-characters.csv --catalogue data/totally-exterior-multiple-types.csv --coefficients data/totally-exterior-coefficients.csv
 ```
 
-## Paper V — Direct interior coefficients / 内部交点公式の直接導出
+## Paper I — Direct interior coefficients / 内部交点公式の直接導出
 
 [pr-three-chord-types.json](pr-three-chord-types.json) contains the 65 positive rational sporadic configurations of Poonen--Rubinstein's Table 4, in the order $U,V,W,X,Y,Z$. These rational configurations are an input to the calculation, together with the four parameterized and trivial families of their Theorem 4.
 
 [pr-direct-coefficients.csv](pr-direct-coefficients.csv) records the coefficients of the directly derived polynomials. The quantity `b3/n` means the number of unordered concurrent triples of noncentral interior diagonals divided by $n$. Analogous names are used for other incidence counts and multiplicities. Each row gives the coefficient polynomial multiplying the indicated divisor indicator. `I` and `R` are the full interior count and interior region count.
 
-論文 V では Poonen–Rubinstein の表4の散発的な三弦配置65型を入力とする（弧長は $U,V,W,X,Y,Z$ の順序）。係数表には、各重複度の計数関数と内部交点・領域数の係数を収録している。各行は指示関数 $\delta_d(n)$ に掛かる多項式を表す。
+論文 I の第10節では Poonen–Rubinstein の表4の散発的な三弦配置65型を入力とする（弧長は $U,V,W,X,Y,Z$ の順序）。係数表には、各重複度の計数関数と内部交点・領域数の係数を収録している。各行は指示関数 $\delta_d(n)$ に掛かる多項式を表す。
 
 ```sh
 python3 proof/interior_direct.py --output data/pr-direct-coefficients.csv
@@ -116,16 +116,16 @@ python3 proof/interior_direct.py --output data/pr-direct-coefficients.csv
 
 前者は階数2〜20のホッジ幅別の語数、後者は次数2〜30・次元2および4の順序付き原始ホッジ指標数である。反対符号の組に分けられる指標数と、真の非空部分和が零にならない指標数も収録する。いずれも `verify/hodge_matchings.py` で再生成できる。
 
-## Papers VII and VIII / 論文 VII・VIII
+## Paper VII / 論文 VII
+
+### Ranks five and six / 階数5・6
 
 - [separated-rank-six-types.csv](separated-rank-six-types.csv) — both rotation/colour-exchange types of rank-six totally separated configurations, with their Galois orbit index and primitive denominator.
 - [separated-rank-five-types.csv](separated-rank-five-types.csv) — all 57 rotation/colour-exchange types with primitive denominator, both residue sets, Galois orbit number, rotation stabilizer order and whether the pair extends to rank six (1 or 0).
-- [surface-generation-coefficients.csv](surface-generation-coefficients.csv) — all finite divisor correction coefficients for the rank formulas, with or without lifts.
-- [surface-generation-ranks.csv](surface-generation-ranks.csv) — formal signed Hodge rank and surface-generated ranks (fixed and allowing lifts) for degrees 2–250. Reproducible by `verify/surface_generation.py`.
 
-階数5・6の分離配置の全回転・色交換同値類と、曲面指標の生成する部分群の階数公式の補正係数および次数2〜250での有理階数を収録した。
+階数5・6の分離配置の全回転・色交換同値類を収録した。
 
-## Paper IX / 論文 IX
+### Lower ranks and extensions / 低階数と拡張
 
 - [separated-rank-three-exceptional-types.csv](separated-rank-three-exceptional-types.csv) — all 3590 exceptional rotation/colour-exchange types (421 Galois orbits), outside the half-turn family.
 - [separated-rank-three-family-extensions.csv](separated-rank-three-family-extensions.csv) — exactly the 55 family types that extend to rank four. Other members of the infinite family have no rank-four extension.
@@ -137,8 +137,15 @@ Each record contains the primitive denominator, two ordered lists of residues de
 
 ### Unequal sizes / 二色の点数が異なる場合
 
-- [asymmetric-separation-coefficients.csv](asymmetric-separation-coefficients.csv) — all 324 nonzero linear divisor coefficients. With smaller size `r` and larger size `s`, the linear part of the count is n times the sum of the coefficients whose denominator divides n. When r=2 add the quadratic term in Paper IX §5.
+- [asymmetric-separation-coefficients.csv](asymmetric-separation-coefficients.csv) — all 324 nonzero linear divisor coefficients. With smaller size `r` and larger size `s`, the linear part of the count is n times the sum of the coefficients whose denominator divides n. When r=2 add the quadratic term in Paper VII §9.
 - [asymmetric-separation-maximal-types.csv](asymmetric-separation-maximal-types.csv) — all maximal larger-colour extensions for smaller sizes 3, 4 and 5 with unequal size, from which every finite unequal type of smaller size at least three is obtained by taking a subset of the larger colour. Orbit numbers are assigned separately for each smaller size.
 - [asymmetric-separation-type-counts.csv](asymmetric-separation-type-counts.csv) — rotation types and Galois orbits by the unequal pair of sizes with smaller size at least three.
 
-二色の点数が異なる場合の線形補正係数、極大の拡張配置および回転型・軌道数を収録した。少ない側が2点の場合には論文 IX の二次項を加えることに注意されたい。
+二色の点数が異なる場合の線形補正係数、極大の拡張配置および回転型・軌道数を収録した。少ない側が2点の場合には論文 VII 第9節の二次項を加えることに注意されたい。
+
+## Paper VIII / 論文 VIII
+
+- [surface-generation-coefficients.csv](surface-generation-coefficients.csv) — all finite divisor correction coefficients for the rank formulas, with or without lifts.
+- [surface-generation-ranks.csv](surface-generation-ranks.csv) — formal signed Hodge rank and surface-generated ranks (fixed and allowing lifts) for degrees 2–250. Reproducible by `verify/surface_generation.py`.
+
+曲面指標の生成する部分群の階数公式の補正係数および次数2〜250での有理階数を収録した。

@@ -1,6 +1,6 @@
 # Lines through the vertices of a regular polygon
 
-[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [Paper IV (PDF)](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [Paper V (PDF)](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [Paper VI (PDF)](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [Paper VII (PDF)](papers/07-costas-separation/en/costas-separation-en.pdf) · [Paper VIII (PDF)](papers/08-surface-generation/en/surface-generation-en.pdf) · [Paper IX (PDF)](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf)
+[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [Paper IV (PDF)](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [Paper VI (PDF)](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [Paper VII (PDF)](papers/07-costas-separation/en/costas-separation-en.pdf) · [Paper VIII (PDF)](papers/08-surface-generation/en/surface-generation-en.pdf)
 
 Join every pair of vertices of a regular $n$-gon by an entire line. How many distinct intersection points do these lines form in the plane?
 
@@ -22,15 +22,15 @@ Paper I determines closed formulas for the whole arrangement, completing the eve
 
 | Paper | Subject | Material |
 |---|---|---|
-| I | Intersection counts for even $n$ | [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) |
+| I | Intersection formulas and direct interior coefficients | [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) · [Coefficients](data/pr-direct-coefficients.csv) |
 | II | Galois orbits and totally interior points | [English PDF](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [日本語 PDF](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [Further research](docs/paper-ii.md) |
 | III | Moment simplices and finite reflection groups | [English PDF](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [日本語 PDF](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [Further research](docs/paper-iii.md) |
 | IV | Galois signatures and Fermat surfaces | [English PDF](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [日本語 PDF](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [Exceptional characters](data/fermat-exceptional-characters.csv) |
-| V | Direct coefficient derivation of Poonen–Rubinstein | [English PDF](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [日本語 PDF](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [Coefficients](data/pr-direct-coefficients.csv) |
 | VI | Fermat characters and higher-rank hypergeometric Hodge numbers | [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [Width data](data/hodge-width-distribution.csv) |
-| VII | Rank-six separation and the Welch–Ruzsa Sidon set | [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [Rank-six catalogue](data/separated-rank-six-types.csv) · [Rank-five catalogue](data/separated-rank-five-types.csv) |
+| VII | Complete separation classification and Welch–Ruzsa Sidon sets | [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [Rank-six catalogue](data/separated-rank-six-types.csv) · [Rank-five catalogue](data/separated-rank-five-types.csv) · [Rank-three catalogue](data/separated-rank-three-exceptional-types.csv) · [Rank-four catalogue](data/separated-rank-four-types.csv) · [Unequal-size counts](data/asymmetric-separation-coefficients.csv) |
 | VIII | Complete degree classification for generating Hodge characters from Fermat surfaces | [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [Rank data](data/surface-generation-ranks.csv) |
-| IX | Finite and infinite families, unequal sizes and Sidon packing | [English PDF](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf) · [日本語 PDF](papers/09-lower-rank-separation/ja/lower-rank-separation-ja.pdf) · [Rank-three catalogue](data/separated-rank-three-exceptional-types.csv) · [Rank-four catalogue](data/separated-rank-four-types.csv) · [Unequal-size counts](data/asymmetric-separation-coefficients.csv) |
+
+Paper V has been incorporated into Paper I, and Paper IX into Paper VII. The remaining paper numbers and historical claim IDs are retained for stable references.
 
 - [Illustrated reading guide (日本語)](docs/reading-guide.ja.md) explains the progression from chords to Hodge structures.
 - For the main theorems, see §1 of Paper I and [the count table](data/README.md).
@@ -134,6 +134,20 @@ For even $n$, the number of lattice points in this open polytope dilated by $n$ 
 
 The proof generalizes this example. Concurrency of three lines reduces to a rational trigonometric equation whose solutions consist of 118 families. Linear constraints from these families give 2,614 polytopes before removing parallel cases. The construction for more lines yields ten isolated configurations for seven lines and no admissible configurations for eight. Ehrhart theory counts lattice points in the polytopes, Möbius inversion handles overlaps, and binomial inversion recovers the intersection counts.
 
+### Paper I — Deriving every coefficient of the interior formula
+
+Poonen and Rubinstein determined the coefficients of the interior formula from finitely many polygon counts after establishing restrictions on its form. Using their classification of three concurrent diagonals, Paper I constructs the larger configurations by exact affine intersections. Positive compositions and floor and ceiling functions count the lattice points directly. Möbius and binomial inversion then give the coefficients without polynomial interpolation.
+
+<p align="center"><img src="figures/pr-coefficient-contributions.png" width="730" alt="Signed incidence contributions to the interior count coefficients for divisors 30 and 60"></p>
+
+For example, let $b_j$ count sets of $j$ diagonals meeting at a noncentral interior point. The coefficient of $n\delta_{30}$ in $I(n)$ is obtained by summing the signed contributions of $b_3,\ldots,b_7$,
+
+```math
+-2\cdot96+3\cdot95-4\cdot45+5\cdot11-6\cdot1=-38.
+```
+
+All the coefficients of the interior count, region count and multiplicity distributions agree with the original formulas. See [Paper I](papers/01-even-polygons/en/even-polygons-en.pdf) and the [coefficient table](data/pr-direct-coefficients.csv).
+
 ## Paper II — Galois orbits
 
 Relabelling the vertices by $k\mapsto uk$ with $\gcd(u,n)=1$ preserves incidences and multiplicities. This Galois action can move a point across the circle, as illustrated for $n=18$, $u=5$.
@@ -227,20 +241,6 @@ T^-(n)=(3\delta_2(n)+\delta_3(n))n^2+O(n).
 
 The [complete coefficients](data/totally-exterior-coefficients.csv) and [full multiple-point catalogue](data/totally-exterior-multiple-types.csv) are available. Paper IV also identifies the fraction of interior conjugates with the ramification density in the moduli space of triangles studied by McMullen (2025), proving concentration at $1/3$ for a uniformly chosen intersection. The complete derivation is in [Paper IV](papers/04-fermat-characters/en/fermat-characters-en.pdf).
 
-## Paper V — Deriving every coefficient of the interior formula
-
-Poonen and Rubinstein determined the coefficients of the interior formula from finitely many polygon counts after establishing restrictions on its form. Using their classification of three concurrent diagonals, Paper V constructs the larger configurations by exact affine intersections. Positive compositions and floor and ceiling functions count the lattice points directly. Möbius and binomial inversion then give the coefficients without polynomial interpolation.
-
-<p align="center"><img src="figures/pr-coefficient-contributions.png" width="730" alt="Signed incidence contributions to the interior count coefficients for divisors 30 and 60"></p>
-
-For example, let $b_j$ count sets of $j$ diagonals meeting at a noncentral interior point. The coefficient of $n\delta_{30}$ in $I(n)$ is obtained by summing the signed contributions of $b_3,\ldots,b_7$,
-
-```math
--2\cdot96+3\cdot95-4\cdot45+5\cdot11-6\cdot1=-38.
-```
-
-All the coefficients of the interior count, region count and multiplicity distributions agree with the original formulas. See [Paper V](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) and the [coefficient table](data/pr-direct-coefficients.csv).
-
 ## Paper VI — Hodge numbers from circular matchings
 
 For two colour sets of $r$ vertices, choose a perfect matching in each direction. The oriented differences define a character of the Fermat hypersurface of dimension $2r-2$. The Hodge types of these matching characters determine a polynomial whose roots recover the complete Hodge profile of the hypergeometric local system. The Hodge width has the following sharp extremal property: two colour sets that occupy separate arcs in every Galois conjugate have equal cardinality at most six. The bound is attained on a regular 42-gon.
@@ -249,7 +249,7 @@ For two colour sets of $r$ vertices, choose a perfect matching in each direction
 
 [Paper VI](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) gives the proof and exact Hodge width distributions. The [illustrated guide (日本語)](docs/reading-guide.ja.md) introduces the successive connections from chord geometry to these Hodge structures.
 
-## Paper VII — The finite-field structure of 42
+## Paper VII — Complete separation classification and the finite-field structure of 42
 
 There are exactly two totally separated rank-six rotation types up to colour exchange, forming one Galois orbit. The extremal configuration is the graph of a primitive root of $\mathbb F_7$ in Chinese remainder coordinates, namely the Welch–Ruzsa cyclic Sidon construction. A Fourier positivity argument excludes even a single semicircular placement of a Welch–Ruzsa set for odd primes $p\ge11$.
 
@@ -257,13 +257,7 @@ There are exactly two totally separated rank-six rotation types up to colour exc
 
 The rank-five configurations are also completely classified: 57 rotation/colour-exchange types and ten Galois orbits, supported at denominators 20, 24, 30, 42 and 60. Their count is $n([20\mid n]+[24\mid n]+4[30\mid n]+36[42\mid n]+2[60\mid n])$. Exactly the denominator-42 types extend to rank six, each uniquely.
 
-## Paper VIII — Which Fermat degrees admit surface generation?
-
-The complete catalogue of surface Hodge characters gives exact rank formulas for the subgroup generated by surfaces in every Fermat degree, either at fixed degree or allowing lifts. Apart from degrees $2^a3^b$, primes and twice primes, full integral generation at fixed degree occurs precisely at 15, 20, 21, 28, 30, 42, 60, 66, 78 and 84. Allowing degree lifts adds 33 and 39. The extremal Welch configurations and 2- and 3-distribution relations generate the full Hodge-character modules in degrees 6, 20 and 42. These are generation results for the specified algebraic constructions; the general algebraicity question also involves higher-dimensional cycles.
-
-<p align="center"><img src="figures/surface-generation-deficiency.png" width="735" alt="Rank deficiencies of surface generation by degree, showing the improvement after lifts"></p>
-
-## Paper IX — When the finite catalogues become infinite
+### When the finite catalogues become infinite
 
 At rank four there are 639 rotation/colour-exchange types, forming 101 Galois orbits. At rank three, the single one-parameter family
 $A_t=\{0,t,1/2-t\}$, $B_t=A_t+1/2$ coexists with 3590 exceptional types (421 Galois orbits). The resulting count grows quadratically along even degrees, whereas the rank-four through rank-six counts are linear in the degree.
@@ -277,6 +271,12 @@ The Sidon property implies that any three points of one colour of a rank-six con
 When the colours have different sizes, the maximum larger size for smaller sizes 2, 3, 4, 5, 6 is respectively **34, 9, 6, 6, 6**. The extremal pairs of sizes 2+34 and 3+9 have primitive denominators 360 and 60, and their exact counts are $n[360\mid n]$ and $9n[60\mid n]$. All unequal-size counts are also determined. For 3+9, one construction takes $A=\{-1/6,0,1/6\}$ and $B$ to consist of all primitive roots of orders 2 through 5, in angle coordinates.
 
 <p align="center"><img src="figures/asymmetric-extremal.png" width="735" alt="Extremal unequal configurations on polygons of sizes 360, 60 and 42"></p>
+
+## Paper VIII — Which Fermat degrees admit surface generation?
+
+The complete catalogue of surface Hodge characters gives exact rank formulas for the subgroup generated by surfaces in every Fermat degree, either at fixed degree or allowing lifts. Apart from degrees $2^a3^b$, primes and twice primes, full integral generation at fixed degree occurs precisely at 15, 20, 21, 28, 30, 42, 60, 66, 78 and 84. Allowing degree lifts adds 33 and 39. The extremal Welch configurations and 2- and 3-distribution relations generate the full Hodge-character modules in degrees 6, 20 and 42. These are generation results for the specified algebraic constructions; the general algebraicity question also involves higher-dimensional cycles.
+
+<p align="center"><img src="figures/surface-generation-deficiency.png" width="735" alt="Rank deficiencies of surface generation by degree, showing the improvement after lifts"></p>
 
 ## Reproduce the results
 
@@ -301,7 +301,7 @@ python3 verify/surface_generation.py --coefficients-output /tmp/surface-coeffici
 python3 verify/hodge_length_obstructions.py
 ```
 
-The exterior formulas are proved in Lean as `PolygonLines.exteriorStatement` (target `Full`). The total count theorem `PolygonLines.mainStatement_of_PR` uses the interior formula of Poonen and Rubinstein as a hypothesis. Papers IV and V add exact Python computations, using python-flint for the cyclotomic-field calculations in Paper IV. See [CLAIMS.md](CLAIMS.md) for the status of each result and the [reproduction guide](docs/reproduction.md) for build commands and proof dependencies.
+The exterior formulas are proved in Lean as `PolygonLines.exteriorStatement` (target `Full`). The total count theorem `PolygonLines.mainStatement_of_PR` uses the interior formula of Poonen and Rubinstein as a hypothesis. Paper IV and the interior derivation in Paper I use exact Python computations, using python-flint for the cyclotomic-field calculations in Paper IV. See [CLAIMS.md](CLAIMS.md) for the status of each result and the [reproduction guide](docs/reproduction.md) for build commands and proof dependencies.
 
 | Path | Contents |
 |---|---|

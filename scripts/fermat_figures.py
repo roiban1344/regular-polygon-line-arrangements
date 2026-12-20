@@ -1,4 +1,4 @@
-"""Illustrations for Papers IV and V (Matplotlib and NumPy)."""
+"""Illustrations for Paper IV and the interior-count section of Paper I (Matplotlib and NumPy)."""
 from pathlib import Path
 from fractions import Fraction as F
 import csv
