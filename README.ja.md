@@ -1,6 +1,6 @@
 # 正多角形の頂点を結ぶ直線配置
 
-[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 V（PDF）](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [論文 VI（PDF）](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [論文 VII（PDF）](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [論文 VIII（PDF）](papers/08-surface-generation/ja/surface-generation-ja.pdf)
+[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 V（PDF）](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [論文 VI（PDF）](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [論文 VII（PDF）](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [論文 VIII（PDF）](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [論文 IX（PDF）](papers/09-lower-rank-separation/ja/lower-rank-separation-ja.pdf)
 
 正 $n$ 角形の相異なる二頂点を通る直線をすべて引いたとき、平面内には何個の交点が生じるだろうか。
 
@@ -30,6 +30,7 @@
 | VI | フェルマー指標と高階超幾何局所系のホッジ数 | [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [幅の分布](data/hodge-width-distribution.csv) |
 | VII | 階数6の分離配置と Welch–Ruzsa の Sidon 集合 | [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [階数6の目録](data/separated-rank-six-types.csv) · [階数5の目録](data/separated-rank-five-types.csv) |
 | VIII | フェルマー曲面によるホッジ指標加群の生成の全次数分類 | [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [階数表](data/surface-generation-ranks.csv) |
+| IX | 階数3・4の完全分類、半回転族と Sidon 集合による充填 | [日本語 PDF](papers/09-lower-rank-separation/ja/lower-rank-separation-ja.pdf) · [English PDF](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf) · [階数3の例外型](data/separated-rank-three-exceptional-types.csv) · [階数4の目録](data/separated-rank-four-types.csv) |
 
 - [図解による読書案内](docs/reading-guide.ja.md)では、正多角形の弦からホッジ理論までの研究の流れを説明する。
 - 定理と公式の全体像は、論文 I の第1節および[個数表](data/README.md)。
@@ -263,6 +264,16 @@ Poonen と Rubinstein は、内部交点数の公式の形を制限した後、�
 
 <p align="center"><img src="figures/surface-generation-deficiency.png" width="735" alt="次数ごとの曲面指標部分群の階数の不足と、持ち上げによる改善"></p>
 
+## 論文 IX — 有限個の型から無限族へ
+
+階数4の配置は639個の回転・色交換同値類、101個のガロア軌道に分類される。階数3ではただ一つの1パラメータ族 $A_t=\{0,t,1/2-t\}$、$B_t=A_t+1/2$ が現れ、さらに3590型（421ガロア軌道）が存在する。このため偶数 $n$ において階数3の配置数は $n$ の二次のオーダーとなる。階数4から6の配置数は一次のオーダーである。
+
+<p align="center"><img src="figures/rank-three-family.png" width="735" alt="異なる正多角形に現れる半回転による1パラメータ族の三つの例"></p>
+
+階数6の配置の一色の任意の3点から、配置全体が一意に定まることを Sidon 性により証明した。階数6まで拡張可能な階数 $r=3,4,5$ の配置はちょうど $n\binom{6}{r}^2[42\mid n]$ 個である。この充填は任意の位数 $q\ge4$ の有限体に一般化され、行と列がすべて相異なる3点組のうち $2/(q-2)$ を覆う。拡張により最小分母が大きくなる場合もあり、例えば正10角形上の階数4の配置は正20角形上で二通り階数5に拡張できる。
+
+<p align="center"><img src="figures/rank-four-degree-lift.png" width="735" alt="正10角形上の階数4の配置と、正20角形における二つの階数5への拡張"></p>
+
 ## 結果の再現
 
 ```sh
@@ -280,6 +291,7 @@ python3 verify/hodge_matchings.py --widths-output /tmp/widths.csv --characters-o
 python3 verify/separated_chords.py
 python3 verify/costas_separation.py --output /tmp/separated-rank-six-types.csv
 python3 verify/rank_five_separation.py --output /tmp/separated-rank-five-types.csv
+python3 verify/lower_rank_separation.py --output-dir /tmp/lower-rank-types --check-polygons 10 21 42 60
 python3 verify/surface_generation.py --coefficients-output /tmp/surface-coefficients.csv --ranks-output /tmp/surface-ranks.csv
 python3 verify/hodge_length_obstructions.py
 ```

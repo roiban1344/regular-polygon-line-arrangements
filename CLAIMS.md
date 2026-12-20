@@ -126,3 +126,15 @@ The mathematical and exact-computation proofs in Papers IV and V have not yet be
 | VIII.2 | Complete classification of full integral generation in both settings | Theorem (computer-assisted) | Paper VIII Theorem 1.2, finite arithmetic bounds, Smith normal forms and Aoki's exceptional generation |
 | VIII.3 | Welch configurations and 2-, 3-distributions generate integrally in degrees 6, 20, 42 | Theorem (computer-assisted) | Paper VIII §5, exact Smith checks |
 | VIII.4 | Exact length-seven obstructions at four displayed fixed degrees; retraction under prime extensions congruent to one | Theorem (computer-assisted for length certificates) | Paper VIII §6, `verify/hodge_length_obstructions.py`; prime-lift retraction proved by hand |
+
+## Paper IX: The finite-to-infinite transition in separated configurations
+
+[Paper IX](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf)
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| IX.1 | Rank three: one half-turn family and 3590 exceptional types (421 Galois orbits); rank four: 639 types (101 Galois orbits) | Theorem (computer-assisted) | Paper IX §1–3, affine congruences and `verify/lower_rank_separation.py` |
+| IX.2 | Exact counts for ranks three and four | Theorem (computer-assisted) | Paper IX §1–2; half-turn family count proved by hand |
+| IX.3 | Any three monochromatic vertices determine the rank-six configuration containing them; exact count of its rank-r deletions | Theorem (given VII.1) | Paper IX §4, Sidon property |
+| IX.4 | Finite-field packing for every prime power q >=4; pair incidences, triple coverage 2/(q-2), block intersection numbers | Theorem | Paper IX §4, finite-field interpolation and double counting |
+| IX.5 | Complete extensions to rank four and five; unique rank-six extension and denominator changes | Theorem (computer-assisted) | Paper IX §4, catalogue incidence computation |

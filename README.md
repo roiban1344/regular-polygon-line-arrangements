@@ -1,6 +1,6 @@
 # Lines through the vertices of a regular polygon
 
-[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [Paper IV (PDF)](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [Paper V (PDF)](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [Paper VI (PDF)](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [Paper VII (PDF)](papers/07-costas-separation/en/costas-separation-en.pdf) · [Paper VIII (PDF)](papers/08-surface-generation/en/surface-generation-en.pdf)
+[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [Paper IV (PDF)](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [Paper V (PDF)](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [Paper VI (PDF)](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [Paper VII (PDF)](papers/07-costas-separation/en/costas-separation-en.pdf) · [Paper VIII (PDF)](papers/08-surface-generation/en/surface-generation-en.pdf) · [Paper IX (PDF)](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf)
 
 Join every pair of vertices of a regular $n$-gon by an entire line. How many distinct intersection points do these lines form in the plane?
 
@@ -30,6 +30,7 @@ Paper I determines closed formulas for the whole arrangement, completing the eve
 | VI | Fermat characters and higher-rank hypergeometric Hodge numbers | [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [Width data](data/hodge-width-distribution.csv) |
 | VII | Rank-six separation and the Welch–Ruzsa Sidon set | [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [Rank-six catalogue](data/separated-rank-six-types.csv) · [Rank-five catalogue](data/separated-rank-five-types.csv) |
 | VIII | Complete degree classification for generating Hodge characters from Fermat surfaces | [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [Rank data](data/surface-generation-ranks.csv) |
+| IX | Finite and infinite families of ranks three and four; Sidon packing | [English PDF](papers/09-lower-rank-separation/en/lower-rank-separation-en.pdf) · [日本語 PDF](papers/09-lower-rank-separation/ja/lower-rank-separation-ja.pdf) · [Rank-three catalogue](data/separated-rank-three-exceptional-types.csv) · [Rank-four catalogue](data/separated-rank-four-types.csv) |
 
 - [Illustrated reading guide (日本語)](docs/reading-guide.ja.md) explains the progression from chords to Hodge structures.
 - For the main theorems, see §1 of Paper I and [the count table](data/README.md).
@@ -262,6 +263,17 @@ The complete catalogue of surface Hodge characters gives exact rank formulas for
 
 <p align="center"><img src="figures/surface-generation-deficiency.png" width="735" alt="Rank deficiencies of surface generation by degree, showing the improvement after lifts"></p>
 
+## Paper IX — When the finite catalogues become infinite
+
+At rank four there are 639 rotation/colour-exchange types, forming 101 Galois orbits. At rank three, the single one-parameter family
+$A_t=\{0,t,1/2-t\}$, $B_t=A_t+1/2$ coexists with 3590 exceptional types (421 Galois orbits). The resulting count grows quadratically along even degrees, whereas the rank-four through rank-six counts are linear in the degree.
+
+<p align="center"><img src="figures/rank-three-family.png" width="735" alt="Three configurations from the half-turn family on polygons of increasing size"></p>
+
+The Sidon property implies that any three points of one colour of a rank-six configuration determine the entire two-colour configuration uniquely. Exactly $n\binom{6}{r}^2[42\mid n]$ rank-$r$ configurations extend to rank six for $r=3,4,5$. This packing generalizes to every finite field of order $q\ge4$, and covers exactly $2/(q-2)$ of the triples with distinct rows and columns. Some lower-rank extensions require increasing the primitive denominator: for instance a rank-four configuration on the 10-gon has two rank-five extensions on the 20-gon.
+
+<p align="center"><img src="figures/rank-four-degree-lift.png" width="735" alt="A rank-four configuration on a regular 10-gon and two rank-five extensions on the 20-gon"></p>
+
 ## Reproduce the results
 
 ```sh
@@ -279,6 +291,7 @@ python3 verify/hodge_matchings.py --widths-output /tmp/widths.csv --characters-o
 python3 verify/separated_chords.py
 python3 verify/costas_separation.py --output /tmp/separated-rank-six-types.csv
 python3 verify/rank_five_separation.py --output /tmp/separated-rank-five-types.csv
+python3 verify/lower_rank_separation.py --output-dir /tmp/lower-rank-types --check-polygons 10 21 42 60
 python3 verify/surface_generation.py --coefficients-output /tmp/surface-coefficients.csv --ranks-output /tmp/surface-ranks.csv
 python3 verify/hodge_length_obstructions.py
 ```

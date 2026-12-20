@@ -60,6 +60,10 @@ jobs:
           diff -u data/separated-rank-six-types.csv /tmp/separated-rank-six-types.csv
           python3 verify/rank_five_separation.py --output /tmp/separated-rank-five-types.csv
           diff -u data/separated-rank-five-types.csv /tmp/separated-rank-five-types.csv
+          python3 verify/lower_rank_separation.py --output-dir /tmp/lower-rank-types --check-polygons 10 12 15 21 24 30 42 60
+          diff -u data/separated-rank-three-exceptional-types.csv /tmp/lower-rank-types/separated-rank-three-exceptional-types.csv
+          diff -u data/separated-rank-three-family-extensions.csv /tmp/lower-rank-types/separated-rank-three-family-extensions.csv
+          diff -u data/separated-rank-four-types.csv /tmp/lower-rank-types/separated-rank-four-types.csv
           python3 verify/hodge_length_obstructions.py
       - name: Exact Fermat-character incidence computations
         run: |

@@ -116,3 +116,14 @@ python3 scripts/costas_surface_figures.py  # NumPy and Matplotlib
 The rank-five and rank-six enumerations use the rank-two catalogue and the generic maximum equivalence class containing a diameter. The rank-five finite reduction additionally solves affine congruences, and the verifier checks that the denominator-42 types are exactly the deletions from rank six. The surface generation computation uses exact integer ranks, Smith normal forms, and finite divisor Möbius inversion; the representation-theoretic reduction of Paper VIII justifies the finite support for all degrees. Short length obstructions are verified by an exact encoding of conjugate profiles. CI compares the four generated tables with the committed CSV files.
 
 階数5・6の配置の列挙は論文 IV の弦対の完全分類に基づく。階数5の有限域への還元には一次合同式を用いる。分母42の配置が階数6の配置から各色1点を除いたものに一致することも検証する。曲面指標の階数計算は厳密な整数行列の階数・Smith 標準形・有限な約数メビウス反転を用いる。符号商の分解による有限域への還元は論文 VIII に証明した。
+
+## Paper IX / 論文 IX
+
+```sh
+python3 verify/lower_rank_separation.py --output-dir /tmp/lower-rank-types --check-polygons 10 12 15 21 24 30 42 60
+python3 scripts/lower_rank_figures.py  # NumPy and Matplotlib
+```
+
+The lower-rank verifier exhausts the possible affine endpoint selections, solves their congruences over the rationals, reduces the remaining configurations to the 479 special chord lengths, and checks every finite representative in all conjugates. It separately computes extension profiles using the higher-rank catalogues. The optional `--check-polygons` degrees are verified independently using the circular gaps of each conjugate. CI compares the three generated CSV files with the committed catalogues.
+
+階数3・4について一次関数の端点の選び方を尽くし、合同式を有理数で解いて残る配置を479個の弦長に還元する。有限型について全共役で直接照合する。さらに高階の目録から拡張数を計算する。`--check-polygons` で指定した次数について、各共役の円弧の隙間を用いた独立な列挙でも検証する。
