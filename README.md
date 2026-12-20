@@ -1,6 +1,6 @@
 # Lines through the vertices of a regular polygon
 
-[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II research programme](docs/paper-ii.md)
+[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf)
 
 Join every pair of vertices of a regular $n$-gon by an entire line. How many distinct intersection points do these lines form in the plane?
 
@@ -23,7 +23,7 @@ Paper I determines closed formulas for the whole arrangement, completing the eve
 | Paper | Subject | Material |
 |---|---|---|
 | I | Intersection counts for even $n$ | [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) |
-| II | Galois orbits and points that remain inside the circle under every conjugation | [Research programme](docs/paper-ii.md) (in preparation) |
+| II | Galois orbits and totally interior points | [English PDF](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [日本語 PDF](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [Further research](docs/paper-ii.md) |
 
 - For the main theorems, see §1 of Paper I and [the count table](data/README.md).
 - For the geometric idea, see the worked example below and §§5–7 of Paper I.
@@ -134,7 +134,32 @@ Relabelling the vertices by $k\mapsto uk$ with $\gcd(u,n)=1$ preserves incidence
   <img src="figures/galois-18.png" width="720" alt="Five concurrent lines inside an 18-gon and their exterior conjugate under multiplication by five">
 </p>
 
-The upcoming research investigates orbit-by-orbit explanations of the multiplicity identities and the classification of intersections whose conjugates all stay inside the circle. The [research programme](docs/paper-ii.md) states the established starting point, testable conjectures and the remaining proof problems.
+Paper II resolves the classification and the intersection counts for points whose conjugates all stay inside the circle. The connection is with finite matrix groups. For a nonvertex intersection $P$, two companion matrices associated with the incident lines preserve the Hermitian form
+
+```math
+H(P)=\begin{pmatrix}1&P\\\overline P&1\end{pmatrix}.
+```
+
+Every conjugate of $P$ is inside exactly when the corresponding group is finite. Finite projective groups therefore reduce the geometry to kites and 30 exceptional four-vertex configurations.
+
+| Projective group | Non-kite configurations |
+|---|---:|
+| Tetrahedral $A_4$ | 3 |
+| Octahedral $S_4$ | 5 |
+| Icosahedral $A_5$ | 22 |
+
+<p align="center"><img src="figures/totally-interior-types.png" width="730" alt="Thirty non-kite configurations with all conjugates inside the circle"></p>
+
+The resulting count $T(n)$ of noncentral totally interior points for even $n$ is
+
+```math
+\begin{aligned}
+T(n)={}&\frac{n(n-2)}4-\frac n2\delta_4\\
+&+n(\delta_6+2\delta_{10}+2\delta_{12}+2\delta_{20}+\delta_{24}+4\delta_{30}+4\delta_{60}).
+\end{aligned}
+```
+
+For odd $n$, $T(n)=6n\delta_{15}$. The multiplicity formulas and the full six- and seven-fold Galois orbit classification are in [Paper II](papers/02-galois-orbits/en/galois-orbits-en.pdf). The [further research programme](docs/paper-ii.md) discusses totally exterior points, the proportion of interior conjugates and higher-rank interlacing.
 
 ## Reproduce the results
 
@@ -142,6 +167,8 @@ The upcoming research investigates orbit-by-orbit explanations of the multiplici
 python3 verify/run_all.py        # independent enumeration-based check
 python3 scripts/count_table.py   # regenerate the CSV using the closed formulas
 python3 proof/run.py             # exact rational computation of the proof
+python3 verify/totally_interior.py
+python3 verify/high_multiplicity.py
 ```
 
 The exterior formulas are proved in Lean as `PolygonLines.exteriorStatement` (target `Full`). The total count theorem `PolygonLines.mainStatement_of_PR` uses the interior formula of Poonen and Rubinstein as a hypothesis. See [CLAIMS.md](CLAIMS.md) for the status of each result and the [reproduction guide](docs/reproduction.md) for build commands and proof dependencies.

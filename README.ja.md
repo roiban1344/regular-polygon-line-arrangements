@@ -1,6 +1,6 @@
 # 正多角形の頂点を結ぶ直線配置
 
-[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II の研究計画](docs/paper-ii.ja.md)
+[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf)
 
 正 $n$ 角形の相異なる二頂点を通る直線をすべて引いたとき、平面内には何個の交点が生じるだろうか。
 
@@ -23,7 +23,7 @@
 | 論文 | テーマ | 資料 |
 |---|---|---|
 | I | 偶数の場合の交点数 | [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) |
-| II | 交点のガロア軌道と、すべての共役が円内にとどまる配置 | [研究計画](docs/paper-ii.ja.md)（準備中） |
+| II | 交点のガロア軌道と、すべての共役が円内にある配置 | [日本語 PDF](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [English PDF](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [今後の研究](docs/paper-ii.ja.md) |
 
 - 定理と公式の全体像は、論文 I の第1節および[個数表](data/README.md)。
 - 証明の幾何学的な発想は、後述の具体例および論文 I の第5〜7節。
@@ -133,7 +133,32 @@ G=(u,u,v,w,w),\qquad u,v,w>0,\qquad u+v+w=\tfrac12.
   <img src="figures/galois-18.png" width="720" alt="正18角形の内部で5本の直線が交わる配置と、頂点番号を5倍した円外の共役な配置">
 </p>
 
-続編では、このガロア作用を用いて内外の重複度別の個数が一致する理由を軌道ごとに説明し、すべての共役が円内にとどまる配置を分類することを目指す。[研究計画](docs/paper-ii.ja.md)に、現時点の出発点、検証可能な予想、残る証明課題を記載した。
+論文 II では、すべてのガロア共役が円内にある交点を完全に分類し、重複度別の個数を決定した。証明の鍵は、交点 $P$ と有限線形群との関係である。二本の共点直線に付随するコンパニオン行列はエルミート形式
+
+```math
+H(P)=\begin{pmatrix}1&P\\\overline P&1\end{pmatrix}
+```
+
+を保存する。すべての共役が円内にあることは、この二行列の生成する群が有限であることと同値である。有限射影線形群の分類を利用すると、凧形の族と次の30型に帰着される。
+
+| 射影群 | 凧形以外の配置の型数 |
+|---|---:|
+| 正四面体群 $A_4$ | 3 |
+| 正八面体群 $S_4$ | 5 |
+| 正二十面体群 $A_5$ | 22 |
+
+<p align="center"><img src="figures/totally-interior-types.png" width="730" alt="すべての共役で対角線が交差する凧形以外の30型"></p>
+
+中心を除き、すべての共役が円内にある交点の個数を $T(n)$ とすると、偶数 $n$ の場合は
+
+```math
+\begin{aligned}
+T(n)={}&\frac{n(n-2)}4-\frac n2\delta_4\\
+&+n(\delta_6+2\delta_{10}+2\delta_{12}+2\delta_{20}+\delta_{24}+4\delta_{30}+4\delta_{60})
+\end{aligned}
+```
+
+であり、奇数 $n$ では $T(n)=6n\delta_{15}$ となる。重複度別の公式および6・7重点のガロア軌道の完全分類は[論文 II](papers/02-galois-orbits/ja/galois-orbits-ja.pdf)に示した。[今後の研究課題](docs/paper-ii.ja.md)では、全共役が円外にある交点、共役が円内にある割合の分布、高階の超幾何群への拡張を考察する。
 
 ## 結果の再現
 
@@ -141,6 +166,8 @@ G=(u,u,v,w,w),\qquad u,v,w>0,\qquad u+v+w=\tfrac12.
 python3 verify/run_all.py        # 列挙による独立な照合
 python3 scripts/count_table.py   # 公式からCSVを再生成
 python3 proof/run.py             # 厳密な有理数演算による証明の計算
+python3 verify/totally_interior.py
+python3 verify/high_multiplicity.py
 ```
 
 円外の公式は Lean における `PolygonLines.exteriorStatement`（ターゲット `Full`）として証明されている。全交点数の定理 `PolygonLines.mainStatement_of_PR` は、Poonen と Rubinstein の内部の公式を仮定とする。各結果の証明状況は [CLAIMS.md](CLAIMS.md) を、ビルドコマンドと証明の依存関係は[再現手順](docs/reproduction.md)を参照されたい。

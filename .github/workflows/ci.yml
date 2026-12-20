@@ -40,6 +40,11 @@ jobs:
           python3 verify/galois_examples.py
           python3 scripts/count_table.py --output /tmp/polygon-counts.csv
           diff -u data/counts.csv /tmp/polygon-counts.csv
+          python3 verify/totally_interior.py --output /tmp/totally-interior-orbits.csv --types-output /tmp/monodromy-types.csv
+          diff -u data/totally-interior-orbits.csv /tmp/totally-interior-orbits.csv
+          diff -u data/monodromy-types.csv /tmp/monodromy-types.csv
+          python3 verify/high_multiplicity.py --output /tmp/high-multiplicity-orbits.csv
+          diff -u data/high-multiplicity-orbits.csv /tmp/high-multiplicity-orbits.csv
 
   paper:
     runs-on: ubuntu-latest
