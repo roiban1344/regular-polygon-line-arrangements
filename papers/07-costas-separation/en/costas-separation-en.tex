@@ -1,20 +1,25 @@
 \documentclass[a4paper,11pt]{article}
-\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,placeins}
 \usepackage[margin=25mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
-\title{Extremal separated configurations and the Welch--Ruzsa Sidon set}
+\newcommand{\dd}{\delta}
+\newcommand{\QZ}{\mathbb Q/\mathbb Z}
+\title{Totally separated polygon configurations:\\ complete classification and Welch--Ruzsa Sidon sets}
 \author{roiban1344}
 \date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We classify pairs of six-point sets on a regular polygon which occupy separate circular arcs in every cyclotomic conjugate. There are exactly two rotation types up to colour exchange, forming one Galois orbit, of primitive denominator 42. This extremal configuration coincides with the Welch Costas array and Ruzsa cyclic Sidon set constructed from $\mathbb F_7$. Using nonnegativity of a Fourier polynomial we prove that the corresponding construction for any odd prime $p\ge11$ cannot lie in an open semicircle, even for one conjugate.
-We also completely classify rank-five configurations, obtaining ten Galois orbits and a divisor formula for their number.
+We classify pairs of disjoint sets of regular polygon vertices that occupy separate circular arcs in every cyclotomic conjugate. For equal colour sizes, rank six has two rotation types up to colour exchange, forming one Galois orbit of primitive denominator 42; rank five has 57 types in ten orbits; rank four has 639 types in 101 orbits; and rank three has one half-turn family and 3590 exceptional types in 421 orbits. Together with the rank-two classification, this gives a complete description for equal colour sizes of at least two. We derive divisor formulas for the counts and determine extensions between ranks. The rank-six configuration is the Welch--Ruzsa cyclic Sidon set over $\mathbb F_7$. Fourier nonnegativity excludes semicircular containment for the corresponding construction at all odd primes $p\ge11$. Its Sidon property implies that a monochromatic triple determines its entire rank-six pair; the packing extends to every prime power $q\ge4$. For unequal colours with smaller size $2,3,4,5,6$, the sharp larger-size bounds are $34,9,6,6,6$, and we determine all counts. The classification uses the rank-two character catalogue and exact rational enumeration.
 \end{abstract}
-\section{Classification of rank-six separated configurations}
-Two disjoint sets of equally many polygon vertices are \emph{separated} when each colour occupies one of two disjoint circular arcs. Call them totally separated when every cyclotomic conjugate is separated. We represent angles by $\mathbb Q/\mathbb Z$, with one full turn equal to one. Paper VI~\cite{VI} proved that each set of a totally separated configuration has at most six vertices.
+\tableofcontents
+
+\section{Classification of rank-six separated configurations}\label{sec:rank-six}
+Two disjoint sets $A,B\subset\QZ$ of polygon vertices are \emph{separated} when each colour occupies one of two disjoint circular arcs. Call them \emph{totally separated} when every cyclotomic conjugate is separated. For equal colour sizes, call their common cardinality $r$ the rank. One full turn has length one, and the primitive denominator is the smallest $d$ such that a common rotation places all vertices on the regular $d$-gon. Types are counted up to rotation and colour exchange; a Galois orbit further identifies multiplication by units modulo $d$. In counts on the regular $n$-gon actual rotations are counted separately, with colour exchange identified.
+
+Paper VI~\cite{VI} proved $r\le6$. Rank two follows from Paper IV~\cite{IV} and the parallel chord family. We begin at rank six, identify the finite-field structure of the extremal configuration, then classify ranks five, four and three. Finally we determine extensions and counts for unequal sizes with both colours of size at least two.
 
 \begin{theorem}[Computer-assisted]\label{thm:extreme}
 Totally separated configurations of six points in each colour have exactly two types up to rotation and colour exchange:
@@ -37,7 +42,7 @@ It contains the antipodal pair $x/2+1/4,x/2+3/4$. But the largest equivalence cl
 
 Rotate the first colour to contain zero and append its remaining angles increasingly, allowing only differences from the eligible set. For the first chord, the candidate sets containing the second colour are its equivalence classes of size at least six. Each new chord refines these sets by its own equivalence relation, and pieces of size less than six can be discarded. Any actual second set remains contained in one retained piece at each step, proving completeness. Exact rational enumeration visits 1003 nodes and produces 12 normalized ordered solutions. Two remain up to rotation and colour exchange, as listed. They are related by reflection followed by rotation. The script \texttt{verify/costas\_separation.py} reproduces the enumeration and separately checks all conjugates of the displayed solutions.
 \end{proof}
-\section{The finite-field structure of 42}
+\section{The finite-field structure of 42}\label{sec:field}
 Let $p$ be an odd prime, $m=p-1$, $N=pm$, and $g$ a primitive root in $\mathbb F_p$. Use the Chinese remainder theorem to define
 \[
  S_{p,g}=\{a\in\mathbb Z/N\mathbb Z:
@@ -60,7 +65,7 @@ The Fourier power spectrum is consequently
 Indeed the off-diagonal differences form the product of both nonzero residue sets; the corresponding exponential sums are $-1$ for nontrivial frequencies and the group order minus one for trivial frequencies.
 
 A nontrivial translation preserving a Sidon set of at least two points would repeat a difference. Thus the stabilizer of either colour is trivial, and the stabilizer of the unordered colour pair consists of the identity and the half-turn.
-\begin{corollary}
+\begin{corollary}\label{cor:rank-six-count}
 The number of totally separated rank-six configurations in the regular $n$-gon, with the colour sets unordered, is $n[42\mid n]$.
 \end{corollary}
 \begin{proof}
@@ -129,7 +134,7 @@ Since the diameter admits only classes of size at most four, at least one of the
 \]
 The possible slopes are $-1,0,1/2,1,2$. None makes $3s-1$ vanish. On each interval $[k/3,(k+1)/3)$ the equation has finitely many rational solutions. Hence all chord lengths are constrained by the union of $E$, the preimages just described (including zero as a possible value of $t$ for convenience), and the solutions of these affine congruences.
 
-This union contains 1463 lengths in $(0,1)$, of which 1462 have an equivalence class of size at least five. Apply the same refinement search as in Section 1 with a threshold of five. Exact enumeration visits 2687 nodes and yields 440 normalized ordered solutions. Normalizing by rotation and colour exchange and then by unit multiplication gives the types in the table. Each type contributes $n/h$ configurations, where $h$ is the order of its rotation stabilizer as an unordered colour pair. Summing $1/h$ by denominator gives the last column. All 57 representatives are separately verified in every conjugate.
+This union contains 1463 lengths in $(0,1)$, of which 1462 have an equivalence class of size at least five. Apply the same refinement search as in Section~\ref{sec:rank-six} with a threshold of five. Exact enumeration visits 2687 nodes and yields 440 normalized ordered solutions. Normalizing by rotation and colour exchange and then by unit multiplication gives the types in the table. Each type contributes $n/h$ configurations, where $h$ is the order of its rotation stabilizer as an unordered colour pair. Summing $1/h$ by denominator gives the last column. All 57 representatives are separately verified in every conjugate.
 
 Deleting one point of each colour from the two rank-six rotation types, then normalizing, produces exactly the 42 rank-five rotation types of denominator 42 in the table. The rank-six count is $n$ if $42\mid n$, so there are $36n$ such deletions counted with their parent configuration. The rank-five count for this denominator is also $36n$, and every such configuration occurs among the deletions. Equality gives uniqueness of the parent. The computations, including the equality of the deletion and rank-five catalogues, are reproduced by \texttt{verify/rank\_five\_separation.py}.
 \end{proof}
@@ -152,10 +157,356 @@ $d$&$A$&$B$\\\midrule
 \end{tabular}
 \caption{Representatives of the ten rank-five Galois orbits. The entries are residues modulo the primitive denominator $d$.}
 \end{table}
+
+\section{Classification and enumerative formulas at ranks three and four}
+\begin{theorem}[Computer-assisted]\label{thm:classification}
+At rank three the only one-parameter family, up to rotation and colour exchange, is
+\begin{equation}\label{eq:family}
+ A_t=\{0,t,\tfrac12-t\},\qquad B_t=A_t+\tfrac12
+ \quad(t\in\QZ\setminus\{0,\tfrac14,\tfrac12,\tfrac34\}).
+\end{equation}
+There are 3590 further rotation types forming 421 Galois orbits. At rank four there are exactly 639 rotation types forming 101 Galois orbits. Their primitive denominators, numbers of types and Galois orbits, and rotation counts per $n$, excluding \eqref{eq:family}, are given in Table~\ref{tab:catalogue}.
+\end{theorem}
+
+Put $\dd_d(n)=[d\mid n]$ and denote the number of rank-$r$ configurations in the regular $n$-gon by $C_r(n)$.
+\begin{corollary}\label{cor:counts}
+For all $n\ge3$,
+\begin{align*}
+\frac{C_3(n)}{n}={}&\frac{n-2}{4}\dd_2-\frac12\dd_4-\frac12\dd_6
+ +7\dd_{10}+39\dd_{12}+19\dd_{14}+6\dd_{15}\\
+ &+117\dd_{18}+182\dd_{20}+2\dd_{21}+258\dd_{24}
+ +726\dd_{30}+6\dd_{36}\\
+ &+1177\dd_{42}+972\dd_{60}+4\dd_{78}+12\dd_{90}+8\dd_{120},\\
+\frac{C_4(n)}{n}={}&\tfrac12\dd_{10}+\tfrac52\dd_{12}+\dd_{14}
+ +6\dd_{18}+35\dd_{20}\\
+ &+41\dd_{24}+138\dd_{30}+264\dd_{42}+90\dd_{60}.
+\end{align*}
+In particular $C_3(n)=n^2/4+O(n)$ on the even integers, while $C_r(n)=O(n)$ for $r\ge4$.
+\end{corollary}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrr}\toprule
+ &\multicolumn{3}{c}{Rank 3, exceptional}&\multicolumn{3}{c}{Rank 4}\\
+$d$&Types&Orbits&Coefficient&Types&Orbits&Coefficient\\\midrule
+10&7&3&7&1&1&$1/2$\\
+12&41&15&39&4&3&$5/2$\\
+14&20&4&19&2&1&1\\
+15&6&2&6&0&0&0\\
+18&120&20&117&9&2&6\\
+20&186&27&182&40&8&35\\
+21&2&1&2&0&0&0\\
+24&262&44&258&46&12&41\\
+30&738&110&726&152&32&138\\
+36&6&1&6&0&0&0\\
+42&1194&107&1177&285&27&264\\
+60&980&84&972&100&15&90\\
+78&8&1&4&0&0&0\\
+90&12&1&12&0&0&0\\
+120&8&1&8&0&0&0\\\midrule
+Total&3590&421&&639&101&\\\bottomrule
+\end{tabular}
+\caption{Complete finite catalogues by primitive denominator. A coefficient is the sum of the reciprocals of the rotation stabilizer orders.}
+\label{tab:catalogue}
+\end{table}
+
+\section{The half-turn family}
+For $0<t<1/2$, the points of $A_t$ other than 0 lie strictly between 0 and $1/2$, and their partners in $B_t$ lie strictly between $1/2$ and 1. The same argument, with the other semicircle, applies for $1/2<t<1$. Any cyclotomic conjugate of the six points multiplies $t$ by a unit of an even modulus, and fixes $1/2$. The configuration is therefore totally separated. The four excluded parameters are exactly those producing repeated endpoints.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.90\linewidth]{../../../figures/rank-three-family.pdf}
+\caption{Three members of the half-turn family. The points $t$ and $1/2-t$ remain symmetric about the quarter-turn. The two colours occupy opposite circular arcs.}
+\end{figure}
+
+The family occurs only for even $n$. For a fixed even $n$, there are $n-2-2\dd_4(n)$ allowed residues for $t$. Rotate the configuration in \eqref{eq:family} to put a chosen vertex of the first colour at 0. This vertex will be called an anchor if the other two vertices sum to $1/2$ relative to it. More generally an anchor $a\in A$ satisfies
+\[
+ \sum_{x\in A}x-3a=\tfrac12\quad\bmod1.
+\]
+Two different anchors in the same colour differ by $1/3$ or $2/3$. With one anchor at 0, this happens exactly for $t=1/6,1/3,2/3,5/6$. Those four values give the unique family type of primitive denominator six, the two consecutive triples of a hexagon. There are $n/2$ such configurations when $6\mid n$ by their half-turn stabilizer, and no others have two anchors of one colour.
+
+For every other configuration, its generation by a rotation and a parameter $t$ has multiplicity four: choose the colour and order the two non-anchor vertices. The hexagon type has multiplicity eight because each colour has two anchors. Thus the family contributes
+\[
+ \frac{n}{4}\bigl((n-2)\dd_2-2\dd_4-2\dd_6\bigr)
+\]
+configurations. For each exceptional type of denominator $d$ and rotation stabilizer order $h$, there are $n/h$ configurations when $d\mid n$. Summing over the finite catalogues proves Corollary~\ref{cor:counts}.
+
+\section{Finite reduction at ranks three and four}\label{sec:finite-reduction}
+\subsection{The classes for a fixed chord}
+In a circular two-colour word, there is an alternating subsequence of four vertices precisely when the colours occupy more than two blocks. Hence total separation is equivalent to requiring every chord of one colour and every chord of the other colour to be noncrossing under every conjugation.
+
+For a fixed chord $(0,x)$, the equivalence relation used in Papers VI and VII groups the other vertices by their arc-membership profiles under the Galois action. A class of cardinality at least three must contain a nonparallel pair. By the rank-two catalogue of Paper IV, the nonparallel pairs are given by the 32 affine families and 101 exceptional orbits; parallel partners have the form $y,x-y$. For this fixed $x$, the six generic classes are the sets
+\begin{align*}
+ G_0(x)&=\{-x,\tfrac12,\tfrac x2+\tfrac14,\tfrac x2+\tfrac34,x+\tfrac12,2x\},\\
+ G_{1,k}(x)&=\{-\tfrac x2+\tfrac k2,\tfrac x2+\tfrac13+\tfrac k2,
+                   \tfrac x2+\tfrac23+\tfrac k2,\tfrac{3x}2+\tfrac k2\},\quad k=0,1,\\
+ G_{2,k}(x)&=\{-\tfrac x3+\tfrac k3,\tfrac x3+\tfrac12-\tfrac k3,
+                 \tfrac{2x}3+\tfrac12+\tfrac k3,\tfrac{4x}3-\tfrac k3\},\quad k=0,1,2.
+\end{align*}
+All values are taken modulo one. These follow by taking connected components of the graph of affine endpoint functions, with edges from the nonparallel families and parallel partners. This graph has 32 nonparallel branches. Its coincidences of distinct functions (including the chord endpoints 0 and $x$), together with the exceptional lengths, give a set $E$ of 479 rational lengths. For $x\notin E$, these six generic classes exhaust classes of size at least three. At a special length the graph is evaluated exactly at $x$, using both the affine and exceptional pairs.
+
+\subsection{Configurations containing a generic chord}
+Suppose some chord of either colour has $x\notin E$. Rotate and exchange colours so it is $(0,x)$ in the first colour. The second colour $B$ consists of $r$ affine functions selected from one of the six displayed classes. There are 40 such selections for $r=3$ and 20 for $r=4$. Denote the selected functions by $b_i(x)$, with rational coefficients.
+
+Every generic class has at most two functions of any one slope. Choose two selected functions $y,z$ with distinct slopes. Use the orientation for which the slope of $z-y$ is positive. Put $t=z(x)-y(x)\bmod1$. If $t\in E\cup\{0\}$, its preimage is a finite set of rational $x$. For every such candidate we compute all completions of the first colour using the fixed-chord classes for all chords of $B$. In detail, for each chord $(b_i,b_j)$ we translate its classes by $b_i$ and retain the classes containing $0,x$. Intersecting these choices for every chord of $B$ gives all possible first colours as their $r$-element subsets containing $0,x$.
+
+If $t\notin E\cup\{0\}$, the first colour lies in $y(x)+G(t)$ for one of the displayed classes. Write $t=z(x)-y(x)-k$ where $k$ is the integer part of the difference. Its possible values for $0<x<1$ form a finite set. Every endpoint of the first colour then has the form
+\[
+ f(x)=y(x)+g(z(x)-y(x)-k)
+\]
+for one affine function $g$ of the chosen class. The first colour contains $0,x$. Choosing the functions $f,h$ that give these two points imposes the affine congruences
+\[
+ f(x)\equiv0,\qquad h(x)\equiv x\pmod1.
+\]
+If either congruence is nonidentical, the solutions are finite and can be tested by the same completion method. If both are identities, choose $r-2$ further functions. This constructs a finite list of parametric two-colour patterns; coincidences of entire endpoint functions are discarded.
+
+\subsection{Testing the parametric patterns}
+For each parametric pattern test every pair of chords from opposite colours. After subtracting the first endpoint, write their three remaining coordinates as the affine vector $P(x)=(X(x),Y(x),Z(x))$. Parallelism holds precisely when $Y+Z-X=0\bmod1$. Each of the 32 nonparallel affine circles of Paper IV has the form
+\[
+ c+v(\QZ),\qquad c\in(\QZ)^3,\quad v\in\mathbb Z^3,\quad \gcd(v_1,v_2,v_3)=1.
+\]
+Choose $u\in\mathbb Z^3$ with $u\cdot v=1$. Membership in this circle is equivalent to
+\[
+ P-c-v\bigl(u\cdot(P-c)\bigr)=0\quad\bmod1.
+\]
+These are affine congruences in $x$. The exceptional points are checked by the three coordinate congruences, or, equivalently, by taking the preimages of their first-chord lengths and testing the other two coordinates.
+
+Thus for each chord pair, the permissible parameters are either the whole line or a finite set. If any pair yields a finite set, further testing need consider only those parameters. If every pair yields the whole line, the pattern is totally separated wherever the vertices are distinct.
+
+The numbers of candidate patterns, finite parameter tests (counted separately for each selected $B$), and resulting types are
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+$r$&$B$ selections&Patterns&Whole lines&Tests&Finite types\\\midrule
+3&40&193&7&14440&48\\
+4&20&114&0&5780&0\\\bottomrule
+\end{tabular}
+\end{center}
+The seven whole-line patterns at rank three all satisfy $B=A+1/2$ and have an anchor $a$ with $\sum A-3a=1/2$ identically. They therefore belong to \eqref{eq:family}. The 48 finite types at rank three also lie in that family, as confirmed by the same two equalities after substitution. There are no rank-four configurations in this case.
+
+\subsection{Configurations containing only special chords}
+Every remaining chord length belongs to the finite set $E$. Rotate the first colour to contain 0, and construct its remaining vertices in increasing order with all differences in $E$. For each appended vertex, refine the candidate classes for $B$ by the equivalence relation for every newly introduced chord; classes of size below $r$ are removed. At completion require every difference in $B$ to belong to $E$ as well. Any valid pair survives every step, and the final test makes the enumeration exhaustive.
+
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$r$&Search nodes&Ordered solutions&Finite rotation types&Galois orbits\\\midrule
+3&3482&21831&3590&421\\
+4&3368&4624&639&101\\\bottomrule
+\end{tabular}
+\end{center}
+The ordered solutions are normalized with the first colour containing 0. The last two columns identify rotations, colour exchange and then unit multiplication, after removing the rank-three family. The verifier also checks each remaining representative directly in every conjugate. This proves Theorem~\ref{thm:classification}. All computations use rational numbers and reproduce Table~\ref{tab:catalogue} in \texttt{verify/lower\_rank\_separation.py}.
+
+\section{Extensions and the Sidon packing at rank six}
+\begin{theorem}\label{thm:packing}
+A triple of vertices in one colour of a rank-six configuration uniquely determines the unordered rank-six colour pair containing it as a monochromatic triple. In particular, for $r=3,4,5$, the number of rank-$r$ configurations in the regular $n$-gon that extend to rank six is
+\[
+ n\binom{6}{r}^{\!2}\dd_{42}(n).
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:extreme} and Section~\ref{sec:field}, the individual colours of the rank-six configurations are translates of a cyclic Sidon set $S$ of size six and its reflection $-S$ in the subgroup of order 42, and the other colour is its half-turn translate. In an ambient polygon whose size is divisible by 42, blocks on distinct cosets of that subgroup are disjoint. Work within a coset.
+
+For two distinct translates of $S$, two common points would repeat an ordered nonzero difference of $S$, contrary to the Sidon property. The same holds for two translates of $-S$. An intersection $S\cap(t-S)$ consists of elements $s$ with $s+s'=t$ for some $s'\in S$. The Sidon property implies uniqueness of the unordered pair $\{s,s'\}$, with repeated elements allowed. Indeed equality $a+b=c+d$ of distinct unordered pairs would give a repeated nonzero ordered difference $a-c=d-b$. Therefore an intersection of opposite orientations has at most two points. No two distinct blocks can contain the same triple, and each block determines its other colour by a half-turn.
+
+When $42\mid n$, there are exactly $n$ rank-six pairs (Corollary~\ref{cor:rank-six-count}). Deleting $6-r$ points of each colour has $\binom6r^2$ possibilities. The monochromatic triple property makes all resulting rank-$r$ pairs distinct for different parents. Otherwise rank six does not occur.
+\end{proof}
+
+In Chinese remainder coordinates $(j,y)\in\mathbb Z/6\times\mathbb F_7$ the blocks are
+\[
+ \{(j,a\,5^{\varepsilon j}+b):j\in\mathbb Z/6\},
+ \qquad a\in\mathbb F_7^\times,\quad b\in\mathbb F_7,\quad \varepsilon=\pm1 .
+\]
+A pair of points in distinct rows and distinct columns lies in exactly two of the 84 blocks, one for each orientation: interpolate the two values of $a,b$ using the distinct values of $5^{\varepsilon j}$. A pair sharing a row or a column lies in no block. This gives a finite-field description of the packing and its pair incidences.
+
+\begin{theorem}\label{thm:finitefield}
+Let $q\ge4$ be a prime power and $g$ a generator of $\mathbb F_q^\times$. On the $(q-1)\times q$ grid $\mathbb Z/(q-1)\times\mathbb F_q$, consider the blocks
+\[
+ S_{a,b,\varepsilon}=\{(j,a g^{\varepsilon j}+b):j\in\mathbb Z/(q-1)\},
+ \quad a\ne0,\ b\in\mathbb F_q,\ \varepsilon\in\{-1,1\}.
+\]
+There are $2q(q-1)$ distinct blocks of size $q-1$. Two points in distinct rows and columns lie in exactly two blocks, and every three points lie in at most one. Among triples in distinct rows and columns, the fraction that belong to a block is $2/(q-2)$. Each block meets, in zero, one or two points, respectively
+\[
+ \frac{q(q-1)}2+2q-3,\qquad (q-1)^2,\qquad \binom{q-1}{2}
+\]
+of the other blocks.
+\end{theorem}
+\begin{proof}
+The two-point interpolation argument works over any finite field. Two distinct blocks of the same orientation meet in at most one point, because their intersection solves a linear equation in $g^{\varepsilon j}$. For opposite orientations the equation is quadratic in the nonzero element $g^j$, so they meet in at most two. Since $q-1\ge3$, all indicated blocks are distinct.
+
+Each admissible pair in a fixed block determines exactly one block of the opposite orientation. The number meeting it twice is therefore $\binom{q-1}{2}$. Each of its points belongs to $q-1$ opposite-orientation blocks, so the number meeting it once is $(q-1)^2-2\binom{q-1}{2}=q-1$. The remaining $q(q-1)/2$ opposite-orientation blocks are disjoint. Within the same orientation, there are $q-2$ other blocks through each of its $q-1$ points. This yields $(q-1)(q-2)$ blocks meeting it once and $2q-3$ disjoint blocks.
+
+A block contains $\binom{q-1}{3}$ triples in distinct rows and columns, and no triple is repeated among blocks. The grid contains $\binom{q-1}{3}q(q-1)(q-2)$ such triples. Dividing the covered count by this last number gives $2/(q-2)$.
+\end{proof}
+For prime $q$ the grid is identified with a cyclic group by the Chinese remainder theorem. For nonprime prime powers the ambient group is $\mathbb Z/(q-1)\times(\mathbb F_q,+)$. Thus the packing extends beyond the regular polygon setting; the semicircle obstruction of Theorem~\ref{thm:fourier} restricts the half-turn separated construction in the odd prime case to $q=3,5,7$.
+
+The complete catalogues also determine extensions between consecutive ranks. For a child rotation type $Q$ and a parent rotation type $P$ with stabilizer orders $h_Q,h_P$, let $m(P,Q)$ count deletions from the representative $P$ that give a child of type $Q$. When the primitive denominator of $P$ divides $n$, its contribution to the number of parents of each actual $Q$ in the regular $n$-gon is
+\[
+ m(P,Q)\,h_Q/h_P .
+\]
+This follows by dividing the total incidence count $m(P,Q)n/h_P$ by the number $n/h_Q$ of actual children.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}\toprule
+Child denominator&Parent denominator&Extensions of each child&Coefficient\\\midrule
+10&20&2&$1/2$\\
+12&24&2&$1/2$\\
+20&20&1&24\\
+24&24&1&24\\
+30&30&1&88\\
+30&30&2&6\\
+30&60&2&1\\
+42&42&4&225\\
+60&60&1&48\\\bottomrule
+\end{tabular}
+\caption{All 463 extendable rank-four rotation types, grouped by child and parent denominator and the number of extensions. A coefficient times $n$ is the number of children of the indicated kind when the parent denominator divides $n$.}
+\label{tab:extensions}
+\end{table}
+
+The exact incidence computation gives Table~\ref{tab:extensions}. In particular the 240 extendable rank-four types of denominator 42 are exactly the deletions from rank six. Each has four extensions to rank five, obtained by adding one of the two missing vertices of each colour. The remaining 45 rank-four types of denominator 42 admit no extension to rank five. For rank three, there are 2602 rotation types extending to rank four, including exactly 55 members of \eqref{eq:family}. The rank-six deletions at rank three give 420 types, two of denominator 21 and 418 of denominator 42. The three associated CSV tables record the extension multiplicities and whether each type extends to rank six.
+
+An example with a change of primitive denominator is
+\[
+ A=\{0,1,3,4\},\qquad B=\{5,6,8,9\}\quad\bmod10.
+\]
+Its two rank-five extensions require a regular 20-gon, as in Figure~\ref{fig:lift}. The new denominator arises from the geometry of the extension even though the original configuration is already defined over a smaller polygon.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.90\linewidth]{../../../figures/rank-four-degree-lift.pdf}
+\caption{A rank-four configuration on the 10-gon and both extensions on the 20-gon. Open markers are the added vertices.}
+\label{fig:lift}
+\end{figure}
+
+\section{Unequal colour sizes: complete counts and sharp bounds}
+Allow the two colours to have different sizes $r<s$. The separation condition is unchanged. Write $C_{r,s}(n)$ for the number of such configurations on the regular $n$-gon, without ordering the colours. In a configuration with unequal sizes the smaller colour is intrinsically distinguished.
+
+\begin{theorem}[Computer-assisted]\label{thm:asymmetric}
+For configurations with sizes $r\le s$, the largest possible size $s$ for a fixed $r\ge2$ is
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+$r$&2&3&4&5&6\\\midrule
+Maximum&34&9&6&6&6\\\bottomrule
+\end{tabular}
+\end{center}
+All bounds are sharp. Every unequal configuration with $r\ge3$ has one of finitely many types up to rotation. Its count is
+\[
+ C_{r,s}(n)=n\sum_d c_{r,s,d}\dd_d(n),
+\]
+with the coefficients and numbers of types given in Table~\ref{tab:asymmetric}. For $r=2$ and $s\ge3$,
+\begin{equation}\label{eq:asymmetric-two}
+ \frac{C_{2,s}(n)}{n}
+ =\frac n4\left(\left(3\binom4s+\binom6s\right)\dd_2
+                   +2\binom4s\dd_3\right)+\sum_d c_{2,s,d}\dd_d .
+\end{equation}
+The 286 nonzero coefficients $c_{2,s,d}$, over 29 denominators, are recorded in the accompanying CSV table. In particular
+\[
+ C_{2,34}(n)=n\dd_{360}(n),\qquad
+ C_{3,9}(n)=9n\dd_{60}(n),\qquad
+ C_{4,6}(n)=n(\dd_{20}+\dd_{24}+4\dd_{30}+30\dd_{42}+2\dd_{60}).
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{r|rrrrrr|rr|r}\toprule
+&\multicolumn{6}{c|}{$r=3$}&\multicolumn{2}{c|}{$r=4$}&$r=5$\\
+$d\backslash s$&4&5&6&7&8&9&5&6&6\\\midrule
+10&4&0&0&0&0&0&0&0&0\\
+12&31&5&0&0&0&0&0&0&0\\
+14&8&0&0&0&0&0&0&0&0\\
+18&96&18&0&0&0&0&0&0&0\\
+20&216&76&12&0&0&0&14&1&0\\
+24&324&140&36&4&0&0&14&1&0\\
+30&957&447&127&17&0&0&52&4&0\\
+42&1446&666&190&24&0&0&180&30&12\\
+60&1450&1240&813&347&85&9&28&2&0\\\midrule
+Types&4532&2592&1178&392&85&9&288&38&12\\
+Orbits&486&280&133&49&13&2&35&7&1\\\bottomrule
+\end{tabular}
+\caption{Linear coefficients $c_{r,s,d}$ and numbers of rotation types and Galois orbits for all unequal sizes $3\le r<s$.}
+\label{tab:asymmetric}
+\end{table}
+
+\begin{proof}[Proof for $r\ge3$]
+Fix the smaller colour $A$ and an $r$-element subset $B_0$ of the larger colour. For every chord $(a_i,a_j)$ of $A$, the Galois arc-membership equivalence class containing $B_0$ is unique. Intersect these classes, after translating them into the original coordinates. Their intersection $B^*$ is the unique largest second colour containing $B_0$ that is totally separated from $A$. All completions of the balanced pair $(A,B_0)$ are subsets of $B^*$.
+
+For $r=4,5,6$ the balanced catalogues are finite. For $r=3$, if $|B|\ge4$, at most one of its three-element subsets can have $B_0=A+1/2$. Thus some subset $B_0$ gives an exceptional balanced type, outside the half-turn family \eqref{eq:family}. Consequently the finite exceptional catalogue suffices in this case as well.
+
+Apply the intersection construction to both choices of the smaller colour in every relevant balanced type. There are 575 resulting maximal types at $r=3$ whose larger colour has more than three vertices: the multiplicities for sizes $4,5,6,7,8,9$ are $338,130,58,36,4,9$. At $r=4$ there are 60 maximal types of larger size five and 38 of size six; at $r=5$ there are 12 of size six. No rank-six colour admits an extension to size seven. Taking all subsets of the larger colours and normalizing by rotations yields Table~\ref{tab:asymmetric}. Every maximal type is checked directly in all conjugates, and summing inverse rotation stabilizers by primitive denominator gives the coefficients. The calculation is reproduced by \texttt{verify/asymmetric\_separation.py}.
+\end{proof}
+
+\subsection{Two vertices in the smaller colour}
+With the smaller chord fixed as $(0,x)$, the larger colour lies in one Galois arc-membership class. If $x=k/n\notin E$, the generic four- and six-member classes described in Section~\ref{sec:finite-reduction} are exhaustive for larger sizes at least three. Here a formal member $f(x)=ax+b$ belongs to the regular $n$-gon precisely when $ak+bn$ is an integer.
+
+First count the formal classes for all $k=1,\ldots,n-1$, allowing coincidences at special lengths temporarily. The class $G_0$ has four members when $n$ is even, and two additional members when $k+n/2$ is even. Hence it gives $n\dd_2/2-\dd_4$ classes of size six and $(n/2-1)\dd_2+\dd_4$ of size four. The two $G_{1,j}$ classes have four members when $3\mid n$ and $k+jn$ is even. They contribute $(n-1)\dd_3-\dd_6$ size-four classes. The three $G_{2,j}$ classes have four members when $n$ is even and $k\equiv jn\pmod3$. They contribute $(n-1)\dd_2-2\dd_6$ additional size-four classes. In other cases the formal class size is at most two. Thus the totals of sizes four and six are
+\begin{align*}
+ L_4(n)&=(3\dd_2/2+\dd_3)n-2\dd_2+\dd_4-\dd_3-3\dd_6,\\
+ L_6(n)&=n\dd_2/2-\dd_4.
+\end{align*}
+Each formal class of size $j$ contributes $\binom js$ choices of the larger colour. There are $n$ rotations and two orientations of the smaller chord, giving the factor $n/2$.
+
+At the 479 special lengths we must subtract the formal and add the actual class counts. These corrections admit a compact exact computation. For a class $G$ at fixed length $x$, expand the polynomial
+\[
+ T_{\operatorname{den}(x)}\prod_{y\in G}(1+T_{\operatorname{den}(y)}z),
+ \qquad T_dT_e=T_{\operatorname{lcm}(d,e)}
+\]
+in the semigroup algebra of positive integers under least common multiple. Here $\operatorname{den}$ denotes the denominator of a rational angle; multiple formal occurrences are included separately when subtracting the generic count. The coefficient of $T_dz^s$ counts subsets of cardinality $s$ with least common denominator $d$ including the chord. Such a subset is present in the regular $n$-gon exactly when $d\mid n$. Sum the difference of these polynomials over all special lengths, multiply by $n/2$, and collect the constant terms of $L_4,L_6$. This proves \eqref{eq:asymmetric-two} and gives all the recorded coefficients by exact integer arithmetic.
+
+The two largest classes have size 34 at lengths $1/6$ and $5/6$; the next largest has size 18 (from the same catalogue). In fact the class at $1/6$ has an elementary arithmetic description, developed below. Its largest denominator in the sense of simultaneous realization is 360, so $C_{2,34}(n)=n[360\mid n]$. Formula \eqref{eq:asymmetric-two} and the finite counts of Table~\ref{tab:asymmetric} were independently checked using circular gaps at selected degrees through 360.
+
+\subsection{The arithmetic of the extremal 34- and 9-member classes}
+Fix the smaller chord $(0,1/6)$. Consider the class of angles $y=a/d$ in lowest terms that are always on the long-arc side of this chord. Conjugation by a unit congruent to $-1$ modulo 6 is reduced to the case of a unit congruent to $1$ by negation. By the Chinese remainder theorem, the latter condition means
+\begin{equation}\label{eq:least}
+ \frac{b}{d}>\frac16
+ \quad\text{for every }1\le b<d,\ \gcd(b,d)=1,\ b\equiv a\pmod{\gcd(d,6)} .
+\end{equation}
+Thus the class is controlled by the least reduced residue in a prescribed congruence class.
+
+For $\gcd(d,6)=1$ or 2 the least residue is 1, so $d<6$. For $\gcd(d,6)=3$ the least residue is 1 or 2, according to $a\bmod3$, giving denominators 3 and 9. For $\gcd(d,6)=6$, the residue class 1 is excluded by \eqref{eq:least}. In residue class 5, the least coprime positive integer congruent to 5 modulo 6 is the least prime $\ell\equiv5\bmod6$ not dividing $d$. Indeed every integer coprime to 6 in this class has a prime factor in the same class. Condition \eqref{eq:least} becomes $d<6\ell$. If $5\nmid d$, then $\ell=5$ and $d=6,12,18,24$. If $5\mid d$ but $11\nmid d$, the possibilities are $d=30,60$. In the remaining case let $P$ be the product of distinct primes congruent to 5 modulo 6 dividing $d$. It divides $d/6$ and is at least 55. If $P\equiv1\bmod6$, use $P-2$; otherwise use $P-6$. Either is positive, congruent to 5 modulo 6, less than $P$, and relatively prime to $P$. It has a prime factor $\equiv5\bmod6$ that does not divide $d$ and is strictly less than $d/6$, contradicting \eqref{eq:least}.
+
+The class therefore has the following 34 members, grouped by denominator:
+\begin{center}
+\begin{tabular}{rl|rl}\toprule
+$d$&Numerators&$d$&Numerators\\\midrule
+2&1&3&1, 2\\
+4&1, 3&5&1, 2, 3, 4\\
+6&5&9&2, 5, 8\\
+12&5, 11&18&5, 11, 17\\
+24&5, 11, 17, 23&30&11, 17, 23, 29\\
+60&\multicolumn{3}{l}{11, 17, 23, 29, 41, 47, 53, 59}\\\bottomrule
+\end{tabular}
+\end{center}
+Their least common denominator is $2^3\cdot3^2\cdot5=360$. In particular put
+\[
+ m(n)=\dd_2+2\dd_3+2\dd_4+4\dd_5+\dd_6+3\dd_9+
+        2\dd_{12}+3\dd_{18}+4\dd_{24}+4\dd_{30}+8\dd_{60}.
+\]
+As there are no other classes of size exceeding 18, we have the shorter formula
+\[
+ C_{2,s}(n)=n\dd_6\binom{m(n)}s,\qquad 19\le s\le34 .
+\]
+For $31\le s\le34$ this simplifies further to $n\binom{34}s\dd_{360}(n)$.
+
+At sizes $(3,9)$ the finite catalogue gives two Galois orbits, represented modulo 60 by
+\[
+\begin{array}{ll}
+ A=\{0,4,10\},&B=\{17,22,24,30,34,40,47,50,58\},\\
+ A=\{0,10,20\},&B=\{22,25,30,34,40,46,50,55,58\}.
+\end{array}
+\]
+The second representative has a particularly direct construction. Rotate by $-1/6$ so that $A=\{-1/6,0,1/6\}$. Every conjugation preserves $A$ as a set. Take $B$ to consist of all primitive roots of orders 2, 3, 4 and 5, represented by their angles. Their angles and all conjugates lie strictly between $1/6$ and $5/6$. Since $\varphi(2)+\varphi(3)+\varphi(4)+\varphi(5)=9$, this gives precisely a 3+9 configuration. Its primitive denominator is 60.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.90\linewidth]{../../../figures/asymmetric-extremal.pdf}
+\caption{Sharp unequal examples: 2+34 on the 360-gon, 3+9 on the 60-gon, and 5+6 on the 42-gon.}
+\end{figure}
+
+\FloatBarrier
+
 \section{Further questions}
-Complete classification of totally separated configurations of ranks three and four and the distribution of semicircular widths of other cyclic Sidon constructions are natural geometric problems. Paper VIII shows how the matching characters of the extremal rank-six configuration participate in generating the Hodge-character module for Fermat varieties of degree 42 in all dimensions.
+The distribution of semicircular widths of other cyclic Sidon constructions remains a natural geometric problem. Paper VIII shows how the matching characters of the extremal rank-six configuration participate in generating the Hodge-character module for Fermat varieties of degree 42 in all dimensions.
+
 \begin{thebibliography}{99}
-\bibitem{IV} Paper IV of this series, \emph{Galois signatures and Fermat surfaces} (2026).
+\bibitem{IV} Paper IV of this series, \emph{Galois signatures of chord intersections and Hodge characters of Fermat surfaces} (2026).
 \bibitem{VI} Paper VI of this series, \emph{Fermat characters, matchings and Hodge numbers of hypergeometric local systems} (2026).
 \bibitem{Golomb} S. W. Golomb and H. Taylor, Constructions and properties of Costas arrays, Proc. IEEE 72 (1984), 1143--1163.
 \bibitem{Ruzsa} I. Z. Ruzsa, Solving a linear equation in a set of integers I, Acta Arith. 65 (1993), 259--282.
