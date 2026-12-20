@@ -85,6 +85,18 @@ def components(edges):
     return groups
 
 
+def partitions_at(x, branches, exceptional):
+    """All nontrivial equivalence classes supported by a nonparallel edge."""
+    edges = set(exceptional.get(x, ()))
+    for f, g in branches:
+        y, z = at(f, x), at(g, x)
+        if len({F(0), x, y, z}) == 4:
+            edges.add(tuple(sorted((y, z))))
+    vertices = {y for edge in edges for y in edge}
+    edges |= {tuple(sorted((y, (x - y) % 1))) for y in vertices}
+    return components(edges)
+
+
 def main():
     path = Path(__file__).resolve().parents[1] / 'data/fermat-exceptional-characters.csv'
     branches = family_branches()
@@ -103,14 +115,7 @@ def main():
     large = {}
     witnesses = []
     for x in sorted(special):
-        edges = set(exceptional.get(x, ()))
-        for f, g in branches:
-            y, z = at(f, x), at(g, x)
-            if len({F(0), x, y, z}) == 4:
-                edges.add(tuple(sorted((y, z))))
-        vertices = {y for edge in edges for y in edge}
-        edges |= {tuple(sorted((y, (x - y) % 1))) for y in vertices}
-        groups = components(edges)
+        groups = partitions_at(x, branches, exceptional)
         sizes[x] = max((len(g) for g in groups), default=2)
         large[x] = [g for g in groups if len(g)>6]
         for group in groups:

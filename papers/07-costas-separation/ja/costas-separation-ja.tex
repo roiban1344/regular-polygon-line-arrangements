@@ -1,0 +1,126 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheoremstyle{jplain}{\topsep}{\topsep}{\normalfont}{}{\bfseries}{}{1em}{}
+\theoremstyle{jplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\title{正42角形の極大分離配置と Welch--Ruzsa の Sidon 集合}
+\author{roiban1344}
+\date{2026年12月}
+\begin{document}
+\maketitle
+\begin{abstract}
+正多角形上の同数の二色の点が、すべての円分共役において別々の円弧に収まる配置を考える。両色が6点の場合を完全分類し、回転・色交換・ガロア作用を除いてただ一型であり、最小分母は42であることを証明する。この配置は有限体 $\mathbb F_7$ の離散対数に基づく Welch の Costas 配列および Ruzsa の Sidon 集合に一致する。一般の奇素数 $p\ge11$ に対して、法 $p(p-1)$ のこの種の Sidon 集合が一つの開半円にも収まらないことをフーリエ多項式の非負性から証明する。この構成によって全共役で分離配置が得られる素数は3、5、7に限られる。
+\end{abstract}
+\section{階数6の分離配置の完全分類}
+正 $n$ 角形の相異なる頂点を二組 $A,B$ に分ける。ここで二組の点がそれぞれ互いに交わらない二つの円弧に含まれる場合を\textbf{分離配置}といい、法 $n$ のすべての単元倍でこの条件が保たれる場合を全共役分離配置という。角の単位は1周を1とし、$\mathbb Q/\mathbb Z$ の元で表す。論文 VI~\cite{VI} において、全共役分離配置の同色の点数は高々6であることを示した。
+
+\begin{theorem}[計算機援用]\label{thm:extreme}
+各色6点の全共役分離配置は、回転および色交換を除くと次の2型に限られる。端点は法42の残基で示した。
+\[
+ \begin{aligned}
+ A_1&=\{0,1,3,11,16,20\},& B_1&=A_1+21,\\
+ A_2&=\{0,1,23,27,32,40\},& B_2&=A_2+21.
+ \end{aligned}
+\]
+両型はガロア作用によって同じ軌道に属する。
+\end{theorem}
+\begin{proof}
+論文 VI の第一弦 $(0,x)$ に対する同値関係を用いる。他の二角 $y,z$ が同値となる条件は、全共役で第一弦の同じ側に位置することである。同値対のうち非平行の場合は論文 IV の32の一次元族と101個の例外指標軌道で尽くされ、相手が平行な場合は $z=x-y$（法1）となる~\cite{IV}。
+
+論文 VI では各一次元族の第一弦の長さを $x$ に固定し、端点を $x$ の有理一次関数として表した。端点関数の一致または例外指標の実現が起きる $x$ は479個である。それ以外の $x$ ではグラフの連結成分は一定で、最大類の大きさは6。そのような6点の類は
+\[
+ \{-x,1/2,x/2+1/4,x/2+3/4,x+1/2,2x\}\pmod1
+\]
+のみである。ここには $x/2+1/4$ と $x/2+3/4$ の対蹠点対が含まれる。一方、第一弦を直径 $(0,1/2)$ としたときの最大類は4である。よってこの6点の類を一方の色とすれば、他方の6点を配置できない。従って階数6の場合の同色の全ての弦長は有限集合の元である。479個のうち大きさ6以上の類が存在する長さは478個である。
+
+回転により一方の色 $A$ は0を含むものとする。他の角を昇順に追加し、新しい差が全て478個の集合に属する場合のみ探索を続ける。最初の弦に対し他色 $B$ の候補を大きさ6以上の類に制限する。以降の弦の同値関係により候補集合を分割し、大きさ6未満の部分を除く。実際の $B$ は常にいずれかの候補部分に含まれるため全列挙となる。
+
+厳密な有理数演算による計算では1003個の探索節点から12個の正規化された順序付き解が得られ、回転・色交換によって記載の2型となった。両者は鏡映と回転で対応し、全単元倍を直接確認すると一つのガロア軌道をなす。計算は \texttt{verify/costas\_separation.py} に収録した。
+\end{proof}
+\section{有限体と巡回 Sidon 集合}
+奇素数 $p$、$m=p-1$、$N=pm$ とし、$\mathbb F_p$ の原始根 $g$ を一つ選ぶ。中国剰余定理に基づく次の集合を考える。
+\[
+ S_{p,g}=\{a\in\mathbb Z/N\mathbb Z:
+     a\equiv j\pmod m,\ a\equiv g^j\pmod p,\ j\in\mathbb Z/m\mathbb Z\}.
+\]
+これは Welch の Costas 配列の指数型の構成~\cite{Golomb} であり、巡回群における Ruzsa の Sidon 集合~\cite{Ruzsa,Cilleruelo} でもある。
+
+定理~\ref{thm:extreme} の $A_1$ を $x\mapsto25(x-12)\bmod42$ により移すと $S_{7,5}$ になり、$B_1$ はその半回転となる。この意味で42は $\mathbb F_7$ の加法群と乗法群の位数の積 $7(7-1)$ として説明される。
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.96\linewidth]{../../../figures/costas-rank-six.pdf}
+\caption{同じ二組の点を中国剰余座標（左）および正42角形（右）で表したもの。青のグラフは $5^j$、橙は $-5^j$。}
+\end{figure}
+
+差の一意性は定義から得られる。指数差 $h\ne0$ の二点の差は
+$(h,g^j(g^h-1))$ であり、指数 $j$ が一巡すると第二座標は非零残基を一度ずつ取る。従って相異なる二点の順序付きの差は、$p$ と $m$ のどちらの倍数でもない法 $N$ の残基をちょうど一度ずつ取る。これは Sidon 性を意味する。
+
+さらに、CRT の二周波数を $k\in\mathbb Z/m$、$l\in\mathbb Z/p$ とするとフーリエ変換の絶対値の二乗は
+\[
+ \left|\sum_{j=0}^{m-1} e^{2\pi i(kj/m+lg^j/p)}\right|^2
+ =\begin{cases}
+ m^2 & k=l=0,\\
+ 0 & k\ne0,\ l=0,\\
+ 1 & k=0,\ l\ne0,\\
+ p & k\ne0,\ l\ne0 .
+ \end{cases}
+\]
+これは差の一意性を代入し、各因子の非零残基にわたる指数和を取ることにより直ちに得られる。
+
+Sidon 性から $S_{7,5}$ を保存する非自明な回転は存在しない。実際、平行移動で不変ならばその移動量が全点から生じる差として重複する。二色の組を色交換まで含めて保存する回転は恒等回転と半回転のみである。
+\begin{corollary}
+正 $n$ 角形に各色6点の全共役分離配置を取る方法の数は、色交換を同一視すると $n[42\mid n]$ である。
+\end{corollary}
+\begin{proof}
+2型の共通の原始分母は42である。そのため $42\mid n$ のときに限って配置が存在し、各型の回転軌道の大きさは $n/2$ となる。
+\end{proof}
+
+\section{半円に収まる Welch 集合の分類}
+単元 $u$ を $S_{p,g}$ に掛けると、中国剰余座標では $(uj,ug^j)$ になる。指数 $j'=uj$ で定め直すと新たな原始根は $g'=g^{u^{-1}\bmod m}$ である。第二座標の係数 $u$ は第一座標の平行移動で吸収される。相互に逆元となる原始根のグラフは円周の鏡映および回転で対応する。$p=3,5,7$ では原始根は一つまたは互いに逆元となる二つしかない。そのため全共役が回転・鏡映による同じ形となる。代表の各集合を回転すると
+\begin{center}
+\begin{tabular}{rrll}\toprule
+$p$&$N$&代表&最大差\\\midrule
+3&6&$0,1$&1\\
+5&20&$0,2,3,9$&9\\
+7&42&$0,1,3,11,16,20$&20\\\bottomrule
+\end{tabular}
+\end{center}
+となり、すべて開半円に収まる。このため各点を半回転した集合との間に全共役分離配置が得られる。
+
+\begin{theorem}\label{thm:fourier}
+奇素数 $p\ge11$ に対し、相異なる点の順序付きの差が法 $p(p-1)$ における $p$ と $p-1$ のどちらの倍数でもない残基をちょうど一度ずつ取るような集合は、開半円に収まらない。特に Welch--Ruzsa 構成において集合が開半円に収まる素数は3、5、7に限られる。
+\end{theorem}
+\begin{proof}
+$N=pm$、$L=N/2-1$ とし、仮に集合が開半円に収まるなら回転して整数区間 $[0,L]$ に載せられる。差の性質により正の差は $1\le k\le L$ かつ $m\nmid k$, $p\nmid k$ のものを一度ずつ取る。$F(z)=\sum_{s\in S}z^s$ とすると任意の実数 $\theta$ について
+\begin{align*}
+ |F(e^{i\theta})|^2
+ &=m+2\sum_{\substack{1\le k\le L\\m\nmid k,\ p\nmid k}}\cos(k\theta)\\
+ &=p+D_L(\theta)-D_{m/2}(m\theta)-D_{m/2-1}(p\theta)
+\end{align*}
+となる。ただし $D_j(\theta)=1+2\sum_{k=1}^j\cos(k\theta)
+=\sin((j+1/2)\theta)/\sin(\theta/2)$ は Dirichlet 核である。
+
+$\theta=3\pi/N$、$a=\theta/2$ とする。このとき右辺は $p-\cot a+\csc(ma)+\cot(pa)$ となる。$p\ge11$ では各角は $(0,\pi/2)$ にある。$\sin a\le a$、$\cos a\ge1-a^2/2$、$\sin t\ge2t/\pi$、$\tan t\ge t$ を用いれば
+\[
+ |F(e^{i\theta})|^2\le
+ \frac{4p}{3}-\frac{2(p-1)^2}{3\pi}+\frac{3\pi}{4p(p-1)}<0 .
+\]
+最後の不等式は $\pi<4$ および $(p-1)^2\ge8p+12$（$p\ge11$）を用いて、両辺を $3\pi$ 倍した式を評価すれば従う。二乗絶対値の非負性に矛盾する。
+\end{proof}
+この証明は全共役分離配置の階数上限に依存しない。有限体の構成とフーリエ多項式の非負性によって、階数6の達成配置に現れる素数7の特異性を説明する。
+
+\section{関連する問い}
+同様の分離配置を各階数で完全分類する問題、ならびに Ruzsa 以外の巡回 Sidon 集合がガロア共役ごとにどのような円周順序を与えるかを調べる問題が残る。次の論文 VIII ではこの達成配置の弦対から得るホッジ指標が、Fermat 42次多様体の全次元のホッジ指標加群を生成することとの関係を示す。
+\begin{thebibliography}{99}
+\bibitem{IV} 本シリーズ論文 IV, 弦交点のガロア符号とフェルマー曲面のホッジ指標, 2026.
+\bibitem{VI} 本シリーズ論文 VI, フェルマー指標と完全マッチングによる超幾何局所系のホッジ数の復元, 2026.
+\bibitem{Golomb} S. W. Golomb and H. Taylor, Constructions and properties of Costas arrays, Proc. IEEE 72 (1984), 1143--1163.
+\bibitem{Ruzsa} I. Z. Ruzsa, Solving a linear equation in a set of integers I, Acta Arith. 65 (1993), 259--282.
+\bibitem{Cilleruelo} J. Cilleruelo, On Sidon sets and asymptotic bases, \href{https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/Sidonbases-PLMS-revisado.pdf}{著者公開稿}, Theorem 2.1.
+\end{thebibliography}
+\end{document}

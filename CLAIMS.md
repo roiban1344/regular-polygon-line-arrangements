@@ -112,3 +112,16 @@ The mathematical and exact-computation proofs in Papers IV and V have not yet be
 | VI.3 | Hodge width distribution via path graph traces and exact mean $4^r/\binom{2r}{r}-2$; convergence in probability of conjugate proportions | Theorem | Paper VI §4; `data/hodge-width-distribution.csv` |
 | VI.4 | Rational Hodge class dimension via balanced ordered closed walks; formula for opposite-pair characters | Theorem | Paper VI §5, Shioda's character decomposition and multinomial counting |
 | VI.5 | Ordered Hodge character counts for degrees 2–30 in ranks two and three | Finite-range check | `verify/hodge_matchings.py`, `data/fermat-hodge-walk-counts.csv`; rank two compared to Paper IV |
+
+## Papers VII and VIII: Costas separation and surface generation
+
+[Paper VII](papers/07-costas-separation/en/costas-separation-en.pdf) · [Paper VIII](papers/08-surface-generation/en/surface-generation-en.pdf)
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| VII.1 | Two rotation types of totally separated rank-six configurations, one Galois orbit, primitive denominator 42, count $n[42\mid n]$ | Theorem (computer-assisted) | Paper VII §1–2, `verify/costas_separation.py`, exact catalogue |
+| VII.2 | Welch–Ruzsa difference sets for odd primes >=11 cannot fit in an open semicircle | Theorem | Paper VII §3, Dirichlet-kernel positivity |
+| VIII.1 | Exact rational deficiencies for surface-character generation, fixed degree and arbitrary lifts | Theorem (computer-assisted) | Paper VIII Theorem 1.1, representation-theoretic reduction and `verify/surface_generation.py` |
+| VIII.2 | Complete classification of full integral generation in both settings | Theorem (computer-assisted) | Paper VIII Theorem 1.2, finite arithmetic bounds, Smith normal forms and Aoki's exceptional generation |
+| VIII.3 | Welch configurations and 2-, 3-distributions generate integrally in degrees 6, 20, 42 | Theorem (computer-assisted) | Paper VIII §5, exact Smith checks |
+| VIII.4 | Exact length-seven obstructions at four displayed fixed degrees; retraction under prime extensions congruent to one | Theorem (computer-assisted for length certificates) | Paper VIII §6, `verify/hodge_length_obstructions.py`; prime-lift retraction proved by hand |

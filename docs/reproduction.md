@@ -101,3 +101,17 @@ python3 scripts/hodge_figures.py  # NumPy and Matplotlib
 The rank-seven exclusion uses the complete rank-two Aoki–Shioda catalogue of Paper IV and solves the affine endpoint coincidence equations over the rationals. Its finite range is thus derived from the classification theorem. The sharp rank-six witness is checked directly in every conjugate. Both verifiers use the Python standard library. The CSV files and the finite proof are checked in CI.
 
 階数7の排除は論文 IV の完全目録から有理一次関数の一致条件を解いて得た有限問題であり、分母の探索上限を仮定していない。階数6の達成例は全共役で直接照合する。検証コードは Python 標準ライブラリのみで実行できる。
+
+## Papers VII and VIII / 論文 VII・VIII
+
+```sh
+python3 verify/costas_separation.py --output /tmp/separated-rank-six-types.csv
+python3 verify/hodge_length_obstructions.py
+python3 -m pip install python-flint==0.8.0
+python3 verify/surface_generation.py --coefficients-output /tmp/surface-generation-coefficients.csv --ranks-output /tmp/surface-generation-ranks.csv
+python3 scripts/costas_surface_figures.py  # NumPy and Matplotlib
+```
+
+The rank-six enumeration uses the rank-two catalogue and the generic maximum equivalence class containing a diameter. The surface generation computation uses exact integer ranks, Smith normal forms, and finite divisor Möbius inversion; the representation-theoretic reduction of Paper VIII justifies the finite support for all degrees. Short length obstructions are verified by an exact encoding of conjugate profiles. CI compares the three generated tables with the committed CSV files.
+
+階数6の配置の列挙は論文 IV の弦対の完全分類に基づく。曲面指標の階数計算は厳密な整数行列の階数・Smith 標準形・有限な約数メビウス反転を用いる。符号商の分解による有限域への還元は論文 VIII に証明した。

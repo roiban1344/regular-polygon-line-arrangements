@@ -56,6 +56,9 @@ jobs:
           diff -u data/hodge-width-distribution.csv /tmp/hodge-width-distribution.csv
           diff -u data/fermat-hodge-walk-counts.csv /tmp/fermat-hodge-walk-counts.csv
           python3 verify/separated_chords.py
+          python3 verify/costas_separation.py --output /tmp/separated-rank-six-types.csv
+          diff -u data/separated-rank-six-types.csv /tmp/separated-rank-six-types.csv
+          python3 verify/hodge_length_obstructions.py
       - name: Exact Fermat-character incidence computations
         run: |
           python3 -m pip install python-flint==0.8.0
@@ -63,6 +66,9 @@ jobs:
           diff -u data/fermat-exceptional-characters.csv /tmp/fermat-exceptional-characters.csv
           diff -u data/totally-exterior-multiple-types.csv /tmp/totally-exterior-multiple-types.csv
           diff -u data/totally-exterior-coefficients.csv /tmp/totally-exterior-coefficients.csv
+          python3 verify/surface_generation.py --coefficients-output /tmp/surface-generation-coefficients.csv --ranks-output /tmp/surface-generation-ranks.csv
+          diff -u data/surface-generation-coefficients.csv /tmp/surface-generation-coefficients.csv
+          diff -u data/surface-generation-ranks.csv /tmp/surface-generation-ranks.csv
 
   paper:
     runs-on: ubuntu-latest

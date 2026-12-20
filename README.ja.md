@@ -1,6 +1,6 @@
 # 正多角形の頂点を結ぶ直線配置
 
-[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 V（PDF）](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [論文 VI（PDF）](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf)
+[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 V（PDF）](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [論文 VI（PDF）](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [論文 VII（PDF）](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [論文 VIII（PDF）](papers/08-surface-generation/ja/surface-generation-ja.pdf)
 
 正 $n$ 角形の相異なる二頂点を通る直線をすべて引いたとき、平面内には何個の交点が生じるだろうか。
 
@@ -28,6 +28,8 @@
 | IV | ガロア符号とフェルマー曲面 | [日本語 PDF](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [English PDF](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [例外指標の目録](data/fermat-exceptional-characters.csv) |
 | V | Poonen–Rubinstein の公式の直接導出 | [日本語 PDF](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [English PDF](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [係数表](data/pr-direct-coefficients.csv) |
 | VI | フェルマー指標と高階超幾何局所系のホッジ数 | [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [幅の分布](data/hodge-width-distribution.csv) |
+| VII | 階数6の分離配置と Welch–Ruzsa の Sidon 集合 | [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [目録](data/separated-rank-six-types.csv) |
+| VIII | フェルマー曲面によるホッジ指標加群の生成の全次数分類 | [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [階数表](data/surface-generation-ranks.csv) |
 
 - [図解による読書案内](docs/reading-guide.ja.md)では、正多角形の弦からホッジ理論までの研究の流れを説明する。
 - 定理と公式の全体像は、論文 I の第1節および[個数表](data/README.md)。
@@ -247,6 +249,18 @@ Poonen と Rubinstein は、内部交点数の公式の形を制限した後、�
 
 [論文 VI](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) に証明とホッジ幅の確率分布の公式を記載した。[図解による読書案内](docs/reading-guide.ja.md) では弦の交点からホッジ構造に至る一連の対応を紹介する。
 
+## 論文 VII — 42の有限体的な構造
+
+階数6の全共役分離配置は回転・色交換を除いて2型、ガロア作用まで含めるとただ1型である。この配置は有限体 $\mathbb F_7$ の原始根の指数グラフを中国剰余定理で円周上に移した Welch–Ruzsa の巡回 Sidon 集合に一致する。さらに奇素数 $p\ge11$ ではこの構成が開半円に収まることをフーリエ多項式の非負性により排除した。
+
+<p align="center"><img src="figures/costas-rank-six.png" width="735" alt="有限体F7上のWelchのグラフと同じ残基の正42角形の配置"></p>
+
+## 論文 VIII — 曲面指標で全生成できる次数
+
+フェルマー曲面の完全分類を用いて、曲面由来のホッジ指標の部分群の階数をすべての次数について決定した。$2^a3^b$、素数、素数の2倍のほか、固定次数で全生成される次数は15、20、21、28、30、42、60、66、78、84で尽くされる。持ち上げを許すと33と39が加わる。また Welch–Ruzsa の配置から得た弦対と2、3分布関係により、次数6、20、42のホッジ指標加群が全生成されることを示した。これは明示した代数的構成による生成の分類であり、高次元のサイクルの一般の代数性はさらに研究する課題である。
+
+<p align="center"><img src="figures/surface-generation-deficiency.png" width="735" alt="次数ごとの曲面指標部分群の階数の不足と、持ち上げによる改善"></p>
+
 ## 結果の再現
 
 ```sh
@@ -262,6 +276,9 @@ python3 verify/fermat_exterior.py  # python-flint
 python3 proof/interior_direct.py
 python3 verify/hodge_matchings.py --widths-output /tmp/widths.csv --characters-output /tmp/characters.csv
 python3 verify/separated_chords.py
+python3 verify/costas_separation.py --output /tmp/separated-rank-six-types.csv
+python3 verify/surface_generation.py --coefficients-output /tmp/surface-coefficients.csv --ranks-output /tmp/surface-ranks.csv
+python3 verify/hodge_length_obstructions.py
 ```
 
 円外の公式は Lean における `PolygonLines.exteriorStatement`（ターゲット `Full`）として証明されている。全交点数の定理 `PolygonLines.mainStatement_of_PR` は、Poonen と Rubinstein の内部の公式を仮定とする。論文 IV の円分体計算には python-flint を使用する。各結果の証明状況は [CLAIMS.md](CLAIMS.md) を、ビルドコマンドと証明の依存関係は[再現手順](docs/reproduction.md)を参照されたい。
