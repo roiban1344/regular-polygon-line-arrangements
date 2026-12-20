@@ -1,6 +1,6 @@
 # Lines through the vertices of a regular polygon
 
-[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf)
+[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf)
 
 Join every pair of vertices of a regular $n$-gon by an entire line. How many distinct intersection points do these lines form in the plane?
 
@@ -24,6 +24,7 @@ Paper I determines closed formulas for the whole arrangement, completing the eve
 |---|---|---|
 | I | Intersection counts for even $n$ | [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) |
 | II | Galois orbits and totally interior points | [English PDF](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [日本語 PDF](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [Further research](docs/paper-ii.md) |
+| III | Moment simplices and finite reflection groups | [English PDF](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [日本語 PDF](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [Further research](docs/paper-iii.md) |
 
 - For the main theorems, see §1 of Paper I and [the count table](data/README.md).
 - For the geometric idea, see the worked example below and §§5–7 of Paper I.
@@ -159,7 +160,39 @@ T(n)={}&\frac{n(n-2)}4-\frac n2\delta_4\\
 \end{aligned}
 ```
 
-For odd $n$, $T(n)=6n\delta_{15}$. The multiplicity formulas and the full six- and seven-fold Galois orbit classification are in [Paper II](papers/02-galois-orbits/en/galois-orbits-en.pdf). The [further research programme](docs/paper-ii.md) discusses totally exterior points, the proportion of interior conjugates and higher-rank interlacing.
+For odd $n$, $T(n)=6n\delta_{15}$. The multiplicity formulas and the full six- and seven-fold Galois orbit classification are in [Paper II](papers/02-galois-orbits/en/galois-orbits-en.pdf). The [further research programme](docs/paper-ii.md) discusses totally exterior points, the proportion of interior conjugates and the extension developed in Paper III.
+
+## Paper III — From Platonic solids to reflection groups
+
+For a noncentral intersection whose conjugates all stay inside the circle, consider the projective rays corresponding to the two vectors defining a companion matrix. They lie on the sphere and belong to one orbit of a finite rotation group. The number of concurrent roots-of-unity chords is the stabilizer order of one of these rays. For the rays represented by sphere points $p,q$, the squared radius of the intersection is
+
+```math
+|P|^2=\frac{1+p\cdot q}{2}.
+```
+
+<p align="center"><img src="figures/icosahedron-chords.png" width="800" alt="An orbit pair on an icosahedron and its five corresponding concurrent chords in a regular 60-gon"></p>
+
+The two five-fold types arise from the dot products $\pm1/\sqrt5$ of icosahedral vertices. The quaternion coordinates of the three binary polyhedral groups give all 17 full chord sets admitting a non-kite pair, with exact radii in the [catalogue](data/binary-polyhedral-chords.csv). The binary icosahedral group is geometrically realized by the vertices of the regular 600-cell.
+
+In higher rank, replace the chord by a simplex spanned by $r$ points of the trigonometric moment curve
+
+```math
+M_r(\lambda)=(\lambda,\lambda^2,\ldots,\lambda^{r-1}),\qquad \lambda\in\mu_\infty.
+```
+
+A common relative interior point $z=(z_1,\ldots,z_{r-1})$ determines a Toeplitz Hermitian form $H(z)=(z_{j-i})$, where $z_0=1$ and $z_{-j}=\overline{z_j}$. When every conjugate form is positive definite, the associated companion matrices generate a finite unitary group. After reducing the moment support by $b=\gcd(r,\{j:z_j\ne0\})$, the reduced rank is $d=r/b$. The following sharp bounds hold for nonzero points, universally over all roots of unity.
+
+| Reduced rank | Maximum number of simplices |
+|---|---:|
+| 2 | 5 |
+| 3 or 4 | 3 |
+| 5 and above | 2 |
+
+The upper bounds follow from the classification of finite primitive complex reflection groups. The exceptional groups $G_{25}$ and $G_{32}$ occur in the rank-three and rank-four sharp examples.
+
+<p align="center"><img src="figures/moment-spectra.png" width="760" alt="Three pairwise interlacing spectra in each of ranks three and four"></p>
+
+Each colour labels a simplex. The three simplices have a unique common relative interior point under every Galois conjugation. [Paper III](papers/03-moment-simplices/en/moment-simplices-en.pdf) proves the bound and finiteness of the primitive triple-intersection catalogues in ranks three and four. The [research programme](docs/paper-iii.md) describes how to compute those catalogues.
 
 ## Reproduce the results
 
@@ -169,6 +202,8 @@ python3 scripts/count_table.py   # regenerate the CSV using the closed formulas
 python3 proof/run.py             # exact rational computation of the proof
 python3 verify/totally_interior.py
 python3 verify/high_multiplicity.py
+python3 verify/binary_polyhedra.py
+python3 verify/moment_examples.py
 ```
 
 The exterior formulas are proved in Lean as `PolygonLines.exteriorStatement` (target `Full`). The total count theorem `PolygonLines.mainStatement_of_PR` uses the interior formula of Poonen and Rubinstein as a hypothesis. See [CLAIMS.md](CLAIMS.md) for the status of each result and the [reproduction guide](docs/reproduction.md) for build commands and proof dependencies.

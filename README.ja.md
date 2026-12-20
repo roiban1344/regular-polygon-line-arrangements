@@ -1,6 +1,6 @@
 # 正多角形の頂点を結ぶ直線配置
 
-[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf)
+[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf)
 
 正 $n$ 角形の相異なる二頂点を通る直線をすべて引いたとき、平面内には何個の交点が生じるだろうか。
 
@@ -24,6 +24,7 @@
 |---|---|---|
 | I | 偶数の場合の交点数 | [日本語 PDF](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [English PDF](papers/01-even-polygons/en/even-polygons-en.pdf) · [日本語 TeX](papers/01-even-polygons/ja/even-polygons-ja.tex) · [English TeX](papers/01-even-polygons/en/even-polygons-en.tex) |
 | II | 交点のガロア軌道と、すべての共役が円内にある配置 | [日本語 PDF](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [English PDF](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [今後の研究](docs/paper-ii.ja.md) |
+| III | モーメント単体と有限鏡映群 | [日本語 PDF](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [English PDF](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [今後の研究](docs/paper-iii.ja.md) |
 
 - 定理と公式の全体像は、論文 I の第1節および[個数表](data/README.md)。
 - 証明の幾何学的な発想は、後述の具体例および論文 I の第5〜7節。
@@ -158,7 +159,41 @@ T(n)={}&\frac{n(n-2)}4-\frac n2\delta_4\\
 \end{aligned}
 ```
 
-であり、奇数 $n$ では $T(n)=6n\delta_{15}$ となる。重複度別の公式および6・7重点のガロア軌道の完全分類は[論文 II](papers/02-galois-orbits/ja/galois-orbits-ja.pdf)に示した。[今後の研究課題](docs/paper-ii.ja.md)では、全共役が円外にある交点、共役が円内にある割合の分布、高階の超幾何群への拡張を考察する。
+であり、奇数 $n$ では $T(n)=6n\delta_{15}$ となる。重複度別の公式および6・7重点のガロア軌道の完全分類は[論文 II](papers/02-galois-orbits/ja/galois-orbits-ja.pdf)に示した。[今後の研究課題](docs/paper-ii.ja.md)では、全共役が円外にある交点、共役が円内にある割合の分布、論文 III で実現された高階への拡張を考察する。
+
+## 論文 III — 正多面体から複素鏡映群へ
+
+すべての共役が円内にある非中心交点に対して、コンパニオン行列を定める二つのベクトルを射影化すると、同一の有限回転群の軌道に属する球面上の二点 $p,q$ が得られる。このとき、1の冪根を端点とし交点を通るすべての弦の本数は $p$ の安定化群の位数に等しく、交点の半径二乗は
+
+```math
+|P|^2=\frac{1+p\cdot q}{2}
+```
+
+となる。
+
+<p align="center"><img src="figures/icosahedron-chords.png" width="800" alt="正二十面体の頂点対と、それに対応する正60角形の5本の共点弦"></p>
+
+5重点の二つの型は、正二十面体の頂点の内積 $\pm1/\sqrt5$ から生じる。さらに三つの二重多面体群の四元数表示から、凧形以外の弦対を含む全弦集合17型およびその厳密な半径が直接得られた。[全弦集合のデータ](data/binary-polyhedral-chords.csv)を参照されたい。二重正二十面体群は四次元の正多胞体である600胞体の頂点としても実現される。
+
+高階への拡張では、弦を三角モーメント曲線
+
+```math
+M_r(\lambda)=(\lambda,\lambda^2,\ldots,\lambda^{r-1}),\qquad \lambda\in\mu_\infty
+```
+
+上の $r$ 点を頂点とする単体に置き換える。相対内部の共通点 $z=(z_1,\ldots,z_{r-1})$ により、テプリッツ型エルミート形式 $H(z)=(z_{j-i})$（$z_0=1,\ z_{-j}=\overline{z_j}$）が定まる。全共役で正定値であれば、対応するコンパニオン行列が生成する群は有限ユニタリ群となる。非零のモーメントについて $b=\gcd(r,\{j:z_j\ne0\})$、還元後の階数を $d=r/b$ とすると、1の冪根全体を許した場合でも共通点をもつ単体数には次の鋭い上限が成立する。
+
+| 還元後の階数 | 単体数の上限 |
+|---|---:|
+| 2 | 5 |
+| 3 または 4 | 3 |
+| 5 以上 | 2 |
+
+この上限は有限原始複素鏡映群の分類から導かれる。階数3および4では、それぞれ例外的な鏡映群 $G_{25}$ と $G_{32}$ を利用し、上限を達成する具体例が得られた。
+
+<p align="center"><img src="figures/moment-spectra.png" width="760" alt="階数3と4における、互いに交互に並ぶ三つのスペクトル"></p>
+
+各色は一つの単体に対応し、三つの単体はどのガロア共役においても相対内部に共通点をもつ。[論文 III](papers/03-moment-simplices/ja/moment-simplices-ja.pdf)ではこの上限を証明するとともに、階数3・4の原始的な三重交点の型が有限個であることを示した。[今後の研究課題](docs/paper-iii.ja.md)ではその完全分類に向けた手順を述べる。
 
 ## 結果の再現
 
@@ -168,6 +203,8 @@ python3 scripts/count_table.py   # 公式からCSVを再生成
 python3 proof/run.py             # 厳密な有理数演算による証明の計算
 python3 verify/totally_interior.py
 python3 verify/high_multiplicity.py
+python3 verify/binary_polyhedra.py
+python3 verify/moment_examples.py
 ```
 
 円外の公式は Lean における `PolygonLines.exteriorStatement`（ターゲット `Full`）として証明されている。全交点数の定理 `PolygonLines.mainStatement_of_PR` は、Poonen と Rubinstein の内部の公式を仮定とする。各結果の証明状況は [CLAIMS.md](CLAIMS.md) を、ビルドコマンドと証明の依存関係は[再現手順](docs/reproduction.md)を参照されたい。

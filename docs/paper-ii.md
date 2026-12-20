@@ -28,10 +28,10 @@ python3 verify/high_multiplicity.py
 |---|---|---|
 | Totally exterior points | Every conjugate of $H(P)$ has signature $(1,1)$. Paper II constructs at least $n\lfloor(n-2)/4\rfloor$ such points for even $n$ | Classify the four-vertex types and derive multiplicity counts |
 | Proportion of interior conjugates | Galois acts by permutations, so the mean proportion over all nonvertex intersections is $I/(I+X)\to 1/3$ | Calculate variance and the limiting distribution, including the effect of small-denominator configurations |
-| Higher-rank interlacing | The rank-two criterion is one case of the finite hypergeometric-group theorem for two sets of roots of unity | Translate higher-rank finite group classifications into geometric configurations with alternating endpoints |
+| Higher-rank interlacing | The rank-two criterion is one case of the finite hypergeometric-group theorem for two sets of roots of unity | Completed in [Paper III](paper-iii.md): sharp bounds for moment simplices and finiteness of the primitive triple-point catalogues |
 | Formal verification | Paper I's line and Galois incidence theorems are formalized | Formalize the companion-matrix invariance and finiteness argument, followed by finite-group classification and certificate checks |
 
-The first two questions address geometry of the same arrangement. The higher-rank question connects the problem with the broader classification of finite hypergeometric monodromy. A complete treatment of the new exterior classification and the distribution of signatures remains open in this programme.
+The first two questions address geometry of the same arrangement. Paper III develops the higher-rank theory using finite complex reflection groups. A complete treatment of the new exterior classification and the distribution of signatures remains open in this programme.
 
 ## The earlier small-orbit finiteness bound
 
