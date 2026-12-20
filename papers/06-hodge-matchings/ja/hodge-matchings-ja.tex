@@ -1,0 +1,232 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheoremstyle{jplain}{\topsep}{\topsep}{\normalfont}{}{\bfseries}{}{1em}{}
+\theoremstyle{jplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{corollary}[theorem]{系}
+\renewcommand{\proofname}{証明}
+\numberwithin{equation}{section}
+\newcommand{\U}{(\mathbb Z/n\mathbb Z)^\times}
+\newcommand{\age}{\operatorname{age}}
+\title{フェルマー指標と完全マッチングによる超幾何局所系のホッジ数の復元}
+\author{roiban1344}
+\date{2026年12月}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+円周上の互いに素な二組の $r$ 個の1の冪根に対し、階数 $r$ の超幾何局所系と、次元 $2r-2$ のフェルマー多様体との対応を構成する。二つの完全マッチングから得られるフェルマー指標のホッジ型を用いて一つの多項式を定め、その根の重複度から超幾何局所系のすべてのホッジ数が復元されることを証明する。さらに、ホッジ添字の幅が両組の円周順序および指標の型によって定まることを示す。青木・塩田による曲面の場合の分類と厳密な有限計算を用い、すべての円分共役において各組が別々の円弧に収まる配置の階数は高々6であることを証明する。上限は正42角形で達成される。ホッジ幅の確率分布および高次元フェルマー多様体の有理ホッジ類の閉歩道による記述も導く。
+\end{abstract}
+\section{円周順序と二つの既知の公式}
+法 $n$ の相異なる残基を $r$ 個ずつ含む二組 $A=(a_i)_{i=1}^r$, $B=(b_j)_{j=1}^r$ を考える。全 $2r$ 個の残基は相異なるものとする。これらは $a\mapsto e^{2\pi ia/n}$ により円周上の点を定める。残基の比較には区間 $[0,n)$ の代表元を用いる。単元 $u\in\U$ による乗法を円分共役という。
+
+論文 III~\cite{III} では三角モーメント曲線上の二つの単体の相対内部が交わるための必要十分条件が、二組の端点が円周上で交互に並ぶことであると示した。階数2では通常の弦の交差条件に帰着される。
+
+二組の角は超幾何微分作用素
+\[
+ \prod_{i=1}^r(D-a_i/n)-z\prod_{j=1}^r(D-b_j/n),
+ \qquad D=z\frac{d}{dz}
+\]
+のパラメータにもなる。$b_1<\cdots<b_r$ と並べ直し、
+\begin{equation}\label{eq:rho}
+ d_j=\#\{i:a_i<b_j\},\qquad \rho_j=d_j-j
+\end{equation}
+とおく。Fedorov~\cite[定理1]{Fedorov} によれば、対応する複素ホッジ構造の変動のホッジ数は、添字の同時平行移動を除いて $h^p=\#\{j:\rho_j=p\}$ で与えられる。最初の非零添字を0とした列 $(h^0,\ldots,h^w)$ を正規化ホッジ数列といい、$w=\max\rho_j-\min\rho_j$ を\textbf{ホッジ幅}と呼ぶ。不変エルミート形式の符号数は偶数添字と奇数添字のホッジ数の和で決まる~\cite[系2.8]{Fedorov}。幅0は交互配置に対応する。全共役で幅0になる条件は、モノドロミー群の有限性の判定条件である~\cite[定理4.8]{BH}。
+
+次に、次元 $2r-2$ のフェルマー多様体
+\[
+ X_n^{2r-2}: Z_0^n+\cdots+Z_{2r-1}^n=0\subset\mathbb P^{2r-1}
+\]
+を考える。各成分が非零で和が零となる $c\in(\mathbb Z/n\mathbb Z)^{2r}$ は、対角作用に対する原始中間コホモロジーの1次元固有空間を指定する。$[c_i]_n$ を $\{1,\ldots,n-1\}$ 内の代表元とし、
+\[
+ \age(c)=\frac1n\sum_i[c_i]_n
+\]
+とおくと、留数による通常の規約で固有空間のホッジ型は $(2r-1-\age(c),\age(c)-1)$ である。塩田~\cite[定理 I]{Shioda} の指標分解によれば、すべての単元 $u$ に対して $\age(uc)=r$ となる指標の固有空間が、有理原始ホッジ類の空間の複素化を与える~\cite[定理2.1]{Silva}。これらを\textbf{ホッジ指標}と呼ぶ。
+
+\section{完全マッチングと多項式恒等式}
+二つの置換 $\pi,\tau\in S_r$ により、$a_{\pi(j)}$ から $b_j$、$b_j$ から $a_{\tau(j)}$ へ辺を引く。これらは二色が交互に現れる有向閉路の和になる。辺の差から指標
+\begin{equation}\label{eq:chi}
+ c_{\pi,\tau}=(b_j-a_{\pi(j)})_{j=1}^r\ \Vert\ (a_{\tau(j)}-b_j)_{j=1}^r
+\end{equation}
+を定義する。$\Vert$ は二列の連結を表す。成分はすべて非零で法 $n$ での和は零である。この指標の $\age$ はすべての有向辺を円周の正方向に進むときの合計の巻き数であり、閉路が複数ある場合はそれらの巻き数の総和である。
+
+$m(\pi)=\#\{j:a_{\pi(j)}<b_j\}$ とおく。前半の差のうち $r-m(\pi)$ 個、後半の差のうち $m(\tau)$ 個に $n$ を加えると正の代表元となる。通常の差の総和は零であるため、
+\begin{equation}\label{eq:age}
+ \age(c_{\pi,\tau})=r+m(\tau)-m(\pi)
+\end{equation}
+が成立する。
+
+\begin{theorem}\label{thm:recover}
+任意の基準マッチング $\tau$ に対して次の多項式恒等式が成立する。
+\[
+ \boxed{\displaystyle\sum_{\pi\in S_r}\binom{X+r-\age(c_{\pi,\tau})}{r}
+   =\prod_{j=1}^r(X+\rho_j+1-m(\tau)).}
+\]
+左辺に現れる指標のホッジ型を重複込みで数えることで、超幾何局所系の正規化ホッジ数列を復元できる。各円分共役でも同じ恒等式が成立する。
+\end{theorem}
+\begin{proof}
+$r$ 行 $r$ 列の盤面の第 $j$ 列の先頭 $d_j$ マスに印を付ける。$d_j$ は広義単調増加である。この盤面に $x$ 行を追加し、印のあるマスまたは追加行に各列一個ずつ、互いに行の異なるマスを選ぶ。$x$ が十分大きな整数ならば、左から順に選ぶ方法数は
+$\prod_j(x+d_j-j+1)$ である。先行する列で使った行は、以降の列でも選択可能な行に含まれるためである。
+
+印のあるマスのうち $k$ 個を互いに異なる行と列から選ぶ方法数を $R_k$ とする。残りの列では追加行を使用し、方法数は $R_k(x)_{r-k}$ である。ここで $(x)_l=x(x-1)\cdots(x-l+1)$。一方、元の盤面上の部分配置は $(r-k)!$ 通りの完全マッチングに延長され、完全マッチング $\pi$ から部分配置を選ぶ方法は $\binom{m(\pi)}k$ 通りである。従って
+\[
+ R_k=\frac{1}{(r-k)!}\sum_{\pi\in S_r}\binom{m(\pi)}k.
+\]
+これを代入し、二項係数の Vandermonde 恒等式を用いると
+\begin{align*}
+ \prod_j(x+\rho_j+1)
+ &=\sum_{k=0}^r R_k(x)_{r-k}\\
+ &=\sum_{\pi\in S_r}\sum_{k=0}^r
+        \binom{m(\pi)}k\binom{x}{r-k}
+ =\sum_{\pi\in S_r}\binom{x+m(\pi)}r.
+\end{align*}
+これは Goldman--Joichi--White のルーク多項式の積公式~\cite{GJW} の表示である。多項式の恒等式として任意の $x$ で成立する。ここで $x=X-m(\tau)$ とし、式~\eqref{eq:age} を用いれば定理の式が得られる。右辺の根は $m(\tau)-1-\rho_j$ であるから、その重複度は添字の平行移動を除いてホッジ数を与える。大きい根から読むと小さいホッジ添字からの順となる。共役後の残基についても同様の議論が成立する。
+\end{proof}
+
+\begin{theorem}\label{thm:width}
+ホッジ幅を $w$ とする。二つのマッチングをすべて動かすと、その巻き数の最小値と最大値は
+\[
+ \min_{\pi,\tau}\age(c_{\pi,\tau})=1+w,\qquad
+ \max_{\pi,\tau}\age(c_{\pi,\tau})=2r-1-w
+\]
+となる。
+\end{theorem}
+\begin{proof}
+初めの $j$ 列では印のある行が $d_j$ 行しかなく、少なくとも $j-d_j$ 列は印のあるマスを使えない。左から順に空いている印のある行を選ぶ貪欲法では、第 $j$ 列までで選べなかった列数は $\max(0,\max_{i\le j}(i-d_i))$ となる。この値は空き行がなくなったときに1増えるためである。部分マッチングは未使用行により完全マッチングに延長される。上述の下界により選択できる印の個数の最大値は $r+\min\rho$ である（$\rho_r\le0$）。
+
+印のないマスを印のあるマスに置き換え、列を逆順にすると、各列の高さは $r-d_j$ の逆順になる。同じ議論による未マッチ数は $\max(0,\max_j(d_j-j+1))=1+\max\rho$ である（$\rho_1\ge-1$）。これが元の盤面の印の個数の最小値となる。従って $\max m-\min m=r-1-w$ であり、式~\eqref{eq:age} から結論を得る。
+\end{proof}
+
+\section{交互配置と分離配置、階数6の上限}
+角を昇順に読み、$A$ の点で $+1$、$B$ の点で $-1$ だけ高さを変える。高さ0から出発して0に戻る歩道が得られる。第 $j$ 個の下降の直後の高さは $\rho_j$、直前は $\rho_j+1$ である。最小値は下降直後、最大値は下降直前に達するため、この歩道の高さの範囲 $R$ は $w+1$ に等しい。
+
+$R=1$ となるのは二色が交互に並ぶ場合である。もう一方の極値 $R=r$ では、円周順で最小値から最大値への区間に $r$ 回の上昇が必要となり、そこに下降は含まれない。従って二色がそれぞれ一つの連続したブロックをなす場合に限られる。このような配置を分離配置という。定理~\ref{thm:width} より、分離配置はすべてのマッチング指標の巻き数が $r$ であることと同値である。
+
+\begin{corollary}
+全共役で交互に並ぶことは、各共役において少なくとも一つのマッチング指標の巻き数が1であることと同値である。また、全共役で分離配置となることは、すべてのマッチング指標がホッジ指標であることと同値である。
+\end{corollary}
+階数2では異なる二つのマッチングによる指標は、成分の順序を除いて論文 IV~\cite{IV} の四弧の指標と一致する。そのためこの系は円内外の条件の一般化に当たる。分離条件には平行な二弦も含まれる。
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.97\linewidth]{../../../figures/hodge-profiles-heptagon.pdf}
+\caption{正7角形の例の三つの共役（第\ref{sec:examples}節）。円と四角が二組のスペクトルを表す。下図の歩道の高さの範囲から、ホッジ幅が得られる。}
+\end{figure}
+
+\begin{theorem}[計算機援用]\label{thm:rank}
+相異なる $r$ 個の点からなる二組が、すべての円分共役において分離配置となるならば $r\le6$ である。上限は正42角形で達成される。従って全共役でホッジ幅が $r-1$ となる最大の階数は6である。
+\end{theorem}
+\begin{proof}
+角度を一周1の単位に戻し、第一弦を $(0,x)$ に固定する。二角 $y,z$ がすべての共役で第一弦の同じ側にあるとき、これらを同値とする。各単元 $u$ による共役で開弧 $(0,ux\bmod1)$ に属するか否かが一致する条件であり、共通分母を拡大しても単元の制限は全射であるため、同値関係は変わらない。
+
+各同値対は平行弦 $z=x-y$（法1）、または論文 IV の非平行弦対に分類される。後者は青木~\cite[定理 C]{Aoki} の定理により32の一次元族および101個の例外指標軌道で尽くされる。それぞれの第一弦の長さを固定すると候補は有限となる。候補の平行相手を加えれば、大きさ3以上のすべての同値類をグラフの連結成分として得る。グラフに属さない角は高々その平行相手とのみ同値である。
+
+全ての有理数 $x$ を同時に扱うため、各族を $(v_xt+c_x,v_yt+c_y,v_zt+c_z)$（法1）と表し、$v_x>0$ として $t=(x-c_x+k)/v_x$、$0\le k<v_x$ を代入する。端点を $x$ の有理一次関数として得る（定数項は法1で縮約）。32本の辺の枝に出る関数に、平行相手および退化条件の二関数 $0,x$ を加える。相異なる関数が一致する $x$ は一次合同式から有限個得られる。それらと例外指標から生じる第一弦の長さを集合 $S$ とする。
+
+厳密計算の結果、関数は28個、$|S|=479$ であった。$x\notin S$ では同値類のグラフは一定であり、最大類は6個の角を含む。$S$ の各元について実際に代入し、端点の一致を除いて例外辺と平行相手を加えると、大きさ7以上の類が存在する第一弦の長さは138個となる。最大の類の大きさは34であり、例えば $x=1/6$ で達成される。
+
+両色に7点ある分離配置では、一方の色の全ての二角の差はこの138個の集合に属する。回転により $A$ に0を含める。残りの角を昇順に追加し、追加される角と既存の角の差が全てこの集合に入る場合のみ探索する。第一弦に対し、大きさ7以上の同値類をすべて $B$ の候補集合とする。以降の角の追加時には、新たな弦の同値関係で各候補集合を分割し、7個未満の部分を除く。実際の $B$ は各段階で一つの部分に含まれるため、この操作で可能性を失わない。262個の探索節点を調べ、解なしであった。これより大きな配置は各色の7点の部分集合に帰着する。
+
+達成例は法42で
+\[
+ A=\{0,1,23,27,32,40\},\qquad B=\{2,6,11,19,21,22\}
+\]
+とする。法42の全12単元で二色の循環順序を調べると、いずれも色の切替回数は2である。これは上記の目録に依存せず直接検査された事実である。計算の再現は \texttt{verify/separated\_chords.py} による。
+\end{proof}
+\begin{figure}[ht]
+\centering\includegraphics[width=.95\linewidth]{../../../figures/separated-rank-six.pdf}
+\caption{正42角形の達成例の三つの共役。各色の6点はそれぞれ一つの円弧に収まる。}
+\end{figure}
+
+\section{ホッジ幅の分布}
+$n\ge2r$ のとき一様に選んだ二組の相異なるスペクトルについて、角0から読んだ二色の語は $\binom{2r}{r}$ 通りで等確率である。$P_{L+1}$ を高さ $0,\ldots,L$ を頂点とする道グラフの隣接行列とし、$T_L=\operatorname{tr}(P_{L+1}^{2r})$、$T_{-1}=0$ とおく。
+\begin{theorem}
+ホッジ幅 $w$ をもつ二色語の個数および幅の期待値は
+\[
+ N_{r,w}=T_{w+1}-2T_w+T_{w-1},\qquad
+ \mathbb E w=\frac{4^r}{\binom{2r}{r}}-2\sim\sqrt{\pi r}
+\]
+である。ここで $T_L=\sum_{j=1}^{L+1}(2\cos(\pi j/(L+2)))^{2r}$。
+\end{theorem}
+\begin{proof}
+高さの範囲 $R$ の歩道を上下にずらして高さ $0$ から $L$ の間に置く方法数は $\max(0,L-R+1)$ である。$T_L$ はこれらの歩道の総数を与えるため、二階差分を求めると範囲がちょうど $L$ の語数となる。$L=w+1$ とすれば第一式が得られる。道グラフの隣接行列の固有値は正弦ベクトルにより $2\cos(\pi j/(L+2))$ と計算される。
+
+元の歩道の最大高さを $M$ とする。高さ $h>0$ に初めて到達した後の歩道を反射すると、終点の高さが $2h$ の歩道に一対一に対応する。従って反射原理により $\Pr(M\ge h)=\binom{2r}{r+h}/\binom{2r}{r}$。$h\ge1$ で和を取ると
+$2\mathbb E M=4^r/\binom{2r}{r}-1$ となる。上下の対称性から $\mathbb E w=2\mathbb E M-1$。漸近式は Stirling の公式による。
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrrrr}\toprule
+$r$ & $w=0$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\midrule
+2&2&4&&&&&&\\
+3&2&12&6&&&&&\\
+4&2&28&32&8&&&&\\
+5&2&60&120&60&10&&&\\
+6&2&124&390&300&96&12&&\\
+7&2&252&1176&1260&588&140&14&\\
+8&2&508&3392&4808&2944&1008&192&16\\\bottomrule
+\end{tabular}
+\caption{階数とホッジ幅ごとの二色語の個数。各行を $\binom{2r}{r}$ で割ると確率分布になる。}
+\end{table}
+\begin{figure}[ht]
+\centering\includegraphics[width=.78\linewidth]{../../../figures/hodge-width-distribution.pdf}
+\caption{階数3、6、10、20における幅の分布。幅の期待値は階数の平方根程度の大きさとなる。}
+\end{figure}
+さらに階数を固定し $n\to\infty$ とすると、一様な二組のスペクトルについて、各幅となる共役の割合は $N_{r,w}/\binom{2r}{r}$ に確率収束する。実際、角度のトーラス上の各幅の領域の境界は角度の一致する集合に含まれる。任意の非零整数周波数について、一様な格子点での指標の値の位数 $m$ は確率的に無限大に向かう。位数が有界な格子点は有限個の合同超平面に含まれ、その割合は $O(1/n)$ である。共役上での指標の平均は正規化 Ramanujan 和 $\mu(m)/\varphi(m)$ であり零に向かう。連続関数の Fourier 近似および境界測度零の領域の近似を用いれば主張が従う。相異なる角度に限定してもその確率は1に向かう。
+
+\section{具体例と有理ホッジ類の計数}\label{sec:examples}
+法7で $A=(0,1,2),B=(3,4,5)$ とする。$u=1,\ldots,6$ に対する正規化ホッジ数列は順に $(1,1,1),(3),(2,1),(1,2),(3),(1,1,1)$ である。階数3で可能な三つの幅が同じガロア軌道に現れる。
+
+法12で $A=(0,1,2),B=(4,5,7)$ とし、0始まりの添字で $\pi=(1,2,0),\tau=(0,1,2)$ を選ぶ。指標は $(3,3,7,8,8,7)$ であり、全共役で巻き数3となる。真の非空部分和は法12で零にならない。閉歩道は $0,7,2,5,1,4,0$ である。$u=5,7$ のとき二組は交互に並ぶが、この指標はこれらの共役でもホッジ型 $(2,2)$ をもつ。高階では個々の中間型の指標が正定値配置にも現れる。
+
+一般のフェルマー指標は、正 $n$ 角形上の $2r$ 歩の非零歩長をもつ閉歩道として表される。始点には $n$ 通りあり、頂点の再訪も許す。すべての円分共役で $r$ 周となる閉歩道の個数を $W_{n,r}$ とすると、塩田の指標分解により
+\[
+ \dim_{\mathbb Q}\bigl(H^{2r-2}(X_n^{2r-2},\mathbb Q)\cap H^{r-1,r-1}\bigr)=1+W_{n,r}/n.
+\]
+1は超平面類の冪からの寄与である。真の非空部分和が零になることのない指標では、どの順に歩長を選んでも閉じる前の頂点はすべて相異なる。従って偶数番目と奇数番目の頂点を二組に取ると、成分の置換を除いて式~\eqref{eq:chi} によるマッチング指標として実現できる。
+
+成分を反対符号の組に分けられる指標数を $D_{n,r}$ とする。$n$ が奇数なら
+\[
+ D_{n,r}=(2r)![t^r]\left(\sum_{k\ge0}\frac{t^k}{(k!)^2}\right)^{(n-1)/2}
+\]
+であり、偶数の場合は指数を $(n-2)/2$ に変え、係数抽出の中でさらに $\sum_{k\ge0}t^k/(2k)!$ を掛ける。各反対符号組の多重度が等しくなり、自己反対の非零残基がある場合はその出現回数を偶数にする条件を多項係数で数えればよい。階数2では $3(n-1)(n-2)+[2\mid n]$ と一致し、階数3では
+\[
+ 5(n-1)(3n^2-15n+20)+3(5n-13)[2\mid n]
+\]
+となる。
+
+\begin{table}[ht]
+\centering\begin{tabular}{rrrr}\toprule
+次数 $n$ & 全ホッジ指標 & 反対符号組に分解可能 & 真の零部分和なし\\\midrule
+6&1751&1001&0\\
+12&52991&15101&360\\
+18&264671&61601&21060\\
+24&745211&159941&94320\\
+30&2106431&329561&454320\\\bottomrule
+\end{tabular}
+\caption{次元4の場合の順序付き原始ホッジ指標数の例。超平面類による寄与は含めていない。}
+\end{table}
+
+\section{再現方法と今後の研究}
+計算には整数および有理数の厳密演算を用いた。付属の \texttt{verify/hodge\_matchings.py} は階数2から6までの全二色語に対して多項式恒等式を検査し、具体例の全共役を照合する。階数20までの幅の分布と、階数2・3で $n\le30$ のホッジ指標数の表を生成する。階数2の指標数は論文 IV の円外交点数の係数表と照合した。
+
+今回の対応は二組の幾何学的配置からホッジ型およびその重複度を復元するものである。さらに図形から代数的サイクルを構成できる条件を調べ、周期積分との関係を明確にすることが次の問題となる。塩田のフェルマー多様体に関する幾何学的構成や、寺杣~\cite{Terasoma} の超幾何周期の計算が出発点になる。階数6の分離配置の全型を求めること、達成例の42という分母の由来を調べること、および幅に加えてホッジ数列全体の分布を解析することも今後の課題である。
+
+Miranda、Movasati、Rufino、Villaflor~\cite{MMRV} の2026年の論文では、4次元のフェルマー多様体に対するホッジ予想の既知の結果が整理され、高次元の指標の長さを減らす手法が研究されている。指標の形式的な操作と本稿の閉歩道との関係も具体的な研究課題となる。
+
+\begin{thebibliography}{99}
+\bibitem{III} 本シリーズ論文 III, モーメント単体と有限鏡映群, 2026.
+\bibitem{IV} 本シリーズ論文 IV, 弦交点のガロア符号とフェルマー曲面のホッジ指標, 2026.
+\bibitem{Fedorov} R. Fedorov, Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles, IMRN 2018, \href{https://arxiv.org/abs/1505.01704}{arXiv:1505.01704}.
+\bibitem{BH} F. Beukers and G. Heckman, Monodromy for the hypergeometric function $_nF_{n-1}$, Invent. Math. 95 (1989), 325--354.
+\bibitem{Shioda} T. Shioda, The Hodge conjecture for Fermat varieties, Math. Ann. 245 (1979), 175--184.
+\bibitem{Silva} G. da Silva Jr., Notes on the Hodge conjecture for Fermat varieties, \href{https://arxiv.org/abs/2101.04739}{arXiv:2101.04739}.
+\bibitem{GJW} J. R. Goldman, J. T. Joichi and D. E. White, Rook theory I. Rook equivalence of Ferrers boards, Proc. Amer. Math. Soc. 52 (1975), 485--492.
+\bibitem{Aoki} N. Aoki, On some arithmetic problems related to the Hodge cycles on the Fermat varieties, Math. Ann. 266 (1983), 23--54.
+\bibitem{Terasoma} T. Terasoma, Period integral of open Fermat surfaces and special values of hypergeometric functions, \href{https://arxiv.org/abs/1801.01251}{arXiv:1801.01251}.
+\bibitem{MMRV} M. Miranda, H. Movasati, L. Rufino and R. Villaflor, Lengths of Hodge characters in Fermat varieties, \href{https://arxiv.org/abs/2609.27301}{arXiv:2609.27301} (2026).
+\end{thebibliography}
+\end{document}

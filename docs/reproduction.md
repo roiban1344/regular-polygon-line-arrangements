@@ -87,3 +87,17 @@ python3 proof/interior_direct.py
 The Fermat-surface classification uses Aoki's primitive denominator bound and the exact enumeration of angle data. The cyclotomic polynomial norm and concurrence checks use python-flint. The direct interior proof takes the three-chord classification of Poonen and Rubinstein as its input and uses the Python standard library. The CSV files are compared against regenerated outputs in CI.
 
 論文 IV の散発型の分母上限には青木の定理を用いる。多項式のノルムおよび共点性は python-flint による厳密演算で確認する。論文 V の直接計数では Poonen–Rubinstein の三弦配置の分類を入力とし、Python 標準ライブラリのみを使用する。CI では再生成した CSV と収録された表の一致を確認する。
+
+## Paper VI / 論文 VI
+
+```sh
+python3 verify/hodge_matchings.py --widths-output /tmp/hodge-width-distribution.csv --characters-output /tmp/fermat-hodge-walk-counts.csv
+diff -u data/hodge-width-distribution.csv /tmp/hodge-width-distribution.csv
+diff -u data/fermat-hodge-walk-counts.csv /tmp/fermat-hodge-walk-counts.csv
+python3 verify/separated_chords.py
+python3 scripts/hodge_figures.py  # NumPy and Matplotlib
+```
+
+The rank-seven exclusion uses the complete rank-two Aoki–Shioda catalogue of Paper IV and solves the affine endpoint coincidence equations over the rationals. Its finite range is thus derived from the classification theorem. The sharp rank-six witness is checked directly in every conjugate. Both verifiers use the Python standard library. The CSV files and the finite proof are checked in CI.
+
+階数7の排除は論文 IV の完全目録から有理一次関数の一致条件を解いて得た有限問題であり、分母の探索上限を仮定していない。階数6の達成例は全共役で直接照合する。検証コードは Python 標準ライブラリのみで実行できる。
