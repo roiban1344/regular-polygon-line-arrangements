@@ -1,6 +1,6 @@
 # Lines through the vertices of a regular polygon
 
-[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [Paper IV (PDF)](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [Paper V (PDF)](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf)
+[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [Paper IV (PDF)](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [Paper V (PDF)](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [Paper VI (PDF)](papers/06-hodge-matchings/en/hodge-matchings-en.pdf)
 
 Join every pair of vertices of a regular $n$-gon by an entire line. How many distinct intersection points do these lines form in the plane?
 
@@ -27,7 +27,9 @@ Paper I determines closed formulas for the whole arrangement, completing the eve
 | III | Moment simplices and finite reflection groups | [English PDF](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [日本語 PDF](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [Further research](docs/paper-iii.md) |
 | IV | Galois signatures and Fermat surfaces | [English PDF](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [日本語 PDF](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [Exceptional characters](data/fermat-exceptional-characters.csv) |
 | V | Direct coefficient derivation of Poonen–Rubinstein | [English PDF](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [日本語 PDF](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [Coefficients](data/pr-direct-coefficients.csv) |
+| VI | Fermat characters and higher-rank hypergeometric Hodge numbers | [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [Width data](data/hodge-width-distribution.csv) |
 
+- [Illustrated reading guide (日本語)](docs/reading-guide.ja.md) explains the progression from chords to Hodge structures.
 - For the main theorems, see §1 of Paper I and [the count table](data/README.md).
 - For the geometric idea, see the worked example below and §§5–7 of Paper I.
 - For the computational and formal proofs, see [the reproduction guide](docs/reproduction.md) and [the claim index](CLAIMS.md).
@@ -236,6 +238,14 @@ For example, let $b_j$ count sets of $j$ diagonals meeting at a noncentral inter
 
 All the coefficients of the interior count, region count and multiplicity distributions agree with the original formulas. See [Paper V](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) and the [coefficient table](data/pr-direct-coefficients.csv).
 
+## Paper VI — Hodge numbers from circular matchings
+
+For two colour sets of $r$ vertices, choose a perfect matching in each direction. The oriented differences define a character of the Fermat hypersurface of dimension $2r-2$. The Hodge types of these matching characters determine a polynomial whose roots recover the complete Hodge profile of the hypergeometric local system. The Hodge width has the following sharp extremal property: two colour sets that occupy separate arcs in every Galois conjugate have equal cardinality at most six. The bound is attained on a regular 42-gon.
+
+<p align="center"><img src="figures/separated-rank-six.png" width="730" alt="Three conjugates of a rank-six separated configuration on a regular 42-gon"></p>
+
+[Paper VI](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) gives the proof and exact Hodge width distributions. The [illustrated guide (日本語)](docs/reading-guide.ja.md) introduces the successive connections from chord geometry to these Hodge structures.
+
 ## Reproduce the results
 
 ```sh
@@ -249,6 +259,8 @@ python3 verify/moment_examples.py
 python3 verify/triangle_orbits.py --max-denominator 180
 python3 verify/fermat_exterior.py  # python-flint
 python3 proof/interior_direct.py
+python3 verify/hodge_matchings.py --widths-output /tmp/widths.csv --characters-output /tmp/characters.csv
+python3 verify/separated_chords.py
 ```
 
 The exterior formulas are proved in Lean as `PolygonLines.exteriorStatement` (target `Full`). The total count theorem `PolygonLines.mainStatement_of_PR` uses the interior formula of Poonen and Rubinstein as a hypothesis. Papers IV and V add exact Python computations, using python-flint for the cyclotomic-field calculations in Paper IV. See [CLAIMS.md](CLAIMS.md) for the status of each result and the [reproduction guide](docs/reproduction.md) for build commands and proof dependencies.

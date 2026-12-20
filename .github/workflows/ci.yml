@@ -52,6 +52,10 @@ jobs:
           diff -u data/exceptional-triangle-orbits.csv /tmp/exceptional-triangle-orbits.csv
           python3 proof/interior_direct.py --output /tmp/pr-direct-coefficients.csv
           diff -u data/pr-direct-coefficients.csv /tmp/pr-direct-coefficients.csv
+          python3 verify/hodge_matchings.py --widths-output /tmp/hodge-width-distribution.csv --characters-output /tmp/fermat-hodge-walk-counts.csv
+          diff -u data/hodge-width-distribution.csv /tmp/hodge-width-distribution.csv
+          diff -u data/fermat-hodge-walk-counts.csv /tmp/fermat-hodge-walk-counts.csv
+          python3 verify/separated_chords.py
       - name: Exact Fermat-character incidence computations
         run: |
           python3 -m pip install python-flint==0.8.0

@@ -1,6 +1,6 @@
 # 正多角形の頂点を結ぶ直線配置
 
-[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 V（PDF）](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf)
+[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 V（PDF）](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [論文 VI（PDF）](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf)
 
 正 $n$ 角形の相異なる二頂点を通る直線をすべて引いたとき、平面内には何個の交点が生じるだろうか。
 
@@ -27,7 +27,9 @@
 | III | モーメント単体と有限鏡映群 | [日本語 PDF](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [English PDF](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [今後の研究](docs/paper-iii.ja.md) |
 | IV | ガロア符号とフェルマー曲面 | [日本語 PDF](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [English PDF](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [例外指標の目録](data/fermat-exceptional-characters.csv) |
 | V | Poonen–Rubinstein の公式の直接導出 | [日本語 PDF](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf) · [English PDF](papers/05-direct-interior-counts/en/direct-interior-counts-en.pdf) · [係数表](data/pr-direct-coefficients.csv) |
+| VI | フェルマー指標と高階超幾何局所系のホッジ数 | [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [幅の分布](data/hodge-width-distribution.csv) |
 
+- [図解による読書案内](docs/reading-guide.ja.md)では、正多角形の弦からホッジ理論までの研究の流れを説明する。
 - 定理と公式の全体像は、論文 I の第1節および[個数表](data/README.md)。
 - 証明の幾何学的な発想は、後述の具体例および論文 I の第5〜7節。
 - 計算機援用証明と形式化の再現方法は、[再現手順](docs/reproduction.md)および[主張と根拠の対応表](CLAIMS.md)。
@@ -237,6 +239,14 @@ Poonen と Rubinstein は、内部交点数の公式の形を制限した後、�
 
 と求まる。内部交点数、領域数および重複度別の公式の全係数について一致を確認した。[論文 V](papers/05-direct-interior-counts/ja/direct-interior-counts-ja.pdf)および[全係数表](data/pr-direct-coefficients.csv)に計数の詳細を示した。
 
+## 論文 VI — 円周上の完全マッチングとホッジ数
+
+二組の $r$ 頂点について、青から橙へ、橙から青へという二つの完全マッチングを選ぶ。有向弧長から次元 $2r-2$ のフェルマー多様体の指標が得られる。これらの指標のホッジ型から構成した多項式の根の重複度は、超幾何局所系のすべてのホッジ数を復元する。全共役で二組の頂点が別々の円弧に収まる配置の階数は高々6であり、上限は正42角形で達成される。
+
+<p align="center"><img src="figures/separated-rank-six.png" width="730" alt="正42角形上の階数6の分離配置の三つのガロア共役"></p>
+
+[論文 VI](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) に証明とホッジ幅の確率分布の公式を記載した。[図解による読書案内](docs/reading-guide.ja.md) では弦の交点からホッジ構造に至る一連の対応を紹介する。
+
 ## 結果の再現
 
 ```sh
@@ -250,6 +260,8 @@ python3 verify/moment_examples.py
 python3 verify/triangle_orbits.py --max-denominator 180
 python3 verify/fermat_exterior.py  # python-flint
 python3 proof/interior_direct.py
+python3 verify/hodge_matchings.py --widths-output /tmp/widths.csv --characters-output /tmp/characters.csv
+python3 verify/separated_chords.py
 ```
 
 円外の公式は Lean における `PolygonLines.exteriorStatement`（ターゲット `Full`）として証明されている。全交点数の定理 `PolygonLines.mainStatement_of_PR` は、Poonen と Rubinstein の内部の公式を仮定とする。論文 IV の円分体計算には python-flint を使用する。各結果の証明状況は [CLAIMS.md](CLAIMS.md) を、ビルドコマンドと証明の依存関係は[再現手順](docs/reproduction.md)を参照されたい。

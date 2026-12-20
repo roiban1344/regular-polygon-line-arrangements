@@ -100,3 +100,15 @@ The results of Paper III use mathematical proofs and exact computations. The Lea
 | V.3 | Direct lattice counting yields every coefficient of the noncentral interior multiplicity distributions, interior total, and interior region count | Theorem (computer-assisted) | Paper V §4; [proof/interior_direct.py](proof/interior_direct.py), [data/pr-direct-coefficients.csv](data/pr-direct-coefficients.csv) |
 
 The mathematical and exact-computation proofs in Papers IV and V have not yet been formalized in Lean. The existing formalized total-count theorem continues to take the Poonen–Rubinstein interior formula as a hypothesis.
+
+## Paper VI: matching characters and higher-rank Hodge structures
+
+[English manuscript](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [日本語論文](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf)
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| VI.1 | Fermat-character ages of matching pairs recover the full hypergeometric Hodge profile via a polynomial identity; their extrema recover the width | Theorem | Paper VI §2, Fedorov's Hodge-number formula and the factorial rook polynomial identity; exact checks in `verify/hodge_matchings.py` |
+| VI.2 | Two colour sets of equal size can remain separated in every conjugate only up to rank six, attained on a regular 42-gon | Theorem (computer-assisted) | Paper VI Theorem 3.2; complete Aoki–Shioda catalogue from Paper IV and `verify/separated_chords.py` (138 eligible lengths, exhaustive rank-seven search, independent witness) |
+| VI.3 | Hodge width distribution via path graph traces and exact mean $4^r/\binom{2r}{r}-2$; convergence in probability of conjugate proportions | Theorem | Paper VI §4; `data/hodge-width-distribution.csv` |
+| VI.4 | Rational Hodge class dimension via balanced ordered closed walks; formula for opposite-pair characters | Theorem | Paper VI §5, Shioda's character decomposition and multinomial counting |
+| VI.5 | Ordered Hodge character counts for degrees 2–30 in ranks two and three | Finite-range check | `verify/hodge_matchings.py`, `data/fermat-hodge-walk-counts.csv`; rank two compared to Paper IV |

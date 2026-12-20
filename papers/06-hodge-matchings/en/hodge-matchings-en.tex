@@ -1,0 +1,207 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\U}{(\mathbb Z/n\mathbb Z)^\times}
+\newcommand{\age}{\operatorname{age}}
+\title{Fermat characters, matchings and Hodge numbers of hypergeometric local systems}
+\author{roiban1344}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two disjoint sets of $r$ roots of unity determine a hypergeometric local system of rank $r$. We associate to each pair of perfect matchings a character of a Fermat hypersurface of dimension $2r-2$. The Hodge types of these characters determine a polynomial whose root multiplicities recover all Hodge numbers of the hypergeometric local system up to a common index shift. Using the Aoki--Shioda classification in dimension two and exact finite enumeration, we show that two colour sets occupying separate circular arcs in every cyclotomic conjugate have equal cardinality at most six. The bound is attained on a regular $42$-gon. We also derive the distribution of Hodge widths and describe rational Hodge classes of Fermat hypersurfaces by balanced closed walks.
+\end{abstract}
+\section{Circular orders and Hodge numbers}
+Let $r\ge2$ and let $A=(a_i)_{i=1}^r$, $B=(b_j)_{j=1}^r$ be two lists of residues in $\mathbb Z/n\mathbb Z$, with all $2r$ entries distinct. They represent points on the circle by $a\mapsto e^{2\pi ia/n}$. Comparisons of residues use representatives in $[0,n)$. Multiplication by $u\in\U$ gives their cyclotomic conjugate. The relative interiors of the corresponding two simplices on the trigonometric moment curve intersect exactly when the two colours alternate in circular order (Paper III~\cite{III}); in rank two this is the crossing criterion for chords.
+
+The two lists also specify the parameters of the hypergeometric operator
+\[
+ \prod_{i=1}^r(D-a_i/n)-z\prod_{j=1}^r(D-b_j/n),\qquad D=z\frac{d}{dz}.
+\]
+Order $b_1<\cdots<b_r$, and write
+\begin{equation}\label{eq:rho}
+ d_j=\#\{i:a_i<b_j\},\qquad \rho_j=d_j-j .
+\end{equation}
+Fedorov~\cite[Theorem~1]{Fedorov} showed that the Hodge numbers of the polarizable complex variation of Hodge structures on the local system are $h^p=\#\{j:\rho_j=p\}$ up to a simultaneous index shift. We use the normalized profile $(h^0,\ldots,h^w)$ with first nonzero index zero, and call $w=\max\rho_j-\min\rho_j$ its \emph{Hodge width}. The sums of the even-indexed and odd-indexed Hodge numbers give the signature of the invariant Hermitian form, up to exchange~\cite[Corollary~2.8]{Fedorov}. Width zero corresponds to interlacing; for rational parameters, monodromy is finite precisely when every cyclotomic conjugate interlaces~\cite[Theorem~4.8]{BH}.
+
+Consider the Fermat hypersurface
+\[
+ X_n^{2r-2}:Z_0^n+\cdots+Z_{2r-1}^n=0\subset\mathbb P^{2r-1}.
+\]
+A tuple $c\in(\mathbb Z/n\mathbb Z)^{2r}$ with nonzero entries and sum zero indexes a one-dimensional eigenspace in primitive middle cohomology for the diagonal roots-of-unity action. With $[c_i]_n$ denoting the representative in $\{1,\ldots,n-1\}$ put $\age(c)=n^{-1}\sum_i[c_i]_n$. In the residue convention the eigenspace has Hodge type $(2r-1-\age(c),\age(c)-1)$. Shioda's description of rational Hodge classes shows that the characters satisfying $\age(uc)=r$ for every $u\in\U$ index the complexification of the rational primitive Hodge classes~\cite[Theorem~I]{Shioda}, see also~\cite[Theorem~2.1]{Silva}. We call them \emph{Hodge characters}.
+
+\section{The matching polynomial identity}
+For two permutations $\pi,\tau\in S_r$ form oriented edges from $a_{\pi(j)}$ to $b_j$ and from $b_j$ to $a_{\tau(j)}$. These are directed alternating cycles, including cycles of length two. Their differences define a Fermat character
+\begin{equation}\label{eq:chi}
+ c_{\pi,\tau}=(b_j-a_{\pi(j)})_{j=1}^r\ \Vert\ (a_{\tau(j)}-b_j)_{j=1}^r .
+\end{equation}
+The symbol $\Vert$ denotes concatenation. The entries are nonzero and have sum zero. Its age is the total number of full turns when every edge is traversed in the positive direction along the circle. The construction commutes with cyclotomic conjugation.
+Put $m(\pi)=\#\{j:a_{\pi(j)}<b_j\}$. Reducing the ordinary differences to positive residues amounts to adding $n$ to $r-m(\pi)$ first differences and $m(\tau)$ second differences. The ordinary differences sum to zero, so
+\begin{equation}\label{eq:age}
+ \age(c_{\pi,\tau})=r+m(\tau)-m(\pi).
+\end{equation}
+\begin{theorem}\label{thm:recover}
+For any fixed reference matching $\tau$,
+\[
+ \boxed{\displaystyle \sum_{\pi\in S_r}\binom{X+r-\age(c_{\pi,\tau})}{r}
+      =\prod_{j=1}^r(X+\rho_j+1-m(\tau)).}
+\]
+The Fermat Hodge types on the left, counted with their matching multiplicities, determine the complete normalized Hodge profile of the hypergeometric local system. The equality holds separately in each cyclotomic conjugate.
+\end{theorem}
+\begin{proof}
+Mark the first $d_j$ rows in column $j$ of an $r$-by-$r$ board. These heights are nondecreasing. Add $x$ unrestricted rows, with $x$ a sufficiently large integer, and select one marked or unrestricted square per column with distinct rows. Processing columns from left to right gives $\prod_j(x+d_j-j+1)$ choices because all previously chosen rows are available to each later column.
+
+Alternatively, write $R_k$ for the number of placements of $k$ marked squares in distinct rows and columns. After such a choice there are $(x)_{r-k}$ ways to place the remaining squares in the extra rows, where $(x)_l$ is the falling factorial. Each partial placement in the original board extends to $(r-k)!$ permutations, while a permutation with $m(\pi)$ marked squares contributes $\binom{m(\pi)}k$ partial placements. Thus
+\[
+ R_k=\frac{1}{(r-k)!}\sum_{\pi\in S_r}\binom{m(\pi)}k.
+\]
+Inserting this in the total and applying Vandermonde's binomial identity yields
+\begin{align*}
+ \prod_j(x+\rho_j+1)
+ &=\sum_{k=0}^r R_k(x)_{r-k}\\
+ &=\sum_{\pi\in S_r}\sum_{k=0}^r\binom{m(\pi)}k\binom{x}{r-k}
+ =\sum_{\pi\in S_r}\binom{x+m(\pi)}r.
+\end{align*}
+This is the factorial rook polynomial formula of Goldman, Joichi and White~\cite{GJW} expressed using hit numbers. Both sides are polynomials. Substitute $x=X-m(\tau)$ and apply~\eqref{eq:age}. The roots on the right are $m(\tau)-1-\rho_j$; their multiplicities recover all Hodge numbers up to a shift. Reading roots from largest to smallest gives the order of increasing Hodge index.
+\end{proof}
+
+\begin{theorem}\label{thm:width}
+Let $w$ be the Hodge width. Then
+\[
+ \min_{\pi,\tau}\age(c_{\pi,\tau})=1+w,\qquad
+ \max_{\pi,\tau}\age(c_{\pi,\tau})=2r-1-w .
+\]
+In particular, the smallest second Hodge index among the matching eigenlines equals $w$.
+\end{theorem}
+\begin{proof}
+Any matching has at most $d_j$ hits in its first $j$ columns. The greedy procedure which assigns a free marked row whenever possible, processing the columns in order, has unmatched count $\max(0,\max_{i\le j}(i-d_i))$ after column $j$. This count increases by one precisely when no free marked row is available. The resulting partial matching can be completed to a permutation, and the lower bound on the number of misses proves $\max m=r+\min\rho$, using $\rho_r\le0$.
+
+Apply the same argument to the complementary board with column order reversed. Its heights are $r-d_j$ in reverse order, and the maximal unmatched deficit is $\max(0,\max_j(d_j-j+1))=1+\max\rho$, using $\rho_1\ge-1$. This deficit is the minimum number of hits on the original board. Therefore $\max m-\min m=r-1-w$, and~\eqref{eq:age} gives the result.
+\end{proof}
+
+\section{Separation and the rank-six bound}
+Read the circular colour word as a walk from height zero, with an up step for $A$ and a down step for $B$. Its height just after the $j$-th down step is $\rho_j$, and immediately before it is $\rho_j+1$. Its minimum is attained after a down step and its maximum before one, hence the range $R=w+1$. Range one means that the colours alternate cyclically. The other extreme $R=r$ occurs when the colours occupy separate arcs: from a minimum to a maximum in cyclic order all $r$ up steps are consumed and no down step occurs. Call this a \emph{separated} configuration.
+\begin{corollary}
+Interlacing in every cyclotomic conjugate is equivalent to the existence, in each conjugate, of a matching character of age one. Separation in every conjugate is equivalent to every matching character being a Hodge character.
+\end{corollary}
+In rank two the character for the two distinct matchings is the four-edge character of Paper IV~\cite{IV} up to coordinate permutation. The corollary recovers the chord crossing and separation criteria, including parallel pairs in the latter condition.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.97\linewidth]{../../../figures/hodge-profiles-heptagon.pdf}
+\caption{Three conjugates of the heptagon example (Section~\ref{sec:examples}). Circles and squares denote the two spectral sets. The bridge below each circle has range one more than the Hodge width.}
+\end{figure}
+
+\begin{theorem}[Computer-assisted]\label{thm:rank}
+If two disjoint colour sets of equal cardinality $r\ge2$ remain separated in every cyclotomic conjugate, then $r\le6$. This is the sharp bound on the rank for which the Hodge width can be $r-1$ in every conjugate.
+\end{theorem}
+\begin{proof}
+Fix a first chord $(0,x)$, now expressing rational angles modulo one. Two other angles $y,z$ are equivalent when they have identical membership in the open arc from $0$ to $ux\bmod 1$ after multiplication by each relevant unit $u$. Equivalently, their joining chord crosses the first chord in no conjugate. The definition is independent of enlarging the common denominator, since restriction of the groups of units is surjective.
+
+An equivalent pair is either parallel ($z=x-y$ modulo one) or belongs to the exact nonparallel classification of Paper IV~\cite{IV}, obtained from Aoki's Theorem C~\cite{Aoki}: 32 affine families and 101 exceptional character orbits. At fixed $x$ the nonparallel candidates are finite. Include the parallel partner of each listed vertex. Every equivalence class of size at least three is a component of this graph; angles outside the graph can be equivalent only to their parallel partners.
+
+We reduce all rational $x$ to a finite computation. Write each family as $(v_xt+c_x,v_yt+c_y,v_zt+c_z)$ modulo one, with integral slopes and $v_x>0$. Fix $0<x<1$ and put $t=(x-c_x+k)/v_x$ for $0\le k<v_x$. This gives edges between affine functions of $x$ with rational coefficients. Reduce each offset modulo one and include the parallel-partner functions, as well as $0,x$ for degeneracy detection. Distinct functions can agree only at finitely many solutions of their linear congruence. Collect these solutions and the $x$-coordinates of the exceptional catalogue in a set $S$.
+
+The exact calculation produces 32 edge branches, 28 functions and $|S|=479$. Outside $S$ the function graph has constant components of maximum size six. At each $x\in S$ evaluate the branches, discard endpoint collisions and include exceptional edges and parallel partners. Exactly 138 lengths have an equivalence class of size at least seven. The largest class for a fixed chord has size 34, attained at $x=1/6$ and its reversal.
+
+A separated pair of seven-vertex sets would require every chord difference within $A$ to belong to the set of 138 lengths, because all of $B$ must lie in one class for each such chord. Rotate $A$ to include zero, then append angles increasingly, allowing only eligible differences. For the first chord take all classes of size at least seven as possible sets containing $B$. On adding an angle, refine these sets by the equivalence relation of each new chord, discarding pieces smaller than seven. An actual $B$ lies in a retained piece at each step, so this exhausts all possibilities. The exact search visits 262 nodes and finds no configuration. A larger example would contain a seven-vertex example by taking subsets.
+
+Sharpness is attained by the residues modulo 42
+\[
+ A=\{0,1,23,27,32,40\},\qquad B=\{2,6,11,19,21,22\}.
+\]
+In all twelve unit multiples the cyclic colour word changes colour exactly twice. The script \texttt{verify/separated\_chords.py} checks this directly, independently of the catalogue, and reproduces the finite reduction above.
+\end{proof}
+\begin{figure}[ht]
+\centering\includegraphics[width=.95\linewidth]{../../../figures/separated-rank-six.pdf}
+\caption{Three of the twelve conjugates of the rank-six example on the regular 42-gon. Each colour remains on a separate circular arc.}
+\end{figure}
+
+\section{Distribution of Hodge widths}
+For $n\ge 2r$, uniform distinct spectral sets have circular colour words uniform on the $\binom{2r}{r}$ bridge words. Let $P_{L+1}$ be the adjacency matrix of the path graph on heights $0,\ldots,L$, put $T_L=\operatorname{tr}(P_{L+1}^{2r})$ and $T_{-1}=0$.
+\begin{theorem}
+The number of words with width $w$ and the expected width are
+\[
+ N_{r,w}=T_{w+1}-2T_w+T_{w-1},\qquad
+ \mathbb E w=\frac{4^r}{\binom{2r}{r}}-2\sim\sqrt{\pi r}.
+\]
+Here $T_L=\sum_{j=1}^{L+1}(2\cos(\pi j/(L+2)))^{2r}$.
+\end{theorem}
+\begin{proof}
+A bridge of range $R$ has $\max(0,L-R+1)$ vertical shifts in the interval $[0,L]$. The trace counts the shifted bridges. Its second finite difference counts bridges of range exactly $L$, giving the formula with $L=w+1$. The trigonometric expression follows by diagonalizing the path matrix using sine vectors.
+
+Write $M$ for the maximum height of an unshifted bridge. Reflecting the part after the first visit to height $h>0$ gives a bijection to paths ending at height $2h$. Hence $\Pr(M\ge h)=\binom{2r}{r+h}/\binom{2r}{r}$. Summing over $h\ge1$ shows that $2\mathbb E M=4^r/\binom{2r}{r}-1$. By symmetry $\mathbb E w=2\mathbb E M-1$, and Stirling's formula gives the asymptotic.
+\end{proof}
+\begin{table}[ht]
+\centering\begin{tabular}{rrrrrrrrr}\toprule
+$r$ & $w=0$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\midrule
+2&2&4&&&&&&\\
+3&2&12&6&&&&&\\
+4&2&28&32&8&&&&\\
+5&2&60&120&60&10&&&\\
+6&2&124&390&300&96&12&&\\
+7&2&252&1176&1260&588&140&14&\\
+8&2&508&3392&4808&2944&1008&192&16\\\bottomrule
+\end{tabular}
+\caption{Colour words by Hodge width. Divide each row by $\binom{2r}{r}$ for probabilities.}
+\end{table}
+\begin{figure}[ht]
+\centering\includegraphics[width=.78\linewidth]{../../../figures/hodge-width-distribution.pdf}
+\caption{Width distributions for ranks 3, 6, 10 and 20. The expected width grows on the order of the square root of the rank.}
+\end{figure}
+
+For fixed rank, as $n\to\infty$, the proportions of conjugates of each width converge in probability to the probabilities $N_{r,w}/\binom{2r}{r}$. The boundaries of all width sets in the parameter torus lie in angle-collision sets. For each fixed nonzero integral frequency the order $m$ of its character value at a uniform grid point tends to infinity in probability: bounded-order values occur on finitely many congruence hyperplanes of density $O(1/n)$. The mean of the character over conjugates is the normalized Ramanujan sum $\mu(m)/\varphi(m)$, tending to zero. Fourier approximation of continuous functions, followed by approximation of the indicators of the width regions with measure-zero boundary, yields the assertion. Conditioning on distinct angles has probability tending to one.
+
+\section{Examples and rational Hodge classes}\label{sec:examples}
+For $n=7$, $A=(0,1,2),B=(3,4,5)$, the normalized Hodge profiles in order $u=1,\ldots,6$ are $(1,1,1),(3),(2,1),(1,2),(3),(1,1,1)$. All three possible widths of rank three thus occur in one orbit.
+
+For $n=12$ take $A=(0,1,2),B=(4,5,7)$ and $\pi=(1,2,0),\tau=(0,1,2)$ in zero-based notation. The character $(3,3,7,8,8,7)$ has age three in every unit multiple; no proper nonempty subset of its entries sums to zero modulo 12. Its directed walk is $0,7,2,5,1,4,0$. At $u=5,7$ the two colour sets interlace, and the displayed Fermat character still has Hodge type $(2,2)$. Higher-rank balanced characters can therefore occur even in definite hypergeometric configurations.
+
+Any character of $X_n^{2r-2}$ describes an ordered closed walk of $2r$ nonzero steps on the regular $n$-gon, with $n$ choices of starting vertex. Repeated vertices are allowed. Let $W_{n,r}$ count such walks making precisely $r$ turns in every cyclotomic conjugate. Shioda's description gives
+\[
+ \dim_{\mathbb Q}\bigl(H^{2r-2}(X_n^{2r-2},\mathbb Q)\cap H^{r-1,r-1}\bigr)=1+W_{n,r}/n .
+\]
+The term one comes from the power of the hyperplane class. If a character has no proper nonempty zero subsum, its walk has distinct vertices before returning to its start, regardless of the ordering of the steps. The even and odd vertices provide disjoint colour sets realizing the character up to permutation by~\eqref{eq:chi}.
+
+Characters that can be partitioned into pairs of opposite residues have count $D_{n,r}$ given, for odd $n$, by
+\[
+ D_{n,r}=(2r)![t^r]\left(\sum_{k\ge0}\frac{t^k}{(k!)^2}\right)^{(n-1)/2}.
+\]
+For even $n$ replace the exponent by $(n-2)/2$ and multiply the expression inside coefficient extraction by $\sum_{k\ge0}t^k/(2k)!$. These multinomial generating functions assign equal multiplicities to each opposite pair, and even multiplicity to the self-opposite nonzero residue if present. For rank two this yields $3(n-1)(n-2)+[2\mid n]$. For rank three it gives
+\[
+ 5(n-1)(3n^2-15n+20)+3(5n-13)[2\mid n].
+\]
+\begin{table}[ht]
+\centering\begin{tabular}{rrrr}\toprule
+Degree $n$ & All Hodge & Opposite pairs & No proper zero subsum\\\midrule
+6&1751&1001&0\\
+12&52991&15101&360\\
+18&264671&61601&21060\\
+24&745211&159941&94320\\
+30&2106431&329561&454320\\\bottomrule
+\end{tabular}
+\caption{Selected counts of ordered primitive Hodge characters in dimension four, excluding the ambient hyperplane class.}
+\end{table}
+
+\section{Reproduction and further questions}
+All computations use exact integers and rationals. The script \texttt{verify/hodge\_matchings.py} verifies the matching identity on every colour word for ranks two through six and checks the examples in every conjugate. It produces width tables through rank 20 and character counts in ranks two and three for degrees at most 30; the rank-two counts are cross-checked against the exterior coefficients of Paper IV.
+
+The matching identity relates Hodge types and multiplicities. Constructing algebraic cycles from the configurations and relating their period integrals to the hypergeometric system presents further questions. Shioda's geometric constructions on Fermat varieties and Terasoma's hypergeometric period formulas~\cite{Terasoma} offer starting points. The complete classification of separated rank-six configurations, the role of the factorization of 42 in the sharp example, and the distribution of the full Hodge profile are additional problems.
+A recent preprint of Miranda, Movasati, Rufino and Villaflor~\cite{MMRV} reviews the known algebraicity of Hodge classes on Fermat fourfolds and develops length reductions for higher-dimensional characters. Relating those formal operations to the matching cycles is a concrete problem for future work.
+
+\begin{thebibliography}{99}
+\bibitem{III} Paper III of this series, \emph{Moment simplices and finite reflection groups} (2026).
+\bibitem{IV} Paper IV of this series, \emph{Galois signatures and Fermat surfaces} (2026).
+\bibitem{Fedorov} R. Fedorov, \emph{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles}, IMRN 2018, \href{https://arxiv.org/abs/1505.01704}{arXiv:1505.01704}.
+\bibitem{BH} F. Beukers and G. Heckman, \emph{Monodromy for the hypergeometric function $_nF_{n-1}$}, Invent. Math. 95 (1989), 325--354.
+\bibitem{Shioda} T. Shioda, \emph{The Hodge conjecture for Fermat varieties}, Math. Ann. 245 (1979), 175--184.
+\bibitem{Silva} G. da Silva Jr., \emph{Notes on the Hodge conjecture for Fermat varieties}, \href{https://arxiv.org/abs/2101.04739}{arXiv:2101.04739}.
+\bibitem{GJW} J. R. Goldman, J. T. Joichi and D. E. White, \emph{Rook theory I. Rook equivalence of Ferrers boards}, Proc. Amer. Math. Soc. 52 (1975), 485--492.
+\bibitem{Aoki} N. Aoki, \emph{On some arithmetic problems related to the Hodge cycles on the Fermat varieties}, Math. Ann. 266 (1983), 23--54.
+\bibitem{Terasoma} T. Terasoma, \emph{Period integral of open Fermat surfaces and special values of hypergeometric functions}, \href{https://arxiv.org/abs/1801.01251}{arXiv:1801.01251}.
+\bibitem{MMRV} M. Miranda, H. Movasati, L. Rufino and R. Villaflor, Lengths of Hodge characters in Fermat varieties, \href{https://arxiv.org/abs/2609.27301}{arXiv:2609.27301} (2026).
+\end{thebibliography}
+\end{document}
