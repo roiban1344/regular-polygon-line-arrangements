@@ -1,6 +1,6 @@
 # Lines through the vertices of a regular polygon
 
-[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [Paper IV (PDF)](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [Paper VI (PDF)](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [Paper VII (PDF)](papers/07-costas-separation/en/costas-separation-en.pdf) · [Paper VIII (PDF)](papers/08-surface-generation/en/surface-generation-en.pdf)
+[日本語](README.ja.md) · [Paper I (PDF)](papers/01-even-polygons/en/even-polygons-en.pdf) · [Data](data/counts.csv) · [Paper II (PDF)](papers/02-galois-orbits/en/galois-orbits-en.pdf) · [Paper III (PDF)](papers/03-moment-simplices/en/moment-simplices-en.pdf) · [Paper IV (PDF)](papers/04-fermat-characters/en/fermat-characters-en.pdf) · [Paper VI (PDF)](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [Paper VII (PDF)](papers/07-costas-separation/en/costas-separation-en.pdf) · [Paper VIII (PDF)](papers/08-surface-generation/en/surface-generation-en.pdf) · [Paper X (PDF)](papers/10-root-polytope-intersections/en/root-polytope-intersections-en.pdf) · [Paper XI (PDF)](papers/11-cyclotomic-intersections/en/cyclotomic-intersections-en.pdf)
 
 Join every pair of vertices of a regular $n$-gon by an entire line. How many distinct intersection points do these lines form in the plane?
 
@@ -29,6 +29,8 @@ Paper I determines closed formulas for the whole arrangement, completing the eve
 | VI | Fermat characters and higher-rank hypergeometric Hodge numbers | [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [Width data](data/hodge-width-distribution.csv) |
 | VII | Complete separation classification and Welch–Ruzsa Sidon sets | [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [Rank-six catalogue](data/separated-rank-six-types.csv) · [Rank-five catalogue](data/separated-rank-five-types.csv) · [Rank-three catalogue](data/separated-rank-three-exceptional-types.csv) · [Rank-four catalogue](data/separated-rank-four-types.csv) · [Unequal-size counts](data/asymmetric-separation-coefficients.csv) |
 | VIII | Complete degree classification for generating Hodge characters from Fermat surfaces | [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [Rank data](data/surface-generation-ranks.csv) |
+| X | Vertex-line intersections of root and regular polytopes | [English PDF](papers/10-root-polytope-intersections/en/root-polytope-intersections-en.pdf) · [日本語 PDF](papers/10-root-polytope-intersections/ja/root-polytope-intersections-ja.pdf) · [Extremal sections](papers/10-root-polytope-intersections/certificates/120-cell-extremal-sections.csv) |
+| XI | Intersections over real abelian fields and lifts of polygon vertex lines | [English PDF](papers/11-cyclotomic-intersections/en/cyclotomic-intersections-en.pdf) · [日本語 PDF](papers/11-cyclotomic-intersections/ja/cyclotomic-intersections-ja.pdf) · [Coefficient-field counts](data/cyclotomic-parameter-counts.csv) |
 
 Paper V has been incorporated into Paper I, and Paper IX into Paper VII. The remaining paper numbers and historical claim IDs are retained for stable references.
 
@@ -321,6 +323,17 @@ The exterior formulas are proved in Lean as `PolygonLines.exteriorStatement` (ta
 3. A. Sidorenko, [Explicit formulas for odd-indexed terms in A344899, A146212, and A344857](https://oeis.org/A344857/a344857.txt), attachment to OEIS, 2021.
 4. P. Ryckelynck and L. Smoch, Simuorb: a new method for generating and describing the intersection points of clique-arrangements, 2025. [arXiv:2509.25234](https://arxiv.org/abs/2509.25234)
 5. The On-Line Encyclopedia of Integer Sequences: [A006561](https://oeis.org/A006561) (interior points), [A007678](https://oeis.org/A007678) (regions inside the polygon), [A146212](https://oeis.org/A146212) (all intersection points), [A344899](https://oeis.org/A344899) (bounded edges), [A344857](https://oeis.org/A344857) (bounded regions).
+
+
+## Papers X and XI — from the regular polygon to regular polytopes
+
+The same normalized radii $\phi^{-1},\phi$ occur at sevenfold points of the regular 30-gon, threefold points of a Coxeter orbit of the 600-cell, 13-fold points of the full 600-cell and 33-fold points of the 120-cell. Paper X assembles the multiplicity from central polygon sections. In the 600-cell, six decagonal sections each give two further lines through the same diameter, so $m=1+6(3-1)=13$. Paper XI proves the criterion under which a Coxeter-plane projection preserves the intersections whose affine coefficients belong to a specified real field.
+
+Across all convex regular polytopes of dimension at least three, the normalized squared radii comprise $\mathbb Q\cap[0,1)$ and 428 further values, with maximum $88+39\sqrt5$. The sharp noncentral interior and exterior multiplicities are 35 and 33, including dimension two; the exterior diagonal-only maximum is 29. All three are attained by the 120-cell. The entire normalized-root spectrum for irreducible finite real reflection groups of rank at least three has 53 values.
+
+These are preprints with mathematical proofs and exact finite computations. The new Lean library checks the foundational incidence, finite-field separation and counting lemmas. The full theorems and exceptional catalogues have the proof status specified in [CLAIMS](CLAIMS.md). Independent human peer review is pending.
+
+[Ordinary 30-gon and the three retained lines (figure)](papers/11-cyclotomic-intersections/figures/sevenfold-lift.pdf) · [Reproduction](docs/reproduction.md)
 
 ## License
 

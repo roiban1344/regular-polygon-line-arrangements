@@ -149,3 +149,49 @@ python3 scripts/costas_surface_figures.py  # NumPy and Matplotlib
 The surface generation computation uses exact integer ranks, Smith normal forms and finite divisor Möbius inversion. The representation-theoretic reduction of Paper VIII justifies the finite support for all degrees. Short length obstructions are verified by an exact encoding of conjugate profiles. CI compares both generated tables with the committed CSV files.
 
 曲面指標の階数計算は厳密な整数行列の階数・Smith 標準形・有限な約数メビウス反転を用いる。符号商の分解による有限域への還元は論文 VIII に証明した。
+
+## Papers X and XI / 論文 X・XI
+
+The independent exact enumerations and certificate comparisons for the root and regular polytope catalogues, the field-restricted polygon counts, the finite 420-grid chord-ratio certificate, the 54-subfield moment identities and the sevenfold supplement are available under `verify/`. The complete reproducible run uses standard Python, SymPy, python-flint, NumPy, Matplotlib and a C++17 compiler and writes into a fresh temporary directory.
+
+根系・正多胞体の全軌道計数、係数体付き正多角形の計数、法420の有限体証明、54部分体の重複度公式および7重点の補足を `verify/` に収録した。全実行では一時ディレクトリにCSVを生成し、配布データと比較する。
+
+```sh
+python3 -m pip install sympy==1.14.0 python-flint==0.8.0 numpy matplotlib
+scripts/reproduce-root-cyclotomic.sh all
+# Or select a family: root / cyclotomic
+```
+
+For lightweight checks, use the following commands (Python standard library). The section check compares the normalized 53-root spectrum, the 428 additional regular-polytope radii, the extremal 120-cell sections, and the polygon/Coxeter-orbit multiplicities.
+
+以下は標準Pythonのみで実行できる比較・検証である。既存軌道の根半径53種、正多胞体の追加半径428種、120胞体の極値断面、係数体付きの重複度分布を照合する。
+
+```sh
+python3 papers/10-root-polytope-intersections/certificates/verify_scope.py
+python3 verify/squared_chord_ratio_proof.py
+python3 verify/general_coefficient_field_moments.py
+python3 verify/coprime_cyclotomic_formulas.py
+python3 verify/twisted_cyclotomic_formula.py
+```
+
+The following commands check the independent Lean library in the pinned Mathlib environment. The 8 generated row modules contain witnesses whose equalities and distinctness are verified by the kernel. They can be regenerated with `python3 scripts/generate_chord_certificate.py`.
+
+独立したLeanライブラリの実行手順。8個の有限証明書の値と相異性をカーネルで検証する。
+
+```sh
+cd lean
+LEAN_NUM_THREADS=1 lake build RootCyclotomic
+lake env lean CheckRootCyclotomic.lean
+```
+
+Figures and tables (from the repository root) / 図表の再生成（リポジトリ直下から）
+
+```sh
+python3 scripts/root_cyclotomic_figures.py
+python3 scripts/root_cyclotomic_tables.py
+python3 verify/coxeter_intersection_figures.py
+python3 papers/10-root-polytope-intersections/certificates/plot_icosahedron.py
+scripts/build-papers.sh papers/10-root-polytope-intersections/{en,ja} papers/11-cyclotomic-intersections/{en,ja}
+```
+
+The [claim index](../CLAIMS.md) identifies the symbolic proofs, finite computations and checked Lean lemmas separately. / [主張一覧](../CLAIMS.md) に証明、有限計算および形式化した補題を示す。

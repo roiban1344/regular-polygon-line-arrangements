@@ -1,0 +1,7 @@
+orbit_id,radius_squared_a,radius_squared_b_sqrt5,axis_lines,section,number_of_sections,nonaxial_lines_per_section,nonaxial_diagonals_per_section
+35,3/2,-1/2,1,decagon,12,2,2
+35,3/2,-1/2,1,two hexagons,4,2,2
+183,1/2,0,0,square,15,1,1
+183,1/2,0,0,two hexagons,10,2,2
+422,3/2,1/2,1,decagon,12,2,2
+422,3/2,1/2,1,two hexagons,4,2,1

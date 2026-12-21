@@ -27,11 +27,13 @@ Each row identifies a mathematical claim and its evidence. Claim IDs V.* and IX.
 | I.12 | For odd n, no three lines meet at a point outside the circle (the part of Rigby's theorem on exterior points) | Theorem (computer-assisted) | Paper I Cor 7.4, from I.11; known from [Rigby] |
 | I.13 | The bounded regions satisfy F(n) = R(n) + Σ_k (k−1) x_k(n), where R(n) is the number of regions inside the polygon; and E = F + V − 1 | Theorem | Paper I Prop 3.3, Cor 3.4 (Euler's formula) |
 | I.14 | For even n ≥ 4, the numbers of exterior points on exactly 6 and 7 lines equal the numbers of interior points (other than the centre) on exactly 6 and 7 diagonals | Theorem (computer-assisted) | Paper I Cor 1.4: I.6 compared with the formulas of [PR] for a_6, a_7 |
+| I.15 | Projective involutions at the sevenfold points, the primitive denominator-30 and -60 classes, and the reciprocal-radii correspondence | Theorem (computer-assisted) | Paper I appendix, [exact rotation classes](data/fu-sevenfold-orbits.csv), `verify/fu_sevenfold.py`, Lean `PaperXI.Incidence.inverted_partner` |
 | V.1 | The positive rational arc-list flats for 3–8 noncentral concurrent interior diagonals have the dimension distributions in the interior flat table; the eighth list is empty | Theorem (computer-assisted) | Paper I §10.1; [proof/interior_direct.py](proof/interior_direct.py), using PR Theorem 4 as the triple classification |
 | V.2 | All relevant lattice counts are obtained from positive compositions, point indicators and the direct interval-count formula | Theorem | Paper I §10.2 |
 | V.3 | Direct lattice counting yields every coefficient of the noncentral interior multiplicity distributions, interior total, and interior region count | Theorem (computer-assisted) | Paper I §10.3; [proof/interior_direct.py](proof/interior_direct.py), [data/pr-direct-coefficients.csv](data/pr-direct-coefficients.csv) |
 
 The interior derivation uses exact Python computations and the classification of concurrent triples. The Lean total-count theorem takes the Poonen–Rubinstein interior formula as a hypothesis.
+
 
 ## Results of Poonen and Rubinstein used in Paper I
 
@@ -133,3 +135,43 @@ The results of Paper III use mathematical proofs and exact computations. The Lea
 | VIII.2 | Complete classification of full integral generation in both settings | Theorem (computer-assisted) | Paper VIII Theorem 1.2, finite arithmetic bounds, Smith normal forms and Aoki's exceptional generation |
 | VIII.3 | Welch configurations and 2-, 3-distributions generate integrally in degrees 6, 20, 42 | Theorem (computer-assisted) | Paper VIII §5, exact Smith checks |
 | VIII.4 | Exact length-seven obstructions at four displayed fixed degrees; retraction under prime extensions congruent to one | Theorem (computer-assisted for length certificates) | Paper VIII §6, `verify/hodge_length_obstructions.py`; prime-lift retraction proved by hand |
+
+## Paper X — root and regular polytopes
+
+[English manuscript](papers/10-root-polytope-intersections/en/root-polytope-intersections-en.pdf) · [日本語論文](papers/10-root-polytope-intersections/ja/root-polytope-intersections-ja.pdf)
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| X.1 | Six squared radii and complete multiplicity formulas for ADE roots | Theorem | Paper X `thm:ade`, [ADE catalogue](data/ade-root-intersections.csv) |
+| X.2 | Multiplicity at a root-polytope boundary point equals the codimension of the corresponding Voronoi face minus one | Theorem | `thm:voronoi` and cited results on root-polytope faces |
+| X.3 | Complete intersection counts for simplices, cubes and crosspolytopes in all dimensions | Theorem | `prop:cube` and the following section |
+| X.4 | Orthogonal root planes and complete $H_3,H_4$ intersection orbits | Theorem (computer-assisted for catalogues) | `thm:planes`, [root-axis catalogue](data/h4-ray-intersections.csv), [orbits](data/coxeter-intersection-orbits.csv) |
+| X.5 | Complete counts for the regular convex 3- and 4-polytopes, including 544 orbits for the 120-cell | Theorem (computer-assisted) | [3-dimensional counts](data/platonic-diagonal-intersections.csv), [4-dimensional counts](data/regular-4-polytope-intersection-counts.csv), [120-cell orbits](data/120-cell-intersection-orbits.csv) |
+| X.6 | Boundary points inherit their multiplicity from the unique proper face containing them in its relative interior | Theorem | `lem:faces`, Lean `SphericalIncidence.chord_inside`, `face_endpoints` |
+| X.7 | The combined squared-radius spectrum of unit-normalized roots over all irreducible finite real reflection groups of rank at least three has precisely 53 values; one-root-orbit spectrum has 43 | Theorem (computer-assisted) | `thm:root-spectrum`, [53 radii](papers/10-root-polytope-intersections/certificates/normalized-root-radii.csv), Lean `rank_le_three`, `cross_component_join` |
+| X.8 | Normalized radius spectrum and sharp multiplicity bounds for regular convex polytopes across dimensions | Theorem (computer-assisted) | `thm:regular-scope`, [428 further radii](papers/10-root-polytope-intersections/certificates/regular-exceptional-radii.csv) |
+| X.9 | Inside-sphere Galois densities of regular convex polytopes of dimension at least three and normalized irreducible root configurations of rank at least three are $0,1/2,1$ | Theorem (computer-assisted) | Coordinate conjugation, X.7–8 |
+| X.10 | Exact planar-section multiplicity formula; regular polygon sections for root configurations | Theorem | `lem:slices`, Lean `central_span` |
+| X.11 | The 35- and conjugate 33-fold points of the 120-cell are assembled from square, decagonal and paired-hexagon sections | Theorem (computer-assisted) | [Extremal sections](papers/10-root-polytope-intersections/certificates/120-cell-extremal-sections.csv), `verify_scope.py` |
+
+## Paper XI — intersections over real abelian fields and cyclotomic lifts
+
+[English manuscript](papers/11-cyclotomic-intersections/en/cyclotomic-intersections-en.pdf) · [日本語論文](papers/11-cyclotomic-intersections/ja/cyclotomic-intersections-ja.pdf)
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| XI.1 | Minimal four-endpoint relation and primitive-order conductor bound | Theorem | `lem:minimal`, `lem:conductor` |
+| XI.2 | For different squared chord lengths $A,B$, $\mathbb Q(A/B)=\mathbb Q(A,B)$ | Theorem (computer-assisted) | `lem:squaredratio`, classification of short trigonometric relations, Lean `PaperXI.ChordRatio.scaling_injective`, `reduce_polynomial`, `grid_collision` |
+| XI.3 | Minimal affine coefficient fields of nontrapezoid and trapezoid pairs | Theorem (computer-assisted) | `thm:pairfield`, XI.2, [finite nontrapezoid catalogue](data/nontrapezoid-field-proof.csv), Lean `PaperXI.Incidence.opposite_scalings` |
+| XI.4 | Three or more qualifying lines require the entire primitive real cyclotomic field | Theorem (computer-assisted) | `thm:threechords`, XI.3 |
+| XI.5 | Full multiplicity formula for arbitrary real abelian fields | Theorem (computer-assisted) | `thm:allfields`, XI.3–4, [54 subfield checks](verify/general_coefficient_field_moments.py), Lean `PaperXI.Moments.invert_moments` |
+| XI.6 | Maximal real fields, coprime composites and index-two fields | Theorem (computer-assisted) | `thm:maximal`, [coprime composites](data/coprime-cyclotomic-product-classes.csv), `verify/coprime_cyclotomic_formulas.py` |
+| XI.7 | Universal conductor bound using the Galois exponent | Theorem | `thm:exponent`, `thm:local`, `lem:minor` |
+| XI.8 | Composites with maximal real prime-conductor fields | Theorem | `thm:compose`, [composition counts](data/prime-component-composition-counts.csv) |
+| XI.9 | Catalogues of fields of Galois exponent two, three or four, including real quadratic and bicubic fields | Theorem (computer-assisted) | `thm:exp4`, [exponent-four subfields](data/exponent-four-subfields.csv), [multiplicities](data/exponent-four-intersection-counts.csv) |
+| XI.10 | Two families of tensor-product configurations with arbitrary odd component | Theorem (computer-assisted) | `thm:twisted`, `thm:baseline`, [finite trapezoid catalogue](data/twisted-cyclotomic-trapezoids.csv) |
+| XI.11 | Lifts to cyclotomic polytopes and incidence correspondence between $E_8$ and $H_4$ | Theorem (computer-assisted for orbit counts) | `prop:lift`, [projection catalogue](data/e8-h4-projected-orbits.csv), [shell incidences](data/e8-h4-shell-incidences.csv) |
+| XI.12 | Criterion for injective Coxeter-plane projection of the cyclic module, and classification for full rational reflection representations | Theorem | `prop:coxeter-lift` and standard exponent table |
+| XI.13 | Sevenfold points of the ordinary 30-gon correspond to threefold points in a Coxeter orbit, 13-fold points in the 600-cell and 33-fold points in the 120-cell at the same normalized radius | Theorem (computer-assisted) | X.10–11; [rotation classes](data/fu-sevenfold-orbits.csv), [coefficient counts](data/cyclotomic-parameter-counts.csv), [figure](papers/11-cyclotomic-intersections/figures/sevenfold-lift.pdf) |
+
+Papers X and XI are preprints. The Lean modules in `lean/RootCyclotomic/` check the specified constituent lemmas and finite certificates; the remaining proofs and catalogue completeness arguments are given in the manuscripts and the exact verification programs. Independent human peer review is pending.

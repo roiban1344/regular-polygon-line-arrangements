@@ -1,6 +1,6 @@
 # 正多角形の頂点を結ぶ直線配置
 
-[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 VI（PDF）](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [論文 VII（PDF）](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [論文 VIII（PDF）](papers/08-surface-generation/ja/surface-generation-ja.pdf)
+[English](README.md) · [論文 I（PDF）](papers/01-even-polygons/ja/even-polygons-ja.pdf) · [個数表](data/counts.csv) · [論文 II（PDF）](papers/02-galois-orbits/ja/galois-orbits-ja.pdf) · [論文 III（PDF）](papers/03-moment-simplices/ja/moment-simplices-ja.pdf) · [論文 IV（PDF）](papers/04-fermat-characters/ja/fermat-characters-ja.pdf) · [論文 VI（PDF）](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [論文 VII（PDF）](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [論文 VIII（PDF）](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [論文 X（PDF）](papers/10-root-polytope-intersections/ja/root-polytope-intersections-ja.pdf) · [論文 XI（PDF）](papers/11-cyclotomic-intersections/ja/cyclotomic-intersections-ja.pdf)
 
 正 $n$ 角形の相異なる二頂点を通る直線をすべて引いたとき、平面内には何個の交点が生じるだろうか。
 
@@ -29,6 +29,8 @@
 | VI | フェルマー指標と高階超幾何局所系のホッジ数 | [日本語 PDF](papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) · [English PDF](papers/06-hodge-matchings/en/hodge-matchings-en.pdf) · [幅の分布](data/hodge-width-distribution.csv) |
 | VII | 全共役分離配置の完全分類と Welch–Ruzsa の Sidon 集合 | [日本語 PDF](papers/07-costas-separation/ja/costas-separation-ja.pdf) · [English PDF](papers/07-costas-separation/en/costas-separation-en.pdf) · [階数6の目録](data/separated-rank-six-types.csv) · [階数5の目録](data/separated-rank-five-types.csv) · [階数3の例外型](data/separated-rank-three-exceptional-types.csv) · [階数4の目録](data/separated-rank-four-types.csv) · [不等点数の計数](data/asymmetric-separation-coefficients.csv) |
 | VIII | フェルマー曲面によるホッジ指標加群の生成の全次数分類 | [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [階数表](data/surface-generation-ranks.csv) |
+| X | 根多面体と正多胞体の頂点を結ぶ直線の交点 | [日本語 PDF](papers/10-root-polytope-intersections/ja/root-polytope-intersections-ja.pdf) · [English PDF](papers/10-root-polytope-intersections/en/root-polytope-intersections-en.pdf) · [極値の断面](papers/10-root-polytope-intersections/certificates/120-cell-extremal-sections.csv) |
+| XI | 任意の実アーベル体での正多角形の交点と円分多面体への持ち上げ | [日本語 PDF](papers/11-cyclotomic-intersections/ja/cyclotomic-intersections-ja.pdf) · [English PDF](papers/11-cyclotomic-intersections/en/cyclotomic-intersections-en.pdf) · [係数体付き個数](data/cyclotomic-parameter-counts.csv) |
 
 旧論文 V は論文 I に、旧論文 IX は論文 VII に統合した。参照の継続性のため、既存の論文番号と主張 ID を維持する。
 
@@ -321,6 +323,17 @@ python3 verify/hodge_length_obstructions.py
 3. A. Sidorenko, [Explicit formulas for odd-indexed terms in A344899, A146212, and A344857](https://oeis.org/A344857/a344857.txt), attachment to OEIS, 2021.
 4. P. Ryckelynck and L. Smoch, Simuorb: a new method for generating and describing the intersection points of clique-arrangements, 2025. [arXiv:2509.25234](https://arxiv.org/abs/2509.25234)
 5. The On-Line Encyclopedia of Integer Sequences: [A006561](https://oeis.org/A006561)（内部の交点）, [A007678](https://oeis.org/A007678)（多角形の内部の領域）, [A146212](https://oeis.org/A146212)（すべての交点）, [A344899](https://oeis.org/A344899)（有界な辺）, [A344857](https://oeis.org/A344857)（有界な領域）
+
+
+## 論文 X・XI — 正多角形から正多胞体へ
+
+同じ正規化半径 $\phi^{-1},\phi$ に対し、正30角形の7重点、600胞体の一つの Coxeter 軌道の3重点、600胞体全体の13重点、120胞体の33重点が対応する。論文 X では中心を通る多角形断面から重複度を合成する。600胞体では六枚の正十角形が直径を共有するので $m=1+6(3-1)=13$。論文 XI では、指定した実係数体に属する媒介変数を持つ交点が Coxeter 平面射影で保存されるための条件を証明する。
+
+三次元以上の全凸正多胞体の正規化二乗半径は $\mathbb Q\cap[0,1)$ とそれ以外の428種から成り、最大値は $88+39\sqrt5$。二次元も含めた内部非中心点・外部点・外部対角線交点の最良重複度は35、33、29で、いずれも120胞体が達成する。階数3以上の全既約有限実反射群の正規化全根配置では二乗半径は53種に尽きる。
+
+数学的証明と厳密有限計算によるプレプリントである。Leanでは幾何学的共点・有限体の分離・計数の基礎補題を検証済み。各主張の証明形式は[主張一覧](CLAIMS.md)に示す。独立した人間の査読は今後の課題である。
+
+[正30角形の7重点と係数付き3重点の図](papers/11-cyclotomic-intersections/figures/sevenfold-lift.pdf) · [再現手順](docs/reproduction.md)
 
 ## ライセンス
 
