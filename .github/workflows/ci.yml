@@ -22,6 +22,22 @@ jobs:
           lake env lean Check.lean | tee check.out
           ! grep -q "sorryAx" check.out
           test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" check.out)" = "$(grep -c "depends on axioms" check.out)"
+      - name: Check Papers X and XI
+        working-directory: lean
+        run: |
+          lake build RootCyclotomic
+          lake env lean CheckRootCyclotomic.lean | tee root-cyclotomic.out
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          text = Path('root-cyclotomic.out').read_text()
+          axioms = re.findall(r'depends on axioms: \[([^\]]*)\]', text)
+          assert len(axioms) == 21
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          assert all(set(a.split(', ')) <= allowed for a in axioms)
+          PY
+          if grep -rnwE 'sorry|native_decide|admit' RootCyclotomic RootCyclotomic.lean; then exit 1; fi
+          if grep -rnE '^\s*(axiom|opaque)\s' RootCyclotomic RootCyclotomic.lean; then exit 1; fi
       - name: Reject sorry, native_decide and new axioms
         run: |
           if grep -rnwE 'sorry|native_decide|admit' lean/PolygonLines lean/PolygonLines.lean; then exit 1; fi
@@ -80,6 +96,19 @@ jobs:
           diff -u data/surface-generation-coefficients.csv /tmp/surface-generation-coefficients.csv
           diff -u data/surface-generation-ranks.csv /tmp/surface-generation-ranks.csv
 
+  root-cyclotomic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact arithmetic and figure dependencies
+        run: python3 -m pip install sympy==1.14.0 python-flint==0.8.0 numpy matplotlib
+      - name: Reproduce Papers X and XI
+        run: scripts/reproduce-root-cyclotomic.sh all
+
   paper:
     runs-on: ubuntu-latest
     container: paperist/texlive-ja:latest
@@ -88,7 +117,8 @@ jobs:
       - name: Build the papers
         run: |
           for d in papers/*/en papers/*/ja; do
-            (cd "$d" && for f in *.tex; do
+            (cd "$d" && for f in *-en.tex *-ja.tex; do
+              [ -f "$f" ] || continue
               lualatex -interaction=nonstopmode -halt-on-error "$f" >/dev/null
               lualatex -interaction=nonstopmode -halt-on-error "$f" >/dev/null
               lualatex -interaction=nonstopmode -halt-on-error "$f"

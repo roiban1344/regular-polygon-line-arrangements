@@ -1,0 +1,7 @@
+character_sign,polygon,inside,multiplicity,minimal_polygon_0_for_center,points
+1,126,0,2,6,378
+1,126,1,2,6,252
+1,126,1,63,0,1
+-1,126,0,2,6,378
+-1,126,1,2,6,252
+-1,126,1,63,0,1

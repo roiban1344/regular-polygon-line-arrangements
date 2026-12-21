@@ -103,7 +103,17 @@ $$\frac{4^r}{\binom{2r}{r}}-2$$
 
 <img src="../figures/asymmetric-extremal.png" width="760" alt="正360角形・正60角形・正42角形の点数の異なる上限達成配置">
 
-## 8. 論文の読む順番
+## 8. 正多角形の重複度は高次元でどう変わるか
+
+正30角形の7重点には、黄金比 $\phi=(1+\sqrt5)/2$ の逆数または $\phi$ に等しい半径を持つ配置があります。円分体の係数条件 $\mathbb Q(\sqrt5)$ を満たすのは、同じ正十角形にある青の三本です。
+
+<img src="../figures/sevenfold-lift.png" width="760" alt="正30角形の内外7重点と、600胞体のCoxeter軌道へ持ち上がる青の三本の直線">
+
+600胞体ではこの正十角形の断面が頂点軸を共有して六枚あり、共有直径を一度だけ数えると $1+6(3-1)=13$ 重点になります。120胞体では同じ半径に33重点が現れます。さらに120胞体の35重点は15枚の正方形から一本ずつ、二つの正六角形を合わせた10枚の断面から二本ずつの寄与に分解できます。
+
+論文 X は多重度を二次元断面の寄与から復元する一般公式を示し、論文 XI は正多角形の係数付き配置を高次元へ持ち上げる条件を証明しています。
+
+## 9. 論文の読む順番
 
 | 論文 | 最初に読む部分 |
 |---|---|
@@ -114,5 +124,7 @@ $$\frac{4^r}{\binom{2r}{r}}-2$$
 | [VI](../papers/06-hodge-matchings/ja/hodge-matchings-ja.pdf) | 第1〜2節。任意階数への対応、第3節の階数6の上限、第4節の分布。 |
 | [VII](../papers/07-costas-separation/ja/costas-separation-ja.pdf) | 第1〜4節の最大配置と42の有限体的な由来、第5〜7節の有限型と半回転族、第8節の一意拡張、第9節の不等点数。 |
 | [VIII](../papers/08-surface-generation/ja/surface-generation-ja.pdf) | 第1節の全次数分類、第5節の正42角形からの具体的な生成。 |
+| [X](../papers/10-root-polytope-intersections/ja/root-polytope-intersections-ja.pdf) | 第1節の断面公式、第6節の600胞体、第7節の正多面体・120胞体、第8節の全次元定理。 |
+| [XI](../papers/11-cyclotomic-intersections/ja/cyclotomic-intersections-ja.pdf) | 第5節のCoxeter平面への持ち上げ、正30角形の7重点から600胞体の13重点への対応。 |
 
 ガロア共役の図と円周順の歩道を辿ると、論文 IV・VI の中心となる幾何学を直接見ることができます。

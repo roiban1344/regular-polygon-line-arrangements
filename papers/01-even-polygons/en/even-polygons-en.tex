@@ -1314,6 +1314,39 @@ Theorem~\ref{thm:main}(4), Proposition~\ref{prop:euler} & not formalized\\
 \label{tab:lean}
 \end{table}
 
+\section{Sevenfold intersections from projective equivalence of roots of unity}\label{app:sevenfold-involution}
+For a noncentral point $P$ off the circumcircle, a chord through $P$ pairs a root of unity $z$ with
+\[
+ M_P(z)=\frac{P-z}{1-\bar Pz}.
+\]
+This is a nonsingular involution. For $P\ne0$ it is neither multiplication by a root of unity nor such a multiplication followed by inversion. Hang Fu's classification of projective equivalence of roots of unity (Theorem 3, \url{https://arxiv.org/abs/1905.01510}) gives the known maximum of fourteen torsion points carried to torsion points by a nontrivial projective map. Consequently $P$ has at most seven incident chords.
+
+At equality, Fu's two representative projectively equivalent pairs have primitive orders 30 and 60. The domain and the image must now be the same fourteen-point set, since $M_P$ is an involution. Normalize the source set and test the image sets of the form $\varepsilon B+t$ in the corresponding cyclic exponent group, with $\varepsilon=\pm1$ and $t$ one of its fourteen possible image values of the source exponent 0. Thus only 28 comparisons per representative are required. The following four pairings remain.
+\begin{center}\small
+\begin{tabular}{rrl}\toprule
+$d$ & $(\varepsilon,t)$ & Paired endpoint exponents\\\midrule
+30 & $(1,9)$ & $(0,9),(1,11),(2,14),(3,18),(4,22),(5,25),(6,27)$\\
+30 & $(-1,27)$ & $(0,27),(1,25),(2,22),(3,18),(4,14),(5,11),(6,9)$\\
+60 & $(1,22)$ & $(0,22),(1,31),(2,40),(4,50),(6,54),(8,56),(12,58)$\\
+60 & $(-1,40)$ & $(0,40),(1,31),(2,22),(4,12),(6,8),(50,58),(54,56)$\\\bottomrule
+\end{tabular}
+\end{center}
+All four are involutions without fixed points and each displayed set of seven lines is concurrent by exact cyclotomic arithmetic. They all contain a diameter. In particular a nontrivial projective chord involution cannot have twelve nonfixed torsion points and two torsion fixed points at equality in Fu's bound.
+
+If the diameter direction is $\zeta_d^{t_0}$, write $P=r\zeta_d^{t_0}$. The chord equation gives
+\[
+ r=\frac{\cos((a-b)\pi/d)}{\cos((a+b-2t_0)\pi/d)}.
+\]
+For the first order-30 and order-60 representatives the positive radii are $(\sqrt5-1)/2$ and $2\cos(11\pi/30)$ respectively, and their other representatives give the reciprocals. The squared radii have minimal polynomials
+\[
+ X^2-3X+1,\qquad X^4-7X^3+14X^2-8X+1,\qquad X^4-8X^3+14X^2-7X+1.
+\]
+The coordinates are cyclotomic integers and are units (the integral radius expressions and the displayed norm polynomials give this directly). The order-30 type contributes two distinct radii and the order-60 type eight, half inside and half outside. Each supports $n$ rotations when its primitive order divides $n$, with no overlaps. We recover the previously known sevenfold count
+\[
+ I_7(n)=X_7(n)=n[30\mid n]+4n[60\mid n].
+\]
+For the unit-circle inversion $P^\vee=1/\bar P$, put $\omega=P/\bar P$. Direct substitution yields $M_{P^\vee}(z)=\omega/M_P(z)$, so when $\omega$ is a root of unity this exchanges the two torsion configurations at reciprocal radii. Both this identity and the involution law have Lean proofs. The exact ten primitive rotation classes are given in the accompanying \path{fu-sevenfold-orbits.csv}. This argument derives the arrangement configurations from Fu's published equality classification and gives an alternative derivation of the sevenfold formula in Paper I.
+
 \begin{thebibliography}{99}
 \bibitem{BR} M. Beck and S. Robins, \emph{Computing the Continuous Discretely}, 2nd ed., Springer, 2015.
 \bibitem{Ehrhart} E. Ehrhart, Sur les poly\`edres rationnels homoth\'etiques \`a $n$ dimensions, \emph{C. R. Acad. Sci. Paris} 254 (1962), 616--618.

@@ -1,0 +1,613 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,mathtools}
+\usepackage[margin=25mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins,capt-of}
+\newtheoremstyle{jplain}{\topsep}{\topsep}{\normalfont}{}{\bfseries}{}{1em}{}
+\theoremstyle{jplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{proposition}[theorem]{命題}
+\renewcommand{\proofname}{証明}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\title{根多面体および正多胞体の頂点を結ぶ直線の交点}
+\author{roiban1344}
+\date{2026年12月}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+有限の球面頂点集合の相異なる頂点対を通る直線をすべて考え、頂点を除く有限交点を数える。階数2以上の既約単純結合型根系の根の数を $N$、Coxeter 数を $h$ とすると、根多面体の内部・外部の交点数はそれぞれ $1+N(h-1)$、$3N(h-2)$ となることを証明する。境界を含む全重複度分布も決定する。境界交点の重複度は対応する根格子の Voronoi 面の余次元より1小さい。三次元以上の全凸正多胞体の正規化二乗半径は $\Q\cap[0,1)$ とそれ以外の428種から成る。内部非中心点・外部点の最大重複度は35・33（対角線のみの外部点では29）、最大二乗半径は $88+39\sqrt5$ である。二次元断面の寄与を合成する重複度公式を導き、境界交点は面の内部交点から再帰的に得られる。階数3以上の全既約有限実反射群の根を単位長に正規化した配置では、二乗半径は53種に尽き、それらは $B_3,H_4$ で実現する。600胞体の13重点、および120胞体の最大重複度35・33を、正方形、正十角形、二つの正六角形から成る断面の寄与として説明する。一般公式は演繹的に証明し、例外型の軌道目録は厳密な有限計算により再現する。
+\end{abstract}
+\tableofcontents
+
+\section{問題設定と主結果}
+実 Euclid 空間の原点中心の半径 $R$ の球面上に有限頂点集合 $V$ をとる。$P_V=\operatorname{conv}(V)$ を凸包とし、$V$ のアフィン包で考える。直線配置および重複度（multiplicity）を
+\[
+ \mathcal L(V)=\{\operatorname{aff}(a,b): a,b\in V,\ a\ne b\},\qquad
+ m(x)=\#\{L\in\mathcal L(V):x\in L\}
+\]
+と定める。$x\notin V$ かつ $m(x)\ge2$ である有限点を数える。直線は向きを付けず、異なる直線を一度ずつ数える。球面上には一直線上の相異なる三頂点は存在しない。$P_V$ の相対内部、境界および外部にある交点数をそれぞれ $I,F,X$ とする。隣接頂点対（辺）を除いた直線の重複度を $m_{\rm diag}(x)$ とし、これが2以上の点を対角線配置の交点とする。
+
+凸包の境界と外接球面を区別する。$x=(1-t)a+tb$ に対して
+\begin{equation}\label{eq:sphere}
+ \|x\|^2-R^2=-t(1-t)\|a-b\|^2
+\end{equation}
+が成り立つ。従って非頂点の点は、球内にあることと線分の相対内部にあることが同値である。球内の交点は凸包の内部または境界に属し、球面そのものには非頂点交点はない。線分の交点数は $I+F$ である。
+
+平面の場合は Poonen と Rubinstein~\cite{PR} および本シリーズの論文 I~\cite{I} において扱われた。Ryckelynck と Smoch~\cite{RS23,RS26} は平面の全頂点対直線配置の半径・重複度・軌道の列挙を研究した。古典型の根多面体（root polytope）では面の三角形分割と格子の成長級数~\cite{ABHPS}、$E_8$ については詳細な面構造~\cite{Winter} が研究されている。Lewis と Reiner~\cite{LR} は有限根系の極小線形従属（matroid circuit）を分類した。本稿では四端点のアフィン関係から有限交点を構成して一致する点を同一視し、重複度を計数する。凸包の外まで延びる直線も含める。
+
+\begin{lemma}[面上の接続関係]\label{lem:faces}
+球面頂点多胞体 $P$ の境界にある重複度 $m\ge2$ の交点数 $B_m(P)$ は、各真の面 $F$ の頂点直線配置の相対内部にある重複度 $m$ の交点数 $I_m(F)$ を用いて
+\begin{equation}\label{eq:faces}
+ B_m(P)=\sum_{\substack{F\text{ は }P\text{ の真の面}\\ \dim F\ge2}} I_m(F)
+\end{equation}
+と表される。$d$ 次元正多胞体の $k$ 次元面の個数を $f_k$、代表面を $F_k$ とすると $B_m(P)=\sum_{k=2}^{d-1}f_k I_m(F_k)$ である。
+\end{lemma}
+\begin{proof}
+境界の各点は一意な真の面 $F$ の相対内部に属する。式~\eqref{eq:sphere} により、その点を通る各頂点直線は開線分として点を含む。$F$ を露出する線形汎関数は両端点の真の凸結合で最大値を取るため、両端点でも最大値を取る。従って全ての共点直線は $F$ の頂点直線配置に属し、重複度も一致する。一次元以下の面には非頂点交点がない。
+\end{proof}
+
+\begin{lemma}[二次元断面からの重複度公式]\label{lem:slices}
+$x\notin V$ を通る任意の直線 $\ell$ をとる。$\delta=[\ell\in\mathcal L(V)]$ とし、$\ell$ とそれ以外の共点直線が張る相異なるアフィン平面の有限集合を $\mathcal P_\ell(x)$ とする。各平面 $\Pi$ の頂点集合 $V\cap\Pi$ での共点直線数を $m_\Pi(x)$ とすると
+\begin{equation}\label{eq:slices}
+ m(x)=\delta+\sum_{\Pi\in\mathcal P_\ell(x)}(m_\Pi(x)-\delta)
+\end{equation}
+が成り立つ。元の多胞体での辺を除けば、対角線配置についても同じ公式が成り立つ。
+\end{lemma}
+\begin{proof}
+$\ell$ 以外の共点直線は $\ell$ と一意な平面を張る。ある平面に属する直線の両端点は同じ平面に属する。この族の相異なる二平面は $\ell$ でのみ交わるので、重複して数えられる可能性がある直線は $\ell$ に限られる。従って式~\eqref{eq:slices} が得られる。
+\end{proof}
+
+$x\ne0$ に対して $\ell=\R x$ を選ぶと全平面が球の中心を通り、各平面内の頂点は大円上にある。単位長に正規化した反射群の根配置では各平面は非平行な二根が張り、階数2の部分根系を含む。その根を正規化した配置は正多角形となる（階数3以上の既約型では放物型部分群の分類から4,6,8,10角形）。単一の全体根軌道への制限は局所の二面体群の一つまたは二つの等間隔な軌道の和となり、やはり正多角形が得られる。従って根配置の任意の非中心重複度は、正多角形の寄与の和と共通直径を一度だけ数える項に厳密に分解できる。共通直径のない場合は一本だけ共点する平面からも寄与がある。一般の正多胞体では、後述の120胞体のように二つの正多角形の和も現れる。
+
+\begin{theorem}\label{thm:ade}
+$\Phi$ を階数 $r\ge2$ の既約単純結合型結晶根系とし、各根の二乗長を2に正規化する。$N=|\Phi|$、Coxeter 数 $h=N/r$ とおく。非頂点有限交点の二乗半径 $q$、重複度、個数は次の表に尽くされる。個数が零の行は現れない。
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+$q$&位置&重複度&個数\\
+\midrule
+$0$&内部&$N/2$&$1$\\
+$1/2$&内部&$h-1$&$N$\\
+$2/3$&内部&$2$&$N(h-2)$\\
+$1$&境界&表~\ref{tab:boundary}&表~\ref{tab:boundary}\\
+$6$&外部&$2$&$N(h-2)$\\
+$14$&外部&$2$&$2N(h-2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+特に
+\[
+ \boxed{I=1+N(h-1),\qquad X=3N(h-2).}
+\]
+全内部・境界交点の重複度は対角線のみに限っても変わらない。外部交点に通る直線は少なくとも一つの辺の延長を含むため、対角線配置には外部交点がない。
+\end{theorem}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}
+\toprule
+型&$q=1$ の重複度&個数\\
+\midrule
+$A_r$&$2$&$6\binom{r+1}{4}$\\
+$D_r$ ($r\ge4$)&$r-1$&$2r$\\
+&$3$&$16\binom r4$\\
+$E_6$&$4$&270\\
+$E_7$&$5$&756\\
+$E_8$&$7$&2160\\
+\bottomrule
+\end{tabular}
+\caption{境界交点の分布。$D_4$ の二行は同じ重複度なので加え合わせる。$D_3\simeq A_3$ に対しても $D_r$ の公式が成り立つ。}
+\label{tab:boundary}
+\end{table}
+
+\begin{theorem}\label{thm:voronoi}
+根格子 $\Z\Phi$ の原点における Voronoi 多面体を $\mathcal V$ とする。定理~\ref{thm:ade} の境界交点 $x$ は $\mathcal V$ のある面 $G$ の相対内部に属し、原点から $\operatorname{aff}(G)$ への垂足である。根多面体における $x$ を法線とする露出面は $m(x)$ 次元の正軸体であり、
+\[
+ m(x)=\operatorname{codim}(G)-1.
+\]
+二乗半径 $1/2,2/3$ の交点は、それぞれ余次元1、2の対応する Voronoi 面への垂足となる。
+\end{theorem}
+
+例えば $E_8$ の内部・境界・外部交点数は $6961,2160,20160$。境界交点は原点に接する Voronoi 多面体の既知の deep hole に一致し、各点を通る七本の頂点対直線が得られる。既知の軸体ファセットとの関係を第~\ref{sec:voronoi}節で説明する。正多面体では正五角形の五芒星の交点が正十二面体の面と正二十面体の内部に現れる。第~\ref{sec:120}節ではこれら二種類の対応と120胞体の境界への帰結を説明し、第~\ref{sec:universal}節で全次元にわたる半径集合と上限を導く。第~\ref{sec:exceptional}〜\ref{sec:120}節の非結晶型と正多胞体の全軌道は厳密な有限計算により分類する。
+
+\section{球面頂点集合の一般計数原理}\label{sec:principle}
+\begin{lemma}[直交和]\label{lem:orthogonal}
+共通の球面半径を持つ非空の対蹠的頂点集合が互いに直交する部分空間にあるとする。その和集合の非頂点交点は、いずれかの成分内の交点または原点である。成分が複数あれば原点は交点である。
+\end{lemma}
+\begin{proof}
+異なる成分の頂点 $a,b$ を結ぶ直線の端点以外の点は、ちょうどその二成分に非零の射影を持つ。別の直線がそこで交われば、長さの等しさによりその端点は対応する成分の $\pm a,\pm b$ に限られる。この四頂点は正四角形をなし、その異なる辺同士は非頂点で有限に交わらない。従って交点は成分内の直線同士から生じる。異なる成分内の直線同士が交わるのは原点に限られ、原点は各成分の対蹠直径線に属する。
+\end{proof}
+
+有限直交群 $G$ が $V$ に推移的に作用するとする。一つの頂点 $a$ を固定し、$G_a$ の $V\setminus\{a\}$ 上の軌道代表を $b_j$ とする。全順序付き頂点対はこれら $(a,b_j)$ のどれかに移る。
+
+$b=b_j$、$v=b-a$ として
+\[
+ Y(c)=\|v\|^2(c-a)-\langle c-a,v\rangle v
+ \quad(c\in V\setminus\{a,b\})
+\]
+を考える。球面条件により $Y(c)\ne0$。射影方向 $[Y(c)]=[Y(d)]$ が一致することは四点 $a,b,c,d$ が共面であることと同値である。従って同じ射影方向の類内だけで頂点対を調べ、独立な二座標の一次方程式から両直線の媒介変数を計算する。平行な場合を除き、全ベクトルの等式を照合する。頂点を共有する相異なる直線の唯一の交点はその頂点自身なので、四端点相異なる場合で尽くされる。
+
+$G$ が有限実反射群ならば各候補を閉じた基本領域に移す。各軌道はそこで一意な代表点を持ち、代表点を含む壁の単純反射が安定化部分群を生成する。その位数を $s(x)$ とすると軌道の大きさは $|G|/s(x)$。基本領域と放物型部分群についての標準定理を用いた~\cite{Humphreys}。
+
+候補点を通る直線を別の方法で数える。各頂点 $a$ に対し直線 $xa$ と球面との第二交点は
+\begin{equation}\label{eq:second}
+ b=x+\frac{\|x\|^2-R^2}{\|a-x\|^2}(a-x)
+\end{equation}
+である。$x+t(a-x)$ を球面方程式に代入すると一方の解が1となるため、二次方程式の解と係数の関係から得られる。$b\in V$ かつ $b\ne a$ となる頂点 $a$ の個数を2で割ると重複度となる。辺を除く場合も同様である。球内の点の境界判定には凸包のファセットの不等式を用いる。単体的多胞体では一つの支持面が交点を含むと、その面内に四つのアフィン従属な頂点が必要となるため、非頂点境界交点は生じない。
+
+さらに $n_j$ を $b_j$ の $G_a$ による軌道の大きさ、$C_j$ を基準直線と非頂点で交わる直線の本数とすると、交わる無順序直線対の個数は
+\begin{equation}\label{eq:paircheck}
+ \frac{|V|}{4}\sum_j n_j C_j
+ =\sum_{[x]}\frac{|G|}{s(x)}\binom{m(x)}2
+\end{equation}
+である。係数4は端点の順序付けと二直線の交換による。球内・球外を制限して同じ等式が成立する。左辺は直線対の計算、右辺は式~\eqref{eq:second} に基づく軌道別の重複度から求める。
+
+\section{古典型の配置}\label{sec:classical}
+\subsection{超立方体・正軸体・正単体}
+\begin{proposition}\label{prop:cube}
+頂点 $\{\pm1\}^r$ を持つ超立方体（$r\ge2$）の非頂点有限交点は次元 $k\ge2$ の面の中心に尽くされる。その個数は $k$ ごとに $\binom rk2^{r-k}$、重複度は $2^{k-1}$。全個数は $3^r-2^r-r2^{r-1}$ で、内部点は中心のみ、外部交点はない。正軸体 $\{\pm e_i:1\le i\le r\}$ では重複度 $r$ の中心だけ、正単体には非頂点交点が存在しない。
+\end{proposition}
+\begin{proof}
+超立方体の直線では両端点で符号が共通な座標は $\pm1$、他の座標の絶対値は $|1-2t|$。$t\ne0,1,1/2$ ならば符号が異なる座標と点の符号から、端点交換を除いて両端点を復元できる。$t=1/2$ のとき零座標はある面を指定し、その面の対蹠点対が直線を与える。一次元の面は一本の直線なので除く。残りはすべて対角線である。正軸体では異なる軸の頂点対の非頂点点の支持はちょうどその二軸なので、他の弦はその平面の四角形に属し、共点は中心のみ。正単体の相異なる四頂点はアフィン独立である。
+\end{proof}
+
+\subsection{\texorpdfstring{$D_r$}{Dr} の座標による分類}
+$r\ge3$ とし $\Phi(D_r)=\{\pm e_i\pm e_j:i<j\}$ とおく。符号付き座標置換を除いた全交点は次の表に尽くされる。省略した座標はすべて零である。
+\begin{center}
+\begin{tabular}{lcrr}
+\toprule
+代表点&位置&重複度&軌道の点数\\
+\midrule
+$0$&$I$&$r(r-1)$&1\\
+$(1,0,\ldots)$&$F$&$r-1$&$2r$\\
+$(1/2,1/2,0,\ldots)$&$I$&$2r-3$&$4\binom r2$\\
+$(2/3,1/3,1/3,0,\ldots)$&$I$&2&$24\binom r3$\\
+$(1/2,1/2,1/2,1/2,0,\ldots)$&$F$&3&$16\binom r4$\\
+$(2,1,1,0,\ldots)$&$X$&2&$24\binom r3$\\
+$(3,2,1,0,\ldots)$&$X$&2&$48\binom r3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+証明を記す。$t\ne0,1,1/2$ の場合、点 $(1-t)a+tb$ の支持は両端の支持の和集合に等しく、その大きさは2、3、4。中点については、等しい支持から中心または $\pm e_i$、一点を共有する支持から $(1,1/2,1/2)$ または $(1/2,1/2)$、互いに素な支持から四座標半ベクトルが得られる。これらの中点弦の本数は端点の組合せで求まる。特に $(1/2,1/2)$ には $2(r-2)$ 本の中点弦と一本の直径が通る。
+
+中点で支持2以外の弦について検討する。非中点で支持2なら二座標軸上の正四角形の直線であり、他の支持の中点と一致する可能性は既出の $(1/2,1/2)$ のみ。支持4なら絶対値は $|t|,|t|,|1-t|,|1-t|$ で二値は異なり、端点交換を除いて $t$、支持、符号を一意に復元できる。
+
+支持3では端点に共通な座標を決めれば弦は一意になる。共有しない座標の絶対値を $a\ge b>0$ とする。球内では $a+b=1$、共有座標の絶対値は符号が一致すれば1、異なれば $a-b$。前者では他の共有座標の選択は不可能（中点 $(1,1/2,1/2)$ も同様）。後者では他の選択が可能であるための条件は $a+(a-b)=1$、従って $a=2/3,b=1/3$。球外では $a-b=1$、共有座標の絶対値は1または $a+b$。同符号の別の選択ができるのは $b=1$ の場合で $(2,1,1)$ 型となる。異符号の共有座標（必ず最大値）と同符号の選択が両立するのは $b=2$ の場合で $(3,2,1)$ 型となる。異符号の選択は最大値しかないので二つ存在しない。これで全型を得た。
+
+凸包の表示は $\{x: |x_i|\le1,\ \sum_i|x_i|\le2\}$。各直交象限では重み2以下の零・一ベクトルが頂点であり、重み0、1のベクトルは根の凸結合で書けることから従う。この表示によって位置を判定できる。各絶対値を置く座標と符号の数から軌道の大きさが得られ、
+\[
+ I=1+4\binom r2+24\binom r3,\qquad
+ F=2r+16\binom r4,\qquad X=72\binom r3.
+\]
+特に階数3では非空の六行に対応して二乗半径 $0,1/2,2/3,1,6,14$ が得られる。
+
+\section{単純結合型根系の統一定理}\label{sec:ade}
+\subsection{階数3以下への還元}
+非頂点交点を与える四端点はアフィン平面上にあるので、線形包は高々3次元。根で張られるこの空間の直交補空間の一般の点を固定する反射は、その空間内の根に関する反射に尽くされる。点安定化部分群の定理により放物型部分根系が得られる。単純結合型の階数3の候補は $A_3,A_2\times A_1,A_1^3$ である。階数2以下は $A_3$ に含まれる。
+
+$A_3\simeq D_3$ については第~\ref{sec:classical}節を適用する。$A_2\times A_1$ と $A_1^3$ は補題~\ref{lem:orthogonal} により正六角形、直径線および原点に帰着する。従って定理~\ref{thm:ade} の六つの二乗半径が候補を尽くす。
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.90\linewidth]{../figures/a2-intersections.pdf}
+\caption{二乗長2の $A_2$ 根系における全頂点対直線と交点。内部・外部の二乗半径は既に階数2で現れ、二乗半径1の境界交点はより高い階数で現れる。}
+\label{fig:a2}
+\end{figure}
+
+\subsection{半径ごとの正確な重複度}
+単純根基底における根の座標は整数。非頂点有限交点の媒介変数は二変数の有理一次方程式の一意な解なので有理数である。根 $a,b$ の内積を $d\in\{-2,-1,0,1\}$ とすれば式~\eqref{eq:sphere} から $q=2-2(2-d)t(1-t)$。六候補を代入して判別式が有理数の平方となる場合を調べると、端点交換を除いて次の表となる。
+\begin{center}
+\begin{tabular}{rcl}
+\toprule
+$q$&$d$&点の表示\\
+\midrule
+$0$&$-2$&$(a+b)/2$\\
+$1/2$&$-2$&$(3a+b)/4=a/2$\\
+$1/2$&$-1$&$(a+b)/2$\\
+$2/3$&$-1$&$(2a+b)/3$\\
+$1$&$0$&$(a+b)/2$\\
+$6$&$1$&$2a-b$\\
+$14$&$1$&$3a-2b$\\
+$14$&$-1$&$2a-b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+既約性と反射不変性から
+\begin{equation}\label{eq:moment}
+ \sum_{\gamma\in\Phi}\gamma\gamma^{\mathsf T}=(2N/r)I_r
+\end{equation}
+が成り立つ。左辺の固有空間は反射群で不変であり、跡は $2N$。根 $a$ に対する $\sum_\gamma\langle a,\gamma\rangle^2$ は $4h$。$\pm a$ の寄与を除くと、内積が $\pm1$ の根は各符号について $2(h-2)$ 個である。
+
+中心には $N/2$ 本の直径が通る。$a/2$ には直径と、$c+d=a$ を満たす根対の弦が通る。$\langle a,c\rangle=1$ なら反射により $a-c$ が根となるので、可能な $c$ はちょうど $2(h-2)$ 個。二つずつ組にして重複度 $h-1$、点数 $N$ が得られる。$h-2$ 組は $a$ を通る相異なる正六角形根平面に対応し、各平面は $a/2$ に共通直径以外の一本を供給する。補題~\ref{lem:slices} による $1+(h-2)$ の分解でもある。
+
+$x=(2a+b)/3$、$\langle a,b\rangle=-1$ では別の弦 $(2c+d)/3$ の係数2の端点 $c$ は $\langle2a+b,c\rangle=3$ を満たす。$c\ne\pm a,\pm b$ ならば $\langle a,c\rangle=\langle b,c\rangle=1$ が必要で、Cauchy--Schwarz の等号により $c=a+b$。四つの例外のうち条件を満たすのは $c=a$ のみ。二本の弦 $(a,b),(a+b,-b)$ は実際に交わるため重複度2。内積 $-1$ の順序付き根対は $2N(h-2)$ 通りで、一点を二通り表すから点数は $N(h-2)$。
+
+$x=2a-b$、$\langle a,b\rangle=1$ でも同様に $\langle2a-b,c\rangle=3$ を解くと $c=a$ または $a-b$ のみ。$(a,b),(a-b,-b)$ の二直線が通り、重複度2、点数 $N(h-2)$。
+
+$x=3a-2b$、$\langle a,b\rangle=1$ に通る内積1の弦の係数3の端点は $\langle x,c\rangle=4$、内積 $-1$ の弦の係数2の端点は $\langle x,c\rangle=5$ を満たす。前者は $c=a$ のみ（$c\ne\pm a,\pm b$ では $3\langle a,c\rangle-2\langle b,c\rangle=4$ が不可能）。後者は内積 $1,-1$ を持つ $c=a-b$ に限られ、例外の四根は条件を満たさない。第二の表示は $2(a-b)-(-a)$。各点は内積1の順序付き根対に一意に対応し、重複度2、点数 $2N(h-2)$。
+
+\subsection{境界の分類と辺}
+$q=1$ の点は直交根 $a,b$ の中点 $x=(a+b)/2$。$\langle a+b,\gamma\rangle$ は整数で絶対値が $\sqrt8$ 以下なので高々2。従って $\langle x,y\rangle=1$ は $x$ における支持超平面である。原点は中心対称性と全次元性から内部にあり、$q=1/2,2/3$ の点は頂点または中点の原点中心の真の縮小であるから内部に属する。$q=6,14$ は球外である。
+
+$A_r$ の直交根対は支持が互いに素な $e_i-e_j$ の対で、その和は二個の $+1$ と二個の $-1$ を有する。正負二座標のマッチングが二通りあるので重複度2、点数 $6\binom{r+1}4$。$D_r$ は第~\ref{sec:classical}節で得た。
+
+$E_6,E_7,E_8$ では Weyl 群の基本不変式に次数4のものがない（次数2の次は順に5、6、8~\cite{Humphreys}）。よって $\sum_\gamma\langle\gamma,z\rangle^4=C\|z\|^4$。ラプラシアンを適用し式~\eqref{eq:moment} を用いれば
+\[
+ C=\frac{12N}{r(r+2)}.
+\]
+直交根 $a,b$ に対し $z=sa+tb$ と置き $s^2t^2$ の係数を比べると
+\[
+ \sum_\gamma\langle\gamma,a\rangle^2\langle\gamma,b\rangle^2
+ =\frac{16N}{r(r+2)}.
+\]
+$\pm a,\pm b$ の寄与は零、他の非零項はすべて1である。二つの反射が符号を独立に反転するので両内積が1の根は $4N/(r(r+2))$ 個。法線 $a+b$ の活性根はこれらと $a,b$。活性根 $c$ の相手 $a+b-c$ も二つの反射と符号反転で得られる（$a,b$ は相互に組になる）。よって境界の重複度は $m=1+2N/(r(r+2))$。直交する無順序根対の総数を $m$ で割ると
+\[
+ F=\frac{N[N-2-4(h-2)]}{2m}.
+\]
+これを三つの例外型に代入して表~\ref{tab:boundary} の値となる。
+
+内積1の根対は辺である。法線 $a+b$ に関する線形汎関数が $a,b$ だけで最大になるためである。内積 $-1,-2$ の中点は内部にあり、直交根の中点は上述の通り複数の弦が通るので辺ではない。よって $q=6$ の二直線は両方とも辺の延長、$q=14$ の二直線は片方だけが辺の延長、残りの半径の交点に辺は通らない。定理~\ref{thm:ade} が証明された。
+
+\section{Voronoi 面と根多面体の境界}\label{sec:voronoi}
+根格子 $L=\Z\Phi$ の Voronoi 多面体は
+\[
+ \mathcal V=\{x:\langle x,\lambda\rangle\le\|\lambda\|^2/2\ (\lambda\in L)\}
+\]
+である。単純結合型ではこれは $\{x:\langle x,\alpha\rangle\le1\ (\alpha\in\Phi)\}$ に等しい。格子ベクトル $\lambda$ を最小個数 $k$ の根の和として表すと、相異なる項の内積は非負（反対根は消去でき、内積 $-1$ の二根は和の根に置換できる）なので $\|\lambda\|^2\ge2k$。根に対する不等式から $\langle x,\lambda\rangle\le k$ を得る。これで極双対の関係が従う。古典型の格子に対する構成は文献~\cite{KocaLattice,CS} も参照されたい。
+
+$x=a/2$ で等号となる根は $a$ のみ。$x=(a+(a+b))/3$、$a\cdot b=-1$ では活性根は $a,a+b$ のみ（他の根との内積は高々 $2/3$）。どちらも活性根の張る線形包に属するため、余次元1、2の面のアフィン包への垂足である。
+
+境界交点 $x=(a+b)/2$ では全活性根が $x\pm u_i$ と対になる。実際、$a,b$ 以外の活性根は両内積が1であり、反射により対となる根が得られる。各 $u_i$ は $x$ に直交する単位ベクトル。異なる二対に対して $\langle x+u_i,x+u_j\rangle=1+\langle u_i,u_j\rangle$ は0と2の間の整数なので1。従って $u_i$ は互いに直交し、露出面は正 $m(x)$ 次元軸体となる。活性根の線形包は $x,u_1,\ldots,u_{m(x)}$ の $(m(x)+1)$ 次元空間である。対応する Voronoi 面は余次元 $m(x)+1$ であり、$x$ は活性根の張る空間に属するため垂足となる。定理~\ref{thm:voronoi} が従う。
+
+$E_8$ では重複度7、二乗半径1で Voronoi 多面体の頂点となる。$E_8$ の被覆半径1、および deep hole に対応する Delaunay 多面体が8次元正軸体となることは既知である~\cite{CS,Polarization}。根多面体の2160個の7次元正軸体ファセットも既知である~\cite[命題3、系1]{Winter}。本稿では2160個の正軸体ファセットの中心に一つずつ境界交点が対応し、七つの直交根対が七本の共点直線を与える。逆に原点を頂点に持つ deep hole の Delaunay 正8次元軸体において、原点から対蹠頂点への軸に直交する七対の頂点は根であり、deep hole で交わる。これにより既知のファセットの個数からも境界数が得られる。
+
+\section{非結晶型根系}\label{sec:exceptional}
+黄金比を $\phi=(1+\sqrt5)/2$ とする。有限計算では体 $\Q(\sqrt5)$ の元を基底 $1,\sqrt5$ に関する有理数対で表し、符号と半径の比較も厳密に行う。600胞体の頂点を半径2に正規化すると
+\[
+ (\pm2,0,0,0)\text{ の置換},\quad
+ (\pm1,\pm1,\pm1,\pm1),\quad
+ (0,\pm1,\pm\phi,\pm\phi^{-1})\text{ の偶置換}
+\]
+の120根となる。単純根系として
+\[
+ (2,0,0,0),\quad(-\phi,-1,\phi^{-1},0),\quad
+ (0,\phi,-\phi^{-1},-1),\quad(0,0,0,2)
+\]
+を選ぶと Coxeter 図式は $5,3,3$ の鎖となる。前三根に対応する $H_3$ の30根は立方十二面体をなす。基本領域における厳密計算は45軌道を与える。
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+重複度&内部&境界&外部\\
+\midrule
+2&840&60&1920\\
+3&170&0&140\\
+5&72&0&72\\
+15&1&0&0\\
+\midrule
+計&1083&60&2132\\
+\bottomrule
+\end{tabular}
+\end{center}
+対角線のみの外部交点は1022。式~\eqref{eq:paircheck} の球内・球外の対の個数は2235、3060で一致する。凸包判定は20個の三角形と12個の五角形の支持面を用いる。
+
+\subsection{\texorpdfstring{$H_4$}{H4} の放物型部分根系による分類}
+階数3以下への還元により、次の四種類の階数3部分根系について計算すればよい。階数3の部分空間を集合として固定する部分群の位数は、その直交補空間（一つの直線）を点ごとに固定する放物型部分群の位数 $s$ の2倍。中心反転が別の剰余類を与える。従って部分空間数は $14400/(2s)$。
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+部分根系&根数&位数&部分空間数\\
+\midrule
+$H_3$&30&120&60\\
+$A_3$&12&24&300\\
+$A_2\times A_1$&8&12&600\\
+$I_2(5)\times A_1$&12&20&360\\
+\bottomrule
+\end{tabular}
+\end{center}
+$H_4$ の鎖の各節点を一つずつ除いて部分根系を作る。それぞれの相異なる四根と三通りの弦対を調べ、有限交点を $H_4$ の基本領域に移す。全交点はこの方法で得られる。候補ごとの重複度は120根全体について式~\eqref{eq:second} から計算する。
+
+\subsection{直交する二つの根平面}\label{sec:planes}
+単位半径の $H_4$ 根は四元数の二重正二十面体群 $2I$ をなす。この表示および群の対称性は既知であり~\cite{Choi,KocaPolytope}、本シリーズ論文 III~\cite{III} にも同じ群が現れる。
+
+\begin{theorem}\label{thm:planes}
+$H_4$ の根二本が張る二次元線形空間 $U$ に対し、$U$ と $U^\perp$ に含まれる根は同数の頂点を持つ正四角形・正六角形・正十角形のいずれかである。600胞体におけるそれぞれの根平面の個数は $450,200,72$。
+\end{theorem}
+\begin{proof}
+単位半径で根の逆元による左四元数乗法を施し、$1\in U$ としてよい。このとき $U$ は四元数体の複素数部分代数。単位円と $2I$ の交わりは巡回群 $C_{2m}$ であり、$A_5$ における回転軸の位数から $m=2,3,5$。その巡回回転群の正規化群は位数 $2m$ の二面体群で、軸を反転する半回転がある。その持ち上げ $u$ は虚軸に垂直な純虚四元数である。よって $uC_{2m}$ は $U^\perp$ に含まれる。逆に $U^\perp$ の任意の根に $u^{-1}$ を左から掛けると $U$ 内の根が得られるから、直交補空間内の根はちょうどこの剰余類となる。
+
+$A_5$ の位数2、3、5の回転軸の個数は15、10、6。各頂点を通る平面の個数に等しい。一平面に属する頂点数 $2m$ で二重計数を行うと $120\cdot15/4=450$、$120\cdot10/6=200$、$120\cdot6/10=72$。
+\end{proof}
+
+非中心交点 $x$ が非直径弦に属するとき、両端の張る平面 $U$ は $x$ を含み、その直交補空間にある根の反射は $x$ を固定する。直径に属する場合は根方向にあり、その安定化部分群の階数は3。従って非中心交点の安定化部分群はすべて階数2以上である。階数2では点を固定する根の線形包が一意に定まり、すべての共点弦が対応する正多角形の平面に属する。階数3では基本領域の四つの半直線のいずれかに移る。半直線の直交補空間の階数2部分根系を列挙し、その直交補空間にできる正多角形の弦との交点を求める。異なる正多角形に共通する弦は半直線の直径のみであり、補題~\ref{lem:slices} により一度だけ加えればよい。
+
+頂点方向の正の実軸を考える。単位円上の $e^{i\alpha},e^{i\beta}$ の弦が平行または軸自身でないとき、軸との交点は
+\[
+ t=\frac{\cos((\alpha-\beta)/2)}{\cos((\alpha+\beta)/2)}.
+\]
+$\alpha,\beta$ を正 $2m$ 角形の頂点角として代入し $t=0,1$ を除く正の解を集計する。四角形は寄与なし。六角形は $t=1/2$ に一本、十角形は $\phi^{-1}/2,\phi/2$ に一本、$\phi^{-2},\phi^{-1},\phi,\phi^2$ に二本。頂点軸を含む平面は四角形15、六角形10、十角形6であり、直径を一度だけ加えると
+\[
+\begin{array}{c|c}
+ t&m\\ \hline
+ \phi^{-1}/2,\ \phi/2&7\\
+ 1/2&11\\
+ \phi^{-2},\ \phi^{-1},\ \phi,\ \phi^2&13
+\end{array}
+\]
+となる。13重点は六枚の正十角形の三重点が直径を共有し、$1+6(3-1)=13$ となることで生じる。
+\begin{figure}[htbp]
+\centering\includegraphics[width=.94\linewidth]{../figures/600-cell-root-rays.pdf}
+\caption{単位半径の600胞体の頂点軸上の交点と、正十角形における寄与。}
+\label{fig:ray}
+\end{figure}
+
+\subsection{\texorpdfstring{$H_4$}{H4} の全軌道目録}
+各階数2の標準部分根系では正多角形の共点を列挙し、安定化部分群の階数が2のものを残す。基本領域の四つの半直線では直交補空間内の階数2部分根系から対応する正多角形を求め、半直線上の交点を集計する。これと中心で全候補を得る。厳密計算により階数2の17軌道、階数3の25軌道、中心1軌道となり、先の放物型部分根系による43軌道の代表集合と完全に一致する。
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+安定化部分群&位数&軌道の点数&軌道数\\
+\midrule
+$A_2$&6&2400&1\\
+$I_2(5)$&10&1440&16\\
+$A_3$&24&600&7\\
+$A_2\times A_1$&12&1200&3\\
+$I_2(5)\times A_1$&20&720&8\\
+$H_3$&120&120&7\\
+$H_4$&14400&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+全非頂点交点数は39841。球内14041、球外25800、600胞体は単体的なので境界交点はない。
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+重複度&内部&外部&外部（対角線のみ）\\
+\midrule
+2&9120&21840&9600\\
+3&1800&0&0\\
+4&1800&1800&1800\\
+5&0&1200&1920\\
+7&960&720&0\\
+11&120&0&0\\
+13&240&240&120\\
+60&1&0&0\\
+\midrule
+計&14041&25800&13440\\
+\bottomrule
+\end{tabular}
+\end{center}
+対角線のみの列は辺を除いた配置における重複度ごとに計数している。
+
+独立な弦対計数として、四端点の線形包が厳密に2次元あるいは3次元となる対に分ける。定理~\ref{thm:planes} の平面数と先の階数3部分空間数に重み付けを施すと、同じ部分空間内での弦対の従属を精査した結果、球内・球外の対の個数は
+\[
+\begin{aligned}
+ B_{\rm in}&=450+200\cdot15+72\cdot210+60\cdot810+300\cdot18=72570,\\
+ B_{\rm out}&=200\cdot18+72\cdot340+60\cdot840=78480.
+\end{aligned}
+\]
+階数3の係数は四端点が厳密に3次元を張る弦対だけである。これらは式~\eqref{eq:paircheck} の軌道別重複度による値と一致する。
+
+\section{120胞体と全正多胞体の交点数}\label{sec:120}
+\subsection{正多角形から正多面体へ}
+三次元正多面体のうち正四面体・正六面体・正八面体は命題~\ref{prop:cube} に従う。正二十面体の頂点を $(0,\pm1,\pm\phi)$ の巡回置換、正十二面体を $(\pm1,\pm1,\pm1)$ と $(0,\pm\phi^{-1},\pm\phi)$ の巡回置換で表す。相異なる端点の二直線 $a+tv,c+sw$ について、$v\times w$ が非零の場合、共面条件は $(c-a)\cdot(v\times w)=0$。その非零座標一つを選んで $(c-a)\times w,(c-a)\times v$ の同じ座標との比から媒介変数を求める。厳密な全弦対列挙と基本領域の軌道計数（順に3軌道、11軌道）が一致する。正十二面体の内部163点は二重点90、三重点60、五重点12、中心1、境界60点はすべて二重点である。正二十面体の内部は三重点20、中心1。
+
+正二十面体は、正多角形が正多面体の内部に現れる典型例である。頂点を単位長に正規化し、隣接頂点の内積を $d=1/\sqrt5$ とする。各頂点の五つの隣接頂点は原点から距離 $d$ の平面上に正五角形をなす。三角形面の頂点 $a,b,c$ に対して
+\[
+ x=\frac{d}{1+2d}(a+b+c),\qquad
+ \|x\|^2=\frac{3d^2}{1+2d}=3-\frac{6\sqrt5}{5}
+\]
+は法線 $a,b,c$ を持つ三つの正五角形の平面に属する。法線 $a$ の五角形では中心 $da$ からの変位は $\phi^{-3}(b+c-2da)$ であり、五芒星の交点の一つである。他の二つの法線でも同様である。三角形面の各辺について共通隣接頂点二つを結ぶ三本の異なる対角線がここで交わる。20個の面の方向に20点が得られ、各点は三つの五角形に属するので $12\cdot5$ 個の五芒星の交点を全て説明する。共点直線の一本を基準とする補題~\ref{lem:slices} では、その直線を含む二つの五角形がもう一本ずつ供給し、重複度は $1+2\cdot1=3$ となる。固定した一辺について残りの10頂点を共面条件で分けると大きさ $1,1,2,3,3$（二つの三角形面、対蹠長方形、二つの正五角形）となる。任意の四頂点は隣接対を含むので、共面四頂点を尽くす。長方形の対角線は原点で交わる。五角形の頂点直線を延長すると、共役半径 $3+6\sqrt5/5$ に外部三重点が20点あり、共点直線は全て正二十面体の辺の延長である（図~\ref{fig:ico}）。線分交点数21および正五角形・長方形による議論は Lumsdaine~\cite{Lumsdaine} による既報がある。補足コードでは座標条件と共点関係、共役半径を直接検証する。
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.93\linewidth]{../figures/icosahedron-conjugate-triple.pdf}
+\caption{正二十面体の共役三重点。左は三本の対角線が球内で交わる点、右は三本の辺の延長が球外で交わる点。それぞれの交点が見えるよう縮尺を調整した。二次体の共役は頂点直線の共点関係を保存する。}\label{fig:ico}
+\end{figure}
+
+正十二面体では正五角形は境界の面に現れる。各面の相対内部に二重点5個があるので、補題~\ref{lem:faces} から境界交点60個が直ちに得られる。この二種類の正五角形の役割は600胞体・120胞体にも現れる。
+
+\subsection{120胞体とその正十二面体胞}
+先の $H_4$ 単純根の後三根に直交する半直線上の $w=(1,\phi^2,\phi^4,0)$ の軌道をとる。その大きさは $14400/24=600$ であり、正120胞体となる。このモデルと双対性は既知~\cite{KocaPolytope}。頂点は重み軌道である。固定頂点の安定化部分群 $W(A_3)$ は他の頂点に44軌道を持つ。各基準弦について第~\ref{sec:principle}節の射影方向による方法で厳密に列挙し、基本領域へ移す。式~\eqref{eq:second} で重複度を数え、双対600胞体の根の方向を支持面の法線として境界を判定すると、544代表と内部 $1\,213\,201$、境界 $23\,160$、外部 $1\,467\,840$ 点を得る。合計 $2\,704\,201$、非中心の最大重複度35、対角線のみの外部交点数 $1\,441\,320$。
+
+大きな重複度は補題~\ref{lem:slices} でさらに説明できる。最大の内部・外部重複度を達成する二軌道と外部軌道の共役の代表 $x$ に対して軸 $\R x$ をとる。寄与する中心断面は正方形、正十角形、および同じ円に内接する二つの正六角形の和である。最後の断面の正六角形の相対回転角は余弦 $1/4$ に選べ、共点する非軸直線二本はいずれも異なる正六角形の頂点を結ぶ。厳密な断面の内訳は次の通りである。
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+$q$&直径&正方形&正十角形&正六角形二組&$m(x)$\\
+\midrule
+$1/2$&0&$15\cdot1$&0&$10\cdot2$&35\\
+$(3-\sqrt5)/2$&1&0&$12\cdot2$&$4\cdot2$&33\\
+$(3+\sqrt5)/2$&1&0&$12\cdot2$&$4\cdot2$&33\\
+\bottomrule
+\end{tabular}
+\end{center}
+表の積は断面の数と一断面あたりの非軸共点直線数である。順に大きさ120、600、600の軌道に対応する。$q=1/2$ では各正方形の一辺の中点が交点であり、120胞体全体では35本すべてが対角線である。外部の $q=(3+\sqrt5)/2$ では正六角形二組の断面ごとに120胞体の辺の延長と対角線の延長が一本ずつ寄与する。四本の辺を除けば $1+12\cdot2+4\cdot1=29$ となる。正十角形の寄与は600胞体で現れた半径 $\phi^{\pm1}$ における非軸直線二本と同じである。これらの二次元配置から三代表の重複度を独立に再現でき、最良上限は定理~\ref{thm:regular-scope} の全軌道目録から従う。
+
+断面の個数は、600頂点 $a$ を $\|x\|^2a-\langle x,a\rangle x$ の射影方向ごとに分け、軸上の頂点を各寄与する類に加えて厳密に求める。正多角形は各頂点の二つの最近傍が共通の角距離にあることにより確認する。二つの正六角形は $\langle a,b\rangle=R^2/2$ で結ぶ関係の二つの六頂点連結成分として同定する。式~\eqref{eq:second} によって各類の非軸共点直線数を求める。軌道183、35、422の三代表に対する小規模な厳密計算は補足 \path{verify_scope.py} で再現でき、断面別個数は \path{120-cell-extremal-sections.csv} に収録した。
+
+球内 $4\,959\,450$、球外 $5\,906\,400$ の弦対数が式~\eqref{eq:paircheck} の両辺で一致する。境界の重複度分布は補題~\ref{lem:faces} から別に導かれる。120個の正十二面体の胞と720個の正五角形面により
+\[
+\begin{array}{c|rrrr}
+m&2&3&5&10\\ \hline
+B_m&120\cdot90+720\cdot5&120\cdot60&120\cdot12&120\\
+&14400&7200&1440&120
+\end{array}
+\]
+となり、合計 $23\,160$ 点となる。各交点を一意な面の相対内部で数えている。
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+正多胞体&頂点数&$I$&$F$&$X$&$X_{\rm diag}$\\
+\midrule
+正四面体&4&0&0&0&0\\
+正六面体&8&1&6&0&0\\
+正八面体&6&1&0&0&0\\
+正二十面体&12&21&0&20&0\\
+正十二面体&20&163&60&312&300\\
+\midrule
+5胞体&5&0&0&0&0\\
+8胞体&16&1&32&0&0\\
+16胞体&8&1&0&0&0\\
+24胞体&24&121&24&288&0\\
+600胞体&120&14041&0&25800&13440\\
+120胞体&600&1213201&23160&1467840&1441320\\
+\bottomrule
+\end{tabular}
+\caption{三・四次元の全凸正多胞体の非頂点有限交点数。$X_{\rm diag}$ は辺を除いた配置での外部交点数。古典型は一般公式、残りは厳密な有限列挙による。120胞体などの全重複度分布は補足データに収録する。}
+\label{tab:solids}
+\end{table}
+
+以上により、5胞体（正単体）、8胞体・16胞体（超立方体・正軸体）、24胞体（$D_4$）を含む三・四次元の全凸正多胞体が扱える。また有限既約実反射群の単一根長の配置では、$B_r,C_r$ の各根長の軌道は正軸体・$D_r$（階数2は平面）、$F_4$ の二軌道は相似な $D_4$、$G_2,I_2(m)$ の各根長の軌道は正多角形である。従って $A,D,E,H_3,H_4$ と合わせてすべての型を尽くす。
+
+\section{半径の普遍的分類と全次元にわたる上限}\label{sec:universal}
+本節の半径は外接球半径で正規化し、$q=\|x\|^2/R^2$ とする。既約有限実反射群 $W$ の各反射超平面に両符号の単位法線を対応させた球面配置の非頂点有限交点の $q$ の集合を $S_W$ とする。非単純結合型では長短両根を同じ球面上に置く。
+
+\begin{theorem}\label{thm:root-spectrum}
+階数3以上の全既約有限実反射群にわたって
+\[
+ \bigcup_W S_W=S_{B_3}\cup S_{H_4},\qquad
+ |S_{B_3}\cup S_{H_4}|=53
+\]
+が成り立つ。最大値は $16+7\sqrt5$ であり、$H_4$ で達成される。結晶型では任意の $S_W$ は16種から成る $S_{B_3}$ に含まれる。単一根長の軌道ごとに考えると、全体の半径集合は43種の $S_{H_4}$ に一致し、外部重複度の最良上限は13である。
+\end{theorem}
+\begin{proof}
+交わる二直線の相異なる四端点が張る線形空間 $U$ は三次元以下である。$U$ に含まれる根は $U^\perp$ の一般の点の固定部分群により放物型部分根系をなす（第~\ref{sec:ade}節）。階数3以上の既約有限 Coxeter 図式の分類では辺のラベルは $2,3,4,5$ に尽きる~\cite{Humphreys,Heckman}。従って階数3の既約部分根系は $A_3,B_3,H_3$、階数2以下では $A_1$ および $I_2(m)$ ($m=2,3,4,5$) である。
+
+可約な部分根系は補題~\ref{lem:orthogonal} により各既約成分と原点に帰着する。
+
+$A_3$ は $B_3$ の長根、$H_3$ は $H_4$ の放物型部分根系として実現する。階数2の各候補も $B_3,H_4$ のいずれかに含まれる。結晶型ではラベルは4以下であり $B_3$ で足りる。両者自身が対象なので半径集合の等号が従う。単一根長の場合、第~\ref{sec:120}節で述べた通り結晶型は単純結合型または正軸体に帰着し、その六種の正規化半径は全て $H_4$ に現れる（$A_3$ 型放物型部分根系）。
+
+残るのは二つの固定配置の比較である。単位 $B_3$ の頂点は
+\[
+ \{\pm e_i\}\ \cup\ \{(\pm e_i\pm e_j)/\sqrt2:i<j\}
+\]
+で与えられる。この18頂点の厳密な列挙では515点、交わる弦対774組を得て、二乗半径は
+\[
+\begin{gathered}
+ 0,\ \tfrac14,\ \tfrac13,\ \tfrac12,\ 3,\ 7,\\
+ 1\pm\tfrac{\sqrt2}{2},\quad 2\pm\sqrt2,\quad 3\pm2\sqrt2,
+ \quad 5\pm2\sqrt2,\quad 9\pm6\sqrt2
+\end{gathered}
+\]
+となる。第~\ref{sec:exceptional}節の $H_4$ の厳密な目録には $\Q(\sqrt5)$ の43種の半径がある。二つの二次体の共通部分は $\Q$ なので、共通半径は上記の有理数6種である。それぞれの最大値は $9+6\sqrt2$ と $16+7\sqrt5$。単一根長での外部重複度は定理~\ref{thm:ade}、正軸体の公式と $H_3,H_4$ の目録から得られ、$H_4$ の外部13重点が上限を達成する。
+\end{proof}
+
+特に $B_r$ ($r\ge3$) と $F_4$ は $B_3$ 型放物型部分根系を含むので、その正規化全根配置の半径集合は $S_{B_3}$ に一致する。可約型も直交和の議論により、各既約高階数成分の半径、任意の位数の二面体群成分の平面半径、および複数成分が存在する場合の原点で尽くされる。
+
+正規化全根配置の半径集合は有限だが外部重複度は非有界である。$B_r$ の $x=(1+\sqrt2)e_1$ には、$\pm e_j$ と $(e_1\pm e_j)/\sqrt2$ を結ぶ符号の一致した $2(r-1)$ 本の直線 ($2\le j\le r$) と第一座標軸が集まる。従って固定された二乗半径 $3+2\sqrt2$ で重複度は少なくとも $2r-1$ となる。
+
+\begin{theorem}\label{thm:regular-scope}
+三次元以上の全凸正多胞体の正規化二乗半径の集合は
+\begin{equation}\label{eq:regular-spectrum}
+ (\Q\cap[0,1))\ \cup\ S_{\rm ico}\ \cup\ S_{\rm dod}\ \cup\ S_{120}
+\end{equation}
+である。後三者は正二十面体、正十二面体、120胞体の半径集合を表す。$\Q\cap[0,1)$ に含まれない半径は428種、そのうち200種は1未満、228種は1より大きい。全て $\Q(\sqrt5)$ に属し、最良の上限は
+\[
+ q\le88+39\sqrt5
+\]
+である。対角線配置でも同じ上限を達成する。内部非中心点、外部点、対角線配置の外部点の最大重複度は順に35、33、29であり、いずれも120胞体で達成する。外部交点を持つのは正二十面体、正十二面体、24胞体、600胞体、120胞体に限られ、対角線のみの外部交点を持つのは正十二面体、600胞体、120胞体に限られる。境界の重複度は全次元で非有界だが、超立方体を除くと最大10である。
+\end{theorem}
+\begin{proof}
+凸正多胞体の分類~\cite{Heckman} によれば、五次元以上では正単体、超立方体、正軸体に限られる。命題~\ref{prop:cube} からこれらの交点が求まる。超立方体の面の中心の正規化二乗半径は $(d-k)/d$ ($2\le k\le d$) である。$[0,1)$ の任意の有理数は次元 $d$ を分母の十分大きな倍数に選ぶと実現する。正軸体の中心は0である。超立方体の真の面の中心の重複度 $2^{k-1}$ は非有界となる。他に非中心の交点が現れるのは次表の五種類である。
+\begin{center}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+&半径の種類&\multicolumn{3}{c}{最大重複度}&最大 $q$\\
+& &内部$^*$&外部&対角線$^\dagger$&\\
+\midrule
+正二十面体&3&3&3&--&$3+6\sqrt5/5$\\
+正十二面体&11&5&5&2&$(19+8\sqrt5)/3$\\
+24胞体&6&5&2&--&$7$\\
+600胞体&43&13&13&13&$16+7\sqrt5$\\
+120胞体&438&35&33&29&$88+39\sqrt5$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize $^*$中心を除く。$^\dagger$対角線配置における外部。}
+\end{center}
+表および半径集合の厳密な比較は第~\ref{sec:exceptional}、\ref{sec:120}節の軌道目録による。特に24胞体・600胞体の半径集合はいずれも120胞体の半径集合に含まれる。式~\eqref{eq:regular-spectrum} の集合差を取ると428種が得られる。120胞体は全直線・対角線配置ともに最大半径を持ち、$q=1/2$ の内部35重点、$q=(3+\sqrt5)/2$ の外部33重点（うち対角線29本）が上限を実現する。境界の上限は補題~\ref{lem:faces} と先の境界分布から従う。有限比較は補足の \path{verify_scope.py} で再現できる。
+\end{proof}
+
+次元の制限も本質的である。奇数 $n\ge7$ の正 $n$ 角形で、頂点を一つ隔てた対角線のうち単位法線のなす角が $\pi-\pi/n$ となる二直線を考える。原点からの共通距離は $R\cos(2\pi/n)$ であり、交点の正規化半径は $\cos(2\pi/n)/\sin(\pi/(2n))$ となる。これは $n\to\infty$ で非有界である。
+
+一方、定理~\ref{thm:regular-scope} の重複度の上限は二次元も含む全次元 $d\ge2$ に適用できる。単位円上では非中心交点 $P$ を通る直線の頂点 $z$ の相方は $M_P(z)=(P-z)/(1-\bar Pz)$ である。$P\ne0$、$|P|\ne1$ なのでこの射影対合は Fu~\cite{Fu} の意味で非自明である。各共点直線は1の冪根に写る相異なる二つの1の冪根を与える。Fu の Theorem 3 による端点数の上限14から、任意の正多角形で $m(P)\le7$ となる。従って二次元も含めた重複度の最良上限は35・33・29であり、単一根軌道の外部重複度の最良上限13も階数2を含めて成り立つ。
+
+これらの定理では正多胞体・根配置という仮定が本質的である。固定した $B_3$ の重み軌道でさえ、正規化半径は任意に大きくなる。$a>b>0$、固定した $c>0$ に対して $(a,b,c)$ の符号付き置換群の軌道を取る。$(a,-b,c),(-a,-b,c)$ を結ぶ直線と $(b,a,c),(-a,b,c)$ を結ぶ直線の交点の第一座標は $-a-2b(a+b)/(a-b)$ である。$b,c$ を固定して $a\downarrow b$ とすると無限遠に発散する一方、外接球半径は有界に留まる。
+
+
+\section{二次体のガロア共役}
+全実数体 $K$ の球面座標モデル $V\subset K^d$ では共点の座標と媒介変数は $K$ に属する。二直線の方程式は非特異な二座標の小行列を用いて解けるからである。各埋め込み $\sigma:K\hookrightarrow\R$ は座標の等号・非等号、連立方程式の階数、対応する頂点直線の重複度を保つ。像も二乗半径 $\sigma(R^2)>0$ の球面頂点集合であり、正規化二乗半径は $\sigma(q)$ となる。これによって球内密度 $[K:\Q]^{-1}\#\{\sigma:\sigma(q)<1\}$ が定まる。三次元以上の全凸正多胞体では有理または実二次体の座標モデルにより、この密度は $0,1/2,1$ に尽きる。それぞれ24胞体の外部点、正二十面体の混合型三重点、立方体の中心で実現する。定理~\ref{thm:root-spectrum} の根配置でも各 $q$ は $\Q$、$\Q(\sqrt2)$、$\Q(\sqrt5)$ のいずれかに属するため、同じ三値に尽きる。平面における一般の実円分体にわたる対応する密度は続稿で扱う。
+
+$\sigma:\sqrt5\mapsto-\sqrt5$ とし、三次元では最後の二座標を交換する。$\sigma$ とその交換の合成は正十二面体の頂点集合を保ち、正二十面体ではさらに $\phi$ 倍すると頂点集合を保つ。従って全直線配置の接続関係を保存する。正規化二乗半径 $q=\|x\|^2/R^2$ は $\sigma(q)$ へ移る。例えば正二十面体の三重点の半径は $3\mp6\sqrt5/5$ であり、一方は球内、他方は球外である。
+
+$H_4$ の座標に対する $\sigma$ と最後の二座標の交換 $T$ の合成は、符号を除く $\phi,\phi^{-1}$ の交換と偶置換条件の回復により、根集合を保つ。正120胞体では $\phi^4T\sigma$ が定義頂点 $w$ をその座標の偶置換に移し、反射の作用を共役させる。従って正規化二乗半径は同様に $\sigma(q)$ へ移る。二共役の球内外の型ごとに厳密に集計すると
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+配置&両方球内&両方球外&混合型\\
+\midrule
+正十二面体&91&180&264\\
+正二十面体&1&0&40\\
+$H_3$&351&1340&1584\\
+600胞体&5401&17160&17280\\
+120胞体&550801&782280&1371120\\
+\bottomrule
+\end{tabular}
+\end{center}
+混合型は共役の全単射によって球内と球外に等しく分かれる。$E_8$ と $H_4$ の交点の射影対応および正多角形の係数体との関係は、続く論文 XI で扱う。
+
+\section{再現用資料と研究の位置付け}\label{sec:reproduction}
+定理~\ref{thm:ade}, \ref{thm:voronoi}、命題~\ref{prop:cube}、定理~\ref{thm:planes} は手書きの証明を持つ。例外型の軌道目録および53種・428種の半径の計数は完全な有限計算を用いる。補足の \path{certificates/verify_scope.py} は正規化 $B_3$ を独立列挙し、正二十面体の例を直接検証するとともに軌道目録から半径・重複度の上限・境界分布を厳密に集計する。全入力頂点、群、共点条件、基本領域による正規化、軌道の重み付け、凸包の判定を本文で指定し、各代表の共点を式~\eqref{eq:second} で照合する。補足CSVでは代表点（$1,\sqrt5$ に関する有理数対の列）、安定化部分群の壁集合・位数、軌道数、位置、重複度などを記録する。
+\begin{itemize}
+\small\raggedright
+ \item \path{ade-root-intersections.csv} と \path{dn-root-intersection-orbits.csv}。$A_2,\ldots,A_8$、$D_3,\ldots,D_8$、$E_6,E_7,E_8$ の固定頂点による独立検証。
+ \item \path{platonic-diagonal-intersections.csv} と \path{platonic-intersection-radii.csv}。三次元の全弦対計算および共役。
+ \item \path{coxeter-intersection-orbits.csv}、\path{h3-root-intersection-orbits.csv}、\path{h4-parabolic-chord-pairs.csv}、\path{h4-ray-intersections.csv}。基本領域の代表と、独立な部分根系・正多角形の検証。
+ \item \path{120-cell-intersection-orbits.csv}、\path{120-cell-anchor-pairs.csv}、\path{rational-4-polytope-intersection-orbits.csv}、\path{regular-4-polytope-intersection-counts.csv}。四次元の全データ。
+\end{itemize}
+補足の再現手順に Python 実装・引数・厳密な体演算を記載する。根多面体の面、Voronoi 多面体、四元数表示、Coxeter 平面の既知の結果は入力または独立の検算を与える。全頂点対直線配置の交点数の先取性はここで照合した文献の範囲で検討した。長短根を単位長に正規化して混合した場合の半径は定理~\ref{thm:root-spectrum} で扱った。一般の Wythoff 頂点軌道ではさらに別の共点型が現れる。
+
+
+\clearpage
+\appendix
+\section{120胞体の重複度分布}
+表~\ref{tab:120distribution} は第~\ref{sec:120}節の個数を重複度ごとに示したものである。最後の列は対角線配置における重複度で分類する。内部および境界の分布は辺を含める場合と対角線配置で一致する。
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$m$&内部&境界&外部&外部（対角線のみ）\\
+\midrule
+\input{../tables/120-cell-multiplicities.tex}
+\end{tabular}
+\captionof{table}{120胞体の重複度別完全分布。厳密な基本領域の軌道目録の集計による。}\label{tab:120distribution}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{PR} B. Poonen and M. Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156. \url{https://doi.org/10.1137/S0895480195281246}.
+\bibitem{RS23} P. Ryckelynck and L. Smoch, Some new properties of cyclotomic cliques arrangements, \emph{Athens J. Sci.} 10 (2023), 209--230. \url{https://doi.org/10.30958/ajs.10-4-2}.
+\bibitem{RS26} P. Ryckelynck and L. Smoch, Simuorb: a new method for generating and describing the intersection points of clique-arrangements, \emph{Numer. Algorithms} (2026). \url{https://doi.org/10.1007/s11075-026-02414-8}.
+\bibitem{I} roiban1344, 正 $n$ 角形の頂点を結ぶ直線の交点の個数, 論文 I, 2026. \url{https://github.com/roiban1344/regular-polygon-line-arrangements}.
+\bibitem{III} roiban1344, モーメント単体と有限鏡映群, 論文 III, 2026. 同リポジトリ。
+\bibitem{ABHPS} F. Ardila, M. Beck, S. Hoşten, J. Pfeifle and K. Seashore, Root polytopes and growth series of root lattices, \emph{SIAM J. Discrete Math.} 25 (2011), 360--378. \url{https://arxiv.org/abs/0809.5123}.
+\bibitem{LR} J. B. Lewis and V. Reiner, Circuits and Hurwitz action in finite root systems, \emph{New York J. Math.} 22 (2016), 1457--1486. \url{https://arxiv.org/abs/1603.05969}.
+\bibitem{Humphreys} J. E. Humphreys, \emph{Reflection Groups and Coxeter Groups}, Cambridge Studies in Advanced Mathematics 29, Cambridge University Press, 1990, Chapters 1, 3.
+\bibitem{CS} J. H. Conway and N. J. A. Sloane, Voronoi regions of lattices, second moments of polytopes, and quantization, \emph{IEEE Trans. Inform. Theory} 28 (1982), 211--226.
+\bibitem{Polarization} C. Bachoc, P. Moustrou, F. Vallentin and M. C. Zimmermann, Polarization of lattices: stable cold spots and spherical designs, \emph{Forum Math. Sigma} 14 (2026), e25. \url{https://arxiv.org/abs/2502.08819}, Section 3 and Appendix A.3.1.
+\bibitem{Winter} R. Winter and R. van Luijk, The action of the Weyl group on the $E_8$ root system, \emph{Graphs Combin.} 37 (2021), 1965--2064. \url{https://doi.org/10.1007/s00373-021-02315-8}.
+\bibitem{KocaLattice} M. Koca, N. O. Koca, A. Al-Siyabi and R. Koç, Explicit construction of the Voronoi and Delaunay cells of $W(A_n)$ and $W(D_n)$ lattices and their facets, \url{https://arxiv.org/abs/1804.05836}.
+\bibitem{Choi} J. Choi and J.-H. Lee, Binary icosahedral group and 600-cell, \emph{Symmetry} 10 (2018), 326. \url{https://doi.org/10.3390/sym10080326}.
+\bibitem{KocaPolytope} M. Koca, M. Al-Ajmi and R. Koç, Group theoretical analysis of 600-cell and 120-cell 4D polytopes with quaternions, \emph{J. Phys. A} 40 (2007), 7633--7642. \url{https://doi.org/10.1088/1751-8113/40/27/013}.
+\bibitem{Heckman} G. J. Heckman, \emph{Coxeter Groups}, lecture notes, Sections 1.3, 2.1, 2.4. \url{https://www.math.ru.nl/~heckman/CoxeterGroups.pdf}.
+\bibitem{Lumsdaine} P. LeFanu Lumsdaine, Answer to ``How to find the number of intersections of diagonals in icosahedron?'', Math Stack Exchange, 2014. \url{https://math.stackexchange.com/questions/630007/how-to-find-the-number-of-intersections-of-diagonals-in-icosahedron}.
+\bibitem{Fu} H. Fu, \emph{Projective Equivalence for the Roots of Unity}, 2019, Theorem 3. \url{https://arxiv.org/abs/1905.01510}.
+\end{thebibliography}
+\end{document}

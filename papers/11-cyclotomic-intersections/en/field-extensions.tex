@@ -1,0 +1,219 @@
+\section{Effective fields and the exponent-four catalogue}\label{sec:exp4}
+For four distinct circular vertices giving a finite intersection, the unique affine relation has coefficient vector proportional to $(1-t,t,s-1,-s)$. Its coefficient ratios generate the field $\Q(t,s)$, which we call the pair field. Every nonparallel pairing of these endpoints generates the same field, because the change of pairing only renormalizes the relation by a sum of two coefficients. In particular, for an isosceles trapezoid with endpoints $e^{\pm i\alpha},e^{\pm i\beta}$, the pair field is $\Q(\sin\alpha/\sin\beta)$, as seen from the relation between the two parallel sides.
+
+\begin{proposition}
+For a finite real abelian field $K$ of Galois exponent $g$, let $K_{\mathrm{eff}}$ be the compositum of all pair fields contained in $K$ of noncentral intersections on the $D_g$-gon. Then $K_{\mathrm{eff}}$ is the unique smallest field giving the full $K$ configuration on every regular polygon.
+\end{proposition}
+\begin{proof}
+The proof of Theorem~\ref{thm:exponent} moves every witnessing pair by rotation to endpoints in $\mu_{D_g}$, leaving its parameters unchanged. Consequently all relevant parameters lie in the compositum. Central incidences have rational parameters. Conversely any field giving the same configuration must contain every indicated pair field, hence the compositum.
+\end{proof}
+
+For $g=4$ the universal field is $U_4=\Q(\zeta_{240}+\zeta_{240}^{-1})$ with Galois group $G\simeq C_4\times C_4\times C_2$ by the Chinese remainder theorem. The following classification is a finite exact computation.
+
+\begin{theorem}\label{thm:exp4}
+Among the 54 subfields of $U_4$ there are 31 distinct pair fields of noncentral intersections and 33 effective fields. The counts of subfields and of effective fields, subdivided by degree, are as follows.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+Degree&1&2&4&8&16&32\\
+\midrule
+Subfields&1&7&19&19&7&1\\
+Pair fields&1&4&8&10&7&1\\
+Effective fields&1&4&9&11&7&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 33 configurations are distinguished by the vectors of interior counts on the divisor polygons of 240, and also by their vectors of exterior counts. This classifies the configurations for all real abelian fields of exponent dividing four.
+\end{theorem}
+\begin{proof}
+We describe the finite certificate provided in the supplementary files. Normalize the first chord to $(1,\zeta^b)$ where $\zeta=\zeta_{240}$, $1\le b\le120$. Enumerate second chords $(\zeta^c,\zeta^d)$ with $1\le c<d<240$, $c,d\ne b$, and $c+d\not\equiv b\bmod240$. Compute the parameters by \eqref{eq:affine} and its version with the chord roles reversed. Compute in the power basis using
+\[
+ \Phi_{240}(x)=x^{64}+x^{56}-x^{40}-x^{32}-x^{24}+x^8+1,
+\quad
+ \frac1{\zeta^j-1}=\frac1l\sum_{i=0}^{l-1}i\zeta^{ji},
+ \quad l=\operatorname{ord}(\zeta^j)>1.
+\]
+A direct multiplication verifies the inverse formula. For every representative $u$ of $(\Z/240)^\times/\{\pm1\}$ test whether $\zeta\mapsto\zeta^u$ fixes both parameters. The tested equalities are integer polynomial remainder identities after clearing denominators. A finite-field prefilter at the prime 100801 only rejects inequalities whose reductions differ. All remaining comparisons use the exact polynomial identities.
+
+Let $J$ be this fixing subgroup and let $H\le G$ specify the coefficient field $K=U_4^H$. The pair qualifies precisely when $H\subset J$. On a fixed first chord, equal first parameters identify the same point. For each $n\mid240$ retain just pairs with $240/\gcd(240,b,c,d)\mid n$. The multiplicity is one plus the number of retained second chords giving that parameter. An anchor weight of two if $b<120$, and one otherwise, gives the weighted incidence count $A_{H,n,k,\epsilon}$ at multiplicity $k$ and location $\epsilon$ ($1$ for inside, $0$ for outside). Rotating the initial endpoint to each of the $n$ vertices, then dividing by the two chord orientations and $k$ incidences, gives $n A_{H,n,k,\epsilon}/(2k)$. The inside test is that just one of $c,d$ lies between $0$ and $b$.
+
+For each $H$, the fixing subgroup of $K_{\mathrm{eff}}$ is the intersection of all the occurring $J$ containing $H$ (central pairs are omitted). The exact code enumerates the 54 subgroups, this intersection, the distributions and the pair-field counts. The independent verifier enumerates the subgroups by generators, compares the maximal field counts with the ordinary polygon formulas on all divisor polygons, compares all sixteen multiquadratic distributions on the divisors of 120, and checks $\sum_P\binom{m_K(P)}2$ against the number of qualifying pairs. It also verifies the 33 count signatures. These checks yield the table.
+\end{proof}
+
+For each catalogue field, let $N^\circ_{K,k}(d,\epsilon)$ be the number of noncentral points of multiplicity $k$ and location $\epsilon$ on the $d$-gon, zero when $d=1,2$. Define the integers
+\[
+ c_{K,k,\epsilon}(d)=
+ \sum_{e\mid d}\mu(d/e)N^\circ_{K,k}(e,\epsilon)/e,\qquad d\mid240.
+\]
+Here $\mu$ is the arithmetic Möbius function. Every noncentral orbit under rotation has size $e$, so the coefficients are integers. The full formula for arbitrary $n\ge3$ is
+\begin{equation}\label{eq:exp4counts}
+ N_{K,k}(n,\epsilon)=
+ n\sum_{d\mid240}c_{K,k,\epsilon}(d)\delta_d
+ +[\epsilon=1][2\mid n][k=n/2].
+\end{equation}
+Indeed, the conductor and local reductions put all the endpoint incidences at a noncentral point in a single $\mu_{\gcd(n,240)}$ coset and preserve all the parameters. Möbius inversion then gives the formula. The supplied coefficient table includes all 54 fields, including negative corrections when a multiplicity rises. The field IDs, fixing subgroups, conductors, pair fields and effective fields are recorded alongside it.
+
+There are twelve cyclic quartic subfields of $U_4$. The catalogue identifies exactly five whose configuration strictly enlarges that of their quadratic subfield: the maximal real fields of conductors 15, 16 and 20, and
+\[
+ \Q(\sqrt{5+\sqrt5}),\qquad \Q(\sqrt{6+3\sqrt2})
+\]
+of conductors 40 and 48, respectively. The latter two contribute $4n\delta_{40}$ and $4n\delta_{48}$ double points on each side beyond the corresponding quadratic configurations. Any cyclic quartic field outside $U_4$ reduces to a rational or quadratic field. The next section gives symbolic formulas for both exceptional quartics as special cases of infinite families.
+
+\section{Tensor-product configurations with an odd conductor}\label{sec:tensors}
+Let $m\ge3$ and $q>1$ be odd. Put $L=\Q(\mu_{2^m q})$, and write
+\[
+ A_j=\Q(\zeta_{2^j}+\zeta_{2^j}^{-1}),\quad
+ C_{m,q}=A_{m-1}E_q,\quad
+ B_{m,q}=(L^+)^{\langle h\rangle},
+\]
+where $E_q=\Q(\zeta_q+\zeta_q^{-1})$ and $h=\tau\rho$. Here $\tau$ negates $\zeta_{2^m}$ while fixing the odd component, and $\rho$ inverts the odd component while fixing the 2-power component. The field $L^+$ is the maximal real subfield. We have $C_{m,q}\subset B_{m,q}$ with index two, and
+\[
+ \Gal(B_{m,q}/\Q)\simeq
+ (C_{2^{m-2}}\times(\Z/q)^\times)/\langle(\tau,-1)\rangle.
+\]
+The degree is $2^{m-3}\varphi(q)$. For primitive roots $\eta$ of order $2^m$ and $\omega$ of order $q$, the field generated by $(\eta-\eta^{-1})/(\omega-\omega^{-1})$ is exactly $B_{m,q}$. Indeed, an automorphism fixing that ratio must multiply both differences by the same rational number by linear disjointness. The absolute norms show that this number is $\pm1$. The equation $x-x^{-1}=y-y^{-1}$ has solutions $x=y,-y^{-1}$. On the odd component the sign determines $\omega$ or $\omega^{-1}$. On the even component there are two choices for each sign, giving precisely the four automorphisms generated by complex conjugation and $h$. Neither $\tau$ alone nor any nontrivial automorphism confined to the odd component fixes the ratio. Thus its conductor is $2^mq$.
+
+\begin{theorem}\label{thm:twisted}
+For $Y=I,X$ and every $n\ge3$,
+\[
+ Y_{B_{m,q}}(n)=Y_{C_{m,q}}(n)+
+ 2^{m-3}n(\gcd(n,q)-1)[2^m\mid n].
+\]
+All additional points are double. The old incidences are preserved, and inversion in the unit circle pairs the additional interior and exterior points.
+\end{theorem}
+\begin{theorem}\label{thm:baseline}
+For $r\ge2$, let $a=\gcd(n,2^r)$, $e=\gcd(n,q)$, and
+\[
+ H(a)=\begin{cases}a/2-2&a\ge4,\\0&a=1,2,\end{cases}
+ \qquad T_q(n)=(e-1)/2+[3\mid n][3\nmid q].
+\]
+Then
+\[
+\begin{aligned}
+ I_{A_rE_q}(n)&=I_{E_q}(n)+\frac na I^\circ(a)+nH(a)T_q(n),\\
+ X_{A_rE_q}(n)&=X_{E_q}(n)+\frac na X(a)+nH(a)T_q(n).
+\end{aligned}
+\]
+The two pure configurations are disjoint away from the centre and preserve their noncentral multiplicities. The last terms are additional double points.
+\end{theorem}
+
+\subsection{The tensor geometry}
+Beck and Hoşten~\cite[Proposition 6]{BH} give a tensor-product decomposition of the rational cyclotomic polytope at coprime conductors. Here the embeddings over the specified coefficient fields give a four-dimensional tensor geometry, with a parity-dependent rotation in the case of $B_{m,q}$.
+The embedding pair $z\mapsto(z,h(z))$ from Proposition~\ref{prop:lift} is four-dimensional over $\R$. Apply the invertible real linear transformation
+\[
+ (z,h(z))\mapsto ((z+h(z))/2,(z-h(z))/(2i)).
+\]
+Writing $z=\eta\omega^j$, $\eta=\zeta_{2^m}^k$, $\theta=2\pi j/q$, the image is
+\[
+ \begin{cases}
+ \eta(\cos\theta,\sin\theta),& k\text{ even},\\
+ i\eta(\sin\theta,-\cos\theta),& k\text{ odd}.
+ \end{cases}
+\]
+These are tensors $w\otimes u$ of two real two-dimensional vectors. The directions of $u$ distinguish the two parities, since the $q$ odd-root directions and their right-angle rotations are disjoint. The directions of $w$ retain the parity of $k$ because $m\ge3$. A normalized affine relation with coefficients in $B_{m,q}$ yields the same linear relation among these tensors.
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.95\linewidth]{../figures/tensor-directions.pdf}
+ \caption{The conductor-40 example ($m=3,q=5$). The planar trapezoid on the left has two even-parity and two odd-parity vertices. The tensor directions on the right distinguish the parities in each factor.}\label{fig:tensor-directions}
+\end{figure}
+
+
+Suppose four tensors satisfy $\sum_i\lambda_iw_i\otimes u_i=0$ with every $\lambda_i\ne0$. If all four $u$ directions differ and some two $w$ directions coincide, projection modulo their common direction forces the other two $w$ directions to coincide with it. In the mixed-parity case this is impossible. If both sets of four directions are distinct, their cross ratios must agree:
+\begin{equation}\label{eq:tensor-crossratio}
+ R(u)=\frac{\det(u_1,u_2)\det(u_3,u_4)}
+ {\det(u_1,u_3)\det(u_2,u_4)}=R(w).
+\end{equation}
+To verify this, put $u_3=au_1+bu_2$, $u_4=cu_1+du_2$. Both ratios equal $1-ad/(bc)$, the second by expressing $\lambda_1w_1,\lambda_2w_2$ in the basis $\lambda_3w_3,\lambda_4w_4$ using the relation.
+
+For the twisted tensors, determinants of equal-parity $u$ are signed sines of odd-root angle differences, and of opposite parities are signed cosines. In the ratio the powers of $i$ cancel up to sign, since each index is used once above and once below. Hence $R(u)\in\Q(\mu_q)$ while $R(w)\in\Q(\mu_{2^m})$, making their common value rational.
+
+\subsection{Mixed parities in the twisted configuration}
+We show that every noncentral qualifying pair with mixed parities comes from a trapezoid
+\begin{equation}\label{eq:twistedquad}
+ \{\eta,\eta^{-1},\omega^j,\omega^{-j}\},\qquad
+ \eta\text{ primitive of order }2^m,\quad j\not\equiv0\bmod q
+\end{equation}
+after rotation. Its coefficient ratio is fixed by $h$, proving sufficiency.
+
+First suppose the four $u$ directions are distinct. With $\zeta=\zeta_{2^m}$ and $v_\pi(1-\zeta)=1$, the standard ramification formulas yield, for distinct $w$ directions with exponents $k_i,k_j$,
+\[
+ v_\pi(\det(w_i,w_j))=2^{1+v_2(k_i-k_j)}-2^{m-1}.
+\]
+The valuation of a rational number is a multiple of $2^{m-1}$. For a parity split $3+1$, use the ratio with the three equal-parity indices $i,j,k$ in the determinants $(i,j),(i,k)$ and the remaining index in the other two determinants. Its valuation is
+$2^{1+v_2(k_i-k_j)}-2^{1+v_2(k_i-k_k)}$, of absolute value less than $2^{m-1}$. Rationality forces it to vanish, and by permuting indices all three differences would have equal 2-adic valuation. Three integers cannot have this property.
+
+For a split $2+2$, take $1,2$ and $3,4$ within each parity. The valuation of $R(w)$ is
+$2^{1+v_2(k_1-k_2)}+2^{1+v_2(k_3-k_4)}-4>0$.
+At any prime above 2 in the odd-conductor field, the distinct equal-parity determinants of $u$ have normalized 2-adic valuation $-1$. The numerator of each sine is a difference of distinct odd-order roots and is a unit at 2, since odd-order roots reduce injectively. The opposite-parity determinants are cosines, with valuation $-1$ or $0$. Thus $v_2(R(u))\le0$, contradicting the positive valuation of the same rational number. This eliminates four distinct directions.
+
+It remains to classify repeated $u$ directions. A single direction has constant parity. For two directions, a $3+1$ split contradicts the nonzero coefficients after taking a quotient by the triple direction. A $2+2$ split forces proportional $w$ in each pair and thus antipodal vertices, giving only the centre. For three directions of sizes $2+1+1$, the quotient by the repeated direction makes the singleton $w$ proportional. They have the same parity, opposite to the repeated group's parity. By rotation the endpoints become $\eta_1,\eta_2,s_3\omega^{j_3},s_4\omega^{j_4}$, with both $\eta_i$ primitive of order $2^m$, $s_i=\pm1$ and $j_3\ne j_4$. The first tensor coordinate gives
+\[
+ \lambda_3s_3\cos(2\pi j_3/q)+\lambda_4s_4\cos(2\pi j_4/q)=0.
+\]
+All these cosines are nonzero. If $\lambda_3+\lambda_4\ne0$, the point of intersection of the two grouped chords is a nonzero purely imaginary number by this equation (it cannot be zero because the singleton directions differ). It lies in $\Q(\mu_q)$ by the singleton coefficient ratio and in $\Q(\mu_{2^m})$ as the intersection of the other chord with the imaginary axis. That chord cannot be the imaginary axis, since primitive $2^m$-th roots are not $\pm i$. The common field is rational, a contradiction. Therefore both group coefficient sums vanish. The cosine equality implies $s_3=s_4$ and $j_4=-j_3$. The original relation forces $\eta_1-\eta_2$ to be purely imaginary, so $\eta_2=\eta_1^{-1}$. A common negation if necessary gives \eqref{eq:twistedquad}.
+
+\subsection{Counting the twisted trapezoids}
+Set $q'=\lcm(q,3)$. Lemma~\ref{lem:conductor} normalizes all noncentral pairs into $\mu_{\gcd(n,2^m q')}$. Extend $h$ to that odd conductor by the same rule. Constant parity pairs have parameters in $B_{m,q}\cap\Q(\mu_{2^{m-1}q'})=C_{m,q}$. For mixed parity the above classification applies with $q'$ in place of $q$. The odd-root order in \eqref{eq:twistedquad} must divide $q$, since the pair field is generated by the sine ratio and any extra automorphisms fixing $\mu_{2^m q}$ must fix $\omega^j-\omega^{-j}$. For odd roots this forces them to fix $\omega^j$ itself. This rules out the correction unless $2^m\mid n$.
+
+Let $e=\gcd(n,q)$, and assume $2^m\mid n$. Up to rotation the two angles are
+\[
+ \alpha=2\pi j/2^m\quad(0<j<2^{m-1},\ j\text{ odd}),\qquad
+ \beta=2\pi b/e\quad(0<b<e/2).
+\]
+There are $2^{m-2}$ and $(e-1)/2$ choices. The parallel sides of the trapezoid have unequal lengths because the roots have different 2-power and odd orders. The two parity classes are intrinsic up to simultaneous parity reversal and the side whose endpoints differ by an element of odd order is distinguished. Thus rotation identifies neither different $\alpha$ nor different $\beta$, and no nonidentity rotation fixes a trapezoid. Each produces one inside point $p$ and its reciprocal outside, after rotation:
+\[
+ p=p_{\alpha,\beta}=\frac{1-ab}{1+ab},\qquad
+ a=\tan(\alpha/2),\quad b=\tan(\beta/2).
+\]
+The value $p\ne0$ because $\alpha+\beta\ne\pi$. For two angle pairs, equality of $p$ gives $a/a'=b'/b$ and equality with its negative gives $aa'bb'=1$. In both cases the 2-power expression is rational by the coprime-conductor intersection (the factors of $i$ cancel on the odd side). The absolute norm of $\tan(\alpha/2)$ is one, by the formula using $(1-\eta)/(1+\eta)$ and the equal norms of $1\pm\eta$. Therefore the first equality forces $a=a', b=b'$. The second forces $bb'=1$, which would give $\beta+\beta'=\pi$ with $e$ odd. So different trapezoids give distinct nonzero radii, and all their rotated points are distinct.
+
+An old noncentral point on this axis would have the form $p=\xi y$ with $\xi\in\mu_n$ and $y\in\Q(\mu_{2^{m-1}q'})$ by conductor reduction. Since $\xi=p/y\in\Q(\mu_{2^m q'})$, it is a root of unity in that field, so $\tau(\xi)=\pm\xi$. This requires $\tau(p)=\pm p$. In fact
+\[
+ \frac{\tau(p)}p=\frac{\sin\alpha+\sin\beta}{\sin\alpha-\sin\beta}\notin\{1,-1\},
+\]
+by the equivalent formula
+$p=(\sin\beta\cos\alpha+\sin\alpha\cos\beta)/(\sin\alpha+\sin\beta)$.
+The reciprocal has the same obstruction. Thus the old and new configurations are disjoint. A third qualifying line at a new point would furnish another new witnessing pair producing the very same point, which the radius and rotation argument excludes. An additional line at an old point would likewise furnish a new pair, contradicting disjointness. This proves Theorem~\ref{thm:twisted}.
+
+\subsection{The untwisted compositum}
+For $A_rE_q$, the tensor map using the odd-component inversion $\rho$ gives $\eta\otimes(\cos\theta,\sin\theta)$, with no parity rotation. The normalized endpoints are in $\mu_{\gcd(n,2^rq')}$ with $q'=\lcm(q,3)$.
+If all four directions in both factors differ, \eqref{eq:tensor-crossratio} is rational. On the odd side both $R$ and $1-R$ have valuation zero at 2, because all the determinants are nonzero sines with the same valuation $-1$ (use the determinant identity for $1-R$). Two rational numbers $R,1-R$ cannot both be 2-adic units. Thus at least one set of directions repeats.
+
+If the odd directions all differ and the 2-power directions repeat, quotient projection forces all the 2-power directions equal. This gives a pure odd-component configuration ($E_q$ on the relevant polygon, including its rational corrections). Equal odd directions give a pure 2-power polygon. Two odd directions split $3+1$ or $2+2$ and give no noncentral pair, as in the twisted case.
+
+Three odd directions again have sizes $2+1+1$ and normalize the vertices to $\eta_1,\eta_2,s_3\omega^{j_3},s_4\omega^{j_4}$. This time the second tensor coordinate requires
+$\lambda_3s_3\sin(2\pi j_3/q')+\lambda_4s_4\sin(2\pi j_4/q')=0$.
+Neither sine can vanish because the singleton directions differ. If the singleton coefficient sum is nonzero, the real-axis intersection of the grouped chords is rational by the disjointness of the two cyclotomic fields. Unless both $\eta_i$ are real (pure odd case), the equation of the first chord at a rational point $R$ is
+\[
+ \eta_1+\eta_2=R(1+\eta_1\eta_2).
+\]
+A nonzero rational $R$ forces at least one endpoint $\pm1$: if the endpoints are not antipodal, compare the signed monomials in the power basis for the polynomial $x^{2^{r-1}}+1$, whose constant term on the right must be matched on the left unless the product is $-1$. In the latter case the equation forces antipodal endpoints, which makes the intersection either zero or a real diameter. Any chord with one real endpoint meets the real axis only there unless both endpoints are real. A nonvertex intersection cannot occur at that endpoint. The value $R=0$ is excluded because the singleton vertices have different real directions. Hence every genuinely mixed pair has both coefficient sums zero. The sine equality gives $s_3=-s_4,\ j_4=-j_3$, and the original relation gives $\eta_2=-\overline{\eta_1}$.
+
+The resulting horizontal trapezoids have the normalized form
+\[
+ \{e^{i\alpha},-e^{-i\alpha},e^{i\beta},-e^{-i\beta}\},
+ \quad -\pi/2<\alpha<\pi/2,\ \alpha\ne0,\quad 0<\beta<\pi.
+\]
+Their roots have orders dividing $a=\gcd(n,2^r)$ and $\gcd(n,q')$, respectively. The pair field is $\Q(\cos\alpha/\cos\beta)$. It is contained in $A_rE_q$ exactly when $\cos\beta\in E_q$. If $q'\ne q$, the automorphism fixing $\mu_q$ and inverting the 3-component fixes the cosine only when the odd order divides $q$ or is 3. Thus there are $H(a)$ and $T_q(n)$ choices of angles, respectively. The sides have unequal lengths, and the sides are distinguished by the orders of their endpoint ratios. On the odd side this order is twice an odd integer $>2$, while on the 2-power side it is a power of two. The choices and their $n$ rotations therefore count distinct trapezoids.
+
+For distinctness of radii, rotate the axis to the real axis and use the preceding formula for $p$ with angles $\gamma=\pi/2-\alpha\in(0,\pi)$ and $\delta=|\pi/2-\beta|\in(0,\pi/2)$. The norm of $\tan(\gamma/2)$ is one also for nonprimitive 2-power angles of order at least four, since $1+\zeta$ and $1-\zeta$ are conjugate. The relevant fields lie in $\Q(\mu_{2^r})$ and $\Q(i,\mu_{q'})$, whose real intersection is $\Q$. The ratio or product argument shows that either the angles coincide (distinct permitted $\beta$ have distinct $|\cos\beta|$), or $\tan(\delta/2)\tan(\delta'/2)=1$, impossible since both factors are less than one.
+
+A pure-configuration noncentral intersection contains at least one nondiameter chord: in a pure 2-power polygon this has equal odd directions and distinct 2-power directions, whereas in a pure odd polygon the reverse holds. Each nonparallel join of a mixed trapezoid has differing directions in both factors. Any witnessing pair involving chords of different types would contradict the classification above. This excludes overlap and preserves pure multiplicities. A third qualifying line at a mixed point would supply a second trapezoid at the same point, already ruled out. Theorem~\ref{thm:baseline} follows.
+
+The two theorems give closed counts for all $m,q$ specified here. For $q=3$, $C_{m,3}=A_{m-1}$ and $B_{m,3}=\Q(\sqrt3\,2\cos(2\pi/2^m))$ is cyclic of degree $2^{m-2}$. Its correction is $2^{m-2}n\delta_{3\cdot2^m}$, recovering the quadratic conductor-24 and quartic conductor-48 cases. For $m=3,q=5$, $C_{3,5}=E_5$, $B_{3,5}=\Q(\sqrt{5+\sqrt5})$ and the correction is $4n\delta_{40}$. More generally $B_{m,p}$ is cyclic for a prime $p\equiv3\bmod4$, and $B_{3,p}$ is cyclic for every odd prime. This follows directly from the displayed Galois-group quotient.
+
+For independent checks, the supplied exact polynomial enumeration of four endpoint rotation classes with mixed parity confirms \eqref{eq:twistedquad} for 30 tested pairs $(m,q)$ with $q\in\{3,5,7,9,15,21,35\}$. Some of the larger cases are shown below. The primitive column counts trapezoids whose endpoint ratios generate all of $\mu_{2^mq}$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$&$q$&Polygon&Mixed classes&Primitive classes\\
+\midrule
+9&3&1536&128&128\\
+7&5&640&128&128\\
+7&7&896&192&192\\
+6&9&576&64&48\\
+6&15&960&112&64\\
+\bottomrule
+\end{tabular}
+\end{center}
+In addition, both general count formulas agree with the independent exponent-four catalogue for nine compositum fields and six twisted fields, for every divisor polygon of 240.

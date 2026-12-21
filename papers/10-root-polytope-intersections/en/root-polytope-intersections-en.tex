@@ -1,0 +1,626 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,mathtools}
+\usepackage[margin=25mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins,capt-of}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\title{Vertex-line intersections of root polytopes\\ and regular polytopes}
+\author{roiban1344}
+\date{December 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite spherical vertex set, we consider the arrangement of entire lines through pairs of vertices and count its distinct finite intersection points away from the vertices. For an irreducible simply-laced root system of rank at least two with $N$ roots and Coxeter number $h$, the numbers of interior and exterior intersections of the root polytope are $1+N(h-1)$ and $3N(h-2)$. We determine the full multiplicity distribution, including boundary intersections. Their multiplicities equal one less than the codimensions of corresponding faces of the root-lattice Voronoi cell. For all convex regular polytopes in dimensions at least three, the normalized squared radii form $\Q\cap[0,1)$ together with 428 further values. The sharp noncentral interior and exterior multiplicities are 35 and 33 (29 for exterior diagonal intersections), and the largest squared radius is $88+39\sqrt5$. Two-dimensional sections give an exact formula assembling multiplicities, while boundary distributions follow recursively from the interiors of proper faces. For unit-normalized roots of all irreducible finite real reflection groups of rank at least three, the combined spectrum consists of just 53 squared radii, realized by $B_3$ and $H_4$. Regular polygon sections explain the 13-fold intersections of the 600-cell, and sections of squares, decagons and pairs of hexagons account for the extremal multiplicities of the 120-cell. The general formulas are proved symbolically, and the exceptional orbit catalogues are reproduced by exact arithmetic.
+\end{abstract}
+\tableofcontents
+
+\section{Statement of the problem and main results}
+Let $V$ be a finite set of distinct points of a sphere of radius $R$ centred at the origin in a real Euclidean space. Work in the affine span of $V$, and suppose that $V$ is the vertex set of its convex hull $P_V$. Put
+\[
+ \mathcal L(V)=\{\operatorname{aff}(a,b): a,b\in V,\ a\ne b\},\qquad
+ m(x)=\#\{L\in\mathcal L(V):x\in L\}.
+\]
+We count the finite points $x\notin V$ for which $m(x)\ge2$. The multiplicity counts distinct unoriented lines. A spherical set has no three collinear vertices. Let $I,F,X$ denote the numbers of these points in the relative interior, boundary and exterior of $P_V$, respectively. In the instances below $V$ spans the ambient space. Let $m_{\rm diag}(x)$ count only lines joining nonadjacent vertices. A point is an intersection in the diagonal arrangement exactly when $m_{\rm diag}(x)\ge2$.
+
+We distinguish the boundary of $P_V$ from the sphere. Indeed, if $x=(1-t)a+tb$, then
+\begin{equation}\label{eq:sphere}
+ \|x\|^2-R^2=-t(1-t)\|a-b\|^2.
+\end{equation}
+Thus every nonvertex point on a vertex line is inside the sphere exactly when it belongs to the open segment. Every such segment is contained in $P_V$. The sphere itself contains no nonvertex intersection. The number of segment intersections is $I+F$.
+
+\begin{lemma}[Incidences on faces]\label{lem:faces}
+For any spherical vertex polytope $P$, let $I_m(F)$ count the multiplicity-$m$ intersections in the relative interior of a face $F$, using its own vertex lines. The number $B_m(P)$ of boundary intersections of multiplicity $m\ge2$ satisfies
+\begin{equation}\label{eq:faces}
+ B_m(P)=\sum_{\substack{F\text{ proper face of }P\\ \dim F\ge2}} I_m(F).
+\end{equation}
+For a regular $d$-polytope with $f_k$ faces of dimension $k$ and representative face $F_k$, this becomes $B_m(P)=\sum_{k=2}^{d-1}f_k I_m(F_k)$.
+\end{lemma}
+\begin{proof}
+Each boundary point lies in the relative interior of a unique proper face $F$. By \eqref{eq:sphere}, every incident vertex line contains it in its open segment. A linear functional exposing $F$ attains its maximum at the strict convex combination of the two endpoints, so attains the same maximum at both endpoints. Hence every incident line belongs to the arrangement on $F$, with unchanged multiplicity. Faces of dimension at most one cannot contain such an intersection.
+\end{proof}
+
+The planar case has been investigated by Poonen and Rubinstein~\cite{PR} and in Paper I of this series~\cite{I}. Ryckelynck and Smoch~\cite{RS23,RS26} study radii, multiplicities and orbit enumeration for planar clique arrangements. Classical root polytopes are studied, for example, through their face triangulations and lattice growth series~\cite{ABHPS}. The face structure of the $E_8$ root polytope is particularly well understood~\cite{Winter}. Lewis and Reiner~\cite{LR} classified matroid circuits of finite root systems using linear dependence. Our incidence problem imposes an affine relation of four endpoints, then identifies equal intersection points and computes their multiplicities. It includes line extensions beyond the convex hull.
+
+\begin{lemma}[Multiplicity from planar sections]\label{lem:slices}
+Let $x\notin V$ and let $\ell$ be any line through $x$. Write $\delta=[\ell\in\mathcal L(V)]$ and let $\mathcal P_\ell(x)$ be the finite set of affine planes spanned by $\ell$ and an incident line different from $\ell$. For such a plane $\Pi$, let $m_\Pi(x)$ count the incident lines of the vertex set $V\cap\Pi$. Then
+\begin{equation}\label{eq:slices}
+ m(x)=\delta+\sum_{\Pi\in\mathcal P_\ell(x)}(m_\Pi(x)-\delta).
+\end{equation}
+The formula holds for the diagonal arrangement as well, with every line tested for adjacency in the original polytope.
+\end{lemma}
+\begin{proof}
+Every incident line other than $\ell$ determines one plane with $\ell$. All the endpoints of a line in a plane lie in the plane. Two distinct planes in this family intersect precisely in $\ell$, so only $\ell$ can be counted more than once. This gives the sum.
+\end{proof}
+
+For $x\ne0$ choose $\ell=\R x$. All the planes then pass through the sphere centre, and the points of $V$ in each plane lie on a great circle. For a unit-normalized reflection root configuration each such plane is spanned by two nonparallel roots and contains a rank-two root subsystem. Its normalized roots form a regular polygon (of $4,6,8$ or $10$ vertices in irreducible rank at least three, by the parabolic classification). A single global root orbit restricts to a union of the local dihedral group's one or two equally spaced vertex orbits, so it also gives a regular polygon. Thus every noncentral multiplicity in a root configuration is exactly a sum of contributions from regular polygons, with the common diameter counted once. A plane with just one incident line can contribute when there is no common diameter. For a general regular polytope the sections can also be unions of regular polygons, as in the 120-cell below.
+
+\begin{theorem}\label{thm:ade}
+Let $\Phi$ be an irreducible simply-laced crystallographic root system of rank $r\ge2$, normalized by $\|\alpha\|^2=2$ for every root. Write $N=|\Phi|$ and $h=N/r$. All nonroot intersection points of $\mathcal L(\Phi)$ have the squared norms $q$ in the following table. A row with zero count is absent.
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+$q$&Location&$m(x)$&Number of points\\
+\midrule
+$0$&interior&$N/2$&$1$\\
+$1/2$&interior&$h-1$&$N$\\
+$2/3$&interior&$2$&$N(h-2)$\\
+$1$&boundary&see Table~\ref{tab:boundary}&see Table~\ref{tab:boundary}\\
+$6$&exterior&$2$&$N(h-2)$\\
+$14$&exterior&$2$&$2N(h-2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular,
+\[
+ \boxed{I=1+N(h-1),\qquad X=3N(h-2).}
+\]
+All interior and boundary intersections occur in the diagonal arrangement with unchanged multiplicities. Every exterior intersection uses at least one edge line, so the diagonal arrangement has no exterior intersection.
+\end{theorem}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Type&Multiplicity at $q=1$&Number of points\\
+\midrule
+$A_r$&$2$&$6\binom{r+1}{4}$\\
+$D_r$ ($r\ge4$)&$r-1$&$2r$\\
+&$3$&$16\binom r4$\\
+$E_6$&$4$&270\\
+$E_7$&$5$&756\\
+$E_8$&$7$&2160\\
+\bottomrule
+\end{tabular}
+\caption{Boundary intersections. The two $D_4$ entries have the same multiplicity and are added. The $D_3\simeq A_3$ convention is also covered by the $D_r$ formulas.}
+\label{tab:boundary}
+\end{table}
+
+\begin{theorem}\label{thm:voronoi}
+Let $\mathcal V$ be the Voronoi cell at the origin of the root lattice $\Z\Phi$. Every boundary intersection $x$ in Theorem~\ref{thm:ade} is in the relative interior of a face $G$ of $\mathcal V$, and is the perpendicular foot of the origin on $\operatorname{aff}(G)$.
+The exposed face of $P_\Phi$ with normal $x$ is a regular crosspolytope of dimension $m(x)$. Moreover,
+\[
+ m(x)=\operatorname{codim}(G)-1.
+\]
+The points of squared norms $1/2$ and $2/3$ are the perpendicular feet on the corresponding Voronoi faces of codimensions one and two.
+\end{theorem}
+
+As a concrete example, for $E_8$ the interior count is $6961$, the boundary count $2160$ and the exterior count $20160$. The boundary points are precisely the well-known deep holes in the Voronoi cell at the origin. The new incidence formula identifies their seven concurrent vertex joins. Section~\ref{sec:voronoi} explains the connection with the known crosspolytope facets.
+
+In the Platonic solids, the five crossings of a regular pentagram occur both on the faces of the dodecahedron and in the interior of the icosahedron. In Section~\ref{sec:120} we trace these two mechanisms, including the boundary of the 120-cell; Section~\ref{sec:universal} gives the resulting spectra and sharp bounds across dimensions. The finite enumerations in Sections~\ref{sec:exceptional}--\ref{sec:120} cover the noncrystallographic roots and the regular polytopes. Their numerical conclusions depend on exact finite computations. Throughout, symbolic calculations refer to the formulas proved in the text. Orbit records and code are described in Section~\ref{sec:reproduction}.
+
+\section{An enumeration principle for spherical sets}\label{sec:principle}
+\begin{lemma}[Orthogonal unions]\label{lem:orthogonal}
+For a union of nonempty antipodal spherical sets of common radius in mutually orthogonal subspaces, every nonvertex intersection belongs to a component arrangement or is the origin. If more than one component is present the origin is an intersection.
+\end{lemma}
+\begin{proof}
+A line joining vertices $a,b$ from distinct components has, away from endpoints, nonzero projections on exactly those two components. If another line meets it there, its endpoints in those components are necessarily $\pm a,\pm b$ by equality of the norms. These four vertices form a square, whose distinct sides have no finite nonvertex intersections. Thus all intersections arise from lines internal to components. Two such lines in different components can meet only at the origin, which lies on each component's antipodal diameters.
+\end{proof}
+
+Let a finite group $G$ of orthogonal transformations act transitively on $V$. Fix a vertex $a$ and representatives $b_j$ of the stabilizer $G_a$ acting on $V\setminus\{a\}$. Every oriented vertex line is equivalent to some pair $(a,b_j)$.
+
+For $b=b_j$ write $v=b-a$ and define the projected direction
+\[
+ Y(c)=\|v\|^2(c-a)-\langle c-a,v\rangle v
+ \quad(c\in V\setminus\{a,b\}).
+\]
+This is nonzero by the spherical hypothesis. The lines $ab$ and $cd$ can meet only if $[Y(c)]=[Y(d)]$ as projective directions. This condition is also sufficient for the four endpoints to be coplanar. Within such a group, solve the two affine parameter equations on a pair of independent coordinates, discarding parallel lines and checking the entire resulting vector equation. A nonvertex intersection uses four distinct endpoints, since lines sharing a vertex meet only at that vertex. This procedure is exhaustive.
+
+When $G$ is a finite real reflection group, move each candidate $x$ to the closed fundamental chamber. Each orbit has exactly one representative there. Its stabilizer is generated by the simple reflections whose walls contain $x$. Thus, if the stabilizer has order $s(x)$, the orbit size is $|G|/s(x)$. We use the usual chamber and parabolic-subgroup theorems for finite Coxeter groups~\cite{Humphreys}.
+
+There is a convenient independent way to count lines through a candidate. For each $a\in V$, the second intersection with the sphere of the line from $x$ through $a$ is
+\begin{equation}\label{eq:second}
+ b=x+\frac{\|x\|^2-R^2}{\|a-x\|^2}(a-x).
+\end{equation}
+This follows by taking the product of the two roots of the quadratic equation for the line $x+t(a-x)$. Count $a$ if $b\in V$, $b\ne a$, and divide by two. Restrict to nonadjacent pairs for $m_{\rm diag}$. To determine whether an interior-of-sphere point is on the polytope boundary, test its facet inequalities. By Lemma~\ref{lem:faces}, simplicial polytopes have no boundary nonvertex intersections, since a simplex has affinely independent vertices.
+
+We also use a double count. Write $n_j$ for the orbit size of $b_j$ under $G_a$, and $C_j$ for the number of nonvertex finite intersections of $ab_j$ with other vertex lines, counted once for each other line. The number of unordered intersecting line pairs equals
+\begin{equation}\label{eq:paircheck}
+ \frac{|V|}{4}\sum_j n_j C_j
+ =\sum_{[x]}\frac{|G|}{s(x)}\binom{m(x)}2 .
+\end{equation}
+The factor four accounts for endpoint ordering and interchange of the two lines. The same identity holds restricted to either side of the sphere. The left side uses line pairs and the right side uses incidences obtained by \eqref{eq:second}. It provides an independent check on the orbit catalogues.
+
+\section{Classical configurations}\label{sec:classical}
+\subsection{Cubes, crosspolytopes and simplices}
+\begin{proposition}\label{prop:cube}
+For the vertices $\{\pm1\}^r$ of a cube, $r\ge2$, all intersections are centres of faces of dimension $k\ge2$. There are $\binom rk2^{r-k}$ points of multiplicity $2^{k-1}$ for each $k$, including the centre at $k=r$. Thus the total count is $3^r-2^r-r2^{r-1}$. The centre is the only interior intersection and $X=0$.
+For the crosspolytope $\{\pm e_i:1\le i\le r\}$ there is just the centre, of multiplicity $r$. An $r$-simplex has no nonvertex intersections.
+\end{proposition}
+\begin{proof}
+On a cube line with parameter $t$, the entries shared by the endpoints remain $\pm1$, and all other coordinates have absolute value $|1-2t|$. For a nonvertex point and $t\ne1/2$, the changed coordinates and the signs of the point recover the endpoints uniquely up to interchange. At $t=1/2$, the zero coordinates specify a face, with each pair of antipodal vertices in that face giving one line. A one-dimensional face supplies just one line. All counted lines are diagonals. For the crosspolytope, a line on different coordinate axes has nonzero coordinates in both axes away from its endpoints. The only possible other lines lie in that same coordinate plane, where the four vertices form a square. The only nonvertex intersection of those joins is the centre, on all $r$ diameters. For a simplex the required four distinct endpoints cannot be affinely dependent.
+\end{proof}
+
+\subsection{The coordinate calculation for \texorpdfstring{$D_r$}{Dr}}
+For $r\ge3$, put $\Phi(D_r)=\{\pm e_i\pm e_j:i<j\}$. Under signed permutations the complete catalogue is as follows. Trailing zero coordinates are suppressed.
+\begin{center}
+\begin{tabular}{lcrr}
+\toprule
+Representative&Location&Multiplicity&Orbit size\\
+\midrule
+$0$&$I$&$r(r-1)$&1\\
+$(1,0,\ldots)$&$F$&$r-1$&$2r$\\
+$(1/2,1/2,0,\ldots)$&$I$&$2r-3$&$4\binom r2$\\
+$(2/3,1/3,1/3,0,\ldots)$&$I$&2&$24\binom r3$\\
+$(1/2,1/2,1/2,1/2,0,\ldots)$&$F$&3&$16\binom r4$\\
+$(2,1,1,0,\ldots)$&$X$&2&$24\binom r3$\\
+$(3,2,1,0,\ldots)$&$X$&2&$48\binom r3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is a direct proof, which also supplies the rank-three calculation needed below. For a point $(1-t)a+tb$ with $t\notin\{0,1,1/2\}$, the support is the union of the supports of $a,b$ and has size two, three or four. At a midpoint, equal supports give either the centre or a signed coordinate unit vector. Supports meeting in one coordinate give either $(1,1/2,1/2)$ or $(1/2,1/2)$ up to signs and order. Disjoint supports give the four-coordinate half-vector. The first three classes in the table and the four-coordinate midpoint have the listed multiplicities by endpoint matching. In particular, $(1/2,1/2)$ has $2(r-2)$ midpoint lines and one diameter.
+
+For nonmidpoints with support two, the line lies in the square on two coordinate axes, and the only such points that also occur as midpoints of other lines are of the already listed type $(1/2,1/2)$. For support four, the magnitudes are $|t|,|t|,|1-t|,|1-t|$, with two distinct values. These recover $t$ up to interchange and determine the two supports and signs uniquely.
+
+For support three, the shared coordinate of the endpoints determines the line uniquely from the point. Order the magnitudes $a\ge b>0$ in the other two coordinates. Inside the sphere $a+b=1$; the shared magnitude is $1$ if the signs agree and $a-b$ otherwise. In the agreeing case no other choice of shared coordinate is possible, including the midpoint $(1,1/2,1/2)$. In the differing case another choice requires $a+(a-b)=1$, giving $a=2/3$, $b=1/3$. Outside the sphere $a-b=1$; the shared magnitude is $1$ or $a+b$. Another agreeing choice is possible exactly when $b=1$, giving $(2,1,1)$. A choice of the differing type is possible together with an agreeing choice exactly when $b=2$, giving $(3,2,1)$. A differing shared coordinate must be the largest of the three magnitudes, hence there cannot be two differing choices. This exhausts the catalogue.
+
+The hull is $\{x: |x_i|\le1,\ \sum_i|x_i|\le2\}$. Indeed, in each orthant the intersection is the convex hull of zero--one vectors of weight at most two, and the signed vectors of weight zero or one are convex combinations of roots. This proves the boundary assignments. Counting placements and signs gives the orbit sizes. In particular, for $D_r$,
+\[
+ I=1+4\binom r2+24\binom r3,\quad
+ F=2r+16\binom r4,\quad X=72\binom r3.
+\]
+In rank three the seven-row table has six nonempty rows with squared radii $0,1/2,2/3,1,6,14$.
+
+\section{The simply-laced theorem}\label{sec:ade}
+\subsection{Reduction to rank at most three}
+If two vertex lines intersect away from the vertices, their endpoints lie in an affine plane, hence span a linear space of dimension at most three. The roots in this linear span form a parabolic subsystem: take a generic vector perpendicular to the span, so its orthogonal roots are precisely the roots in that span, and apply the point-stabilizer theorem for finite reflection groups. In the simply-laced case, the rank-three possibilities are $A_3,A_2\times A_1,A_1^3$, and the lower-rank possibilities embed in $A_3$.
+
+For $A_3\simeq D_3$ use Section~\ref{sec:classical}. Lemma~\ref{lem:orthogonal} reduces $A_2\times A_1$ and $A_1^3$ to the planar hexagon, diameters and the origin. This yields the six possible squared norms in Theorem~\ref{thm:ade}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.90\linewidth]{../figures/a2-intersections.pdf}
+\caption{The $A_2$ root system with $\|\alpha\|^2=2$. The interior and exterior radii already occur in rank two. The boundary class of squared radius one appears in higher ranks.}
+\label{fig:a2}
+\end{figure}
+
+\subsection{Incidences at each radius}
+The coordinates of roots in the simple-root basis are integers. The unique parameters at a nonvertex finite intersection therefore belong to $\Q$, since they solve a nonsingular two-variable rational linear system. Write $d=\langle a,b\rangle$ for distinct roots. Equation~\eqref{eq:sphere} gives $q=2-2(2-d)t(1-t)$ with $d\in\{-2,-1,0,1\}$. Substitution of the six candidate radii and the rational-square discriminant test give the following complete list up to interchange of endpoints.
+\begin{center}
+\begin{tabular}{rcl}
+\toprule
+$q$&$d$&Point on the line $(a,b)$\\
+\midrule
+$0$&$-2$&$(a+b)/2$\\
+$1/2$&$-2$&$(3a+b)/4=a/2$\\
+$1/2$&$-1$&$(a+b)/2$\\
+$2/3$&$-1$&$(2a+b)/3$\\
+$1$&$0$&$(a+b)/2$\\
+$6$&$1$&$2a-b$\\
+$14$&$1$&$3a-2b$\\
+$14$&$-1$&$2a-b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Irreducibility and reflection invariance yield
+\begin{equation}\label{eq:moment}
+ \sum_{\gamma\in\Phi}\gamma\gamma^{\mathsf T}=(2N/r)I_r .
+\end{equation}
+Indeed, its eigenspaces are invariant and its trace is $2N$. For a root $a$, summing $\langle a,\gamma\rangle^2$ gives $4h$. Removing the two roots $\pm a$ leaves $4(h-2)$ roots with inner product of absolute value one, and $2(h-2)$ of each sign.
+
+The centre has all $N/2$ diameters. At $a/2$ one diameter is present and the other lines come from pairs $c,d$ with $c+d=a$. The possible $c$ are exactly the roots with $\langle c,a\rangle=1$, since then $a-c$ is a root by reflection. They pair up without fixed points. Hence $m=h-1$ and the count is $N$. Equivalently, the $h-2$ pairs belong to $h-2$ distinct regular hexagon root planes through $a$. Each contributes one line besides the common diameter at $a/2$, giving $1+(h-2)$ by Lemma~\ref{lem:slices}.
+
+At $x=(2a+b)/3$ with $\langle a,b\rangle=-1$, a line of the required form $(2c+d)/3$ has $\langle 2a+b,c\rangle=3$. For $c$ different from $\pm a,\pm b$, its two inner products must both equal one. Hence $\langle a+b,c\rangle=2$ and $c=a+b$ by equality in Cauchy--Schwarz. Checking the four exceptional roots gives only $c=a$. Both possibilities actually occur, from $(a,b)$ and $(a+b,-b)$, since $a+b$ is a root. Thus every such point has multiplicity two. The number of ordered pairs $(a,b)$ of inner product $-1$ is $2N(h-2)$ and each point has two representations, so the count is $N(h-2)$.
+
+At $x=2a-b$ with $\langle a,b\rangle=1$ we similarly need $\langle 2a-b,c\rangle=3$. Besides $c=a$, the only possibility is $c=a-b$, obtained from inner products $1,-1$ with $a,b$. Both give valid lines, the second being $(a-b,-b)$. This gives multiplicity two and count $N(h-2)$.
+
+At $x=3a-2b$ with $\langle a,b\rangle=1$, an inner-product-one line requires $\langle x,c\rangle=4$ and an inner-product-minus-one line requires $\langle x,c\rangle=5$. In the first case only $c=a$ is possible: for $c\ne\pm a,\pm b$ the values of $3\langle a,c\rangle-2\langle b,c\rangle$ cannot be four. In the second case both inner products must be $1,-1$, giving $c=a-b$; none of $\pm a,\pm b$ meets this equation. The second representation is $2(a-b)-(-a)$. Each point is a double intersection and has exactly one representation of the edge type $3a-2b$. Hence its count is $2N(h-2)$.
+
+\subsection{Boundary classes and edges}
+For $q=1$, write $x=(a+b)/2$ with $a\perp b$. The lattice vector $a+b$ has squared norm four. Its inner product with every root is an integer of absolute value at most $\sqrt8$, hence at most two. The hyperplane $\langle x,y\rangle=1$ supports $P_\Phi$ at $x$. The points of norms $1/2,2/3$ are proper radial contractions of a vertex or a midpoint, respectively, so they are interior. The origin is interior by central symmetry and spanning. Norms six and fourteen exceed the spherical radius squared and are exterior.
+
+For $A_r$, orthogonal roots correspond to disjoint supports of two roots $e_i-e_j$. Their sum has two entries $+1$ and two entries $-1$. The two matchings between positive and negative entries give exactly two midpoint lines. This gives $6\binom{r+1}4$ boundary points. Section~\ref{sec:classical} gives the $D_r$ count.
+
+In types $E_6,E_7,E_8$ there is no basic invariant of degree four in the Weyl-group invariant algebra (the degrees after degree two start at five, six and eight, respectively~\cite{Humphreys}). Hence $\sum_\gamma\langle\gamma,z\rangle^4=C\|z\|^4$. Applying the Laplacian and using \eqref{eq:moment} gives
+\[
+ C=\frac{12N}{r(r+2)}.
+\]
+For orthogonal roots $a,b$, compare the coefficients of $s^2t^2$ at $z=sa+tb$. We obtain
+\[
+ \sum_\gamma\langle\gamma,a\rangle^2\langle\gamma,b\rangle^2
+ =\frac{16N}{r(r+2)}.
+\]
+The roots $\pm a,\pm b$ contribute zero. All other nonzero terms equal one. Independent sign flips by reflection in $a,b$ show that precisely $4N/(r(r+2))$ roots have both inner products equal to one. The active roots for the normal $a+b$ consist of these and $a,b$. Every active root $c$ has $a+b-c$ as a root, by the two reflections followed by negation (with $a,b$ paired separately). Thus the multiplicity is $m=1+2N/(r(r+2))$. Counting unordered orthogonal root pairs and dividing by $m$ gives
+\[
+ F=\frac{N[N-2-4(h-2)]}{2m}.
+\]
+For $E_6,E_7,E_8$ this yields the entries of Table~\ref{tab:boundary}.
+
+A root pair of inner product one is an edge: the linear functional with normal $a+b$ is maximized precisely at $a,b$. Inner products $-1,-2$ give midpoints in the interior. In the orthogonal case every midpoint above is incident to at least two midpoint lines, so the segment cannot be an exposed edge. This proves the claimed characterization of edges. In the exterior $q=6$ both lines have inner product one, and at $q=14$ just one has inner product one. The other classes have no edge lines. All counts and diagonal statements in Theorem~\ref{thm:ade} now follow.
+
+\section{Voronoi faces and boundary multiplicities}\label{sec:voronoi}
+Let $L=\Z\Phi$. Its Voronoi cell is
+\[
+ \mathcal V=\{x:\langle x,\lambda\rangle\le\|\lambda\|^2/2\ (\lambda\in L)\}.
+\]
+For simply-laced roots this equals $\{x:\langle x,\alpha\rangle\le1\ (\alpha\in\Phi)\}$. To see this, write each $\lambda$ as a sum of the fewest possible roots. Distinct terms in that sum cannot have a negative inner product, since opposite terms cancel and terms of inner product $-1$ sum to another root. For a sum of $k$ roots, $\|\lambda\|^2\ge2k$, while any point satisfying the root inequalities has inner product at most $k$ with the sum. This proves the equality and recovers the polar relation between the root polytope and the Voronoi cell; see also the classical lattice constructions in \cite{KocaLattice,CS}.
+
+For $x=a/2$, only the inequality for $a$ is an equality, and $x$ belongs to the span of the active normal. For $x=(a+(a+b))/3$ with $a\cdot b=-1$, the two active roots are $a,a+b$ (the other roots have inner product at most $2/3$ with $x$). This again puts $x$ in the span of the active normals. These points are the perpendicular feet onto faces of codimensions one and two.
+
+For a boundary intersection $x=(a+b)/2$, all active roots are paired as $x\pm u_i$. In the classical cases this follows from the listed midpoint catalogues and in the exceptional cases from reflection as above; it also follows directly from an active root $c$, since if $c$ is different from $a,b$, its two inner products with them must be one. Each $u_i$ is a unit vector orthogonal to $x$. For two different pairs the integer
+$\langle x+u_i,x+u_j\rangle=1+\langle u_i,u_j\rangle$ lies strictly between zero and two. Thus $\langle u_i,u_j\rangle=0$. The exposed face is a regular $m(x)$-crosspolytope. Its active roots span the $(m(x)+1)$-dimensional space of $x,u_1,\ldots,u_{m(x)}$. The dimension of the dual Voronoi face is $r-m(x)-1$, and the perpendicular-foot property follows because $x$ is in that span. This proves Theorem~\ref{thm:voronoi}.
+
+For $E_8$, $m=7$ and the Voronoi face is a vertex. Each such point has norm one. The known covering radius of $E_8$ is one and its Delaunay polytope at a deep hole is a regular 8-crosspolytope~\cite{CS,Polarization}; also the 2160 crosspolytope facets of the root polytope are known~\cite[Proposition 3 and Corollary 1]{Winter}. Our formula gives one boundary intersection at the centre of each of the 2160 crosspolytope facets, with seven lines corresponding to the opposite pairs. Conversely a deep hole adjacent to the origin has an incident Delaunay 8-crosspolytope containing the origin as a vertex; the seven other opposite pairs perpendicular to its origin-to-opposite-vertex axis are roots and meet at the hole. This also recovers the known boundary count from the facet count.
+
+\section{The noncrystallographic root systems}\label{sec:exceptional}
+Put $\phi=(1+\sqrt5)/2$. Exact computations below use coefficients in $\Q(\sqrt5)$, represented as two rational coordinates in the basis $1,\sqrt5$. Norm comparisons and signs are exact. The coordinates used for the 600-cell are scaled to radius two:
+\[
+ (\pm2,0,0,0)\text{ and permutations},\quad
+ (\pm1,\pm1,\pm1,\pm1),\quad
+ (0,\pm1,\pm\phi,\pm\phi^{-1})\text{ and even permutations}.
+\]
+They form 120 roots of type $H_4$. The following simple system has Coxeter labels $(5,3,3)$:
+\[
+ (2,0,0,0),\quad(-\phi,-1,\phi^{-1},0),\quad
+ (0,\phi,-\phi^{-1},-1),\quad(0,0,0,2).
+\]
+A rank-three $H_3$ system can be obtained from the corresponding simple roots of the $H_4$ system (the first three). Its 30 roots form an icosidodecahedron. Its orbit enumeration in the chamber gives 45 representatives and the following count:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Multiplicity&Interior&Boundary&Exterior\\
+\midrule
+2&840&60&1920\\
+3&170&0&140\\
+5&72&0&72\\
+15&1&0&0\\
+\midrule
+Total&1083&60&2132\\
+\bottomrule
+\end{tabular}
+\end{center}
+The outside diagonal count is 1022. The equality \eqref{eq:paircheck} yields 2235 inside and 3060 outside line pairs. For the hull test we use the 20 triangular and 12 pentagonal supporting faces. These integer results are computer-assisted.
+
+\subsection{\texorpdfstring{$H_4$}{H4}: parabolic enumeration}
+The rank-at-most-three argument gives the following possible rank-three subsystems of $H_4$. Their numbers of linear spans are obtained from the orbit--stabilizer formula. In each rank-three case the standard parabolic subgroup has order $s$, and the setwise stabilizer of its span has order $2s$. Indeed its orthogonal complement is a line, whose pointwise stabilizer is the parabolic subgroup; central inversion accounts for the second coset.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Subsystem&Roots&Order&Spans\\
+\midrule
+$H_3$&30&120&60\\
+$A_3$&12&24&300\\
+$A_2\times A_1$&8&12&600\\
+$I_2(5)\times A_1$&12&20&360\\
+\bottomrule
+\end{tabular}
+\end{center}
+Delete the corresponding node in the $H_4$ chain to construct each subsystem. In it, enumerate distinct four-root sets with their three pairings, compute the finite line intersections and move the results to the $H_4$ chamber. Every global intersection appears, since its four witnessing roots are in some rank-three subsystem. The multiplicity at a candidate is computed in the full 120-root set using \eqref{eq:second}.
+
+\subsection{Orthogonal root planes}\label{sec:planes}
+There is an independent and more geometric reduction. The unit-radius $H_4$ roots form the binary icosahedral group $2I$ under quaternionic multiplication. This description and the $H_4$ symmetry are classical~\cite{Choi,KocaPolytope}, and the same group occurs in Paper III of this series~\cite{III}.
+
+\begin{theorem}\label{thm:planes}
+If $U$ is a two-dimensional linear span of $H_4$ roots, then the roots in $U$ and in $U^\perp$ form regular polygons of the same size, namely four, six or ten vertices. In the whole 600-cell the numbers of those root planes are $450,200,72$, respectively.
+\end{theorem}
+\begin{proof}
+Normalize roots to unit length and use left multiplication by a root inverse to place $1$ in $U$. It becomes a complex subalgebra of the quaternions. The intersection of $2I$ with its unit circle is cyclic, with order $2m$ for $m=2,3,5$, since its image in the icosahedral rotation group consists of rotations about the associated axis. The normalizer of that cyclic rotation group in $A_5$ is dihedral of order $2m$; in particular there is a half-turn reversing the axis. A lift $u$ is a unit pure imaginary quaternion perpendicular to the axis. Therefore the roots in the orthogonal complement are precisely the coset $uC_{2m}$. Inclusion follows from multiplication, and for the converse the product of $u^{-1}$ and any root in this orthogonal complement lies in the complex plane and in $2I$. Thus both sets are regular $2m$-gons.
+
+The counts of axes of orders $2,3,5$ in $A_5$ are $15,10,6$. Each gives one plane through a given vertex. Since each plane of size $2m$ contains $2m$ vertices, double counting gives $120\cdot15/4=450$, $120\cdot10/6=200$, and $120\cdot6/10=72$.
+\end{proof}
+
+If $x\ne0$ lies on a vertex line with nonantipodal endpoints, their root plane $U$ contains $x$, and the orthogonal-root subsystem in $U^\perp$ fixes $x$. If a line is a diameter then $x$ is on a root axis, whose stabilizer has rank three, so the same lower bound holds. Thus every noncentral intersection has a stabilizer of rank at least two. In rank two, the orthogonal-root span is uniquely determined by $x$, and all lines through it lie in the corresponding polygon plane. In rank three, the point is on one of the four fundamental rays of the $H_4$ chamber. All root planes containing the ray arise from the rank-two subsystems of its perpendicular-root system and Theorem~\ref{thm:planes}. Lemma~\ref{lem:slices} counts their shared diameter along the ray only once.
+
+For a root-axis point, choose unit-radius polygon coordinates and let the real axis be its ray. The intersection of a polygon line with this axis has coordinate
+\[
+ t=\frac{\cos((\alpha-\beta)/2)}{\cos((\alpha+\beta)/2)}
+\]
+for endpoints $e^{i\alpha},e^{i\beta}$, whenever the line is not parallel to the axis or the axis itself. Substituting $\alpha,\beta\in(2\pi/(2m))\Z$ and excluding $t=0,1$ gives the following positive-axis contributions. The square contributes none; a hexagon gives one line at $t=1/2$; a decagon gives one at $\phi^{-1}/2,\phi/2$ and two at $\phi^{-2},\phi^{-1},\phi,\phi^2$. There are 15 squares, ten hexagons and six decagons through the root axis. Adding the common diameter once proves the multiplicities
+\[
+\begin{array}{c|c}
+t&m\\ \hline
+\phi^{-1}/2,\ \phi/2&7\\
+1/2&11\\
+\phi^{-2},\ \phi^{-1},\ \phi,\ \phi^2&13 .
+\end{array}
+\]
+In particular, the triple intersections in six regular decagon planes share their diameter, so $1+6(3-1)=13$.
+\begin{figure}[htbp]
+\centering\includegraphics[width=.94\linewidth]{../figures/600-cell-root-rays.pdf}
+\caption{The root-axis intersections of a 600-cell and the origin of the decagonal contributions. The radius here is normalized to one.}
+\label{fig:ray}
+\end{figure}
+
+\subsection{The complete \texorpdfstring{$H_4$}{H4} catalogue}
+For each standard rank-two subsystem, enumerate intersections of the polygon and retain the points whose stabilizer has rank two. For each fundamental ray, enumerate its perpendicular-system rank-two subsystems, pass to their orthogonal polygons, and collect the positive ray intersection coordinates. Include the origin. The exact computation gives 17 chamber orbits of rank-two stabilizer, 25 of rank-three stabilizer, and the origin. Comparison against the previous rank-three enumeration gives equality of representative sets. The distribution by stabilizer is
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Stabilizer&Order&Orbit size&Number of orbits\\
+\midrule
+$A_2$&6&2400&1\\
+$I_2(5)$&10&1440&16\\
+$A_3$&24&600&7\\
+$A_2\times A_1$&12&1200&3\\
+$I_2(5)\times A_1$&20&720&8\\
+$H_3$&120&120&7\\
+$H_4$&14400&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The catalogue gives $39841$ nonvertex intersections, with 14041 inside and 25800 outside. Since the 600-cell is simplicial, there are no nonvertex boundary intersections. The complete multiplicity distributions are
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$m$&Interior&Exterior&Exterior, diagonal only\\
+\midrule
+2&9120&21840&9600\\
+3&1800&0&0\\
+4&1800&1800&1800\\
+5&0&1200&1920\\
+7&960&720&0\\
+11&120&0&0\\
+13&240&240&120\\
+60&1&0&0\\
+\midrule
+Total&14041&25800&13440\\
+\bottomrule
+\end{tabular}
+\end{center}
+The diagonal-only column groups exterior points by their multiplicity in the diagonal arrangement, which may differ from their multiplicity in the full arrangement.
+
+For a second check, every witnessing line pair has endpoint span of dimension two or three. Counting the two-dimensional spans by Theorem~\ref{thm:planes}, and the three-dimensional spans by the parabolic table, gives the numbers of intersecting line pairs on the two sides of the sphere:
+\[
+\begin{aligned}
+ B_{\rm in}&=450+200\cdot15+72\cdot210+60\cdot810+300\cdot18=72570,\\
+ B_{\rm out}&=200\cdot18+72\cdot340+60\cdot840=78480 .
+\end{aligned}
+\]
+Here the coefficients for rank three count only line pairs with full three-dimensional endpoint span. These totals agree with the orbit sum in \eqref{eq:paircheck}. This establishes the exceptional counts with two independent finite reductions.
+
+\section{The 120-cell and the regular polytopes}\label{sec:120}
+\subsection{From polygons to Platonic solids}
+For the three-dimensional Platonic solids, the cube, tetrahedron and octahedron follow from Proposition~\ref{prop:cube}. The remaining two can be counted in dimension three using the exact intersection of lines $a+tv,c+sw$ with $v\times w\ne0$. Coplanarity is $(c-a)\cdot(v\times w)=0$ and the parameters are ratios of components of $(c-a)\times w$ and $(c-a)\times v$ to the corresponding nonzero component of $v\times w$. Use the coordinates
+\[
+\begin{split}
+\text{icosahedron: }& (0,\pm1,\pm\phi)\quad\text{and cyclic permutations},\\
+\text{dodecahedron: }&(\pm1,\pm1,\pm1),\quad
+ (0,\pm\phi^{-1},\pm\phi)\quad\text{and cyclic permutations}.
+\end{split}
+\]
+The complete pair enumeration gives the same counts as the reflection-group method (3 and 11 orbits, respectively). The dodecahedral interior distribution is $90$ double, $60$ triple, $12$ quintuple and one tenfold point; its 60 boundary points are double. The icosahedron has 20 interior triple points and one sixfold centre. Their exterior distributions are recorded in the supplement.
+
+The icosahedron illustrates how a regular polygon occurs inside a regular solid. Normalize its vertices to unit length and put $d=1/\sqrt5$, the inner product of adjacent vertices. The five neighbours of any vertex lie in a regular pentagon in the plane at distance $d$ from the origin. For a triangular face with vertices $a,b,c$, the point
+\[
+ x=\frac{d}{1+2d}(a+b+c),\qquad
+ \|x\|^2=\frac{3d^2}{1+2d}=3-\frac{6\sqrt5}{5}
+\]
+lies in the three pentagon planes with normals $a,b,c$. In the pentagon normal to $a$, the displacement from its centre $da$ is $\phi^{-3}(b+c-2da)$, one of the five pentagram crossings. The same holds for the other two normals. In fact three distinct diagonal segments meet at $x$: each is the line through the two common neighbours of an edge of the face. The 20 face directions give 20 such points. Each occurs in three pentagons, accounting for all $12\cdot5$ pentagram incidences. With one of the three incident lines as the axis in Lemma~\ref{lem:slices}, the two pentagons containing that line each contribute one other line, so the multiplicity is $1+2\cdot1=3$. Along a fixed edge, the remaining ten vertices group into coplanar sets of sizes $1,1,2,3,3$ (the two triangular faces, an antipodal rectangle, and two pentagons). Any four vertices contain an adjacent pair, so this accounts for every coplanar quadruple. The rectangle diagonals meet at the origin. Extending the pentagon diagonals and sides also yields the 20 exterior triple points at the conjugate radius $3+6\sqrt5/5$ (Figure~\ref{fig:ico}); all their incident lines are edges of the icosahedron. The segment count 21 and the pentagon/rectangle argument were previously noted by Lumsdaine~\cite{Lumsdaine}. The coordinate conditions, incidences and conjugate radii are verified directly in the supplementary code.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.93\linewidth]{../figures/icosahedron-conjugate-triple.pdf}
+\caption{Conjugate triple intersections of the icosahedron. Three diagonals meet inside the sphere (left), and three extended edges meet outside (right). Each panel is scaled to show its respective point. The vertex-line incidence is preserved by quadratic conjugation.}\label{fig:ico}
+\end{figure}
+
+For the dodecahedron the regular pentagons instead occur on the boundary. Each gives five double intersections in its relative interior, so all 60 boundary points follow immediately from Lemma~\ref{lem:faces}. These two roles of pentagons recur for the 120-cell and 600-cell.
+
+\subsection{The 120-cell and its dodecahedral cells}
+With the simple roots above, take the fundamental ray representative $w=(1,\phi^2,\phi^4,0)$ perpendicular to the last three simple roots. Its orbit has $14400/24=600$ points, giving the regular 120-cell. The representation and its duality with the 600-cell are known~\cite{KocaPolytope}. Its vertices are a weight orbit. The anchor stabilizer $W(A_3)$ has 44 orbits on the other vertices. Apply the projective-direction procedure of Section~\ref{sec:principle}, with exact coefficients in $\Q(\sqrt5)$, and move each candidate to the chamber. Equation~\eqref{eq:second} gives the multiplicities and the dual 600-cell roots give the facet normals. The resulting 544 representatives yield $1\,213\,201$ interior points, $23\,160$ boundary points and $1\,467\,840$ exterior points. In particular, the total is $2\,704\,201$, and the maximal noncentral multiplicity is 35. The diagonal-only exterior count is $1\,441\,320$.
+
+The large multiplicities admit a finer description using Lemma~\ref{lem:slices}. For the two orbits of maximal interior and exterior multiplicity and the conjugate exterior orbit, take the axis $\R x$ of a representative. The participating central sections are squares, regular decagons, and unions of two regular hexagons on the same circle. In the last kind the relative rotation can be chosen with cosine $1/4$; the two nonaxial lines each join vertices of different hexagons. The exact plane counts are
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+$q$&Diameter&Squares&Decagons&Hexagon pairs&$m(x)$\\
+\midrule
+$1/2$&0&$15\cdot1$&0&$10\cdot2$&35\\
+$(3-\sqrt5)/2$&1&0&$12\cdot2$&$4\cdot2$&33\\
+$(3+\sqrt5)/2$&1&0&$12\cdot2$&$4\cdot2$&33\\
+\bottomrule
+\end{tabular}
+\end{center}
+In this table a product is the number of sections times the number of nonaxial incident lines per section. These are the orbits of sizes 120, 600 and 600, respectively. At $q=1/2$, the squares each contribute a side through its midpoint; the global lines are all diagonals of the 120-cell. At the exterior radius $(3+\sqrt5)/2$, each pair of hexagons contributes one edge and one diagonal of the 120-cell. Removing those four edges gives $1+12\cdot2+4\cdot1=29$. The decagonal contributions are the same two nonaxial lines at the radii $\phi^{\pm1}$ as for the 600-cell. This gives independent multiplicity counts at these representatives; the sharpness follows from the complete orbital catalogue in Theorem~\ref{thm:regular-scope}.
+
+To check the section counts, group the 600 vertices by projective direction of $\|x\|^2a-\langle x,a\rangle x$, retaining the axial vertices separately. Add the axial vertices to each participating group. Regularity is verified by the two nearest neighbours of every vertex at a common angular distance; the paired hexagons are identified by the relation $\langle a,b\rangle=R^2/2$, which yields two six-vertex components. Equation~\eqref{eq:second} gives each group's nonaxial lines. These small exact calculations on the three representatives of orbits 183, 35 and 422 are reproduced by \path{verify_scope.py}, with the section counts in \path{120-cell-extremal-sections.csv}.
+
+There are $4\,959\,450$ intersecting line pairs inside the sphere and $5\,906\,400$ outside, on both sides of \eqref{eq:paircheck}. The boundary distribution has a separate derivation from Lemma~\ref{lem:faces}. The 120 dodecahedral cells and 720 pentagonal faces give
+\[
+\begin{array}{c|rrrr}
+m&2&3&5&10\\ \hline
+B_m&120\cdot90+720\cdot5&120\cdot60&120\cdot12&120\\
+&14400&7200&1440&120
+\end{array}
+\]
+with total $23\,160$. Each boundary intersection is counted in its unique face interior.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Polytope&Vertices&$I$&$F$&$X$&$X_{\rm diag}$\\
+\midrule
+Tetrahedron&4&0&0&0&0\\
+Cube&8&1&6&0&0\\
+Octahedron&6&1&0&0&0\\
+Icosahedron&12&21&0&20&0\\
+Dodecahedron&20&163&60&312&300\\
+\midrule
+5-cell&5&0&0&0&0\\
+8-cell&16&1&32&0&0\\
+16-cell&8&1&0&0&0\\
+24-cell&24&121&24&288&0\\
+600-cell&120&14041&0&25800&13440\\
+120-cell&600&1213201&23160&1467840&1441320\\
+\bottomrule
+\end{tabular}
+\caption{Nonvertex finite intersections of all regular convex three- and four-dimensional polytopes. $X_{\rm diag}$ counts exterior points with at least two diagonal lines. The classical entries follow from the general formulas; the other entries are exact finite enumerations. The full distributions including those of the 120-cell are in the supplementary tables.}
+\label{tab:solids}
+\end{table}
+
+The table includes the 5-cell, a simplex, the 8-cell and 16-cell, a cube and crosspolytope, and the 24-cell of type $D_4$. Together with $H_3,H_4$ and the regular polygons, Theorem~\ref{thm:ade} and Proposition~\ref{prop:cube} cover the single-length root configurations of finite irreducible real reflection groups: the individual length orbits of $B_r,C_r$ are crosspolytope and $D_r$ configurations (rank two is planar), the two length orbits of $F_4$ are similar $D_4$ systems, and the length orbits in $G_2,I_2(m)$ are regular polygons.
+
+\section{Universal spectra and all-dimensional bounds}\label{sec:universal}
+In this section all squared radii are normalized by the squared circumradius, so $q=\|x\|^2/R^2$. For an irreducible finite real reflection group $W$, let $S_W$ be the set of such $q$ of finite nonvertex intersections for the configuration of one unit normal in each direction to each reflecting hyperplane, including both signs. Thus both length classes of nonsimply-laced roots are placed on the same sphere.
+
+\begin{theorem}\label{thm:root-spectrum}
+Over all irreducible finite real reflection groups of rank at least three,
+\[
+ \bigcup_W S_W=S_{B_3}\cup S_{H_4},\qquad
+ |S_{B_3}\cup S_{H_4}|=53.
+\]
+The maximum is $16+7\sqrt5$, attained in $H_4$. For crystallographic groups, every $S_W$ is contained in $S_{B_3}$, which has 16 values. If we use one root-length orbit at a time, the combined spectrum is exactly $S_{H_4}$, of size 43, and exterior multiplicity is at most 13, sharply.
+\end{theorem}
+\begin{proof}
+Four distinct endpoints of intersecting lines span a linear space $U$ of dimension at most three. The roots in $U$ form a parabolic subsystem by the pointwise stabilizer of a generic vector in $U^\perp$ (Section~\ref{sec:ade}). The classification of the irreducible spherical Coxeter diagrams of rank at least three gives only labels $2,3,4,5$~\cite{Humphreys,Heckman}. Thus the possible irreducible rank-three subsystems are $A_3,B_3,H_3$; the lower rank ones are $A_1$ and $I_2(m)$, $m=2,3,4,5$.
+
+Lemma~\ref{lem:orthogonal} reduces all reducible subsystems to their irreducible components and the origin.
+
+Now $A_3$ is realized by the long roots of $B_3$; $H_3$ is a parabolic subsystem of $H_4$. The rank-two possibilities are contained in $B_3$ or $H_4$. In the crystallographic case the labels are at most four, and $B_3$ suffices. Both full configurations $B_3$ and $H_4$ themselves qualify, giving equality in the union. For one root-length orbit, the crystallographic types reduce to the simply-laced spectra or the crosspolytope, as explained in Section~\ref{sec:120}, so their six possible normalized radii already occur in $H_4$ (whose parabolic subgroups contain $A_3$).
+
+It remains to compare two fixed configurations. The unit $B_3$ model is
+\[
+ \{\pm e_i\}\ \cup\ \{(\pm e_i\pm e_j)/\sqrt2:i<j\}.
+\]
+Exact enumeration of its 18 vertices gives 515 points and 774 intersecting line pairs, with squared radii
+\[
+\begin{gathered}
+ 0,\ \tfrac14,\ \tfrac13,\ \tfrac12,\ 3,\ 7,\\
+ 1\pm\tfrac{\sqrt2}{2},\quad 2\pm\sqrt2,\quad 3\pm2\sqrt2,
+ \quad 5\pm2\sqrt2,\quad 9\pm6\sqrt2.
+\end{gathered}
+\]
+The exact $H_4$ catalogue of Section~\ref{sec:exceptional} has 43 distinct radii, all in $\Q(\sqrt5)$. Since the two quadratic fields intersect in $\Q$, precisely the six rational values above occur in both sets. The respective maxima are $9+6\sqrt2$ and $16+7\sqrt5$. The exterior multiplicity for a single-length orbit follows from Theorem~\ref{thm:ade}, the crosspolytope formula and the $H_3,H_4$ catalogues. The 13-fold exterior points of $H_4$ attain the bound.
+\end{proof}
+
+In particular the full normalized spectra of $B_r$ ($r\ge3$) and $F_4$ equal $S_{B_3}$, since they have a $B_3$ parabolic subsystem. For reducible groups the orthogonal-union argument allows each dihedral factor of arbitrary order to contribute its own planar spectrum, together with the spectra of higher-rank factors and the origin if there is more than one factor.
+
+The finite radial spectrum for the full normalized root configuration permits unbounded exterior multiplicity. In $B_r$, at $x=(1+\sqrt2)e_1$ each of the $2(r-1)$ lines joining $\pm e_j$ to $(e_1\pm e_j)/\sqrt2$ ($2\le j\le r$, with matching signs) is incident with $x$, as is the first coordinate axis. Thus at the fixed squared radius $3+2\sqrt2$ the exterior multiplicity is at least $2r-1$.
+
+\begin{theorem}\label{thm:regular-scope}
+For all convex regular polytopes of dimension $d\ge3$, the union of normalized squared radii is
+\begin{equation}\label{eq:regular-spectrum}
+ (\Q\cap[0,1))\ \cup\ S_{\rm ico}\ \cup\ S_{\rm dod}\ \cup\ S_{120},
+\end{equation}
+where the last three sets are the icosahedral, dodecahedral and 120-cell spectra. There are 428 values outside $\Q\cap[0,1)$, of which 200 are less than 1 and 228 greater than 1. All squared radii belong to $\Q(\sqrt5)$, and the sharp universal bound is
+\[
+ q\le 88+39\sqrt5.
+\]
+It is sharp also in the diagonal arrangement. The sharp maximum multiplicities at noncentral strict interior points, exterior points, and exterior diagonal intersections are respectively $35,33,29$, all attained by the 120-cell. Only the icosahedron, dodecahedron, 24-cell, 600-cell and 120-cell have full-line exterior intersections, and only the dodecahedron, 600-cell and 120-cell have exterior diagonal intersections. Boundary multiplicities are unbounded across dimensions, with maximum 10 when cubes are excluded.
+\end{theorem}
+\begin{proof}
+By the classification of convex regular polytopes~\cite{Heckman}, the only types in dimension at least five are the simplex, cube and crosspolytope. Their intersections follow from Proposition~\ref{prop:cube}. Cube face centres have normalized squared radii $(d-k)/d$ for $2\le k\le d$. Every rational in $[0,1)$ is realized by choosing $d$ a sufficiently large multiple of its denominator. The centre of the crosspolytope is at zero. Proper cube face centres have multiplicity $2^{k-1}$, which is unbounded. Among the other types only the five rows of the following table have noncentral intersections beyond these formulas.
+\begin{center}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+&Distinct $q$&\multicolumn{3}{c}{Maximal multiplicity}&Maximum $q$\\
+& &Interior$^*$&Exterior&Diagonal$^\dagger$&\\
+\midrule
+Icosahedron&3&3&3&--&$3+6\sqrt5/5$\\
+Dodecahedron&11&5&5&2&$(19+8\sqrt5)/3$\\
+24-cell&6&5&2&--&$7$\\
+600-cell&43&13&13&13&$16+7\sqrt5$\\
+120-cell&438&35&33&29&$88+39\sqrt5$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize $^*$Excluding the centre. $^\dagger$Exterior, diagonal arrangement.}
+\end{center}
+The table and exact set comparisons use the orbit catalogues of Sections~\ref{sec:exceptional} and \ref{sec:120}; in particular the 600- and 24-cell spectra are subsets of the 120-cell spectrum. Taking the set difference in \eqref{eq:regular-spectrum} gives the 428 values. The 120-cell gives the largest radius in both arrangements; representatives of its 35-fold interior orbit have $q=1/2$, and its 33-fold exterior orbit at $q=(3+\sqrt5)/2$ has 29 diagonal lines. The boundary maxima follow from Lemma~\ref{lem:faces} and the boundary distributions above. These finite comparisons are reproduced by \path{verify_scope.py} in the supplement.
+\end{proof}
+
+The dimension restriction is essential even for regular polygons. In a regular odd $n$-gon ($n\ge7$), two step-two diagonal lines whose unit normals make angle $\pi-\pi/n$ have common distance $R\cos(2\pi/n)$ from the origin. Their intersection has normalized radius $\cos(2\pi/n)/\sin(\pi/(2n))$, unbounded as $n\to\infty$.
+
+The multiplicity bounds of Theorem~\ref{thm:regular-scope}, however, hold in every dimension $d\ge2$. In the planar unit-circle model the partner of a vertex $z$ on a line through a noncentral intersection $P$ is $M_P(z)=(P-z)/(1-\bar Pz)$. Since $P\ne0$ and $|P|\ne1$, this projective involution is nontrivial in the sense of Fu~\cite{Fu}. Each incident line supplies two distinct roots of unity mapped to roots of unity. Fu's Theorem 3 bounds their number by 14, giving $m(P)\le7$ in every regular polygon. Hence adding dimension two leaves the sharp multiplicity bounds 35, 33 and 29 unchanged, and also gives extension of the sharp exterior bound 13 for a single root orbit to rank two.
+
+The regularity and root restrictions in these theorems are substantive. Even a weight orbit of the fixed group $B_3$ can have arbitrarily large normalized radius. For $a>b>0$ and fixed $c>0$, take the orbit of $(a,b,c)$ under signed permutations. The line through $(a,-b,c),(-a,-b,c)$ meets the line through $(b,a,c),(-a,b,c)$ at first coordinate $-a-2b(a+b)/(a-b)$, which tends to infinity as $a\downarrow b$ with $b,c$ fixed, whereas the circumradius remains bounded.
+
+
+\section{Quadratic conjugation}
+For a totally real number field $K$, a spherical coordinate model $V\subset K^d$ has intersection coordinates and affine parameters in $K$: a nonsingular two-coordinate minor solves the two line equations. Every embedding $\sigma:K\hookrightarrow\R$ preserves the equality and inequality of coordinates, the ranks of those linear systems, and the multiplicities of corresponding vertex lines in $\sigma(V)$. The conjugate set is spherical with squared radius $\sigma(R^2)>0$, hence its normalized squared radius is $\sigma(q)$. This gives a natural inside-sphere density $[K:\Q]^{-1}\#\{\sigma:\sigma(q)<1\}$. For all convex regular polytopes of dimension at least three, the rational or real quadratic coordinate models show that the possible densities are exactly $0,1/2,1$. These are realized, for example, by the exterior points of the 24-cell, the mixed icosahedral triple points and the centre of the cube, respectively. The same three density values exhaust the unit-normalized root configurations of Theorem~\ref{thm:root-spectrum}, since every $q$ belongs to $\Q$, $\Q(\sqrt2)$ or $\Q(\sqrt5)$. In the planar case, A forthcoming companion paper studies the corresponding density over general real cyclotomic fields.
+
+The quadratic coordinate field also yields a permutation of the intersections. Let $\sigma$ send $\sqrt5$ to $-\sqrt5$. In three coordinates exchange the last two coordinates after conjugation. The dodecahedral set is thereby preserved; the icosahedral set is preserved after multiplication by $\phi$. In either case the map preserves all vertex-line incidences. With normalized squared radius $q=\|x\|^2/R^2$, the resulting point satisfies $q'=\sigma(q)$. For example the icosahedral triple points have normalized squared radii $3\mp6\sqrt5/5$, with the smaller radius inside the sphere and its conjugate outside.
+
+In the unit $H_4$ model, write $T$ for exchange of the final two coordinates. The map $T\sigma$ preserves the root set since conjugation switches $\phi$ and $\phi^{-1}$ up to sign, and $T$ restores the allowed even permutations. For the 120-cell use $\phi^4T\sigma$, which sends the defining vertex $w$ to an even permutation of its coordinates and conjugates the reflection action. The normalized squared radius transforms by $\sigma$. Thus an intersection is of one of three kinds according to the locations of the two conjugates relative to the sphere.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Configuration&Both inside&Both outside&Mixed\\
+\midrule
+Dodecahedron&91&180&264\\
+Icosahedron&1&0&40\\
+$H_3$&351&1340&1584\\
+600-cell&5401&17160&17280\\
+120-cell&550801&782280&1371120\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mixed class is divided equally between inside and outside, because conjugation is a bijection. These counts are checked on the exact orbit catalogues. The corresponding $E_8$ and $H_4$ projection of intersections, and its relation to coefficient fields of regular polygons, are developed in the companion Paper XI.
+
+\section{Reproducibility and discussion}\label{sec:reproduction}
+There are two roles for computation here. Theorems~\ref{thm:ade} and \ref{thm:voronoi}, Proposition~\ref{prop:cube}, and Theorem~\ref{thm:planes} have direct proofs. Their numerical instances can be reproduced independently using the anchored line enumeration. The full exceptional catalogues and the 53- and 428-value spectral counts use finite exhaustive arithmetic as part of the proof. The supplementary \path{certificates/verify_scope.py} independently enumerates normalized $B_3$, verifies the icosahedral example and aggregates the exact radii, multiplicity extrema and face distributions from the catalogues. Their input vertices and groups, exact intersection predicates, canonical chamber normalization and orbit weights have been specified above. Every incidence is checked against the full vertex set via \eqref{eq:second}. The following supplementary CSV files include the exact representative (a list of rational pairs in the basis $1,\sqrt5$), wall subset, stabilizer order, orbit size, location and both multiplicities where applicable.
+\begin{itemize}
+\small\raggedright
+ \item \path{ade-root-intersections.csv} and \path{dn-root-intersection-orbits.csv}: anchored checks on $A_2,\ldots,A_8$, $D_3,\ldots,D_8$, and $E_6,E_7,E_8$.
+ \item \path{platonic-diagonal-intersections.csv}, \path{platonic-intersection-radii.csv}: direct three-dimensional enumeration and conjugation.
+ \item \path{coxeter-intersection-orbits.csv}, \path{h3-root-intersection-orbits.csv}, \path{h4-parabolic-chord-pairs.csv}, \path{h4-ray-intersections.csv}: chamber representatives, independent local line-pair and polygon checks.
+ \item \path{120-cell-intersection-orbits.csv}, \path{120-cell-anchor-pairs.csv}, \path{rational-4-polytope-intersection-orbits.csv}, and \path{regular-4-polytope-intersection-counts.csv}: complete four-dimensional data.
+\end{itemize}
+The supplementary reproduction guide identifies the Python programs, command-line arguments and exact field implementation. The known results on root-polytope faces, Voronoi cells, quaternionic vertex models and the Coxeter-plane construction are inputs or independent consistency checks. Claims of priority for the complete vertex-line enumerations are limited to the comparison with the works cited here. The normalized mixed-length spectrum is covered by Theorem~\ref{thm:root-spectrum}; general Wythoff orbits have additional incidence types.
+
+
+\clearpage
+\appendix
+\section{Multiplicity distribution of the 120-cell}
+Table~\ref{tab:120distribution} expands the counts of Section~\ref{sec:120} by multiplicity. The last column uses the multiplicity in the diagonal arrangement. The interior and boundary diagonal distributions coincide with those for the whole arrangement.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$m$&Interior&Boundary&Exterior&Exterior, diagonal only\\
+\midrule
+\input{../tables/120-cell-multiplicities.tex}
+\end{tabular}
+\captionof{table}{Full multiplicity distribution for the 120-cell, summed over its exact chamber-orbit catalogue.}\label{tab:120distribution}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{PR} B. Poonen and M. Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156. \url{https://doi.org/10.1137/S0895480195281246}.
+\bibitem{RS23} P. Ryckelynck and L. Smoch, Some new properties of cyclotomic cliques arrangements, \emph{Athens J. Sci.} 10 (2023), 209--230. \url{https://doi.org/10.30958/ajs.10-4-2}.
+\bibitem{RS26} P. Ryckelynck and L. Smoch, Simuorb: a new method for generating and describing the intersection points of clique-arrangements, \emph{Numer. Algorithms} (2026). \url{https://doi.org/10.1007/s11075-026-02414-8}.
+\bibitem{I} roiban1344, The number of intersection points of the lines through the vertices of a regular $n$-gon, Paper I, 2026. \url{https://github.com/roiban1344/regular-polygon-line-arrangements}.
+\bibitem{III} roiban1344, Moment simplices and finite reflection groups, Paper III, 2026. Same repository.
+\bibitem{ABHPS} F. Ardila, M. Beck, S. Hoşten, J. Pfeifle and K. Seashore, Root polytopes and growth series of root lattices, \emph{SIAM J. Discrete Math.} 25 (2011), 360--378. \url{https://arxiv.org/abs/0809.5123}.
+\bibitem{LR} J. B. Lewis and V. Reiner, Circuits and Hurwitz action in finite root systems, \emph{New York J. Math.} 22 (2016), 1457--1486. \url{https://arxiv.org/abs/1603.05969}.
+\bibitem{Humphreys} J. E. Humphreys, \emph{Reflection Groups and Coxeter Groups}, Cambridge Studies in Advanced Mathematics 29, Cambridge University Press, 1990, Chapters 1, 3.
+\bibitem{CS} J. H. Conway and N. J. A. Sloane, Voronoi regions of lattices, second moments of polytopes, and quantization, \emph{IEEE Trans. Inform. Theory} 28 (1982), 211--226.
+\bibitem{Polarization} C. Bachoc, P. Moustrou, F. Vallentin and M. C. Zimmermann, Polarization of lattices: stable cold spots and spherical designs, \emph{Forum Math. Sigma} 14 (2026), e25. \url{https://arxiv.org/abs/2502.08819}, Section 3 and Appendix A.3.1.
+\bibitem{Winter} R. Winter and R. van Luijk, The action of the Weyl group on the $E_8$ root system, \emph{Graphs Combin.} 37 (2021), 1965--2064. \url{https://doi.org/10.1007/s00373-021-02315-8}.
+\bibitem{KocaLattice} M. Koca, N. O. Koca, A. Al-Siyabi and R. Koç, Explicit construction of the Voronoi and Delaunay cells of $W(A_n)$ and $W(D_n)$ lattices and their facets, \url{https://arxiv.org/abs/1804.05836}.
+\bibitem{Choi} J. Choi and J.-H. Lee, Binary icosahedral group and 600-cell, \emph{Symmetry} 10 (2018), 326. \url{https://doi.org/10.3390/sym10080326}.
+\bibitem{KocaPolytope} M. Koca, M. Al-Ajmi and R. Koç, Group theoretical analysis of 600-cell and 120-cell 4D polytopes with quaternions, \emph{J. Phys. A} 40 (2007), 7633--7642. \url{https://doi.org/10.1088/1751-8113/40/27/013}.
+\bibitem{Heckman} G. J. Heckman, \emph{Coxeter Groups}, lecture notes, Sections 1.3, 2.1, 2.4. \url{https://www.math.ru.nl/~heckman/CoxeterGroups.pdf}.
+\bibitem{Lumsdaine} P. LeFanu Lumsdaine, Answer to ``How to find the number of intersections of diagonals in icosahedron?'', Math Stack Exchange, 2014. \url{https://math.stackexchange.com/questions/630007/how-to-find-the-number-of-intersections-of-diagonals-in-icosahedron}.
+\bibitem{Fu} H. Fu, \emph{Projective Equivalence for the Roots of Unity}, 2019, Theorem 3. \url{https://arxiv.org/abs/1905.01510}.
+\end{thebibliography}
+\end{document}
