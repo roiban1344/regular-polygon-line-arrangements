@@ -1,0 +1,438 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,mathtools,graphicx,array}
+\usepackage[margin=25mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\title{Fermat 曲面の幾何学的 Picard 数と Frobenius 軌道の加法エネルギー}
+\author{roiban1344}
+\date{2026年12月}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+標数 $p$ と互いに素な次数 $n$ の Fermat 曲面の幾何学的 Picard 数を、有向4弧の巻き数を Frobenius 部分群上で平均した関数の加法エネルギーで表す。$n\ge4$ に対し Picard 数が標数0での値を保つ条件は $p\equiv1\pmod n$、または $p^2+p+1\equiv0\pmod n$ かつ $\gcd(p-1,n)=1$ であることを示す。さらに Frobenius 部分群が非零残基に自由に作用する奇数位数の場合、全純粋指標を反対剰余類の2組に分類し、乗法部分群の加法エネルギーによる閉公式を得る。全奇素数冪次数、および素数の2倍の次数についても、局所合同条件から全 Picard 数を計数する。Newton 多角形と正多角形の弦の循環順序との対応を併せて示す。
+\end{abstract}
+\tableofcontents
+\section{序論・既知の幾何学と記法}
+
+Fermat 曲面の Hodge 指標と Picard 数は Shioda–Katsura、Shioda、Aoki（\cite{SK,Shioda,Aoki}）により研究された。Yui（\cite{Yui}）は標数の剰余類への依存性を示した。Schütt（\cite{Schutt} 第3.1節、式(3.2)、補題3.2）および Kelly（\cite{Kelly} 式(3.3)–(3.7)）の全単元による平均条件、Griffon（\cite{Griffon} 定理2.5、補題6.5）の Tate 定理と付値公式を入力とする。Fourier 解析については Batyrev–Hofscheier（\cite{White}）及び Pomerance–Ulmer（\cite{PU}）の方法と関連する。
+
+次数 $n$ の滑らかな Fermat 曲面 $X_n:x_0^n+x_1^n+x_2^n+x_3^n=0$ を扱い、$p\nmid n$ とする。ここで $\rho_{n,p}$ は $\overline{\mathbb F}_p$ 上の Picard 数、$\rho_{n,0}$ は $\mathbb C$ 上の Picard 数である。有限体自体の Néron–Severi 群の階数は一般には異なるため区別する。
+
+$G=U_n=(\mathbb Z/n\mathbb Z)^\times$、$H=\langle p\rangle$ とする。指標 $b=(b_1,\ldots,b_4)$ の各成分は非零残基で和は0。巻き数を
+
+\[
+h_b(u)=\sum_{i=1}^4\{ub_i/n\}\in\{1,2,3\}
+\]
+
+とする。Weil の Frobenius 固有値の Jacobi 和表示、Stickelberger の付値公式、Fermat 曲面に対する Tate 予想から
+
+\[
+\rho_{n,p}=1+\#\{b:\ \sum_{v\in uH}(h_b(v)-2)=0\quad\forall u\in G\}.
+\]
+
+これは Shioda の指標による古典的計数条件であり、Schütt の式(3.2)、Griffon の Theorem 2.5・Lemma 6.5 によって確認できる。標数0では $H=\{1\}$ として同じ数え上げを行う。$-1\in H$ なら $h_b(-u)=4-h_b(u)$ なので全指標が条件を満たし、第2 Betti 数 $n^3-4n^2+6n-2$ を得る（Tate の既知の超特異性の条件）。
+
+ここから先では条件を満たす指標を純粋と呼ぶ。単に1つの Frobenius 軌道で平均が2になることと、全ての軌道でそうなることの区別を保つ。
+
+\section{全次数の加法エネルギー公式}
+
+各非零残基 $b$ に中心化した巻き数のベクトル
+\[
+s_H(b)=\left(\sum_{u\in C}(2[ub]_n-n)\right)_{C\in G/H}
+\]
+を対応させる。$[x]_n$ は最小非負剰余。$s_H(-b)=-s_H(b)$。有限群と自由加群の直積内に
+\[
+S_{n,H}=\{(b,s_H(b)): b\ne0\}
+\]
+を取る。
+
+\textbf{定理1。} $E(S)=\#\{(a,b,c,d)\in S^4:a+b=c+d\}$ とすれば
+\[
+\boxed{\rho_{n,p}=1+E(S_{n,H}).}
+\]
+
+証明。純粋条件と4成分の和が0という合同式は $S_{n,H}$ の4元の和が0となることに等しい。集合は符号について閉じるので後2元を符号反転して加法エネルギーの等式へ移す。この最後の全単射は Lean の \path{FermatEnergy.lean} に収録した。
+
+同じ議論で偶数成分数 $2r$ に対する純粋指標数は、$S_{n,H}$ の $r$ 元の和を表す個数の二乗和となる。高次元での代数的サイクルの分類は別の問題である。
+
+各2成分和を集計するので計算量は4成分の直接調査から2成分の調査へ減る。符号付き整数ベクトルは各成分差の絶対値 $4n|H|$ より大きな基数で符号化すれば、差が0かどうかを整数の一致だけで判定できる。\path{fermat-composite-picard.csv} · \path{2026-12-20-composite-fermat-picard.py}。
+
+\section{素数次数の純粋指標とエネルギー}
+
+$n=\ell$ を奇素数、$f=|H|$ とする。$g(x)=[x]_\ell/\ell-1/2$ の乗法 Fourier 展開を考える。偶指標の係数は0で、奇指標に対応する係数は原始 Dirichlet 指標の一般化 Bernoulli 数 $B_{1,\chi}$ の定数倍なので非零である（奇原始指標の関数等式と Dirichlet $L$ 関数の $L(1,\bar\chi)\ne0$。例えば \cite{White} 定理3.5、\cite{Washington} 第4章）。従って Frobenius 平均の消滅は、$G/H$ 上の指標成分の出現回数が $C\mapsto-C$ に関して不変であることと同値。
+
+\textbf{定理2。} $f$ が奇数のとき純粋指標は4成分を反対の $H$ 剰余類の2組に分けられることと同値である。$T=E(H)/f$ とすると
+\[
+\boxed{\rho_{\ell,p}=1+3(\ell-1)\big[\ell-1+(f-1)^2-T\big].}
+\]
+
+証明。1つの組分けを固定し、$b_2=-hb_1,b_4=-kb_3$ ($h,k\in H$) と置く。和の条件は $(1-h)b_1+(1-k)b_3=0$。$h=k=1$ で $(\ell-1)^2$ 通り、両方1と異なれば $(\ell-1)(f-1)^2$ 通り、一方だけ1なら0通り。2つの組分けが成立する場合 $(a,-ha,-ka,ta)$ と書け、$1+t=h+k$ が必要十分。$T$ は最初の加法エネルギーの4元をその第1元で割った解数であり、Lean でこの全単射を形式化した。従って2組の共通部分は $(\ell-1)T$ 個。3組が同時に成立すれば $-1\in H$ となって矛盾する。3条件の包除原理により公式を得る。
+
+\subsection{標数0の値との比較}
+
+$\ell\ge5$ なら $\rho_{\ell,0}=1+3(\ell-1)(\ell-2)$。$f=1,3$ では $T=2f-1$。位数3の6つの順序を除いた2元和 $2,2w,2w^2,-1,-w,-w^2$ は異なる。異なる型の衝突は $-2\in H$ を要求し $\ell\mid9$ となる。
+
+$f\ge5$ の奇数なら $r(x)=\#\{(h,k)\in H^2:h+k=x\}$ を考える。$r(0)=0$、各乗法剰余類で一定、剰余類全体で $\sum_Cr(C)=f$、$T=\sum_Cr(C)^2$。$r(x)=f$ は $H=x-H$ の元の総和から $fx=0$ より矛盾。$r(x)=f-1$ なら差集合の各1元を $a,b$ として $a+b=x$。1次・3次の冪和を比較すると $b-a=fx,b^3-a^3=fx^3$ となり $ab=0$、さらに $f\equiv-1\pmod\ell$ が従う。しかし $f$ は $\ell-1$ の奇数約数で高々 $(\ell-1)/2$。矛盾する。この1次・3次の冪和の矛盾は Lean でも証明した。従って $r(C)\le f-2$、$T\le(f-2)^2+4$。このため増加量は $6(\ell-1)(f-3)$ 以上となり正である。偶数位数は超特異なので増加する。よって素数次数で保存される必要十分条件は $f=1,3$。
+
+\subsection{Sidon 性と例外素数}
+
+$E(H)\ge f(2f-1)$、等号は加法についての Sidon 性（繰り返しを許す $B_2$ 条件）と同値。そのため増加量の上界は $3(\ell-1)(f-1)(f-3)$ であり、Sidon の場合に達する。複素数上の奇数個の根は非零中点の弦が一意であるため Sidon 集合。非自明3つ組の
+\[
+\operatorname{Norm}_{\mathbb Q(\zeta_f)/\mathbb Q}(1+\zeta_f^i-\zeta_f^j-\zeta_f^k)
+\]
+は非零整数で、その素因数のうち $1\bmod f$ の素数が例外の全てとなる。終結式により $f=3,5,7,9,11,13,15$ の全例外を得た。\path{fermat-energy-exceptional-primes.csv} · \path{prime-fermat-energy.csv}。
+
+\section{全次数の Picard 数保存の分類}
+
+\textbf{主定理。} $n\ge4,p\nmid n$ に対し
+\[
+\boxed{\rho_{n,p}=\rho_{n,0}\quad\Longleftrightarrow\quad
+p\equiv1\pmod n\quad\text{または}\quad
+p^2+p+1\equiv0\pmod n,\ \gcd(p-1,n)=1.}
+\]
+
+証明は次の2補題と素数次数の定理から得る。
+
+\textbf{補題A（固定残基）。} $r\in H\setminus\{1\}$ が非零残基を固定する、すなわち $d=\gcd(r-1,n)>1$ なら Picard 数は増加する。
+
+$r$ は $e=n/d$ を固定するが区間 $I=\{1,\ldots,e-1\}$ を保存できない。実際保存すれば $2\le r\bmod n\le e-1$ となり $t=\lceil e/r\rceil$ の像 $rt$ は $[e,2e)$ に入り矛盾する。従って $a\in-I$ で $[ra]_n<n-e$ を選べる。$c=a+e\bmod n$ とすれば $(a,-ra,-c,rc)$ は非零4成分で和は0。2対の Frobenius 平均はそれぞれ消えるので純粋だが、恒等共役で $g(x)=[x]_n/n-1/2$ とすれば、$[c]_n=a+e-n$ と $[rc]_n=[ra]_n+e$ より $g(a)-g(ra)-g(c)+g(rc)=1$ のため標数0の指標ではない。
+
+\textbf{補題B（半正則群の4成分）。} $f>1$ が奇数で、非自明な $H$ の元が非零残基を固定しないとする（以下この作用を半正則と呼ぶ）。これは $H$ の位数 $f$ が各素因子 $\ell\mid n$ における $p$ の位数に等しいことと同値である。実際、任意の非自明な元 $r\in H$ が $r-1$ と $n$ の共通素因子を持つとき、非零剰余 $n/\gcd(r-1,n)$ を固定する。純粋指標は同じ原始分母の成分を、それぞれ反対の $H$ 剰余類の2組に分けられることと同値。
+
+\subsection{最大分母における原始指標成分}
+
+指標 $b=(b_i)$ の各成分 $b_i/n$ の原始分母の中から、約数関係に関して極大な $d$ を1つ選ぶ。該当成分の分子を $a_i\in U_d$ とする。$H_d$ は $H$ の法 $d$ での像（半正則性により位数 $f$）。$U_d$ 上の符号付き整数関数
+
+\[
+F_d=\sum_{i:\,\mathrm{den}(b_i/n)=d}\left(1_{a_iH_d}-1_{-a_iH_d}\right)
+\]
+
+を取る。
+
+$U_d$ の原始奇指標 $\chi$ を $U_n$ に持ち上げる。原始分母 $d'$ の成分は $U_{d'}$ を経由する関数なので、原始性と核上の指標の直交性により $d\mid d'$ でなければ Fourier 係数は0となる。$d$ の極大性から、分母 $d$ の成分だけが残る。$g_d(x)=[x]_d/d-1/2$、$\widehat g_d(\chi)=\sum_{x\in U_d}g_d(x)\overline{\chi(x)}$ と置く。分母 $d$ の成分の分子を $a$ とすれば、Frobenius 和の Fourier 係数は
+\[
+\sum_{u\in U_n}\overline{\chi(u)}\sum_{h\in H}g_d(uha)
+=\frac{\varphi(n)}{\varphi(d)}\,\chi(a)\widehat g_d(\chi)\sum_{h\in H}\chi(h).
+\]
+$\chi$ が $H_d$ に非自明なら剰余類の指標和から $F_d$ の係数は0。自明なら $\widehat g_d(\chi)\ne0$ であり、純粋性によって $\sum_i\chi(a_i)=0$ が従う。奇性から $\sum_x F_d(x)\chi(x)=2f\sum_i\chi(a_i)=0$ である。偶指標は反対称性で消える。共役指標にも同じ議論を適用すると、$F_d$ は全原始指標の空間に直交する。
+
+\subsection{疎な原始成分の消滅は関数全体の消滅を強制する}
+
+素数冪分解 $d=\prod_{j=1}^t\ell_j^{a_j}$ により $U_d$ を局所単元群の直積として書く。第 $j$ 局所群における原始指標の部分空間は、$U_{\ell_j^{a_j-1}}$ に降下する指標で張られる空間の直交補空間である（$a_j=1$ のとき下の群は自明群）。従って同じ剰余類の持ち上げに属する局所2点 $x_j,y_j$ を取った差 $\delta_{x_j}-\delta_{y_j}$ がこの部分空間に属する。次元を数えればこのような差で部分空間は張られる。これらのテンソル積は全原始指標の空間に属する。従って直前の節により、任意のこのような2点を各座標で選んだとき、$F_d$ の $2^t$ 個の点での交互和は常に0となる。
+
+この条件と $F_d$ の疎性を組み合わせる。$F_d$ の支持は高々4個の符号付き軌道 $a_i\langle H_d,-1\rangle$ に含まれる。半正則性と $f$ の奇数性から、この群（位数 $2f$）は各局所単元群への射影において単射である。従って任意の1つの局所座標を固定すると、各符号付き軌道から高々1点、全体から高々4点しか支持に残らない。
+
+また $f\ge3$ は奇数であり $f\mid\ell_j-1$ なので、全素因子は7以上。局所の持ち上げの個数は $a_j=1$ なら $\ell_j-1\ge6$、$a_j>1$ なら $\ell_j\ge7$ である。もし $F_d(x)\ne0$ である点 $x$ が存在したら、以下のようにその点を含む箱の他の全点を支持から除外できる。
+
+\begin{itemize}
+\item $t=1,a_1=1$ なら全原始指標の消滅により $F_d$ は定数。反対称なので0である。
+\item $t=1,a_1>1$ なら、$\langle H_d,-1\rangle$ の法 $\ell_1^{a_1-1}$ への射影も単射。従って1つの局所持ち上げの集合に支持は高々4個。7個以上の点があるため $x_1$ と同じ持ち上げ集合に含まれる支持外の $y_1$ を選べる。差の評価は $F_d(x)\ne0$ となり矛盾。
+\item $t\ge2$ なら異なる素因子があるため、局所持ち上げの個数が12以上の座標 $j$ を1つ選べる。別の座標 $i$ を取る。まず $y_i$ を $x_i$ と同じ持ち上げ集合から、座標 $j=x_j$ を持つ支持点の全ての $i$ 座標（高々4個）を避けて選ぶ。次に座標 $i=x_i$ または $y_i$ を持つ支持点は高々8個なので、それらの全ての $j$ 座標を避けて同じ持ち上げ集合から $y_j$ を選ぶ。残りの座標についても、座標 $i=x_i$ を持つ高々4個の支持点の全座標を避けて $y$ を選ぶ。箱の中に支持点があるなら $j=x_j$ でなければならず、最初の選択により $i=x_i$ でもなければならない。残りの選択から他の全座標も $x$ に一致する。従って箱の交互和は符号を除き $F_d(x)\ne0$ となって矛盾。
+
+\end{itemize}
+従って必ず $F_d=0$。これは原始分母 $d$ にある成分が反対の $H_d$ 剰余類ごとに同数存在することを意味する。各組はそれ自身で平均巻き数への寄与が0になるので除去できる。次の極大分母に同じ議論を繰り返せば、残る全成分も同様の組に分割される。□
+
+この議論は分母の素因子が複数ある場合にも、4成分程度の短い関係なら原始指標の情報だけで完全に拘束できるという原理を与える。成分数 $s$ に拡張する場合、上の箱の選択は $t\ge2$ で各局所持ち上げの個数が $s$ より大きく、かつ1つは $2s$ より大きければ同様に成立する。
+
+主定理の証明。まず $p\equiv1\pmod n$ は平均条件から明らかである。保存される非自明な場合、補題Aから半正則性が必要。各素因子で Frobenius の位数は全て $f$ となる。5以上の素因子について素数次数の結果を持ち上げれば $f=1,3$ が必要。2または3のみからなる次数では半正則性のもとで $f>1$ なら $n=3^a,f=2$ で、$n\ge4$ から $p=-1\bmod n$ の超特異の場合となり Picard 数が増える。半正則な位数3なら補題Bにより $(a,-p^i a,b,-p^j b)$ と書ける。和が0の条件は $(1-p^i)a+(1-p^j)b=0$。$i=j=0$ なら反対符号の2対、ちょうど一方が0なら半正則性から不可能、$i=j\ne0$ なら $b=-a$。$i=1,j=2$ では $1-p$ が単元なので $a+(1+p)b=0$、$1+p=-p^2$ より $b=pa$。$i=2,j=1$ も対称である。従って必ず実際の反対符号の2対となる。この環の代数的な含意を \path{FermatOrderThree.lean} の \texttt{opposite\_pairs} として形式化した。よってすべて標数0の指標に含まれる。
+
+各素因子が $1\bmod3$ のとき原始3乗根の2つの解は単根であり各素数冪へ一意に持ち上がる。中国剰余定理により、保存される剰余類の数は、全素因子が $1\bmod3$ なら $1+2^{\omega(n)}$、それ以外は1。算術級数の素数定理による素数の自然密度はこれを $\varphi(n)$ で割る。例えば $n=91$ の保存剰余類は $1,9,16,74,81$、Picard 数は24031。
+
+\section{半正則奇数位数の正確な計数}
+
+非零残基への作用が半正則で $f$ は奇数とする。$d\mid n,d>1$ に対する像を $H_d$ とし、$T_d=E(H_d)/f$ とする。素数次数の場合の包除原理を各原始分母に適用すると
+\[
+\boxed{\rho_{n,p}=1+3\left[(n-1)(n-1+(f-1)^2)
+-\sum_{d\mid n,\ d>1}\varphi(d)T_d\right].}
+\]
+
+1組の計数は素数の場合と同じで、$1-h$ が非零なら単元という条件を使う。2組の共通部分で $a/n$ の原始分母が $d$ のとき $(1+t-h-k)a=0$ は法 $d$ の等式 $1+t=h+k$ と同値である。$a$ は $\varphi(d)$ 通り、組分けの重複は2通りまでなので上式を得る。
+
+非自明な3つ組に対する約数和の変換により
+\[
+\rho_{n,p}=1+3(n-1)[n-2+(f-1)(f-3)]
+-3\!\sum_{\{1,t\}\ne\{h,k\}}\big(\gcd(n,1+t-h-k)-1\big).
+\]
+固定 $f$ では各最大公約数が前節の非零ノルムを割る（円分多項式との終結式の Bezout 恒等式を $p$ で評価）ので補正は $n$ に関して有界。例外素数を避ければ補正は0になる。局所素数成分の位数だけでは合同式の同時成立を復元できない例として、$n=1891$ では $p=317,6827$ が両方位数15の半正則であるが Picard 数はそれぞれ11649151、11627551で異なる。\path{semiregular-defect-norms.csv}。
+
+\section{奇素数冪次数の閉公式}
+
+$n=\ell^a$ ($\ell$ 奇素数)、$H=\langle p\rangle\subset U_n$ とする。非零の指標成分 $b$ を $b=\ell^t v$ ($\ell\nmid v$, $0\le t<a$) と書く。非単元を単元の多重集合に置き換える。
+
+\[
+L(b)=\{v+j\ell^{a-t}:0\le j<\ell^t\}\subset U_n.
+\]
+
+小数部分の分布恒等式
+
+\[
+\sum_{x\in L(b)}\left(\left\{\frac{ux}{n}\right\}-\frac12\right)=\left\{\frac{ub}{n}\right\}-\frac12
+\]
+
+が任意の単元 $u$ で成立する。実際、$u$ による乗算は $L(b)$ の像をある剰余類の全持ち上げに移し、各小数部分の和の差が算術級数の和で与えられる。従って素数冪の場合も、全成分の $L(b)$ の和集合（多重集合）を考え、各 $H$ 剰余類に入る元の個数が反対の剰余類の個数と等しいことが必要十分である。
+
+この結論で使用した乗法 Fourier 係数の非零性は素数冪でも成立する。任意の非自明な奇指標 $\chi$ の導手には $\ell$ が含まれるので、原始指標 $\chi^*$ へ落とした際に Euler 因子による消滅が起こらない。従って $B_{1,\chi^*}\ne0$ がそのまま利用できる。ここでは成分数に制限はない。偶数個の成分からなる Fermat 指標和の純粋性（および論文XIIの意味での逆構成可能性）をすべての素数冪について判定できる。この持ち上げによる判定は $\ell=2$ でも成立する。以下の4成分の完全分類・個数公式は奇素数の場合を扱う。
+
+\subsection{4成分のときの簡約}
+
+$H$ の位数が奇数のとき $|H|=d\ell^{a-c}$ ($d\mid\ell-1$ は奇数、$1\le c\le a$)。$H$ は $U_{\ell^c}$ への射影の核を含むため、剰余類は $U_{\ell^c}$ の位数 $d$ の部分群 $H_0$ を法とする剰余類で識別される。$b=\ell^t v$ の持ち上げはこの剰余類空間で次のどちらかの分布になる。
+
+\begin{itemize}
+\item $t\le a-c$ の場合、1つの剰余類に $\ell^t$ 個集中する。
+\item $t>a-c$ の場合、$U_{\ell^{a-t}}$ の $vH_{a-t}$ を法とする剰余類の上にある $\ell^{t-(a-c)}$ 個の剰余類に、各 $\ell^{a-c}$ 個ずつが配置される。ここで $H_k$ は $H$ の法 $\ell^k$ への像。
+
+\end{itemize}
+この剰余類の包含構造は、各階層で $\ell$ 個の子に分岐する木として表せる。反対符号の剰余類を同一視して符号を付けると、均衡条件は符号付きの分布の総和が0となることに等しい。等しい支持と重みを持つ反対符号の2成分をまず相殺する。残った成分のうち最も $t$ が大きいものを取る。その支持が1点の場合には次に小さい重みは高々 $1/\ell$ 倍である。支持が複数点の場合には、その支持は $\ell$ 個の直下の子に分割され、より小さい支持は1つの子にしか含まれない。同じ大きさの異なる支持は互いに素である。従ってどちらの場合も、相殺されずに残った最大の成分を相殺するには少なくとも $\ell$ 個のより小さい成分が必要である。
+
+4成分の場合、$\ell\ge5$ では不可能。したがって全ての純粋指標は、同じ $\ell$ 進付値の成分同士を反対の Frobenius 剰余類として組にできることと同値である。具体的には $b_i=\ell^t v_i,b_j=\ell^t v_j$ を組とし、$v_iH_{a-t}=-v_jH_{a-t}$ を満たす2組に分けられること。
+
+$\ell=3$ だけは、3成分が1成分を相殺する例外があり得る。相殺されずに残った最大成分の支持が1点なら、他の3つの重みが全てその1/3、同じ支持・反対符号でなければならない。最大成分の支持が複数点なら、3つの子それぞれをちょうど1成分が覆わなければならない。このため付値 $t,t,t,t+1$ の型に限られる。
+
+これを $3^t$ で割り $k=a-t\ge2$ と書くと、3つの単元 $x_1,x_2,x_3\bmod3^k$ と成分 $3v$ ($v$ は法 $3^{k-1}$ の単元) が次のいずれかを満たす。
+
+\begin{itemize}
+\item $k>c$ の場合、3つの単元はすべて $-v\bmod3^c$ に合同。
+\item $k\le c$ の場合、3つの単元は $-v\bmod3^{k-1}$ の全ての相異なる持ち上げを1度ずつ取る。
+
+\end{itemize}
+いずれも全成分の和が0となる必要がある。逆にこの条件なら分布の総和は0となる。従って上の通常の2組の型と、この3進の例外型で全分類が得られる。
+
+\subsection{高次元で階層間の相殺が生じる最小の長さ}
+
+同じ包含構造を任意の偶数成分数 $s$ に適用する（$\ell$ は奇素数、$a\ge2$、$-1\notin H$）。純粋指標で、同一付値の成分を反対の $H_k$ 剰余類として組にできないものを考える。組にできる成分を除いた後に残る最大付値の1成分を相殺するには、4成分の場合の分類 から少なくとも $\ell$ 個のより小さい成分が必要となる。従って $s\ge\ell+1$ である。
+
+この下界は任意の $a\ge2$ と任意の奇数位数の $H$ に対して鋭い。法 $\ell^a$ で
+
+\[
+\ell^{a-2}\big(1,1+\ell,1+2\ell,\ldots,1+(\ell-1)\ell,-\ell\big)
+\]
+
+という $\ell+1$ 成分の指標を取る。最初の $\ell$ 成分は法 $\ell^2$ における1の法 $\ell$ からの全持ち上げであるため、小数部分の分布恒等式により、最後の $-\ell$ とちょうど相殺する。全成分は非零、和は0である。一方、付値 $a-2$ の成分が $\ell$ 個、付値 $a-1$ の成分が1個であり、同じ付値の成分を2つずつの組に分けることはできない。
+
+従って、同一付値間の反対剰余類の組だけでは説明できない純粋指標の最小成分数は \textbf{$\ell+1$}、対応する Fermat 多様体の最小次元は \textbf{$\ell-1$} となる。ここでの次元は純粋な Jacobi 和の分類についての主張であり、高次元における代数的サイクルの生成までは含まない。4成分の場合に3進の例外だけが現れるのは、この鋭い閾値の特殊例である。
+
+\subsection{全奇素数冪次数の幾何学的 Picard 数}
+
+$H$ の位数が偶数なら $-1\in H$（奇素数冪の単元群は巡回群）なので第2 Betti 数 $n^3-4n^2+6n-2$ に等しい。以下は奇数位数とする。$k=1,\ldots,a$ について
+
+\[
+N_k=\varphi(\ell^k),\quad T_k=\frac{E(H_k)}{|H_k|},\quad n_{k,e}=\#\{h\in H_k\setminus\{1\}:v_\ell(1-h)=e\}\quad(0\le e<k)
+\]
+
+と書く。加法エネルギーの等式はそれぞれ $\mathbb Z/\ell^k\mathbb Z$ で取る。この可算量から、全指標を次の2種類（および3進例外）に分けて数える。
+
+\subsection{4つの成分が同じ付値を持つ場合}
+
+共通の因子 $\ell^{a-k}$ を除けば、法 $\ell^k$ の4つの単元の和が0。素数次数の場合の包除原理を使うが、1つの組 $(12|34)$ について $h,k'$ が1でない場合には、$(1-h)b_1+(1-k')b_3=0$ が単元解を持つ条件は $v_\ell(1-h)=v_\ell(1-k')=e$ となること。このとき $b_1$ ごとに $\ell^e$ 通りの $b_3$ が存在する。従って純粋指標の個数は
+
+\[
+\boxed{C_k=3N_k\left(N_k+\sum_{e=0}^{k-1}\ell^e n_{k,e}^2-T_k\right).}
+\]
+
+2つの組の共通部分は素数次数の場合と同様に $N_k T_k$。3つの組の共通部分は存在しない。
+
+\subsection{2つずつの成分が異なる付値を持つ場合}
+
+$k>j$ とし、法 $\ell^k$ の単元2つと法 $\ell^j$ の単元2つを正規化して用いる。2組の条件を $b_2=-hb_1$ ($h\in H_k$), $b_4=-h'b_3$ ($h'\in H_j$) と書けば全成分の和の条件は
+
+\[
+(1-h)b_1+\ell^{k-j}(1-h')b_3=0\pmod{\ell^k}.
+\]
+
+$h=h'=1$ の場合は $N_k N_j$ 通り。どちらか一方だけが1なら不可能。両方が1でなければ単元解が存在するための必要十分条件は $v_\ell(1-h)=k-j+v_\ell(1-h')$。このとき $b_3$ を選択すると $b_1$ の可能性が $\ell^{k-j+e}$ 通り ($e=v_\ell(1-h')$) 存在する。従って特定の2位置を付値の低い方に固定した個数は
+
+\[
+\boxed{M_{k,j}=N_j\left(N_k+\sum_{e=0}^{j-1}\ell^{k-j+e}n_{k,k-j+e}n_{j,e}\right).}
+\]
+
+位置の選択方法は6通り。異なる付値を持つので組の取り方に重複はない。
+
+\subsection{3進の例外}
+
+$\ell=3$ であるときだけ、4成分の場合の分類 の例外を数える。法 $3^k$ に正規化したとき1つの非単元の位置は4通り、$v$ の選択は $\varphi(3^{k-1})$ 通り。$k>c$ では3つの単元のうち最初の2つを $-v\bmod3^c$ の剰余類から独立に選ぶと、最後の1つは和が0となる条件から一意に定まる（同じ剰余類の単元である）。$k\le c$ では $-v\bmod3^{k-1}$ の3つの持ち上げが順序の違いで6通りあり、その和は自動的に $-3v$ となる。従って例外の寄与は
+
+\[
+J=\sum_{k=2}^a 4\varphi(3^{k-1})\begin{cases}3^{2(k-c)} & k>c,\\ 6 & k\le c.\end{cases}
+\]
+
+$\ell\ge5$ では $J=0$ とする。以上から全ての奇素数冪次数に対する公式を得る。
+
+\[
+\boxed{\rho_{\ell^a,p}=1+\sum_{k=1}^a C_k+6\sum_{1\le j<k\le a}M_{k,j}+J.}
+\]
+
+これは小数部分の平均を全 Galois 共役について列挙する手順を、乗法部分群の加法エネルギーと付値の集計へ置き換えた厳密な式である。特に素数次数では素数次数の公式となる。
+
+\subsection{主単元群がすべて含まれる場合}
+
+$H$ が法 $\ell$ への射影の核を全て含む場合（$c=1$）にはさらに簡約される。$d=|H_1|$ として $A=\rho_{\ell,d}-1$（標数の位数が $d$ の場合の純粋指標の数）と書く。全ての単元の剰余類を法 $\ell$ に投影できることから
+
+\[
+C_k=\ell^{3(k-1)}A,\qquad M_{k,j}=d(\ell-1)^2\ell^{k+2j-3}.
+\]
+
+後者は付値の異なる2組について、法 $\ell$ での低付値側の2成分が実際に反対符号でなくてはならないことを使い、高付値側の2成分を反対の $H_1$ 剰余類から選び、残る低付値側の成分を合同式から一意に決めることで直接得られる。$\ell=3$ の例外寄与は $J=8\sum_{k=2}^a3^{3k-4}$。従ってこの場合の公式は幾何級数の和だけで評価できる。例えば次数 $\ell^2$ の場合、
+
+\[
+\rho_{\ell^2,p}=1+(\ell^3+1)(\rho_{\ell,d}-1)+6\ell(\ell-1)^2d+72[\ell=3].
+\]
+
+次数9、Frobenius 位数3では $\rho=313$（次数9の例）、次数25、Frobenius 位数5では $\rho=5017$ が得られ、以前の厳密計算と一致する。この9の場合には3進の例外が72個の固有値を寄与している。
+
+\section{素数の2倍次数の閉公式}
+
+$\ell$ 奇素数、$p\nmid2\ell$、$H=\langle p\rangle\subset\mathbb F_\ell^\times$、$f=|H|$ とする。$U_{2\ell}\cong U_\ell$ なので $f$ が偶数なら $-1$ が Frobenius 群に属し、全固有値は純粋となる。以下 $f$ 奇数とする。
+
+$Q=U_\ell/H$ は偶数位数の巡回群。$e_C$ を剰余類 $C\in Q$ の形式記号とし、$e_{-C}=-e_C$ で商を取った自由加群を $V$ とする。$x\in\mathbb F_\ell^\times$ に対して $e_x=e_{xH}$、$e_0=0$ と書く。素数次数の Fourier 係数の非零性により、$\ell$ 分母の指標の平均巻き数が消滅する条件は対応する $e_x$ の和が0となることに等しい。
+
+法 $2\ell$ の非零残基は次の2種類に分けられる。
+
+\begin{itemize}
+\item 偶成分 $2a$（$a\ne0\bmod\ell$）の寄与は $e_a$。
+\item 奇成分 $b$ の寄与は $e_x-e_{x/2}$（$x=b\bmod\ell$）。特に $b=\ell$ は $x=0$ なので寄与が0。
+
+\end{itemize}
+証明。中心化した小数部分 $g(t)=\{t\}-1/2$ に対し、$g(t)=g(t/2)+g((t+1)/2)$。$b$ が奇数なら $(b+\ell)/2$ は整数なので、法 $\ell$ の分子 $x/2$ を持つ。従って $g(b/(2\ell))=g(x/\ell)-g((x/2)/\ell)$ と読み替えられる（単元 $u$ を乗じた後も同じ関係）。$b=\ell$ の場合は $g(ub/(2\ell))=0$ である。□
+
+$T$ を $e_x\mapsto e_{2x}$ とする。奇成分の寄与は $(1-T^{-1})e_x$。従って任意の偶数成分数の Fermat 指標について、この差分の和を偶成分からの寄与と合わせて0にすることが純粋性の必要十分条件となる。
+
+特にすべての成分が単元である場合、純粋性は符号付き剰余類の出現回数関数が $T$ によって保存されることに等しい。$k=\operatorname{ord}_{Q}(2H)$ とする。
+
+\begin{itemize}
+\item $k$ が偶数なら $T^{k/2}=-I$ なので不変部分は0。反対符号の $H$ 剰余類に組み分けることが必要十分。
+\item $k$ が奇数なら長さ $k$ の巡回軌道全体を同じ符号・重みで1周する成分がさらに許される。符号付き剰余類の出現回数が $T$ 軌道ごとに一定になることが必要十分。
+
+\end{itemize}
+従って、$k$ が奇数のとき反対の $H$ 剰余類の相殺だけでは説明できない関係には少なくとも $k$ 個の非零寄与が必要である（実際の指標の和の合同式は別に課す）。これは導手を拡張した際に Bernoulli 係数が消滅することが生む、新たな短い関係の機構である。
+
+\subsection{4成分の場合の全分類}
+
+4成分の和が $0\bmod2\ell$ であるためには奇成分の個数が0,2,4のいずれかである。偶成分だけの指標数を $P$、奇成分だけを $Q_4$、偶成分と奇成分が特定の2位置ずつに現れる場合の数を $R$ と書く。このとき
+
+\[
+\boxed{\rho_{2\ell,p}=1+P+6R+Q_4}.
+\]
+
+$P=\rho_{\ell,p}-1=3(\ell-1)[\ell-1+(f-1)^2-E(H)/f]$ は素数次数の公式。
+
+\subsection{\texorpdfstring{$k=1$}{k=1} の場合}
+
+$2\in H$ なので全ての奇成分の寄与は0。奇成分は法 $\ell$ の全ての元 $x$ と一対一（奇成分 $b=\ell$ が $x=0$ に対応）であり、和が法 $\ell$ で0となる条件だけを課す。従って $Q_4=\ell^3$。混合の場合は偶成分を $2a,2b$ と置くと $e_a+e_b=0$、すなわち $b=-ha$ ($h\in H$)。奇成分の一方を任意に選べば、他方が $2(a+b)+x+y=0$ により一意に決まる。従って $R=\ell(\ell-1)f$ となる。
+
+\[
+\boxed{\rho_{2\ell,p}=\rho_{\ell,p}+6\ell(\ell-1)f+\ell^3\quad(2\in H).}
+\]
+
+\subsection{奇成分4個の場合 (\texorpdfstring{$k>1$}{k>1})}
+
+奇成分の法 $\ell$ での値を $x_1,x_2,x_3,x_4$ とする。条件は $\sum x_i=0$ と、$\sum e_{x_i}$ が $T$ 不変であること。
+
+$k$ が偶数、または $k\ge5$ なら $\sum e_{x_i}=0$ 以外の可能性はない。後者は非零な不変元の支持に長さ $k$ の軌道全体が必要であるため。4つ全てが非零なら $P$ 個、ちょうど2つ非零の場合は2位置を選ぶ6通りと $x,-x$ の $\ell-1$ 通り、全て0なら1通り。ゆえに基礎の寄与は $P+6(\ell-1)+1$。
+
+$k=3$ では非零不変元として同符号の3剰余類 $xH,2xH,4xH$ を1周する配置が許される。3つの非零寄与が必要で、4つ目は0でなければならない。符号付き係数の $\ell^1$ ノルムは非零寄与の個数と偶奇が一致するため、非零成分4個で長さ3の軌道を表すことはできない。和が0になる条件は、3個のうち1つの値を $x\ne0$ と選んで、残りを $2hx,4jx$ とすると $1+2h+4j=0$ ($h,j\in H$)。順序2通り、0の位置4通りより
+
+\[
+Q_4=P+6(\ell-1)+1+8(\ell-1)[k=3]U,
+\]
+
+\[
+U=\#\{(h,j)\in H^2:1+2h+4j=0\}.
+\]
+
+\subsection{偶成分2個・奇成分2個の場合 (\texorpdfstring{$k>1$}{k>1})}
+
+偶成分は $2a,2b$ ($a,b\ne0$)、奇成分の法 $\ell$ の値を $x,y\in\mathbb F_\ell$ とする。条件は
+
+\[
+2(a+b)+x+y=0,\quad e_a+e_b+e_x-e_{x/2}+e_y-e_{y/2}=0.
+\]
+
+次の4種類で全てを尽くす。
+
+\textbf{両方の奇成分が0。} $b=-a$ が必要十分で $\ell-1$ 個。
+
+\textbf{一方だけ0。} 非零の値を $x$ とすれば $e_a+e_b=-e_x+e_{x/2}$。従って $a=-hx,b=jx/2$ ($h,j\in H$)、またはその交換。和の条件は $2h=1+j$。$k=2$ の場合は $2H=-H$ なので偶2成分の剰余類は等しく、交換した条件は同一となる。$k>2$ なら異なる条件である。0の位置の選択2通りを入れ、寄与は $(\ell-1)L$ の2倍または4倍。ただし
+
+\[
+L=\#\{h\in H:2h-1\in H\}.
+\]
+
+\textbf{非零の奇2成分が互いに反対の剰余類。} $y=-jx$、$b=-ha$ ($j,h\in H$)。和の条件は $2(1-h)a+(1-j)x=0$。従って $h=j=1$ で $(\ell-1)^2$ 通り、両方とも1でなければ $(\ell-1)(f-1)^2$ 通り、ちょうど一方だけ1なら不可能。寄与の合計は $A=(\ell-1)[\ell-1+(f-1)^2]$。
+
+\textbf{非零の奇2成分が反対の剰余類にならない場合。} $k=2$ のとき奇成分の差分は $2e_x$ となり、奇2成分の合計が0でなければ符号付きノルムは4なので、偶2成分では相殺できない。$k>2$ の場合、4つの符号付き記号 $e_x,-e_{x/2},e_y,-e_{y/2}$ の間で少なくとも1つの相殺が必要である。奇2成分が反対剰余類でないとき、可能なのは $yH=2xH$ または $xH=2yH$ のみであり、両者は互いに素である。前者では $y=2jx$ ($j\in H$) と書け、残る和は $e_y-e_{x/2}$。ゆえに $a=-hy,b=tx/2$ ($h,t\in H$) またはその交換となり、和の条件は
+
+\[
+4jh-2j-1=t.
+\]
+
+したがって $M=\#\{(u,j)\in H^2:4u-2j-1\in H\}$ の各解に対し $\ell-1$ 通りの $x$ がある。奇成分同士の交換で2通り。偶成分の交換は $4H=-H$ の場合（ちょうど $k=4$）は同じ剰余類を指定するので重複を生み、それ以外では2倍となる。
+
+以上より $k>1$ の全公式は
+
+\[
+\boxed{R=(\ell-1)+A+(\ell-1)\begin{cases}2L & k=2,\\4L+2M & k=4,\\4L+4M & k>2,\ k\ne4.\end{cases}}
+\]
+
+ここで $A,L,M$ は上で定義した有限体の合同式の計数である。この式と奇成分4個の式を代入すれば、任意の $\ell,p$ の Picard 数を求めることができる。
+
+\subsection{結果と検証}
+
+\path{2026-12-20-composite-fermat-picard.py} の \texttt{twice\_prime\_formula} に上式を実装した。次数150までの全素数の2倍次数と全 Frobenius 部分群について、4成分の巻き数を直接用いる加法エネルギー計数と一致した。例えば
+
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+次数 $2\ell$ & 非自明な Frobenius 位数 & $k=\operatorname{ord}_Q(2H)$ & 標数0の Picard 数 & 標数 $p$ の Picard 数\\
+\midrule
+14 & 3 & 1 & 806 & 1190\\
+22 & 5 & 2 & 1742 & 2822\\
+26 & 3 & 4 & 2378 & 2810\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+これらの例では全て Picard 数が増加している。本稿の主定理により、偶数次数では $p\equiv1\pmod n$ 以外の全ての標数で増加することが一般に保証される。上式は増加量を、2が乗法剰余類上でつくる道・閉路と、それを弦対の和の条件と両立させる有限体の合同式の個数に帰着する。
+
+\input{local-interactions}
+
+\section{円周の弦対、Newton 多角形、 Weil 数への接続}
+
+分解指標（反対符号2対）を除く4弧指標 $b=(b_0,b_1,b_2,b_3)$ は、角度を $n$ 分の1周単位とすれば端点 $(0,b_0+b_1),(b_0,-b_3)$ の2弦を与える。4端点が相異なり非平行になるのは2成分の和がいずれも0でないことによる（論文IV、\cite{IV}）。各向きの循環順序の巻き数 $h=1,3$ は円内、$h=2$ は円外である。
+
+分解指標（反対符号2対）を除く4弧指標は4端点の順序付き弦対に対応する（既存論文IV）。Frobenius 軌道 $uH$ 上で巻き数1,2,3が現れる個数を $c_1,c_2,c_3$ とすると正規化 Newton 傾きは $1+(c_3-c_1)/|H|$。従って傾き1の多重度の計数条件は1軌道の $c_1=c_3$、純粋性は全軌道の同じ条件。分解指標数 $D=3(n-1)(n-2)+[2\mid n]$ を含めれば
+\[
+N_1=1+D+\frac8n B_{\rm mid},\qquad
+\rho_{n,p}=1+D+\frac8n B_{\rm pure},
+\]
+ただし $B$ は相異なる4端点を持つ非平行な2弦の無順序対の数であり、該当する均衡条件を課す。どちらの均衡条件も2弦の端点の交換と弦の交換で保存されるので、2弦の1つの無順序対に付く8通りの向き・順序を数え、始点の $n$ 通りで割る。分解指標の $D$ は3つの組分けの包除原理で求まり、3組すべての共通部分は $n$ 偶数のとき全成分 $n/2$ の1つだけである。$B_{\rm pure}$ は論文XII（\cite{XII}）の逆定理によって二乗半径 $1/4$ の交点に有理数倍で実現できる Jacobi 和に対応する。
+
+例えば次数9では $p\equiv1$ で $(N_1,\rho)=(345,217)$、$p\equiv4,7$ で $(313,313)$、$p\equiv2,5,8$ で $(457,457)$。傾き1の多重度と幾何学的階数は同一の計数であるとは限らない。\path{fermat-newton-chord-counts.csv}。
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.98\linewidth]{../figures/degree-nine-newton.pdf}
+\caption{次数9のNewton傾き分布と幾何学的Picard数。全ケースで多重度の総和は457。}
+\end{figure}
+
+
+\section{再現性}
+
+各次数の全単元剰余類、Frobenius 部分群、中心化した指標和を整数で構成し、2成分和の多重度の二乗和を取る。基数表示を使う場合は桁差の上界 $4n|H|$ を超える基数を取り等値が正確になるようにする。次数4〜150の全巡回部分群に対応する1,614条件を再計算し、非自明な部分群で Picard 数が保存される条件は20例。素数・素数冪・2倍素数次数・半正則群の個数公式をその適用範囲で独立な直接計数と照合した。Newton傾きについては次数3〜30の137条件の全分布を計算した。
+
+補足データとして \path{fermat-composite-picard.csv}、\path{prime-fermat-energy.csv}、\path{fermat-prime-power-picard.csv}、\path{fermat-energy-exceptional-primes.csv}、\path{semiregular-defect-norms.csv}、\path{fermat-newton-chord-counts.csv} を添える。上記の定理は一般の範囲での証明を持つ。Lean の証明は加法エネルギーの全単射と位数3の場合の環の代数的含意を含む。
+\begin{thebibliography}{99}
+\bibitem{SK} T. Shioda and T. Katsura, On Fermat varieties, \emph{Tohoku Math. J.} 31 (1979), 97--115. \url{https://doi.org/10.2748/tmj/1178229881}.
+\bibitem{Shioda} T. Shioda, On the Picard number of a Fermat surface, \emph{J. Fac. Sci. Univ. Tokyo Sect. IA Math.} 28 (1981), 725--734.
+\bibitem{Aoki} N. Aoki, On some arithmetic problems related to the Hodge cycles on the Fermat varieties, \emph{Math. Ann.} 266 (1983), 23--54; erratum 267 (1984), 572.
+\bibitem{Yui} N. Yui, On certain arithmetical invariants of Fermat varieties, \emph{J. Algebra} 101 (1986), 127--135. \url{https://doi.org/10.1016/0021-8693(86)90102-X}.
+\bibitem{Schutt} M. Sch\"utt, Picard numbers of quintic surfaces, \url{https://arxiv.org/abs/1308.2525}.
+\bibitem{Kelly} T. L. Kelly, Picard ranks of surfaces of BHK-type, \url{https://www2.math.upenn.edu/~tykelly/PicardRanksOfBHKSurfaces.pdf}.
+\bibitem{Griffon} R. Griffon, A Brauer--Siegel theorem for Fermat surfaces over finite fields, \emph{J. London Math. Soc.} 97 (2018), 532--549. \url{https://arxiv.org/abs/1612.08721}.
+\bibitem{White} V. Batyrev and J. Hofscheier, A generalization of a theorem of White, \url{https://nottingham-repository.worktribe.com/preview/6344105/Generalized-Th-White.pdf}.
+\bibitem{Washington} L. C. Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Springer, 1997, Ch. 4.
+\bibitem{PU} C. Pomerance and D. Ulmer, On balanced subgroups of the multiplicative group, \url{https://arxiv.org/abs/1204.6705}.
+\bibitem{IV} roiban1344, Galois signatures of chord intersections and Hodge characters of Fermat surfaces, \href{https://github.com/roiban1344/regular-polygon-line-arrangements/tree/7354673b70eda639492b9c547f75772553763c50/papers/04-fermat-characters}{公開原稿}.
+\bibitem{XII} roiban1344, Rational squared radii of polygon intersections and cyclotomic Weil numbers, \href{https://github.com/roiban1344/regular-polygon-line-arrangements/tree/main/papers/12-cyclotomic-weil-numbers}{公開原稿}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,49 @@
+name: Papers XII and XIII
+on:
+  push:
+  pull_request:
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+      - name: Check the theorems and their axioms
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          for module in FermatEnergy FermatPrimeBound FermatOrderThree; do
+            lake env lean "../papers/formalization/$module.lean"
+          done | tee publication-check.out
+          if grep -nwE 'sorry|native_decide|admit' ../papers/formalization/Fermat*.lean; then exit 1; fi
+          if grep -nE '^\s*(axiom|opaque)\s' ../papers/formalization/Fermat*.lean; then exit 1; fi
+          python3 - <<'PYAX'
+          from pathlib import Path
+          import re
+          output = Path('publication-check.out').read_text()
+          axioms = re.findall(r'depends on axioms: \[([^\]]*)\]', output)
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          assert len(axioms) == 5
+          assert all(set(re.split(r',\s*', a)) <= allowed for a in axioms)
+          PYAX
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact arithmetic and figure dependencies
+        run: python3 -m pip install sympy==1.14.0 python-flint==0.8.0 matplotlib
+      - name: Reproduce the eighteen exact data tables
+        run: bash papers/reproduce_xii_xiii.sh

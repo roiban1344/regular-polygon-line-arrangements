@@ -1,0 +1,43 @@
+\section{Local interactions and the distribution of Picard numbers}
+\label{sec:interactions}
+
+Fix a common odd semiregular Frobenius order $f$ and suppose that $p$ has order $f$ modulo each $\ell^a\parallel n$. Put $K=\mathbb Q(\zeta_f)$ and $\mathcal O=\mathbb Z[\zeta_f]$. Consider the nontrivial normalized relations
+\[
+ R_{ijk}=1+\zeta_f^i-\zeta_f^j-\zeta_f^k,
+ \qquad \{0,i\}\ne\{j,k\}
+\]
+where the pairs are multisets. Since roots of unity of odd order form a Sidon set in $\mathbb C$, these elements are nonzero. The evaluation map $\mathcal O\to\mathbb Z/n\mathbb Z$ sending $\zeta_f$ to $p$ has kernel $\mathfrak n_p=(n,\zeta_f-p)$, since $\Phi_f(p)\equiv0\pmod n$. Each $\ell\mid n$ splits completely in $K$. Hensel lifting gives $\mathfrak n_p=\prod_{\ell^a\parallel n}\mathfrak l_p^a$, where $\mathfrak l_p$ is the prime selected by evaluation. The quotient by $\mathfrak n_p+(R)$ has order $\gcd(n,R(p))$. Hence the semiregular correction is
+\[
+ \rho^{\rm gen}_{n,f}=1+3(n-1)[n-2+(f-1)(f-3)],\qquad
+ D=\rho^{\rm gen}_{n,f}-\rho_{n,p}=3\sum_R(N(\mathfrak n_p+(R))-1).
+\]
+
+\paragraph{Recovery from local valuations.}
+Let $G_f=(\mathbb Z/f\mathbb Z)^\times$. For each completely split prime $\ell$, fix a primitive $f$th root $\xi_\ell\in\mathbb Z_\ell$ and describe the local choice by $p\equiv\xi_\ell^{u_\ell}\pmod{\ell^a}$. Choose representatives of relations under common rotation, exchanges within and between the pairs, and the Galois action. Let $w_R$ be the weight in ordered normalized triples and $K_R$ the Galois stabilizer. For disjoint pairs the weights are respectively 8, 4 and 2 when neither, one, or both pairs have repeated entries. Relations with a common entry reduce to differences of roots of unity whose norm has prime factors dividing $f$, so contribute no completely split prime. Define $v_{R,\ell}(u)=v_\ell(R(\xi_\ell^u))$. Then
+\[
+ \sum_{u\in G_f}v_{R,\ell}(u)=v_\ell(|N_{K/\mathbb Q}(R)|),\qquad
+ \frac D3=\sum_R\frac{w_R}{|K_R|}\sum_{u\in G_f}
+ \left(\prod_{\ell^a\parallel n}\ell^{\min(a,v_{R,\ell}(uu_\ell))}-1\right).
+\]
+The norm thus gives all exceptional primes and an upper bound on the Hensel precision required. Writing $m_\ell=\max_{R,u}v_{R,\ell}(u)$ and $M_f=\prod_\ell\ell^{m_\ell}$, the correction is determined by $\gcd(n,M_f)$ and the respective local choices.
+
+\paragraph{Orthogonal decomposition of the variance.}
+Choose the $u_\ell$ independently and uniformly in $G_f$. For $g_{R,\ell}(u)=\ell^{\min(a,v_{R,\ell}(u))}$ write its mean as $m_{R,\ell}$ and its centred version as $\widetilde g_{R,\ell}$. Expanding the product yields $D-\mathbb E D=3\sum_{I\ne\varnothing} F_I$, where
+\[
+ F_I=\sum_R\frac{w_R}{|K_R|}\left(\prod_{\ell\notin I}m_{R,\ell}\right)
+ \sum_{u\in G_f}\prod_{\ell\in I}\widetilde g_{R,\ell}(uu_\ell).
+\]
+Singleton terms vanish by the Galois sum. For distinct $I,J$, averaging first over a variable in their symmetric difference proves orthogonality. Consequently
+\[
+ \operatorname{Var}(D)=9\sum_{|I|\ge2}\mathbb E[F_I^2].
+\]
+The Picard number is independent of all local root choices precisely when every interaction term has zero variance.
+
+For squarefree $n$, denote by $L_\ell^{(u_\ell)}$ the set of normalized nontrivial relations vanishing at the chosen local root. Expanding the norm prime by prime gives
+\[
+ \frac D3=\sum_{\varnothing\ne I}\left(\prod_{\ell\in I}(\ell-1)\right)
+ \left|\bigcap_{\ell\in I}L_\ell^{(u_\ell)}\right|.
+\]
+For prime powers the identity $\ell^{\min(a,v)}-1=\sum_{1\le b\le\min(a,v)}\varphi(\ell^b)$ gives the corresponding expression. The uncentred intersection term indexed by a prescribed set of primes can be positive exactly when the norm of some relation is divisible by all these primes. This gives an upper bound on the order of nonzero centred variance terms. The forward implication follows from the norm factorization and the reverse from independently selecting local roots by the Chinese remainder theorem. If interactions involve at most two primes, form a graph with prime factors as vertices and interacting pairs as edges. On a forest the edge ratios $u_j u_i^{-1}$ are independent and uniform, since a root choice at each component base together with the edge ratios determines every vertex value. The distribution is therefore the convolution of the edge distributions. Cycles impose the additional condition that the product of ratios along each cycle is one.
+
+Exact local valuation data were computed for odd orders at most 101. For $f=25$ and $n=6115651=101\cdot151\cdot401$, the variance contribution of the three-prime interaction is $11080800000000$, while the pair contributions sum to $2378196000000$. The three-prime contribution accounts for about $82.33\%$ of the total. The tables \path{semiregular-relation-orbits.csv} and \path{semiregular-interaction-moments.csv} record the data. The companion program \path{2026-12-20-semiregular-interaction-moments.py} compares the local-correlation calculation with the direct distribution of all relative root choices.
