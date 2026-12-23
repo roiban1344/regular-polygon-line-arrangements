@@ -1,0 +1,260 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,mathtools,graphicx}
+\usepackage[margin=25mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Geometric Picard numbers of Fermat surfaces\\ and additive energy of Frobenius subgroups}
+\author{roiban1344}
+\date{December 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine exactly when the geometric Picard number of a Fermat surface of degree $n\ge4$ is preserved on reduction to a prime $p\nmid n$: either $p\equiv1\pmod n$, or $p^2+p+1\equiv0\pmod n$ and $\gcd(p-1,n)=1$. We rewrite the classical Jacobi-sum criterion as the additive energy of a finite graph of Frobenius averages. For odd-order Frobenius subgroups acting freely on nonzero residues, a sparse Fourier argument classifies the pure four-component indices into pairs of opposite cosets and yields closed energy formulas for the Picard number. We also derive explicit formulas in all odd prime-power degrees, including the exceptional ternary indices, and in twice-prime degrees. Finally the Newton slopes and geometric Picard rank are related to the circular orders of chord pairs in regular polygons.
+\end{abstract}
+\tableofcontents
+\section{Introduction and classical input}
+Let $X_n:x_0^n+x_1^n+x_2^n+x_3^n=0$ be the Fermat surface of degree $n\ge3$. Write $\rho_{n,0}$ for its geometric Picard number in characteristic zero and $\rho_{n,p}$ for that over $\overline{\F}_p$ at a good prime $p\nmid n$. Ranks over a finite field itself can depend on the field of definition of divisors. We use the geometric rank throughout.
+
+Our main result is the following criterion, with no restriction on the factorization of the degree.
+\begin{theorem}[Preservation criterion]\label{thm:main}
+For $n\ge4$ and $p\nmid n$,
+\[
+ \boxed{\rho_{n,p}=\rho_{n,0}\quad\Longleftrightarrow\quad
+ p\equiv1\pmod n\quad\text{or}\quad
+ p^2+p+1\equiv0\pmod n,\ \gcd(p-1,n)=1.}
+\]
+\end{theorem}
+The proof is in Section~\ref{sec:preserve}. In particular the second case is an odd-order, freely acting subgroup of order three. Degree three is excluded because a smooth cubic surface has geometric Picard number seven in every good characteristic.
+
+The arithmetic of Fermat surfaces is classical. Shioda--Katsura~\cite{SK}, Shioda~\cite{Shioda}, and Aoki~\cite{Aoki} describe the cohomological and Hodge-character structure. Yui~\cite{Yui} proved congruence dependence of the Picard number. Sch\"utt~\cite[\S3.1, Eq.~(3.2), Lemmas 3.2 and 3.5]{Schutt} describes both the classical count and the cases $p\equiv1$ and $p^\nu\equiv-1\pmod n$. The averaged-character criterion below also appears explicitly in Kelly~\cite[Eq. (3.3)--(3.7)]{Kelly}; for the Tate and valuation statements see Griffon~\cite[Theorem 2.5, Lemma 6.5]{Griffon}. We start with this criterion, derive a combinatorial energy formula, and determine equality with characteristic zero. The Fourier analysis is related to the Bernoulli-function method of Morrison--Stevens and Batyrev--Hofscheier~\cite{White} and to the subgroup character method of Pomerance--Ulmer~\cite{PU}.
+
+Put $G=U_n=(\Z/n\Z)^\times$, $H=\langle p\rangle\subset G$ and $f=|H|$. For a tuple $b=(b_1,b_2,b_3,b_4)$ of nonzero residues of sum zero, define
+\[
+ h_b(u)=\sum_{i=1}^4[ub_i]_n/n\in\{1,2,3\},
+\]
+where $[x]_n$ denotes the least nonnegative representative. The Jacobi sum description of Frobenius and Stickelberger's theorem give the normalized valuations $f^{-1}\sum_{v\in uH}(h_b(v)-1)$, using the inverse-character convention (the opposite convention reverses slopes). The eigenvalue normalized by the field size is a root of unity precisely when these valuations are all 1: its ideals away from $p$ are already units and Kronecker's theorem applies. The Tate conjecture for Fermat surfaces then yields
+\begin{equation}\label{eq:count}
+ \rho_{n,p}=1+\#\{b: \sum_{v\in uH}(h_b(v)-2)=0\text{ for every }u\in G\}.
+\end{equation}
+Call a tuple satisfying this condition pure. The characteristic-zero count uses $H=\{1\}$, by the classical Hodge criterion. Every characteristic-zero pure tuple is pure for any $H$. If $-1\in H$, then $h_b(-v)=4-h_b(v)$ makes every tuple pure, and the rank is the second Betti number $n^3-4n^2+6n-2$.
+
+\section{Additive energy and Fourier analysis}
+For $b\ne0$ set
+\[
+ s_H(b)=\left(\sum_{u\in C}(2[ub]_n-n)\right)_{C\in G/H},\qquad
+ S_{n,H}=\{(b,s_H(b)):b\ne0\}\subset\Z/n\Z\times\Z^{G/H}.
+\]
+For a finite subset $S$ of an additive group write $E(S)=\#\{(a,b,c,d)\in S^4:a+b=c+d\}$.
+\begin{theorem}[Energy formula]\label{thm:energy}
+For every good characteristic, $\rho_{n,p}=1+E(S_{n,H})$. The same formula for $H=\{1\}$ gives $\rho_{n,0}$.
+\end{theorem}
+\begin{proof}
+The residue-sum condition and all the average equalities in~\eqref{eq:count} say exactly that the corresponding four elements of $S_{n,H}$ sum to zero. Since $s_H(-b)=-s_H(b)$, changing signs on the last two entries is a bijection to the energy tuples. This bijection is also formalized in Lean.
+\end{proof}
+In particular the calculation may group two-term sums and sum squared multiplicities. A similar identity for an even number $2r$ of entries uses the squared multiplicities of $r$-term sums for pure indices. This concerns the Jacobi-sum criterion and makes no assertion about the Tate conjecture in higher dimensions.
+
+For Fourier analysis let $g_d(x)=[x]_d/d-1/2$ on $U_d$. The coefficient of a primitive odd Dirichlet character is proportional to its nonzero generalized Bernoulli number $B_{1,\chi}=-L(0,\chi)$, by the functional equation and nonvanishing of $L(1,\bar\chi)$ (see~\cite[Theorem 3.5]{White} and~\cite[Ch.~4]{Washington}). Even characters vanish because $g_d(-x)=-g_d(x)$. For an odd prime or a power of an odd prime, every odd character has a conductor divisible by that prime, so there is no additional Euler factor causing a zero. Thus the odd Fourier coefficients at prime-power moduli are all nonzero. In the pure condition the average over $H$ cuts out the characters nontrivial on $H$; the remaining odd characters test the antisymmetric multiplicities on opposite cosets.
+
+\section{Prime degrees and Sidon bounds}\label{sec:prime}
+Let $n=\ell$ be an odd prime. In the odd-order case $f=|H|$ the Fourier argument gives a precise characterization: a pure tuple is partitionable into two pairs of the form $(a,-ha)$, $h\in H$. Let $T=E(H)/f$, with additive energy in $\F_\ell$.
+\begin{theorem}\label{thm:prime}
+If $f$ is odd, then
+\[
+ \rho_{\ell,p}=1+3(\ell-1)\bigl[\ell-1+(f-1)^2-T\bigr].
+\]
+For $\ell\ge5$ the rank is preserved exactly for $f=1$ or $3$.
+\end{theorem}
+\begin{proof}
+For a prescribed pairing $(a,-ha,b,-kb)$ the sum condition is $(1-h)a+(1-k)b=0$. Both $h=k=1$ give $(\ell-1)^2$ choices, both distinct from 1 give $(\ell-1)(f-1)^2$, and exactly one equal to 1 gives none. Two pairings simultaneously have the form $(a,-ha,-ka,ta)$ with $1+t=h+k$. Dividing a general energy tuple of $H$ by its first entry shows that the last equation has $E(H)/f=T$ solutions in ordered $(h,k,t)\in H^3$. Thus the two-pair overlap is $(\ell-1)T$. Three pairings would force $-1\in H$, impossible. Inclusion--exclusion proves the formula. The normalization bijection for $T$ is verified in Lean.
+
+For $f=1$, $T=1$. For $f=3$, write $H=\{1,w,w^2\}$, $w^2+w+1=0$. Its six unordered two-term sums with repetition are $2,2w,2w^2,-1,-w,-w^2$. A collision between the two kinds requires $-2\in H$ and then $\ell\mid9$, impossible. Thus $T=2f-1$ and these ranks equal $\rho_{\ell,0}=1+3(\ell-1)(\ell-2)$.
+
+Suppose $f\ge5$ is odd. Let $r(x)=|H\cap(x-H)|$, constant on multiplicative cosets and zero at $x=0$. Then $\sum_{C}r(C)=f$ and $T=\sum_C r(C)^2$. We claim $r(x)\le f-2$. Equality $r(x)=f$ implies $H=x-H$, so summing gives $fx=0$, impossible for $x\ne0$. If $r(x)=f-1$, let $a$ and $b$ be the unique missing elements of $H$ and $x-H$, respectively. Reflection gives $a+b=x$. The power sums of $H$ of orders 1,2,3 vanish. Comparing sums with $x-H$ gives $b-a=fx$ and $b^3-a^3=fx^3$. Division yields $a^2+ab+b^2=x^2=(a+b)^2$, hence $ab=0$. Since $a\ne0$, $b=0$ and $x=a$, forcing $f\equiv-1\pmod\ell$. But $f$ is an odd divisor of $\ell-1$, at most $(\ell-1)/2$. This contradiction proves the bound. The last power-sum implication is also independently formalized in Lean. The maximum possible sum of squares with terms at most $f-2$ and sum $f$ is $(f-2)^2+4$, by combining mass into the largest allowable entries. Thus the increase is at least
+\[
+3(\ell-1)((f-1)^2+1-T)\ge6(\ell-1)(f-3)>0.
+\]
+If $f$ is even, the cyclic group $U_\ell$ implies $-1\in H$ and the rank is the full second Betti number, strictly larger for $\ell\ge5$.
+\end{proof}
+
+Every set of size $f$ has $E(H)\ge f(2f-1)$, by the trivial solutions obtained by permuting the two summands. Equality is the Sidon property with repetition allowed. Consequently the increase is at most $3(\ell-1)(f-1)(f-3)$, with equality exactly in the Sidon case. In characteristic zero the odd-order roots of unity have this property: a nonzero midpoint of a chord of the unit circle uniquely determines its unordered endpoints, and the odd roots have no antipodal pair. For fixed odd $f$ the nontrivial integer norms
+\[
+ |\operatorname{Norm}_{\Q(\zeta_f)/\Q}(1+\zeta_f^i-\zeta_f^j-\zeta_f^k)|
+\]
+are therefore nonzero. Their prime divisors congruent to 1 modulo $f$ are precisely the exceptional primes at which the Sidon condition fails: reduction sends a primitive $f$th root to each primitive root over such a prime, and the resultant vanishes modulo the prime precisely when one of these relations holds. The supplied exact table covers $f=3,5,7,9,11,13,15$.
+
+\section{All-degree preservation}\label{sec:preserve}
+\begin{lemma}[Fixed nonzero residue]\label{lem:fixed}
+If some nonidentity $r\in H$ satisfies $d=\gcd(r-1,n)>1$, the geometric Picard number increases.
+\end{lemma}
+\begin{proof}
+Set $e=n/d\ge2$. Then $r$ fixes $e$. The interval $I=\{1,\ldots,e-1\}$ cannot be preserved by $r$: otherwise its representative lies in $I$, and $2\le r\le e-1$. Taking $t=\lceil e/r\rceil$ gives $t\in I$ but $e\le rt<2e\le n$, a contradiction. Thus by symmetry and bijectivity choose $a\in-I=\{n-e+1,\ldots,n-1\}$ with $[ra]_n<n-e$. Neither $0$ nor $n-e$ can be its image since both are fixed. Put $c=a+e\pmod n$. The four residues $(a,-ra,-c,rc)$ are nonzero and sum to zero. They cancel in each Frobenius average because $r\in H$. But $[c]_n=a+e-n$ while $[rc]_n=[ra]_n+e$, so the sum of the four centered fractions at the identity embedding is 1. This tuple is new and~\eqref{eq:count} proves the increase.
+\end{proof}
+Call $H$ semiregular if it acts freely on the nonzero residues. This is equivalent to $\gcd(r-1,n)=1$ for $r\in H\setminus\{1\}$, or to the order of the image of $p$ modulo every prime divisor of $n$ being $f$. We now prove a classification in this case, even for composite moduli.
+\begin{theorem}[Semiregular odd-order indices]\label{thm:semiregular}
+If $H$ is semiregular and of odd order $f>1$, a four-component index of sum zero is pure exactly when it can be partitioned into two pairs $(b,-hb)$, $h\in H$.
+\end{theorem}
+\begin{proof}
+Sufficiency follows by averaging. For necessity choose a maximal primitive denominator $d$ among the four fractions $b_i/n$ in the divisibility order. Let $a_i\in U_d$ be their numerators at that denominator and $H_d$ the image of $H$ in $U_d$. Consider the integer function
+\[
+ F_d=\sum_{i:\,\operatorname{den}(b_i/n)=d}(1_{a_i H_d}-1_{-a_i H_d}).
+\]
+Let $\chi$ be a primitive odd character of $U_d$, pulled back to $U_n$. A term whose denominator is $d'$ factors through $U_{d'}$; it has zero coefficient against $\chi$ unless $d\mid d'$ by primitivity and orthogonality on the kernel. Maximality of $d$ then leaves only the terms of denominator $d$. Write $\widehat g_d(\chi)=\sum_{x\in U_d}g_d(x)\overline{\chi(x)}$. For a numerator $a$ at denominator $d$, the Fourier coefficient of its Frobenius sum is
+\[
+\sum_{u\in U_n}\overline{\chi(u)}\sum_{h\in H}g_d(uha)
+=\frac{\varphi(n)}{\varphi(d)}\,\chi(a)\widehat g_d(\chi)\sum_{h\in H}\chi(h).
+\]
+If $\chi$ is nontrivial on $H_d$, its coefficient in $F_d$ already vanishes by the coset sum. Otherwise purity and the displayed identity give $\sum_i\chi(a_i)=0$, since $\widehat g_d(\chi)\ne0$ by the primitive odd Bernoulli theorem. Oddness then gives $\sum_x F_d(x)\chi(x)=2f\sum_i\chi(a_i)=0$. Even coefficients vanish by antisymmetry. Taking conjugate characters as well establishes orthogonality to the full primitive-character space.
+
+Write $d=\prod_{j=1}^{t}\ell_j^{a_j}$ and $U_d$ as the product of its prime-power unit groups. In each coordinate the primitive-character space is the orthogonal complement of the functions descending to $U_{\ell_j^{a_j-1}}$ (the lower group is trivial when $a_j=1$). In particular the difference of indicators of any two elements in the same fibre belongs to this space. Tensoring these differences shows that every alternated sum of $F_d$ over a two-point-per-coordinate box in the fibres is zero.
+
+The support of $F_d$ is contained in at most four cosets of $\langle H_d,-1\rangle$. By semiregularity and oddness the projection of this signed group to each local unit group, even modulo its prime, is injective. Consequently any fixed local coordinate leaves at most four support points. Also $f\ge3$ divides each $\ell_j-1$, so all $\ell_j\ge7$. The size of each fibre is at least six if the exponent is 1 and at least seven otherwise. If $t=1,a_1=1$, the primitive orthogonality makes $F_d$ constant, hence zero by antisymmetry. If $t=1,a_1>1$, the signed group injects modulo the lower power, so each fibre contains at most four support points. A nonzero support point would admit a fibre partner outside the support, contradicting the zero difference.
+
+For $t\ge2$, one coordinate $j$ has at least 12 fibre elements, since the distinct primes are all $1\pmod f$ and at least 7 (the next possible prime after 7 is at least 13). Suppose $F_d(x)\ne0$. Pick a coordinate $i\ne j$. Choose the alternative $y_i$ in its fibre avoiding the $i$ coordinates of the at most four support points with $j=x_j$. Next choose $y_j$ avoiding the $j$ coordinates of support points with $i=x_i$ or $y_i$ (at most eight). In every other coordinate choose the alternative avoiding the coordinates of support points with $i=x_i$ (at most four). All alternatives differ from the corresponding $x$ coordinates. Any support point in the resulting box must have $j=x_j$, then $i=x_i$, then all other coordinates equal those of $x$. The alternating sum is therefore $\pm F_d(x)\ne0$, a contradiction. This proves $F_d=0$. Pair the entries at denominator $d$ in opposite $H_d$-cosets and remove them, since their contribution to every average cancels. Repeat with the next maximal denominator. All entries are paired as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The case $H=\{1\}$ follows immediately. If $p^2+p+1=0$ modulo $n$ and $p-1$ is invertible, then $H$ is semiregular of order three. By Theorem~\ref{thm:semiregular} an index is $(a,-p^ia,b,-p^jb)$ for $i,j\in\{0,1,2\}$. Its sum condition is $(1-p^i)a+(1-p^j)b=0$. Both exponents zero give actual opposite pairs; exactly one zero is impossible by invertibility. Equal nonzero exponents give $b=-a$. For $i=1,j=2$, divide by $1-p$ to get $a+(1+p)b=0$; using $1+p=-p^2$ gives $b=pa$. The reverse exponents are symmetric. Thus the tuple always consists of two actual opposite pairs, which are characteristic-zero pure. This algebraic implication is also proved for general commutative rings in Lean.
+
+Conversely assume the rank is preserved and $f>1$. Lemma~\ref{lem:fixed} forces semiregularity. Every prime divisor $\ell$ of $n$ has image order $f$. If $\ell\ge5$, multiplying a new tuple modulo $\ell$ by $n/\ell$ gives a new tuple modulo $n$, since the projection of unit groups is surjective. Theorem~\ref{thm:prime} therefore requires $f=3$. If no prime divisor is at least five, semiregularity excludes 2 and leaves $n=3^a$ with $f=2$, $a\ge2$. Then $p^2=1$ and $p-1$ is invertible, so $p=-1\pmod n$. The rank is full, strictly increased (e.g. $(1,1,1,n-3)$ has $h=1$ in characteristic zero). This is a contradiction. Hence $f=3$ and semiregularity implies the displayed conditions.
+\end{proof}
+\begin{corollary}
+The number of preserving classes in $U_n$ is $1+2^{\omega(n)}$ if every prime divisor is $1\pmod3$, and 1 otherwise. Here $\omega(n)$ counts distinct prime divisors. The natural density among primes is this number divided by $\varphi(n)$.
+\end{corollary}
+\begin{proof}
+At each prime power over a prime $1\pmod3$ the two nontrivial cube roots lift uniquely, since their roots of $X^2+X+1$ are simple. Other primes cannot occur in the semiregular order-three case. Apply the Chinese remainder theorem and the prime number theorem for arithmetic progressions.
+\end{proof}
+For example $n=91$ has five preserving classes $1,9,16,74,81$ and rank 24031 in each. Even degrees admit only the identity class.
+
+\section{Energy formulas for composite degrees}
+\subsection{Semiregular odd-order case}
+For each $d\mid n$, $d>1$, let $T_d=E(H_d)/f$ in $\Z/d\Z$. Theorem~\ref{thm:semiregular} implies
+\begin{equation}\label{eq:semi}
+\boxed{\rho_{n,p}=1+3\left[(n-1)(n-1+(f-1)^2)-\sum_{d\mid n,\ d>1}\varphi(d)T_d\right].}
+\end{equation}
+Indeed in one prescribed pairing, both parameters equal to one give $(n-1)^2$ choices, neither equal to one gives $(n-1)(f-1)^2$ since $1-h$ and $1-k$ are invertible, and just one equal to one gives none. Two pairings simultaneously have the form $(a,-ha,-ka,ta)$ with $(1+t-h-k)a=0$. If $a/n$ has primitive denominator $d$, this is exactly the equation $1+t=h+k\pmod d$ with $\varphi(d)$ choices for $a$, and $T_d$ solutions for the parameters. There is no triple overlap since $-1\notin H_d$. Inclusion--exclusion gives~\eqref{eq:semi}.
+
+Call an ordered triple $(t,h,k)\in H^3$ nontrivial if the multisets $\{1,t\}$ and $\{h,k\}$ differ. Separating the $2f-1$ trivial triples and using $\sum_{d\mid m}\varphi(d)=m$ rewrites~\eqref{eq:semi} as
+\begin{equation}\label{eq:defect}
+ \rho_{n,p}=1+3(n-1)[n-2+(f-1)(f-3)]
+ -3\sum_{\text{nontrivial }(t,h,k)}(\gcd(n,1+t-h-k)-1).
+\end{equation}
+Because $p$ is primitive of order $f$ modulo every prime of $n$, $\Phi_f(p)=0\pmod n$ (each earlier cyclotomic factor is a unit). For a nontrivial triple written as powers $p^i,p^j,p^s$, the corresponding gcd divides the absolute resultant $|\operatorname{Res}(\Phi_f,1+X^i-X^j-X^s)|$, by evaluating the integral B\'ezout identity at $p$. The resultant is nonzero by the odd-order Sidon property. Thus the defect is bounded independently of $n$ for fixed $f$, and zero away from the exceptional primes. Its local exponents are also bounded by the norm valuations.
+
+At composite degrees, the local orders alone need not determine the rank. For $n=1891=31\cdot61$, both primes $p=317,6827$ have semiregular order 15 and the same local energies, but there are respectively zero and four simultaneous nontrivial normalized relations modulo $n$. Formula~\eqref{eq:defect} gives 11649151 and 11627551, a difference of $3\varphi(n)\cdot4=21600$. The difference records how the local generators are coupled by the Chinese remainder theorem.
+
+\subsection{All odd prime powers}\label{sec:powers}
+Let $n=\ell^a$, $\ell$ odd prime. If $f=|H|$ is even then the rank is the full Betti number. In the odd case write $|H|=d\ell^{a-c}$ with odd $d\mid\ell-1$, $1\le c\le a$; let $H_k$ be the image modulo $\ell^k$. For $k\ge1$ and $0\le e<k$ set
+\[
+ N_k=\varphi(\ell^k),\quad T_k=E(H_k)/|H_k|,\quad n_{k,e}=\#\{h\in H_k\setminus\{1\}:v_\ell(1-h)=e\}.
+\]
+\begin{theorem}[Prime-power formula]\label{thm:powers}
+For odd $f$ the rank is
+\[
+ \rho_{\ell^a,p}=1+\sum_{k=1}^a C_k+6\sum_{1\le j<k\le a}M_{k,j}+J,
+\]
+where
+\begin{align*}
+ C_k&=3N_k\left(N_k+\sum_{e<k}\ell^e n_{k,e}^2-T_k\right),\\
+ M_{k,j}&=N_j\left(N_k+\sum_{e<j}\ell^{k-j+e}n_{k,k-j+e}n_{j,e}\right),\\
+ J&=[\ell=3]\sum_{k=2}^a4\varphi(3^{k-1})\begin{cases}3^{2(k-c)}&k>c,\\6&k\le c.\end{cases}
+\end{align*}
+\end{theorem}
+\begin{proof}
+Replace a nonzero residue $b=\ell^t v$ by the multiset of units $L(b)=\{v+j\ell^{a-t}:0\le j<\ell^t\}$. The centered fraction distribution identity
+\[
+\sum_{x\in L(b)}g_{\ell^a}(ux)=g_{\ell^a}(ub)
+\]
+follows by summing the lifted fractions in arithmetic progression. The odd Fourier nonvanishing for prime powers means that purity is exactly equality of the total multiplicities in opposite $H$-cosets of these lifts.
+
+The cosets are identified modulo $\ell^c$ by the subgroup of order $d$. For $t\le a-c$ the lift is concentrated at one coset with weight $\ell^t$. For $t>a-c$ the lift occupies all $\ell^{t-(a-c)}$ cosets over one lower-level coset, each with weight $\ell^{a-c}$. The supports at each level form a tree with $\ell$ children at each branching, once opposite cosets are identified with signs. Cancel equal signed supports of opposite sign. A remaining entry of maximal $t$ requires at least $\ell$ smaller entries to cancel, either for its mass if supported at one point, or because each smaller support occupies at most one of its $\ell$ children. Thus for four entries and $\ell\ge5$ only opposite pairings at equal valuation occur. For $\ell=3$ an exceptional type is possible, with valuations $t,t,t,t+1$. Divide out $3^t$ and write the tuple as three units $x_1,x_2,x_3$ modulo $3^k$ and $3v$ with $v$ a unit modulo $3^{k-1}$. If $k>c$, the three units must all equal $-v$ modulo $3^c$; if $k\le c$, they must be the three distinct lifts of $-v$ modulo $3^{k-1}$. In either case the residue sum must be zero. This exhausts the signed mass cancellation, and conversely these configurations cancel exactly.
+
+Now count. For four entries of the same valuation use the three pairings at modulus $\ell^k$. Within one pairing the same equation as in the prime case has $N_k^2$ solutions if both parameters are 1. If both differ from 1, a solution exists exactly when the two valuations are equal to $e$, then there are $\ell^e$ choices of the second unit for each first unit. A pair of pairings has $N_kT_k$ solutions, and triple overlap is impossible. This gives $C_k$. For two entries at each of two valuations normalize their moduli as $\ell^k,\ell^j$ with $k>j$. For given parameters the equation is $(1-h)b+\ell^{k-j}(1-h')b'=0\pmod{\ell^k}$. Both equal to 1 give $N_kN_j$ choices. Otherwise the valuation equality is $v_\ell(1-h)=k-j+v_\ell(1-h')$, then for every $b'$ there are $\ell^{k-j+e}$ choices of $b$. This is $M_{k,j}$ for fixed positions, and there are six choices of the positions.
+
+For the ternary type choose the position of $3v$ in four ways and $v$ in $\varphi(3^{k-1})$ ways. If $k>c$, choose the first two units independently modulo $3^k$ from the class $-v\bmod3^c$; the last is determined by the sum and is in the same class. There are $3^{2(k-c)}$ choices. If $k\le c$, there are six orders of the three distinct lifts, whose sum is automatically $-3v$. This gives $J$ and completes the count.
+\end{proof}
+The lift argument also applies to arbitrary even-length pure tuples. A nonpairable pure tuple requires at least $\ell+1$ entries by the same maximal-support argument. The bound is attained for every $a\ge2$ by scaling the tuple $(1,1+\ell,\ldots,1+(\ell-1)\ell,-\ell)$ by $\ell^{a-2}$. This is the distribution identity and its entries sum to zero. Four entries can therefore have such an exception only in the ternary case.
+
+\subsection{Twice-prime degrees}\label{sec:twice}
+Let $n=2\ell$ for odd prime $\ell$ and take the image subgroup $H\subset U_\ell$. If its order $f$ is even the rank is full. For odd $f$ put $Q=U_\ell/H$ and $k=\ord_Q(2H)$. Use signed formal symbols $e_{-xH}=-e_{xH}$ and $e_0=0$. The centered fraction distribution identity with two lifts expresses the contribution of an even component $2a$ as $e_a$ and that of an odd component with residue $x$ modulo $\ell$ as $e_x-e_{x/2}$. This is because the complementary lift is $(b+\ell)/2$ for odd $b$. The term $b=\ell$ has residue zero and contribution zero. Purity is precisely vanishing of the sum of these symbols by the prime Fourier argument. The even and odd contributions are thereby expressed using the linear operator $T:e_x\mapsto e_{2x}$.
+
+Let $P=\rho_{\ell,p}-1$ and let $Q_4,R$ count all-odd indices and indices with two fixed even positions, respectively. Then $\rho_{2\ell,p}=1+P+6R+Q_4$. If $k=1$ all odd contributions vanish, so $Q_4=\ell^3$ and $R=\ell(\ell-1)f$. This gives
+\[
+ \rho_{2\ell,p}=\rho_{\ell,p}+6\ell(\ell-1)f+\ell^3.
+\]
+If $k>1$ define
+\begin{align*}
+ A&=(\ell-1)[\ell-1+(f-1)^2],& L&=\#\{h\in H:2h-1\in H\},\\
+ M&=\#\{(u,j)\in H^2:4u-2j-1\in H\},& U&=\#\{(h,j)\in H^2:1+2h+4j=0\}.
+\end{align*}
+\begin{theorem}\label{thm:twice}
+For $k>1$,
+\begin{align*}
+ Q_4&=P+6(\ell-1)+1+8(\ell-1)[k=3]U,\\
+ R&=(\ell-1)+A+(\ell-1)\begin{cases}2L&k=2,\\4L+2M&k=4,\\4L+4M&\text{otherwise}.\end{cases}
+\end{align*}
+\end{theorem}
+\begin{proof}
+For four odd entries the sum $\sum e_{x_i}$ must be $T$-invariant and $\sum x_i=0$. If $k$ is even then $T^{k/2}=-I$, so its invariant space is zero. If $k$ is odd and at least five a nonzero invariant requires at least $k$ entries, impossible. A zero invariant contributes $P$ when all four are nonzero, $6(\ell-1)$ when exactly two are nonzero (actual opposite values), and 1 for four zeros. At $k=3$ a nonzero invariant goes around a three-coset cycle; parity of the number of signed entries requires the fourth entry to have zero residue. Choose one value $x\ne0$, the others $2hx,4jx$ with $1+2h+4j=0$, their order in two ways and the zero position in four ways. This yields the term $8(\ell-1)U$.
+
+For the mixed positions write the two even entries as $2a,2b$, $a,b\ne0$, the odd residues as $x,y$. We require $2(a+b)+x+y=0$ and $e_a+e_b+e_x-e_{x/2}+e_y-e_{y/2}=0$. If both odd residues are zero the count is $\ell-1$. If exactly one is zero the even cosets must be $-xH,(x/2)H$, so $a=-hx,b=jx/2$ or their exchange, with $2h=1+j$. At $k=2$ the cosets coincide and the exchange duplicates the condition; otherwise the two choices are disjoint. The zero position gives a further factor two, yielding $2(\ell-1)L$ or $4(\ell-1)L$.
+
+If both odd residues are nonzero and opposite cosets, the even residues also occupy opposite cosets. The equation is $2(1-h)a+(1-j)x=0$, giving $A$ by the prime-case calculation. Otherwise $k=2$ is impossible because the uncompensated difference has signed norm four. For $k>2$ at least one cancellation must occur between the four symbols $e_x,-e_{x/2},e_y,-e_{y/2}$. The only remaining possibilities are $yH=2xH$ or $xH=2yH$, disjoint for $k>2$. Choose the former, $y=2jx$. The even values must have cosets $-yH,(x/2)H$, hence $a=-hy,b=tx/2$ or their exchange, and $4jh-2j-1=t$. The parameter pair count is $M$, and exchanging odd entries multiplies by two. The even exchange is redundant exactly when $4H=-H$, that is $k=4$. This gives the other terms of $R$ and finishes the proof.
+\end{proof}
+Some values for nontrivial odd Frobenius order are
+\begin{center}
+\begin{tabular}{rrr rr}\toprule
+Degree&$f$&$k$&$\rho_{n,0}$&$\rho_{n,p}$\\\midrule
+14&3&1&806&1190\\22&5&2&1742&2822\\26&3&4&2378&2810\\\bottomrule
+\end{tabular}
+\end{center}
+The exact implementations of~\eqref{eq:semi}, Theorems~\ref{thm:prime}, \ref{thm:powers}, and~\ref{thm:twice} give the same counts as the direct signature-energy computation in their respective ranges, as discussed below.
+
+\input{local-interactions}
+
+\section{Chord pairs and Newton slopes}
+A nondecomposable tuple (no two entries of sum zero) corresponds to an ordered, oriented pair of chords with four distinct endpoints, up to a common rotation, via the four oriented arcs. This correspondence and the circular-order test were established in Paper IV~\cite{IV}. In the orientation with arcs $(b_0,b_1,b_2,b_3)$ the normalized endpoint angles are $(0,b_0+b_1),(b_0,-b_3)$ modulo $n$. The winding numbers 1 and 3 correspond to the two opposite circular orders for interior intersection, and 2 to an exterior intersection. For an orbit $uH$ let $c_i$ count the occurrences of $h_b(v)=i$. The normalized Newton slope is
+\[
+ 1+(c_3-c_1)/|H|.
+\]
+For each nondecomposable tuple the Jacobi product equals the product of its four Gauss sums divided by the field size and a root of unity (Gauss--Jacobi formula), so the normalized slope is also obtained directly by Stickelberger's formula. By the inverse theorem of Paper XII~\cite{XII}, this weight-two Weil number is realizable as a polygon intersection after rational scaling and rotation exactly when all its normalized valuations are 1. The resulting squared radius is $1/4$.
+
+Let $B_{\rm mid}$ count the unordered nonparallel chord pairs with distinct four endpoints for which the first orbit has $c_1=c_3$, and $B_{\rm pure}$ those for which every orbit has that equality. Changing orientations of the two chords or their order preserves these equalities, since winding is preserved or replaced by $4-h$. Conversely every nondecomposable tuple determines such a pair after one of $n$ starting points, with eight choices of orientation and order for the pair. The decomposable tuples, consisting of two actual opposite pairs, contribute $D=3(n-1)(n-2)+[2\mid n]$, by inclusion--exclusion over the three pairings (all three overlap only for the tuple with all entries $n/2$ when $n$ is even). Including the hyperplane class yields
+\[
+ N_1=1+D+\frac8n B_{\rm mid},\qquad
+ \rho_{n,p}=1+D+\frac8n B_{\rm pure},
+\]
+where $N_1$ is the multiplicity of slope 1. This explains why $N_1$ and $\rho_{n,p}$ can change differently. Figure~\ref{fig:degree9} exhibits degree nine. At $p\equiv4,7\pmod9$ the rank increases from 217 to 313, while the slope-one multiplicity falls from 345 to 313.
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.99\linewidth]{../figures/degree-nine-newton.pdf}
+ \caption{Newton slope multiplicities in degree nine, with the contribution to the geometric Picard rank in blue. The total is $b_2=457$.}
+ \label{fig:degree9}
+\end{figure}
+
+\section{Exact verification and scope}
+The count in~\eqref{eq:count} can be performed using the signature graph of Theorem~\ref{thm:energy}: use an integer vector of centered residue sums for each nonzero residue, count all ordered sums of two such vectors together with the residue sum, and square their multiplicities. An equivalent integer encoding uses a base greater than the bound $4n|H|$ on component differences to ensure equality of encoded vectors implies equality of all components. The independent energy calculation covers every cyclic subgroup of $U_n$ for $4\le n\le150$, in total 1614 cases; 20 nontrivial subgroups preserve rank. The prime-power and twice-prime formulas are checked in that range where applicable. The prime energy and resultant tables include further prime degrees and fixed orders. The attached data record these checks and the complete Newton slope distributions for 137 degree/subgroup cases with $3\le n\le30$, with the chord counts also computed independently by direct endpoint enumeration for $n=6,9,12$.
+
+The supplied files \path{fermat-composite-picard.csv}, \path{prime-fermat-energy.csv}, \path{fermat-prime-power-picard.csv}, \path{fermat-energy-exceptional-primes.csv}, \path{semiregular-defect-norms.csv}, and \path{fermat-newton-chord-counts.csv} contain the exact numerical checks. The theorems are proved for their stated general ranges by the above arguments. The accompanying Lean proofs cover the energy bijections and the discrete algebra in the order-three preservation proof. The classical cohomological and Fourier inputs are cited and used as mathematical theorems.
+
+\begin{thebibliography}{99}
+\bibitem{SK} T. Shioda and T. Katsura, On Fermat varieties, \emph{Tohoku Math. J.} 31 (1979), 97--115. \url{https://doi.org/10.2748/tmj/1178229881}.
+\bibitem{Shioda} T. Shioda, On the Picard number of a Fermat surface, \emph{J. Fac. Sci. Univ. Tokyo Sect. IA Math.} 28 (1981), 725--734.
+\bibitem{Aoki} N. Aoki, On some arithmetic problems related to the Hodge cycles on the Fermat varieties, \emph{Math. Ann.} 266 (1983), 23--54; erratum 267 (1984), 572.
+\bibitem{Yui} N. Yui, On certain arithmetical invariants of Fermat varieties, \emph{J. Algebra} 101 (1986), 127--135. \url{https://doi.org/10.1016/0021-8693(86)90102-X}.
+\bibitem{Schutt} M. Sch\"utt, Picard numbers of quintic surfaces, \url{https://arxiv.org/abs/1308.2525}.
+\bibitem{Kelly} T. L. Kelly, Picard ranks of surfaces of BHK-type, \url{https://www2.math.upenn.edu/~tykelly/PicardRanksOfBHKSurfaces.pdf}.
+\bibitem{Griffon} R. Griffon, A Brauer--Siegel theorem for Fermat surfaces over finite fields, \emph{J. London Math. Soc.} 97 (2018), 532--549. \url{https://arxiv.org/abs/1612.08721}.
+\bibitem{White} V. Batyrev and J. Hofscheier, A generalization of a theorem of White, \url{https://nottingham-repository.worktribe.com/preview/6344105/Generalized-Th-White.pdf}.
+\bibitem{Washington} L. C. Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Springer, 1997, Ch. 4.
+\bibitem{PU} C. Pomerance and D. Ulmer, On balanced subgroups of the multiplicative group, \url{https://arxiv.org/abs/1204.6705}.
+\bibitem{IV} roiban1344, Galois signatures of chord intersections and Hodge characters of Fermat surfaces, \href{https://github.com/roiban1344/regular-polygon-line-arrangements/tree/7354673b70eda639492b9c547f75772553763c50/papers/04-fermat-characters}{Paper repository}.
+\bibitem{XII} roiban1344, Rational squared radii of polygon intersections and cyclotomic Weil numbers, \href{https://github.com/roiban1344/regular-polygon-line-arrangements/tree/main/papers/12-cyclotomic-weil-numbers}{Paper repository}.
+\end{thebibliography}
+\end{document}

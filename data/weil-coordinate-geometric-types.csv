@@ -1,0 +1,10 @@
+prime,rotation_classes,radii_squared,primitive_polygons,representative_polygon,frobenius_degree,coordinate_power_basis,frobenius_minpoly,newton_slopes_multiplicity,division_index,dimension,stabilizing_extension,stable_center_degree,stable_division_index,geometric_simple_dimension,geometric_multiplicity,stabilized_minpoly,minimum_twisted_extension,minimum_twisted_minpoly
+2,2,2,15;30,15,4,0:-1 1:1 4:1,x**4 + 3*x**3 + 5*x**2 + 6*x + 4,0:2;1:2,1,2,6,2,1,1,2,x**2 + 11*x + 64,2,x**2 + x + 4
+2,2,2,14;42,14,2,1:-1 2:1 4:1,x**2 + x + 2,0:1;1:1,1,1,1,2,1,1,1,x**2 + x + 2,1,x**2 + x + 2
+2,1,1/2;2,8;12;24,8,2,0:-1 2:-1,x**2 + 2*x + 2,1/2:2,1,1,4,1,2,1,1,x + 4,2,x + 2
+3,2,3/4,20,20,4,3:-1 4:-1 6:1 7:-1,x**4 - 2*x**3 + 2*x**2 - 6*x + 9,0:2;1:2,1,2,4,2,1,1,2,x**2 - 2*x + 81,2,x**2 + 4*x + 9
+3,2,3/4;3,8;24,8,2,0:-1 1:-1 3:-1,x**2 + 2*x + 3,0:1;1:1,1,1,1,2,1,1,1,x**2 + 2*x + 3,1,x**2 + 2*x + 3
+3,1,1/3;3/4;3,6;12,6,2,0:-1 1:-1,x**2 + 3*x + 3,1/2:2,1,1,6,1,2,1,1,x + 27,2,x + 3
+5,2,5/4,24,24,4,0:-1 1:-1 5:-1 6:1,x**4 + 4*x**3 + 8*x**2 + 20*x + 25,0:2;1:2,1,2,4,2,1,1,2,x**2 - 46*x + 625,2,x**2 + 2*x + 25
+5,2,5/4,20,20,8,0:-1 1:-1 3:-1 4:1,x**8 + 10*x**7 + 45*x**6 + 130*x**5 + 305*x**4 + 650*x**3 + 1125*x**2 + 1250*x + 625,1/4:4;3/4:4,1,4,20,2,4,4,1,x**2 - 1481250*x + 95367431640625,4,x**2 - 30*x + 625
+7,2,7,6,6,2,0:-2 1:-1,x**2 + 5*x + 7,0:1;1:1,1,1,1,2,1,1,1,x**2 + 5*x + 7,1,x**2 + 5*x + 7

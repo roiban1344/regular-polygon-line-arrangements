@@ -1,0 +1,543 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,mathtools,graphicx,array}
+\usepackage[margin=25mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\title{正多角形の有理二乗半径交点と円分 Weil 数の逆構成}
+\author{roiban1344}
+\date{2026年12月}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+正多角形の全頂点対直線配置について、交点の二乗半径が生成する体と、交点のアフィン係数が生成する体との関係を調べる。全正多角形を通じて有理二乗半径は13値に限られることを、既存の共役配置の分類と厳密有限列挙から証明する。これにより交点座標を有理数倍して得られる円分 Weil 数を分類し、素数ノルムの場合に9種類の幾何学的同種写像型を得る。任意の円分座標から通過弦を復元する有限還元、および任意の円分 Weil 数の交点実現可能性に対する必要十分な局所付値条件を与える。Gauss 和・Jacobi 和への応用と、交点から生じる具体的な代数曲線を示す。
+\end{abstract}
+\tableofcontents
+\section{序論・交点座標を決める円分データ}
+
+Ryckelynck–Smoch による平方半径とガロア共役の研究（\cite{RS23,RS26}）を踏まえ、論文II・IV（\cite{II,IV}）の全共役円内・円外の分類から全有理半径を求める。論文XI（\cite{XI}）の平方弦長比の定理は Grubb–Wolird（\cite{GW}）の研究に基づく。Weil 数から有限体上のアーベル多様体への移行には Honda–Tate 理論（\cite{HT}）を用いる。
+
+外接円を単位円とする。中心・頂点を除く有限交点を $P$ とし、$R=P\bar P$ と置く。相異なる単位円上の点 $a,b$ の弦の方程式は
+
+\[
+P+ab\bar P=a+b.
+\]
+
+従って $(a,b),(c,e)$ が平行でないとき
+
+\[
+\bar P=\frac{a+b-c-e}{ab-ce},\qquad
+R=\frac{|a+b-c-e|^2}{|ab-ce|^2}.
+\]
+
+これらは円分体内の演算で求められる。回転は半径と接続構造を保ち、端点比の原始位数を $d$ とすれば回転後の座標は $\mathbb Q(\mu_d)$ にある。以下 $E_d=\mathbb Q(\zeta_d+\zeta_d^{-1})$ とする。
+
+\textbf{定理1（台形の半径の生成体）。} 非長方形台形の端点を回転後に $1,x,y,xy$ と取る。原始位数を $d=\operatorname{lcm}(\operatorname{ord}x,\operatorname{ord}y)$ とする。非平行な2組による二乗半径は
+
+\[
+R=\frac{|1+x|^2}{|1+y|^2}\quad\text{と}\quad R^{-1}.
+\]
+
+双方の生成体は $E_{\operatorname{ord}(-x)}E_{\operatorname{ord}(-y)}$。この体の $E_d$ における指数は1または2で、後者は2つの位数の最大公約数が2以下のときである。
+
+証明。上の座標式で弦を $(1,x),(y,xy)$ とすれば分子分母から $|1-y|^2$ を消去できる。他の組は $x,y$ を交換した式となる。論文XIの異なる弦長の二乗比の定理を $-x,-y$ に適用する。両位数の最小公倍数の最大実体は $E_d$ と一致する。2つの符号自己同型が共通部分で一致する条件から指数を得る。
+
+\textbf{系。} 非中心弦対の媒介変数を $t,s$ とすると $\mathbb Q(t,s,R)=E_d$ が成立する。台形の場合、$\mathbb Q(t,s)$ と $\mathbb Q(R)$ の少なくとも一方は $E_d$ に等しい。
+
+証明。$L=\mathbb Q(t,s)$ とする。非台形なら論文XIの定理から $L=E_d$ である。以下台形として、両方が真部分体であると仮定する。半径を固定する非自明な自己同型の代表 $\sigma$ は上の定理から $-x,-y$ にそれぞれ符号を除き $\pm1$ 乗として作用するので $x,y$ にも同様である。共通の符号なら $E_d$ 上恒等写像なので、複素共役を適宜合成して
+
+\[
+\sigma(x)=x,\qquad\sigma(y)=y^{-1}
+\]
+
+とできる。$L$ の非自明な固定自己同型の代表 $\tau$ については、平行辺の長さの比を固定するため、論文XI により $xy,x/y$ にそれぞれ $\pm1$ 乗として作用する。
+
+これら2つの符号が同じ場合、$E_d$ 上非自明な可能性は $4\mid d$ のときに原始根の符号を反転する自己同型（複素共役を除いて）のみであり、これは平行辺の比を符号反転するので $L$ を固定できない（論文XIの台形の係数体の議論）。従って符号は異なる。適宜複素共役を合成して
+
+\[
+\tau(xy)=xy,\qquad\tau(x/y)=y/x
+\]
+
+と書ける。しかし円分体のガロア群は可換なので
+
+\[
+\sigma\tau(xy)=x/y,\qquad\tau\sigma(xy)=y/x
+\]
+
+は一致しなければならない。同じ議論を $x/y$ に適用すれば $(xy)^2=1$、先の等式から $(x/y)^2=1$ となる。中心を除く非長方形の台形では不可能である。これで系を得る。
+
+凧形の端点が $1,-1,e^{i\theta},e^{-i\theta}$ のとき、内点の半径の二乗は $\cos^2\theta$、2つの円外点はいずれも $2/\cos^2\theta-1$ であり、退化する場合を除いていずれも $E_{\operatorname{ord}(e^{2i\theta})}$ を生成する。
+
+\subsection{円分座標からの弦の有限復元}
+
+\textbf{定理2。} $P\in\mathbb Q(\zeta_f)$、$P\ne0$、$|P|\ne1$ とする。$P$ を通る1の冪根を端点とする非直径弦の全端点は $\mu_{\operatorname{lcm}(f,6)}$ に属する。直径も含めれば $\mu_{\operatorname{lcm}(4f,6)}$ に属する。
+
+証明。$a+b-P-\bar Pab=0$ は円分体係数の4項関係である。$|P|\ne1$ なので2項の零部分和があれば絶対値が同じ2項同士であり $a+b=0$、すなわち直径の場合に限られる。非直径では極小関係であり、論文XIの導手削減（複素係数でも同じ拡大次数の証明）が根 $1$ を含む本関係に適用できる。直径では $a^2=P/\bar P$。右辺が1の冪根なら円分体に属する位数が $2f$ を割る根であり、$a$ の位数は $4f$ を割る。座標の有限復元には端点位数の最小公倍数のみを保存すればよい。
+
+円周上の相方は
+\[
+M_P(z)=\frac{P-z}{1-\bar Pz}
+\]
+となり、この写像は非特異な対合である。固定点を除く2周期が弦である。対合性は Lean にも収録した。また Fu の射影同値定理（\cite[Theorem 3]{Fu}）により、対応する torsion 点の最大数は14であるから共点弦数は7以下。
+
+\section{有理二乗半径の完全分類}
+
+\textbf{定理3（有限証明を含む）。} 非中心・非頂点の有理二乗半径は次の13値であり、原始弦対の回転類は79個である。次表は正 $n$ 角形でのその半径を持つ相異なる点数を $n$ で割った値と、座標を代数的整数にする最小整数倍 $m$ を示す。$\delta_d=[d\mid n]$。
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+$R$ & 点数 / $n$ & $m$ & $m^2R$\\
+\midrule
+$1/4$ & $\delta_6$ & 2 & 1\\
+$1/3$ & $\delta_6$ & 3 & 3\\
+$1/2$ & $\delta_8+\delta_{12}-\delta_{24}$ & 2 & 2\\
+$2/3$ & $\delta_{12}+2\delta_{15}$ & 3 & 6\\
+$3/4$ & $\delta_{12}+2\delta_{20}+2\delta_{24}$ & 2 & 3\\
+$5/4$ & $2\delta_{20}+2\delta_{24}$ & 2 & 5\\
+$4/3$ & $2\delta_{30}$ & 3 & 12\\
+$3/2$ & $\delta_{12}$ & 2 & 6\\
+$5/3$ & $2\delta_{12}$ & 3 & 15\\
+$2$ & $\delta_{12}+2\delta_{14}+4\delta_{15}-2\delta_{30}$ & 1 & 2\\
+$5/2$ & $2\delta_{12}$ & 2 & 10\\
+$3$ & $\delta_6+2\delta_8$ & 1 & 3\\
+$7$ & $2\delta_6$ & 1 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+証明。$R$ が有理数なら全ての Galois 共役の半径が同じなので、円内外が共役によって変化することはない。よって 論文II・IV の完全分類が適用される。
+
+全共役円内の場合、非凧形の原始分母は24または60の約数。凧形の場合 $R=\cos^2\theta$ が有理なので $2\cos(2\theta)$ は有理な代数的整数、従って $0,\pm1,\pm2$ に限られる。このことから凧形の端点の最小位数は24の約数となる。
+
+全共役円外の場合、論文IV の分類によって原始分母180以下の散発型（\path{fermat-exceptional-characters.csv}）または次の3標準族の成分の置換から得られる。4成分は1周を1とする有向角の列である。
+
+\[
+H=(2t,-t,1/2-t,1/2),\quad J=(-3t,t,t+1/3,t+2/3),\quad K=(4t,-2t,1/4-t,3/4-t).
+\]
+
+任意の置換を $(b_0,b_1,b_2,b_3)$ とおくと、弦対の端点の角度は $(0,b_0+b_1),(b_0,-b_3)$ である（論文IV 第1節）。$w=e^{2\pi it}$、$\xi$ をそれぞれ2、3、4乗根として、端点の値 $a=1,b,c,e$ は $w$ の整数冪と $\xi$ の冪の積である。従って
+
+\[
+R=\frac{(1+b-c-e)(1+b^{-1}-c^{-1}-e^{-1})}{2-ce/b-b/(ce)}
+\]
+
+は $\mathbb Q(\xi)$ 係数の Laurent 多項式の商である。分子・分母に現れる最大指数と最小指数の差の上限を調べる。24成分置換の各々について厳密な係数比較を行った結果は次の通り。
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+族 & 定数係数の体 & 指数の幅 & 有理定数の半径になる置換数\\
+\midrule
+H & $\mathbb Q$ & 4 & 0\\
+J & $\mathbb Q(\zeta_3)$ & 6 & 0\\
+K & $\mathbb Q(i)$ & 8 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+有理な値 $R=r$ を取るなら、分子から $r$ 倍の分母を引き、適切な $w$ の冪を掛けた非零多項式が $w$ で消える。したがって $w$ の位数を $h$ とすると
+
+\[
+\varphi(h)=[\mathbb Q(w):\mathbb Q]\le[\mathbb Q(\xi):\mathbb Q]\cdot[\mathbb Q(\xi,w):\mathbb Q(\xi)]
+\]
+
+は H, J, K についてそれぞれ4,12,16以下でなければならない。$\varphi(h)\ge\sqrt{h/2}$（奇素数冪について $\varphi(p^a)\ge p^{a/2}$、2冪の寄与を加える）より有限範囲の列挙で十分である。端点の分母は $\operatorname{lcm}(h,2)$、$\operatorname{lcm}(h,3)$ または $\operatorname{lcm}(h,4)$ の約数となる。
+
+こうして散発型を含めると、候補分母は $d\ge4$ の42個に限られる。次にその全てを掲げる。
+
+\[
+\begin{gathered}4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,26,28,\\30,32,33,34,36,39,40,42,44,48,52,60,66,68,72,78,84,90,120,156,180.\end{gathered}
+\]
+
+
+
+候補分母において全原始4点回転類と非平行な弦対を調べ、半径式の分子分母の円分多項式剰余が有理比例するかを厳密判定する。結果の79類は分母6、8、12、14、15、20、24、30、42に限られる。全分母の最小公倍数は840。多重点を通る弦は固定弦と他弦の組にこの位数制約を適用でき、すべて $\mu_{\gcd(n,840)}$ の1剰余類に属する。そこで840の全約数で第1弦と媒介変数によって点を同一視し、回転数と接続本数で補正して Möbius 反転を行う。最小整数倍は整数環 $\mathbb Z[\zeta_d]$ の冪基底で座標の分母の最小公倍数を取る。
+
+{\small\raggedright 補足資料 \path{rational-radius-primitive-pairs.csv}、\path{rational-radius-coefficients.csv}、\path{rational-radius-coordinate-classes.csv}、\path{2026-12-20-rational-radius-classification.py}、\path{2026-12-20-rational-radius-coordinate-fields.py}。\par}
+
+\section{素数ノルムの Weil 数}
+
+$R\in\mathbb Q$ なら円分体のガロア群が複素共役と可換なので、$\alpha=mP$ の絶対値の二乗は全共役で $m^2R$。代数的整数に正規化し $m^2R=p^r$ なら $\alpha$ は $p^r$-Weil 数である。Honda–Tate 理論を用いて有限体上の単純アーベル多様体の同種写像類に対応させる。
+
+\textbf{補題。} 同一素数ノルム $p$ の円分 Weil 数 $\alpha,\beta$ を共通円分体に含める。1の冪根の積を除いて一致する条件は主イデアル $(\alpha)=(\beta)$ である。商は全共役の絶対値1の代数的単数となり、Kronecker の定理で1の冪根になる。ガロア共役をさらに許せば幾何学的同種写像型となる。
+
+\textbf{定理4（厳密有限計算＋Honda–Tate）。} 最小整数倍のノルムが素数である交点の16回転類から、以下の9幾何学的同種写像型が得られる。次元は選択した代表の有限体上での次元 $g$ と幾何学的単純因子の次元 $g_{\rm geom}$。
+
+\begin{center}\small
+\begin{tabular}{llllll}
+\toprule
+$p$ & 代表分母 & 傾き & $g$ & $g_{\rm geom}$ & 安定中心体\\
+\midrule
+2 & 8 & $1/2$ & 1 & 1 & $\mathbb Q$\\
+2 & 14 & $0,1$ & 1 & 1 & $\mathbb Q(\sqrt{-7})$\\
+2 & 15 & $0,1$ & 2 & 1 & $\mathbb Q(\sqrt{-15})$\\
+3 & 6 & $1/2$ & 1 & 1 & $\mathbb Q$\\
+3 & 8 & $0,1$ & 1 & 1 & $\mathbb Q(\sqrt{-2})$\\
+3 & 20 & $0,1$ & 2 & 1 & $\mathbb Q(\sqrt{-5})$\\
+5 & 24 & $0,1$ & 2 & 1 & $\mathbb Q(\sqrt{-6})$\\
+5 & 20 & $1/4,3/4$ & 4 & 4 & $\mathbb Q(i)$\\
+7 & 6 & $0,1$ & 1 & 1 & $\mathbb Q(\sqrt{-3})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+証明の計算仕様。$L=\mathbb Q(\mu_{840})$ で素イデアル付値ベクトルを求める。局所体で $L'=\mathbb Q(\zeta_{p^a s})$、$(p,s)=1$ とし $\pi=1-\zeta_{p^a}$ を一様化元に取る。指数の上限は $e=\varphi(p^a)$。したがって $\pi^e$ 未満の係数を法 $p$ で調べ、非分岐成分の円分多項式の既約因子で素点を識別すればよい。付値の比較と回転の直接比較を独立に行った。十分な冪で安定する中心体と Honda–Tate の局所不変量から $[K:\mathbb Q]e_K/2$ を計算する。
+
+$\alpha$ が属する円分体を $L'$ とし、その全ての自己同型 $\sigma$ に対して $\sigma(\alpha)/\alpha$ が1の冪根である場合を求めた。その冪根の位数の最小公倍数 $r_0$ を取ると
+
+\[
+\operatorname{Gal}(L'/\mathbb Q(\alpha^{r_0}))
+=\{\sigma: \sigma(\alpha)/\alpha\in\mu(L')\}.
+\]
+
+これは $\mathbb Q(\alpha^{r_0})$ が今後いかなる正整数乗を取っても縮小しないことを意味する。元の代表のままこの性質に達する最小の拡大次数が $r_0$ であり、表データに記録した。
+
+$K=\mathbb Q(\alpha)$ の $p$ 上の局所次数は、$L'$ の分解群の位数を $K$ の固定部分群との共通部分の位数で割れば得られる。Honda–Tate の局所不変量の公式（\cite{HT} Step 1 および \cite{Oort} 定理9.2）では、Newton slope を $s=v(\alpha)/v(p)$ として、$p$ 上の場所の局所不変量は $s[K_v:\mathbb Q_p]\pmod1$ である。実素点では $1/2$。これらの分母の最小公倍数が中心上の除法環の次数 $e_K$ であり、単純アーベル多様体の次元は $[K:\mathbb Q]e_K/2$。
+
+上の安定化した体に対して同じ公式を適用すれば、幾何学的な単純因子の次元が得られる。安定化後はどんな有限拡大でも中心体も正規化付値も変わらないため、単純因子は幾何学的にも単純である。Newton 多角形の傾きは最小多項式の係数の $p$ 進付値からも独立に求め、素イデアルの付値計算との一致を確認した。
+
+\path{weil-coordinate-geometric-types.csv}、\path{2026-12-20-weil-coordinate-types.py}。有限体上の同種写像類そのものは1の冪根による回転を許せば変わり得る。正規化して $p^k$ 倍した場合もノルムは $p^{2k+1}$ へ変わり、傾きは $(k+s)/(2k+1)$ となるため、上表の幾何学的次元をそのまま適用することはできない。
+
+\section{任意の円分 Weil 数の逆定理}
+
+\textbf{定理5。} $\alpha$ を円分体に属する $p^r$-Weil 数とする。有理数倍または1の冪根による回転を許して交点となる必要十分条件は次の通り。
+
+\begin{itemize}
+\item $r$ 偶数なら $\alpha/p^{r/2}$ が1の冪根。実現する二乗半径は $1/4$。
+\item $r$ 奇数なら $p\in\{2,3,5,7\}$ であり、$\alpha/p^{(r-1)/2}$ が定理4の対応する代表の1つと、回転とガロア共役を除いて一致する。
+
+\end{itemize}
+証明。座標を $\alpha$ の有理数倍にすると二乗半径の平方類は $p^r$ の平方類に等しい。定理3で平方類が1なのは $1/4$ のみ、その最小整数倍のノルムは1である。奇数の場合、平方類が素数 $p$ となる候補は $p=2,3,5,7$。$R=4/3$ を除く該当行では最小整数倍のノルムも $p$ なので、$p^{(r-1)/2}$ を除いた素数ノルムの場合に還元される。例外 $R=4/3$ では $p=3$ であり、$3P/2$ が $\alpha/3^{(r-1)/2}$ と回転・符号を除いて一致する。従って2上の素点では整で、他の素点でも $3P$ が整であるため整でなければならない。しかし $3P$ の回転代表の最小多項式は $X^4\pm3X^3+15X^2\pm36X+144$ の2種であり、$3P/2$ の体トレースは $\mp3/2$。回転は整数性を保存するので矛盾する。よってこの半径からの実現はない。逆は実現済みの座標を使えばよい。
+
+付値のみの判定では $v(p)=1$ として、全単元 $u$ に対する $v(\sigma_u\alpha)-r/2$ を求める。$r$ が奇数なら次のいずれか（符号は全ての $u$ に共通）。
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+$p$ & 許される関数\\
+\midrule
+2 & $0,\ \pm\chi_{-7}/2,\ \pm\chi_{-15}/2$\\
+3 & $0,\ \pm\chi_{-8}/2,\ \pm\chi_{-20}/2$\\
+5 & $\pm\chi_{-24}/2,\ \pm\chi_{-4}/4$\\
+7 & $\pm\chi_{-3}/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+ここで $\chi_D$ は原始二次指標。$r$ 偶数なら零関数であることが条件となる。これは素点付値が一致すれば商が1の冪根となる補題から従う。
+
+\section{指標和への応用}
+
+$\mathbb F_q$（$q=p^r$）の乗法群の生成元を $g$ とし、$\chi(g)=\zeta_{q-1}$ とする。非自明な乗法指標について
+
+\[
+G(\chi^a)=\sum_{x\ne0}\chi(x)^a\zeta_p^{\operatorname{Tr}_{\mathbb F_q/\mathbb F_p}(x)},\qquad
+J(\chi^a,\chi^b)=\sum_{x\ne0,1}\chi(x)^a\chi(1-x)^b
+\]
+
+と定義する。$a,b,a+b$ が $q-1$ を法として非零の場合、後者も絶対値 $\sqrt q$ を持つ。
+
+$q=p^r$、$m\mid(p^r-1)$、位数 $m$ の乗法指標 $\eta$ を取る。Stickelberger の公式により、適切な Teichmüller 指標の逆数の規約と素点の選択のもとで Gauss 和 $G(\eta^{-a})$ の付値関数は
+
+\[
+V(a,u)=\sum_{j=0}^{r-1}\left\{\frac{uap^j}{m}\right\}.
+\]
+
+ここで $\{x\}$ は小数部分であり、$a\not\equiv0\pmod m$。加法指標の選択による因子は1の冪根なので付値を変えない。Jacobi 和 $J(\eta^{-a},\eta^{-b})$ について、$a,b,a+b$ が法 $m$ で非零ならば Gauss–Jacobi の関係式から
+
+\[
+v(\sigma_u J)=V(a,u)+V(b,u)-V(a+b,u).
+\]
+
+参考：\href{https://arxiv.org/abs/2011.14528}{Momihara, Powers of Gauss sums in quadratic fields}, §2、\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf}{Conrad, Gauss and Jacobi sums}。Jacobi 和の式の各 $j$ の寄与は0または1、すなわち加算時に生じる繰り上がりである。付値はいずれも全く厳密な有理数として計算できる。
+
+$A=(p^r-1)a/m$ と書けば $V(a,u)=s_p([uA]_{p^r-1})/(p-1)$ でもある。$s_p$ は $p$ 進表示の数字の和、$[\cdot]_{p^r-1}$ は最小非負剰余。この等式は小数部分の巡回和を $p$ 進表示で書けば各数字が1回ずつ各桁に現れることから従う。従って逆定理の表とこれらの公式を合わせると、正多角形の交点から指標和を実現できるための必要十分条件は \textbf{指標の指数の桁和または繰り上がりの関係式} となる。
+
+\subsection{奇数拡大次数の絞り込み}
+
+$r$ が偶数の場合はどちらの指標和についても、全付値が一定であることが必要十分条件。これは指標和のある正整数乗が有理数であること（純粋な指標和）と同値である。$r$ が奇数の場合、付値関数は法 $m$ の単元の関数であるため、非定数の原始二次指標 $\chi_D$ に一致するなら $|D|\mid m$ である。実際、関数が2つの導手を法として因子化する場合、それらの最大公約数を法としても因子化する。$m\mid p^r-1$ と $r$ が奇数であることから以下の制約が得られる。
+
+\begin{itemize}
+\item $p=2$: $D=-15$ は除かれる（$2$ の法5での位数が4）。また Gauss 和の付値は整数なので一定値 $r/2$ も除かれる。
+\item $p=3$: $D=-8,-20$ は除かれる（$3$ の法8・5での位数は2・4）。
+\item $p=5$: $D=-24$ は除かれる（$5$ の法3での位数が2）。
+\item $p=7$: $D=-3$ は可能。
+
+\end{itemize}
+Jacobi 和の付値は整数なので、奇数 $r$ では一定値と $r/2\pm1/4$ の場合も除かれる。従って全ての候補は次の表で尽くされ、付値が該当する形と一致する場合には必ず実現できる。
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$p$ & 実現可能な Gauss 和の型 & 実現可能な Jacobi 和の型\\
+\midrule
+2 & $r/2\pm\chi_{-7}/2$ & $r/2\pm\chi_{-7}/2$\\
+3 & $r/2$ & —\\
+5 & $r/2\pm\chi_{-4}/4$ & —\\
+7 & $r/2\pm\chi_{-3}/2$ & $r/2\pm\chi_{-3}/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$m$ は Gauss 和では指標の正確な位数、Jacobi 和では2指標の位数の最小公倍数とする。$f=\operatorname{ord}_m(p)$、$s=r/f$ とする。上の式は周期 $f$ の和を $s$ 倍するので、$r/2$ からの偏差も $s$ 倍となる。奇数拡大次数の場合、Jacobi 和の最小の非零偏差は $1/2$ であり、従って実現可能な場合は必ず $r=f$。Gauss 和の偏差は $1/(2(p-1))$ の整数倍であり、$p=2,5$ の非純粋な場合も $s=1$（$p=5$ では $s$ は奇数で $2$ を割る）。$p=7$ の場合は $s=1,3$ が候補となる。次節で $s=3$ が必要であることを示す。
+
+\subsection{Gauss 和の偏差を決定する Bernoulli 和}
+
+$U_m=(\mathbb Z/m\mathbb Z)^\times$、$H=\langle p\rangle$、$|H|=f$ とする。Gauss 和の原始指標の $f$ 周期における中心化付値を
+
+\[
+F_m(u)=\sum_{h\in H}\left(\frac{[uh]_m}{m}-\frac12\right)
+\]
+
+と書く。原始二次指標 $\chi_D$ が $m$ を法として定義され、$\chi_D(p)=1$ ならば
+
+\[
+\sum_{u\in U_m}\chi_D(u)F_m(u)=f B_{1,\chi_m},\qquad B_{1,\chi_m}=\frac1m\sum_{u\in U_m}u\chi_D(u).
+\]
+
+これは各 $h$ の掛け算が単元群を置換すること、二次指標の和が0であることによる。$d=|D|$ とし、$B_{1,\chi_D}$ を原始指標の同様の和とすると
+
+\[
+B_{1,\chi_m}= B_{1,\chi_D}\prod_{\ell\mid m,\ \ell\nmid d}(1-\chi_D(\ell)),
+\]
+
+ただし積は素数 $\ell$ について取る。証明は包除原理による。まず $d$ の倍数の法に持ち上げて全剰余類の和（指標が0となるものも含む）を取っても、$\sum\chi_D=0$ であるため中心化した和は不変。次に新しい素数 $\ell$ の倍数を除く際、$u=\ell v$ と置くと除去項が $\chi_D(\ell)$ 倍の和となる。この操作を全ての新素数について行えば積を得る。
+
+3つの非純粋な候補の原始 Bernoulli 和は、剰余類の直接計算により
+
+\[
+B_{1,\chi_{-7}}=-1,\qquad B_{1,\chi_{-4}}=-\tfrac12,\qquad B_{1,\chi_{-3}}=-\tfrac13.
+\]
+
+従って $sF_m=\pm\delta\chi_D$（$\delta=1/2,1/4,1/2$）が成立するなら、新しい素数は全て二次体で惰性（$\chi_D(\ell)=-1$）であり、$k$ をその個数として
+
+\[
+\frac{\varphi(m)}{f}=\frac{s|B_{1,\chi_D}|}{\delta}2^k.
+\]
+
+$p=7$ では $s=1,3$ だったが、右辺が整数となるため $s=3$ が必要。3つの非純粋な場合は結局、全てについて $\varphi(m)/f=2^{k+1}$ を得る。この添字の制約は、指標の位数の素因数分解に直結する。
+
+原始指標の Gauss 和の冪が虚二次体に属する条件自体は Momihara の Theorem 1.6 で一般的な特徴づけが得られている。ここでの正多角形の制約は、虚二次体の選択と付値の偏差の大きさの両方を固定する。上の Bernoulli 和は後者を導くために使った。
+
+\subsection{無限系列}
+
+上の必要十分条件から次の無限系列を得る（各行で $a\ge1$）。
+
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+標数 $p$ & 指標の位数 $m$ & Gauss 次数 $r$ & Jacobi 次数 $r$ & 正多角形\\
+\midrule
+2 & $7^a$ & $3\cdot7^{a-1}$ & $3\cdot7^{a-1}$ & 14\\
+7 & $3^a$ & $3^a$ & $3^{a-1}$ & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+また $p=5,m=4,r=1$ では4次 Gauss 和が正20角形の例外型となる。これは第6節の具体例に対応する。
+
+証明。$\operatorname{ord}_{7^a}(2)=3\cdot7^{a-1}$、$\operatorname{ord}_{3^a}(7)=3^{a-1}$ は $v_7(2^3-1)=1$、$v_3(7-1)=1$ より従う（2項展開による位数の持ち上げ）。いずれも $H$ は $U_m$ の指数2部分群で、その2つの剰余類はそれぞれ $\chi_{-7}$、$\chi_{-3}$ の値で識別される。$F_m$ は剰余類ごとに一定で、$F_m(-u)=-F_m(u)$ により二次指標の定数倍となる。Bernoulli 和の公式から
+
+\[
+F_{7^a}(u)=-\tfrac12\chi_{-7}(u)\quad(p=2),\qquad F_{3^a}(u)=-\tfrac16\chi_{-3}(u)\quad(p=7).
+\]
+
+前者は $s=1$、後者は $s=3$ が必要十分。Jacobi 和では $a=b=1$ の中心化付値が $2F_m(u)-F_m(2u)$ である。$\chi_{-7}(2)=1$ と $\chi_{-3}(2)=-1$ より、どちらも $-\chi_D(u)/2$ となり $s=1$ で実現する。特に標数2では $G(\eta^2)=G(\eta)$（Frobenius 置換と絶対トレースの不変性）から $J(\eta,\eta)=G(\eta)$ が直接成立する。□
+
+これらは有限体の大きさと指標の位数が無限に増大しても、有理数倍と1の冪根の因子を除いて一定の幾何学的な交点に帰着する系列である。例えば $\mathbb F_{7^{27}}$ 上の位数27の Gauss 和は、$7^{13}$ で割った後に正6角形の二乗半径7の交点を回転したものになる。
+
+Gauss 和・Jacobi 和の探索はそれぞれ位数2000・120まで行った。逆定理の適用範囲にはこの探索による上限はない。
+
+\section{指標和と具体的な代数曲線}
+
+\path{2026-12-20-weil-gauss-jacobi-sums.py} では有限体を素体上の既約多項式の商として構成し、乗法群の生成元を実際に確認する。指標和を円分整数として評価し、幾何学的同種写像型の分類 における代表座標 $\alpha$ の $r$ 乗との回転・Galois 同値を判定した。\path{weil-coordinate-character-sums.csv} は以下の9つの各型の少なくとも1つの関係を与える。
+
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+素数 $p$ & 代表正多角形 & 有限体 & 指標和の種類と指数 & 指標の共通位数\\
+\midrule
+2 & 8 & $\mathbb F_4$ & $G(\chi)$ & 3\\
+2 & 14 & $\mathbb F_8$ & $J(\chi,\chi^2)$ & 7\\
+2 & 15 & $\mathbb F_{16}$ & $J(\chi,\chi^2)$ & 15\\
+3 & 6 & $\mathbb F_3$ & $G(\chi)$ & 2\\
+3 & 8 & $\mathbb F_9$ & $J(\chi,\chi)$ & 8\\
+3 & 20 & $\mathbb F_{81}$ & $J(\chi^4,\chi^4)$ & 20\\
+5 & 24 & $\mathbb F_{25}$ & $J(\chi,\chi)$ & 24\\
+5 & 20 & $\mathbb F_5$ & $G(\chi)$ & 4\\
+7 & 6 & $\mathbb F_7$ & $J(\chi^2,\chi^2)$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+ここで各行の $\chi$ は上で定義した $\chi(g)=\zeta_{q-1}$（最後の欄は実際に用いた指標の位数）であり、有限体・生成元・回転に必要な1の冪根・Galois 作用の指定はCSVを参照。拡大次数は等式を得るために選んだものであり、最適性は主張しない。すなわち全9型について、適切な有限体拡大における Frobenius 固有値は Gauss 和または Jacobi 和に、1の冪根の因子と Galois 作用を除いて一致した。
+
+Jacobi 和は Fermat 曲線の Frobenius 固有値を記述する（Weil の公式）。ここで採用した Jacobi 和の符号規約では、$m\mid q-1$ の Fermat 曲線 $X^m+Y^m=Z^m$ の固有値は、位数が $m$ を割り $\chi^a,\chi^b,\chi^{a+b}$ が全て非自明な指標の $-J(\chi^a,\chi^b)$。従って表の Jacobi 和の例は全て、有限体拡大および1の冪根の回転を許せば Fermat 曲線の Jacobian の単純因子として実現される。
+
+\subsection{正15角形と GF(16) の相対差集合}
+
+$\zeta=e^{2\pi i/15}$、$\alpha=-\zeta-\zeta^4+\zeta^5$ は正15角形の二乗半径2の円外交点の座標を回転したものである。
+
+$\mathbb F_{16}=\mathbb F_2[g]$ を $g^4+g+1=0$ によって定義する。この $g$ の位数は15である。相対トレース $T(x)=x+x^4$ に対して
+
+\[
+T(g)=1,\qquad\{x\in\mathbb F_{16}:T(x)=1\}=\{g,g^2,g^4,g^8\}.
+\]
+
+1つ目の関係と Frobenius の不変性から4点が得られ、$T:\mathbb F_{16}\to\mathbb F_4$ は非零線形写像なので各ファイバーは4点で尽くされる。
+
+比 $a\in\mathbb F_{16}^{\times}$ に対して $T(y)=T(ay)=1$ の同時解を数える。$a\in\mathbb F_4^\times$ なら $T(ay)=aT(y)$ であるから、$a=1$ の場合のみ4解、それ以外は0解。$a\notin\mathbb F_4$ なら2つの線形形式は一次独立（トレース対の非退化性、または $T((a-c)y)$ が全ての $y$ で0となり得ないことから従う）なので一意解が存在する。従って指数集合 $\{1,2,4,8\}\subset\mathbb Z/15$ は、部分群 $5\mathbb Z/15$ に関する相対差集合である。
+
+$S=\zeta+\zeta^2+\zeta^4+\zeta^8$ と置く。差集合の性質から
+
+\[
+S\bar S=4+\sum_{a\notin5\mathbb Z/15}\zeta^a=4.
+\]
+
+また $S+\bar S=\sum_{\gcd(k,15)=1}\zeta^k=1$。従って $S$ は $X^2-X+4$ の根であり、$\mathbb F_4$ 上の ordinary 楕円曲線の Frobenius とみなせる。
+
+\textbf{交点の座標との直接の恒等式。}
+
+\[
+\boxed{\alpha^2=\zeta^5\overline S.}
+\]
+
+実際、2辺の差を変数 $Z$ の多項式として表すと
+
+\[
+(-Z-Z^4+Z^5)^2-(Z^4+Z^3+Z+Z^{12})=(-Z^4-Z^3-Z)\Phi_{15}(Z).
+\]
+
+よって $\beta=\zeta^5\alpha$ と回転すれば、$\beta^2=\bar S$ となる。$S$ の上の二次式により $\beta$ の最小多項式は $X^4-X^2+4$（既約）である。従って $\beta$ に対応する $\mathbb F_2$ 上の単純な ordinary アーベル曲面は、Frobenius が $\bar S$ である $\mathbb F_4$ 上の楕円曲線の Weil 制限 $\operatorname{Res}_{\mathbb F_4/\mathbb F_2}E$ に同種写像である（Frobenius 多項式が $f_E(X^2)$ となるため）。これは有限幾何の相対差集合、正15角形の交点、有限体上の楕円曲線の間に成立する明示的な同一式である。
+
+\subsection{正20角形と Artin–Schreier 曲線}
+
+$\omega=e^{2\pi i/20}$、正20角形の二乗半径 $5/4$ の点を回転して2倍した代表
+
+\[
+\alpha=-1-\omega-\omega^3+\omega^4
+\]
+
+を取る（座標データ）。$i=\omega^5,\zeta_5=\omega^4$。$\mathbb F_5^\times$ の生成元2に $\chi(2)=i$ を対応させる。
+
+\textbf{4次 Gauss 和の明示的な等式。}
+
+\[
+G=G(\chi)=\zeta_5+i\zeta_5^2-\zeta_5^4-i\zeta_5^3.
+\]
+
+これは $\omega^{14}\sigma_3(\alpha)$ に等しい（$\sigma_3(\omega)=\omega^3$、および $\omega^{10}=-1$ を代入して確認できる）。従って同じ正多角形の交点の整数倍として $-G$ も得られる。
+
+また
+
+\[
+J(\chi,\chi)=-1-2i,
+\]
+
+Gauss–Jacobi の積の恒等式 $G(\chi)^2=J(\chi,\chi)G(\chi^2)$ と2次 Gauss 和 $G(\chi^2)^2=5$ から
+
+\[
+\boxed{G^4=5(-1-2i)^2=-15+20i.}
+\]
+
+従って $G$ の最小多項式は $X^8+30X^4+625$。既約性は、$\mathbb Q(i)$ で右辺 $5(-1-2i)^2$ の2つの5上の素点の付値が1と3（いずれも4と互いに素）であるため、4乗根を添加した次数が少なくとも4であることから従う。$\mathbb Q(G^4)=\mathbb Q(i)$ なので次数は8。
+
+5上の正規化付値は $G$ に対して $1/4,3/4$。4乗した Frobenius の中心体は $\mathbb Q(i)$ であり、5はこの体で分裂する。従って Honda–Tate の局所不変量は $1/4,3/4$、除法環の指数は4である。この4次元の単純因子が幾何学的にも単純であることは 幾何学的同種写像型の分類 の一般の議論により従う。
+
+\textbf{具体的な種数6の曲線。}
+
+$C$ を $\mathbb F_5$ 上の Artin–Schreier 曲線
+
+\[
+\boxed{y^5-y=x^4}
+\]
+
+の滑らかな射影モデルとする（種数 $(5-1)(4-1)/2=6$、無限遠には1点）。$\mathbb F_{5^r}$ 上の点数は加法指標の直交性によって
+
+\[
+\#C(\mathbb F_{5^r})=5^r+1+\sum_{u\in\mathbb F_5^\times}\sum_{j=1}^3G_{5^r}(\chi_r^j,\psi_{u,r})
+\]
+
+となる。ここで $\chi_r$ は norm による $\chi$ の持ち上げ、$\psi_{u,r}(z)=\zeta_5^{u\operatorname{Tr}(z)}$。実際非零の4乗への写像のファイバー数は $\sum_{j=0}^3\chi_r^j$ であり、$x=0$ の寄与と自明乗法指標の Gauss 和が相殺される。Hasse–Davenport の持ち上げ公式（\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf}{K. Conrad, Gauss and Jacobi sums}, Appendix A）より $G_{5^r}=(-1)^{r-1}G_5^r$。従って Frobenius 固有値は $-G_5(\chi^j,\psi_u)$、$j=1,2,3$, $u\in\mathbb F_5^\times$ の12個である。
+
+$j=1,3$ の8個は前節の4次 Gauss 和の共役、$j=2$ の4個は2次 Gauss 和 $\pm\sqrt5$ が各2個である。よって曲線の Jacobian の Frobenius 特性多項式は
+
+\[
+\boxed{(X^8+30X^4+625)(X^2-5)^2.}
+\]
+
+したがって正20角形の円外交点の整数倍は、この具体的な Artin–Schreier 曲線の Jacobian の幾何学的に単純な4次元因子の Frobenius 固有値になる。
+
+\subsection{普通アーベル曲面の具体的な種数2曲線}
+
+同じ目録の標準代表に対応する3つの ordinary アーベル曲面について、次の滑らかな種数2の超楕円曲線を得た。いずれも Jacobian が該当する同種写像類に属する。
+
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+基礎体 & 曲線のアフィン方程式 & $\#C(\mathbb F_p)$ & $\#C(\mathbb F_{p^2})$ & $\#\operatorname{Jac}(C)(\mathbb F_p)$\\
+\midrule
+$\mathbb F_2$ & $y^2+(1+x+x^3)y=x^4+x^5$ & 6 & 6 & 19\\
+$\mathbb F_3$ & $y^2=x+x^3+2x^4+x^5$ & 2 & 10 & 4\\
+$\mathbb F_5$ & $y^2=x^5+x^3+2x$ & 10 & 26 & 58\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+奇標数の2つの多項式は平方因子を持たず次数5である。標数2では $h=1+x+x^3$ が平方因子を持たず、$\gcd(h,f(h')^2+(f')^2)=1$ であることから有限部分は滑らか。無限遠の座標変換 $t=1/x,v=y/x^3$ のもとでも $h$ の最高次係数が1であるため2つの点は滑らかとなる。超楕円曲線の滑らかな射影モデルは種数2である。
+
+\path{2026-12-20-weil-curve-realizations.py} でこれらの個数を得た。\path{weil-ordinary-surface-curves.csv}。種数2の Frobenius 多項式は初めの2つの点数により決まるため、幾何学的同種写像型の分類 の各4次多項式と一致する。従って Honda–Tate の同種写像分類により、対応するアーベル曲面である。
+
+\section{有限証明書と再現手順}
+
+族ごとの幅の計算では $w^k\xi^j$ を整数対 $(k,j)$ として扱い、4弧の全24置換で $b=b_0+b_1,c=b_0,e=-b_3$ を構成する。分子の4項 $1,\zeta^b,-\zeta^c,-\zeta^e$ と逆指数の4項を掛け、分母 $2-\zeta^{c+e-b}-\zeta^{b-c-e}$ を有理円分基底に展開する。非平行な各候補について分母の1つの非零係数を選び、分子分母の全係数が有理比例するかを調べ、両者の支持の指数幅を求める。これで有限還元の係数比較を再現できる。
+
+各原始分母 $d$ では $0<a<b<c<d$ を列挙し、$\gcd(a,b,c,d)=1$ を課す。4端点の各一端を0に移す回転のうち辞書順最小の集合のみを取り、3つの弦への分割を調べる。平方半径の分子・分母の $\mathbb Z[Z]/(\Phi_d)$ での係数を $N_j,D_j$ とし、分母または分子が0の場合を除く。非零の $D_i$ を1つ選べば、全ての $j$ で $N_jD_i=D_jN_i$ となることが有理半径の必要十分条件である。有限体上の共役評価で候補を絞る場合にも素数性、根の位数、分母の非零性を確かめ、最後の判定は必ず整数円分環で行う。
+
+固定した第1弦 $(0,b)$ に対する係数は
+
+\[
+t=\frac{(\zeta^c-1)(\zeta^e-1)}{(\zeta^b-1)(\zeta^{c+e-b}-1)}.
+\]
+
+$(b,t)$ ごとに異なる第2弦をまとめ、1つの点について $k-1$ 本あれば重複度 $k$、各点を数える補正は $n/(2k)$。840の全約数に適用しMöbius反転を行う。座標 $1+t(\zeta^b-1)$ の有理係数の分母を払えば最小整数倍を得る。これらが全79弦対、40非零係数、32座標回転類に対応する。
+
+次表は幾何学的9型の代表最小多項式である。
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$p$ & 正多角形 & 最小多項式\\
+\midrule
+2 & 8 & $X^2+2X+2$\\
+2 & 14 & $X^2+X+2$\\
+2 & 15 & $X^4+3X^3+5X^2+6X+4$\\
+3 & 6 & $X^2+3X+3$\\
+3 & 8 & $X^2+2X+3$\\
+3 & 20 & $X^4-2X^3+2X^2-6X+9$\\
+5 & 24 & $X^4+4X^3+8X^2+20X+25$\\
+5 & 20 & $X^8+10X^7+45X^6+130X^5+305X^4$\\
+ &  & $\quad+650X^3+1125X^2+1250X+625$\\
+7 & 6 & $X^2+5X+7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+原始弦対、重複度係数、座標回転類、幾何学的型、指標和等式、曲線と逆構成の探索データを補足のCSVに収録する。射影同値の最大長については Fu（\cite{Fu}）の既知の定理を用いる。
+\begin{thebibliography}{99}
+\bibitem{II} roiban1344, Intersection points of regular-polygon line arrangements II: Galois conjugation and finite matrix groups, \href{https://github.com/roiban1344/regular-polygon-line-arrangements/tree/7354673b70eda639492b9c547f75772553763c50/papers/02-galois-orbits}{公開原稿}.
+\bibitem{IV} roiban1344, Galois signatures of chord intersections and Hodge characters of Fermat surfaces, \href{https://github.com/roiban1344/regular-polygon-line-arrangements/tree/7354673b70eda639492b9c547f75772553763c50/papers/04-fermat-characters}{公開原稿}.
+\bibitem{XI} roiban1344, Intersections over real cyclotomic fields and lifts of polygon vertex lines, \href{https://github.com/roiban1344/regular-polygon-line-arrangements/tree/7354673b70eda639492b9c547f75772553763c50/papers/11-cyclotomic-intersections}{公開原稿}.
+\bibitem{RS23} P. Ryckelynck and L. Smoch, Some new properties of cyclotomic cliques arrangements, \emph{Athens J. Sci.} 10 (2023), 209--230. \url{https://doi.org/10.30958/ajs.10-4-2}.
+\bibitem{RS26} P. Ryckelynck and L. Smoch, Simuorb: a new method for generating and describing the intersection points of clique-arrangements, \emph{Numer. Algorithms} (2026). \url{https://doi.org/10.1007/s11075-026-02414-8}.
+\bibitem{Aoki} N. Aoki, On some arithmetic problems related to the Hodge cycles on the Fermat varieties, \emph{Math. Ann.} 266 (1983), 23--54; erratum 267 (1984), 572.
+\bibitem{GW} T. Grubb and C. Wolird, Cyclotomic points and algebraic properties of polygon diagonals, \emph{Integers} 21 (2021), A40. \url{https://math.colgate.edu/~integers/v40/v40.pdf}.
+\bibitem{Fu} H. Fu, Projective equivalence for the roots of unity, \url{https://arxiv.org/abs/1905.01510}.
+\bibitem{HT} C.-L. Chai and F. Oort, An algebraic construction of an abelian variety with a given Weil number, 2015. \url{https://www2.math.upenn.edu/~chai/papers_pdf/weil-honda_v11.pdf}.
+\bibitem{Oort} F. Oort, Abelian varieties over finite fields, in \emph{Higher-Dimensional Varieties over Finite Fields}, 2008. \url{https://math.nyu.edu/~tschinke/books/finite-fields/final/05_oort.pdf}.
+\bibitem{Momihara} K. Momihara, Powers of Gauss sums in quadratic fields, \url{https://arxiv.org/abs/2011.14528}.
+\bibitem{Conrad} K. Conrad, Gauss and Jacobi sums (expository notes). \url{https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf}.
+\end{thebibliography}
+\end{document}

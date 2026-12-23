@@ -196,6 +196,10 @@ scripts/build-papers.sh papers/10-root-polytope-intersections/{en,ja} papers/11-
 
 The [claim index](../CLAIMS.md) identifies the symbolic proofs, finite computations and checked Lean lemmas separately. / [主張一覧](../CLAIMS.md) に証明、有限計算および形式化した補題を示す。
 
+## Papers XII and XIII
+
+See [Paper XII](../papers/12-cyclotomic-weil-numbers/README.md) and [Paper XIII](../papers/13-fermat-picard/README.md) for data, reproduction and the scope of the Lean proofs.
+
 ## Paper XV
 
 See [the paper and reproducible certificates](../papers/15-elementary-polygon-intersections/README.md).

@@ -1,0 +1,306 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,booktabs,mathtools,graphicx}
+\usepackage[margin=25mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Rational squared radii of polygon intersections\\ and cyclotomic Weil numbers}
+\author{roiban1344}
+\date{December 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the rational squared radii of the finite noncentral intersections of all vertex-line arrangements of regular polygons. There are thirteen values, arising from seventy-nine primitive chord-pair rotation classes. The proof combines the classifications of totally interior and totally exterior chord pairs with a finite exact calculation in cyclotomic rings. We also determine the least integral scaling of their coordinates. At prime squared absolute value the resulting Weil numbers fall into nine geometric isogeny types, including a geometrically simple fourfold in characteristic five. We characterize precisely which cyclotomic Weil numbers of arbitrary prime-power weight are realizable, up to rational scaling and rotation, by such intersections. The criterion is expressed in terms of normalized prime ideal valuations and yields applications to Gauss and Jacobi sums and explicit curves. A conductor bound reconstructs all incident chords from a cyclotomic coordinate.
+\end{abstract}
+\tableofcontents
+
+\section{Introduction and notation}
+Put $\mu_n=\{z:z^n=1\}$ and $E_n=\Q(\zeta_n+\zeta_n^{-1})$. We study the complete arrangement of lines through distinct elements of $\mu_n$, including exterior intersections, with the circumradius normalized to one. Throughout, an intersection means a finite point of at least two distinct lines, excluding the centre and vertices. Its squared radius is $R=P\bar P$. Its primitive order for a witnessing pair is the least common multiple of the orders of the ratios of the four endpoints. Rotations by roots of unity preserve the problem over the class of all polygons.
+
+The squared radii and their Galois orbits are studied by Ryckelynck and Smoch~\cite{RS23,RS26}. The classifications of totally interior and totally exterior pairs in Papers II and IV~\cite{II,IV} give a finite reduction of the rational-radius problem; the latter uses Aoki's classification of exceptional Fermat characters~\cite{Aoki}. The squared chord-length ratio theorem of the companion Paper XI~\cite{XI}, which builds on Grubb--Wolird~\cite{GW}, provides another link between radii and fields. We use these results to classify integral scalings and their realizable Weil numbers. The passage from Weil numbers to abelian varieties and the local dimension formulas are the classical Honda--Tate theory~\cite[Step 1]{HT} (see also~\cite[Theorems 1.2 and 9.2]{Oort}). The character-sum applications are compared with Momihara's results on powers of Gauss sums in quadratic fields~\cite{Momihara}.
+
+\section{Fields and recovery from a coordinate}
+The line through distinct unit roots $a,b$ has equation $P+ab\bar P=a+b$. For a nonparallel pair $(a,b),(c,e)$ this yields
+\begin{equation}\label{eq:radius}
+ \bar P=\frac{a+b-c-e}{ab-ce},\qquad R=\frac{|a+b-c-e|^2}{|ab-ce|^2}.
+\end{equation}
+After normalizing one endpoint to 1, the coordinate belongs to $\Q(\mu_d)$, where $d$ is the primitive order.
+
+\begin{theorem}\label{thm:trapezoid}
+For a nonrectangular cyclic trapezoid, put its endpoints in the form $1,x,y,xy$ by rotation and set $d=\lcm(\ord x,\ord y)$. The two finite nonparallel pairings yield reciprocal squared radii, and both generate the field
+\[
+ \Q(R)=E_{\ord(-x)}E_{\ord(-y)}.
+\]
+Its index in $E_d$ is two exactly when $\gcd(\ord(-x),\ord(-y))\le2$.
+\end{theorem}
+\begin{proof}
+The pairing $(1,x),(y,xy)$ in~\eqref{eq:radius} gives $R=|1+x|^2/|1+y|^2$, and interchanging $x,y$ gives its reciprocal. The roots $x,y$ are distinct up to inversion and neither equals $\pm1$ by nondegeneracy. The squared chord ratio theorem applies to $-x,-y$. Their common order is $2d$ when $d$ is odd, and $d$ or $d/2$ when $d$ is even, with the last case possible only if $d\equiv2\pmod4$. The maximal real field is $E_d$ in all three cases. The fixing group of the compositum consists of independent signs on the two orders, modulo global sign. These signs must agree on a common divisor greater than two and may vary independently otherwise. Both orders exceed two, giving exactly the asserted index.
+\end{proof}
+\begin{corollary}
+For every noncentral chord pair of primitive order $d$, with affine parameters $t,s$, one has $\Q(t,s,R)=E_d$. In the trapezoid case at least one of $\Q(t,s),\Q(R)$ equals $E_d$.
+\end{corollary}
+\begin{proof}
+For a nontrapezoidal pair this is the minimal coefficient field theorem of Paper XI. Suppose both fields of a trapezoid are proper. Theorem~\ref{thm:trapezoid} supplies a nontrivial fixing automorphism of the radius, with representative $\sigma(x)=x,\sigma(y)=y^{-1}$ after a global change of sign. The minimal coefficient field theorem identifies the coefficient field with the ratio of the parallel sides, so a representative of its nontrivial fixing automorphism $\tau$ acts by signs on $xy,x/y$. If these signs agree, then modulo global conjugation the only possible nontrivial action is the half-conductor sign twist when $4\mid d$ and the base differences are even. The ratio of the two base sines changes sign under this twist (the half-differences have opposite parity), so it is excluded. Thus we may take $\tau(xy)=xy$, $\tau(x/y)=y/x$. Commutativity gives $\sigma\tau(xy)=x/y=\tau\sigma(xy)=y/x$. Applying the same identity to $x/y$ gives $(xy)^2=1$. Both base products being self-inverse in this way forces a repeated endpoint or a central rectangle. This contradicts the hypothesis.
+\end{proof}
+For a kite $(1,-1,e^{i\theta},e^{-i\theta})$ the three squared radii are $\cos^2\theta$ and two equal exterior values $2/\cos^2\theta-1$ (one for each exterior pairing). Their field is $E_{\ord(e^{2i\theta})}$ when the configurations are nondegenerate.
+
+\begin{theorem}[Recovering chords]\label{thm:recover}
+Let $P\in\Q(\zeta_f)$, $P\ne0$, $|P|\ne1$. Every nondiameter through $P$ with endpoints in $\mu_\infty$ has endpoints in $\mu_{\lcm(f,6)}$. Allowing diameters, all endpoints are in $\mu_{\lcm(4f,6)}$.
+\end{theorem}
+\begin{proof}
+The equation $a+b-P-\bar Pab=0$ is a four-term relation over $\Q(\zeta_f)$. A proper zero subsum must be a pair and its two coefficient magnitudes must agree. Since $|P|\ne1$, this can happen only when $a+b=0$, the diameter case. For a nondiameter the relation is minimal, with the root 1 included. The conductor-reduction lemma of Paper XI applies over a complex cyclotomic coefficient field by the same extension-degree argument: an extra prime power of exponent at least two requires all terms to have the same residue, and a new prime of first exponent requires at least that prime many terms. Thus only the additional primes 2 and 3 are possible to first exponent. For a diameter, $a^2=P/\bar P$. A root of unity in $\Q(\zeta_f)$ has order dividing $2f$, so the diameter endpoints have orders dividing $4f$.
+\end{proof}
+The partner map $M_P(z)=(P-z)/(1-\bar Pz)$ is a nonsingular involution when $R\ne1$. Its two-cycles on the finite endpoint grid of Theorem~\ref{thm:recover} are precisely the witnessing lines. The algebraic involution identity has an accompanying Lean proof. Fu's projective-equivalence theorem~\cite[Theorem 3]{Fu} also bounds the number of incident chords by seven, since each contributes two distinct torsion points to a nontrivial projective map.
+
+\section{Complete rational-radius catalogue}\label{sec:radii}
+Write $\delta_d=[d\mid n]$. The least integral multiplier of a point means the least positive integer $m$ for which $mP$ is an algebraic integer.
+\begin{theorem}[Finite exact classification]\label{thm:radii}
+The rational squared radii of all intersections are exactly the thirteen entries in Table~\ref{tab:radii}. There are 79 primitive chord-pair rotation classes. For each radius, the number of distinct such points in the $n$-gon equals $n$ times the expression in the table, and all points of that radius have the indicated least integral multiplier.
+\end{theorem}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{r l r r}\toprule
+$R$ & Points divided by $n$ & $m$ & $m^2R$\\\midrule
+$1/4$ & $\delta_6$ &2&1\\
+$1/3$ & $\delta_6$ &3&3\\
+$1/2$ & $\delta_8+\delta_{12}-\delta_{24}$ &2&2\\
+$2/3$ & $\delta_{12}+2\delta_{15}$ &3&6\\
+$3/4$ & $\delta_{12}+2\delta_{20}+2\delta_{24}$ &2&3\\\midrule
+$5/4$ & $2\delta_{20}+2\delta_{24}$ &2&5\\
+$4/3$ & $2\delta_{30}$ &3&12\\
+$3/2$ & $\delta_{12}$ &2&6\\
+$5/3$ & $2\delta_{12}$ &3&15\\
+$2$ & $\delta_{12}+2\delta_{14}+4\delta_{15}-2\delta_{30}$ &1&2\\
+$5/2$ & $2\delta_{12}$ &2&10\\
+$3$ & $\delta_6+2\delta_8$ &1&3\\
+$7$ & $2\delta_6$ &1&7\\\bottomrule
+\end{tabular}
+\caption{Rational squared radii and their counts, with the unit circumradius convention.}
+\label{tab:radii}
+\end{table}
+\begin{proof}
+Rationality of $R$ forces every Galois conjugate of the pair to have the same position relative to the unit circle. The totally interior classification~\cite{II} gives a primitive denominator dividing 24 or 60, or a kite. In a kite $2\cos(2\theta)=4R-2$ is a rational algebraic integer, hence is one of $0,\pm1,\pm2$. Its primitive denominator divides 24. The totally exterior classification~\cite{IV} gives a finite catalogue of sporadic cases and three families of oriented four-arc signatures, up to permutation:
+\[
+ H=(2t,-t,1/2-t,1/2),\quad
+ J=(-3t,t,t+1/3,t+2/3),\quad
+ K=(4t,-2t,1/4-t,3/4-t).
+\]
+For any permutation $(b_0,b_1,b_2,b_3)$, the endpoints of the two lines have normalized angles $(0,b_0+b_1),(b_0,-b_3)$. Write $w=e^{2\pi i t}$ and let $\xi$ be a primitive $2$nd, $3$rd, or $4$th root for the respective families. In~\eqref{eq:radius}, the numerator and denominator are Laurent polynomials in $w$ over $\Q(\xi)$. Their values for all 24 permutations can be obtained by expanding the products of the four terms in the numerator. A coefficient comparison gives the following widths (maximum exponent minus minimum exponent of the union of the two supports), omitting identically parallel pairings.
+\[
+\begin{array}{c|ccc}
+ &H&J&K\\\hline
+\text{width}&4&6&8\\
+{[\Q(\xi):\Q]}&1&2&2\\
+\text{identically rational ratios}&0&0&0
+\end{array}
+\]
+Consequently if the value is rational and the pair is nonparallel, the difference of the numerator and that rational value times the denominator is a nonzero Laurent polynomial vanishing at $w$. If $h=\ord w$, clearing negative exponents gives $\varphi(h)\le4,12,16$ respectively. The bound $\varphi(h)\ge\sqrt{h/2}$ follows prime power by prime power, so all candidates are finite. The primitive order divides $\lcm(h,\ord\xi)$. Including the sporadic denominators from~\cite{IV} (which are at most 180) and the interior cases gives the following complete list of 42 candidates:
+\begin{multline*}
+4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,26,28,30,32,33,34,36,\\
+39,40,42,44,48,52,60,66,68,72,78,84,90,120,156,180.
+\end{multline*}
+The exact enumeration described in Appendix~\ref{app:algorithm} gives the 79 primitive pairs, with denominators $6,8,12,14,15,20,24,30,42$. Their least common multiple is 840. At a point of rational squared radius, fix one witnessing chord. Pairing this chord with every other line shows that the entire configuration lies in one coset of $\mu_{\gcd(n,840)}$; it cannot be represented by another coset, by the same argument. Consequently each point count scales by $n/\gcd(n,840)$ from that smaller polygon.
+
+To count in each divisor polygon, rotate one directed chord to $(1,\zeta^b)$ and group by the exact affine parameter on that chord. A point of multiplicity $k$ is counted $2k$ times in the anchored list after restoring all $n$ rotations. For each radius and multiplicity the divisor counts divided by $n$ are inverted by the divisor Möbius transform, giving the 40 nonzero coefficients supplied with the paper. Summing over multiplicity yields Table~\ref{tab:radii}. For integral scaling, the ring of integers is $\Z[\zeta_d]$; the least multiplier is the least common multiple of the rational denominators of the coordinate in its power basis. Rotations are multiplication by algebraic units. The same catalogue computes these multipliers and yields 32 coordinate rotation classes at their indicated radii. Thus every entry and its occurrence are certified.
+\end{proof}
+
+\section{Prime-norm Weil numbers and their geometric types}
+If $P\bar P$ is rational, every Galois conjugate of $P$ has the same absolute value since complex conjugation commutes with the Galois group of the cyclotomic field. Thus $\alpha=mP$ is a $q$-Weil number whenever $m^2R=q$ is a prime power. We use ``norm'' in this discussion for $\alpha\bar\alpha$, the squared absolute value.
+
+\begin{lemma}\label{lem:ideal}
+Two cyclotomic $p$-Weil numbers $\alpha,\beta$ in a common cyclotomic field differ by a root of unity exactly when their principal ideals agree. They represent geometrically isogenous simple factors exactly when these ideals agree up to Galois conjugation.
+\end{lemma}
+\begin{proof}
+Equal ideals give an algebraic unit $\alpha/\beta$ with all conjugates of absolute value one, hence a root of unity by Kronecker's theorem. The reverse is immediate. Over a finite field extension of degree $r$, Frobenius is the $r$th power of the original Weil number. The Honda--Tate correspondence therefore identifies geometric simple factors exactly when some positive powers of the two numbers are conjugate, equivalently when their quotient, after Galois conjugation, is a root of unity.
+\end{proof}
+
+\begin{theorem}[Geometric types]\label{thm:types}
+The intersection coordinates whose least integral multiplier yields prime norm produce 16 rotation classes and nine geometric isogeny types. The prime, representative polygon, slopes, dimension $g$ over $\F_p$, dimension $g_{\rm geom}$ of a geometric simple factor, and stable centre are as follows.
+\begin{center}
+\begin{tabular}{rrclll}\toprule
+$p$&Polygon&Slopes&$g$&$g_{\rm geom}$&Stable centre\\\midrule
+2&8 &$1/2$&1&1&$\Q$\\
+2&14&$0,1$&1&1&$\Q(\sqrt{-7})$\\
+2&15&$0,1$&2&1&$\Q(\sqrt{-15})$\\
+3&6 &$1/2$&1&1&$\Q$\\
+3&8 &$0,1$&1&1&$\Q(\sqrt{-2})$\\
+3&20&$0,1$&2&1&$\Q(\sqrt{-5})$\\
+5&24&$0,1$&2&1&$\Q(\sqrt{-6})$\\
+5&20&$1/4,3/4$&4&4&$\Q(i)$\\
+7&6 &$0,1$&1&1&$\Q(\sqrt{-3})$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+All normalized numbers can be compared in $L=\Q(\mu_{840})$, where their ideals are supported above $p$. In a cyclotomic field $\Q(\zeta_{p^a s})$, $p\nmid s$, put $\xi=\zeta_{p^a}$ and $\eta=\zeta_s$. If $a>0$, $\pi=1-\xi$ is a uniformizer at every prime above $p$ and $e=\varphi(p^a)$ is the ramification index. The distinct irreducible factors of $\Phi_s$ modulo $p$ distinguish the primes. For a prime-norm number the valuations of $\alpha$ in this uniformizer are between 0 and $e$. Since $\Phi_{p^a}(1-\pi)\equiv\pi^e\pmod p$, substitute $\xi=1-\pi$ and examine coefficients modulo $p$ through degree $e-1$ in each residue field defined by a factor of $\Phi_s$. The first nonzero coefficient gives the exponent; if all vanish the exponent is $e$. When $a=0$, reduction modulo each factor suffices. This exactly computes the valuation vectors. Galois acts by permuting the factors through $\eta\mapsto\eta^u$. Comparing vectors and independently comparing actual rotations gives the numbers 16 and 9 by Lemma~\ref{lem:ideal}.
+
+For the dimension calculation, in a field $L'$ containing a representative $\alpha$ take the least common multiple $r_0$ of the orders of those $\sigma(\alpha)/\alpha$ that are roots of unity. The stabilizer of $\alpha^{r_0}$ consists exactly of these $\sigma$, and no further positive power shrinks its field $K_{\rm st}$. For $K=\Q(\alpha)$ or $K_{\rm st}$ the local degree at a prime over $p$ is the order of the corresponding decomposition group in $L'$ divided by the order of its intersection with the subgroup fixing $K$. The Honda--Tate formula gives local invariants $s_v[K_v:\Q_p]\pmod1$ for the normalized slope $s_v$, and $1/2$ at a real place. If $e_K$ is the least common multiple of denominators of all invariants, the dimension is $[K:\Q]e_K/2$. Applying this at the two centre fields yields the table; once the centre and slopes stabilize, the simple factor remains simple over all extensions. The supplied exact polynomials and valuations verify this computation; the slopes can also be read independently from the $p$-adic Newton polygons of the minimum polynomials.
+\end{proof}
+For clarity, the nine representative minimum polynomials are displayed in Appendix~\ref{app:types}. An arbitrary rotation may change the isogeny class over the original finite field, while preserving its geometric simple factor. Likewise scaling by $p^k$ changes a prime-norm number into a $p^{2k+1}$-Weil number, whose slopes are $(k+s)/(2k+1)$. The geometrically simple dimension must then be computed using these new slopes.
+
+\section{Inverse characterization at every prime power}\label{sec:inverse}
+Call a cyclotomic Weil number $\alpha$ realizable if $c\xi\alpha$ is an intersection for some $c\in\Q^\times$ and $\xi\in\mu_\infty$.
+\begin{theorem}[Inverse theorem]\label{thm:inverse}
+Let $\alpha$ be a cyclotomic $p^r$-Weil number. If $r$ is even, it is realizable exactly when $\alpha/p^{r/2}$ is a root of unity. If $r$ is odd, it is realizable exactly when $p\in\{2,3,5,7\}$ and $\alpha/p^{(r-1)/2}$ agrees with one of the corresponding prime-norm representatives in Theorem~\ref{thm:types}, up to a root of unity and Galois conjugation.
+\end{theorem}
+\begin{proof}
+The squared radius of a realization is $c^2p^r$. For even $r$ the only rational square in Table~\ref{tab:radii} is $1/4$, with least integral multiplier 2 and resulting norm one. Conversely the hexagon has such an intersection. For odd $r$ the possible radii are $1/2,2$ for $p=2$, $1/3,3/4,4/3,3$ for $p=3$, $5/4$ for $p=5$, and $7$ for $p=7$. Except for $R=4/3$ the least integral multiplier gives norm $p$, proving the required reduction. In the remaining case $3P/2$ equals $\alpha/3^{(r-1)/2}$ up to sign and rotation, so it is integral at every prime over 2. It is integral at all other primes since $3P$ is integral. But the two rotation representatives of $3P$ have minimal polynomials $X^4\pm3X^3+15X^2\pm36X+144$ (with consistent signs from the exact catalogue). The trace of the corresponding $3P/2$ is $\mp3/2$, impossible for an algebraic integer. Rotation preserves integrality. This excludes the remaining radius. The converse follows from the representatives, and Galois conjugation preserves an incidence equation and the rational squared radius.
+\end{proof}
+
+The criterion can be evaluated using only local valuations. Fix a prime over $p$ in a common cyclotomic field containing the representatives and the number, normalize $v(p)=1$, and write $\sigma_u(\zeta)=\zeta^u$ for its units $u$. For even $r$ require $v(\sigma_u\alpha)=r/2$ for every $u$. For odd $r$ the following table lists the permitted functions $v(\sigma_u\alpha)-r/2$, with a common sign in each function and $\chi_D$ the primitive quadratic Kronecker character of discriminant $D$:
+\[
+\begin{array}{c|l}
+ p&\text{functions}\\\hline
+2&0,\ \pm\chi_{-7}/2,\ \pm\chi_{-15}/2\\
+3&0,\ \pm\chi_{-8}/2,\ \pm\chi_{-20}/2\\
+5&\pm\chi_{-24}/2,\ \pm\chi_{-4}/4\\
+7&\pm\chi_{-3}/2
+\end{array}
+\]
+Indeed the stable quadratic centre distinguishes the two slopes by its quadratic character. The supersingular types have constant slope $1/2$. Conversely the tabulated valuations ensure that the scaled number has the same ideal as a representative; at primes away from $p$ both elements are units. Lemma~\ref{lem:ideal} and Kronecker's theorem complete the equivalence. In particular this ensures the required $p$-integrality after division by $p^{(r-1)/2}$.
+
+\section{Applications to Gauss and Jacobi sums}
+Let $q=p^r$, $m\mid q-1$ and take a character $\eta$ of order $m$. For nontrivial multiplicative characters we set
+\[
+ G(\eta^a)=\sum_{x\ne0}\eta^a(x)e^{2\pi i\operatorname{Tr}(x)/p},\quad
+ J(\eta^a,\eta^b)=\sum_{x\ne0,1}\eta^a(x)\eta^b(1-x).
+\]
+For Jacobi sums assume also $a+b\not\equiv0\pmod m$. Stickelberger's formula, with a choice of prime and inverse Teichm\"uller character convention, gives
+\[
+\begin{aligned}
+ V(a,u)&=\sum_{j=0}^{r-1}\{uap^j/m\},\\
+ v(\sigma_u G(\eta^{-a}))&=V(a,u),\\
+ v(\sigma_u J(\eta^{-a},\eta^{-b}))&=V(a,u)+V(b,u)-V(a+b,u).
+\end{aligned}
+\]
+An additive-character conjugation contributes only a root of unity. These exact rational formulas and Theorem~\ref{thm:inverse} decide realization without evaluating the sums. Equivalently, writing $A=(q-1)a/m$, the Gauss sum valuation is the base-$p$ digit sum of $[uA]_{q-1}$ divided by $p-1$. The equality follows by cyclically permuting the digits via multiplication by $p$. Each Jacobi summand is a carry, either 0 or 1.
+
+In odd extension degrees, nonconstant quadratic profiles can factor through the units modulo $m$ only when their primitive conductor divides $m$. Together with $m\mid p^r-1$, the only possible Gauss profiles are $r/2\pm\chi_{-7}/2$ for $p=2$, $r/2$ for $p=3$, $r/2\pm\chi_{-4}/4$ for $p=5$, and $r/2\pm\chi_{-3}/2$ for $p=7$. Here constant half-integral valuations for $p=2$ are excluded because the Gauss valuations are integral. Jacobi valuations are integral in any characteristic, so of these only the profiles for $p=2,7$ can occur for Jacobi sums.
+
+Write $m$ for the exact order (joint order for a Jacobi sum), $f=\ord_m(p)$ and $s=r/f$. The valuations are $s$ times their values for $f$. For odd $r$, the integral Jacobi valuation forces $s=1$ whenever the profile is permitted. Gauss valuations belong to $(p-1)^{-1}\Z$; hence in the nonconstant cases $s=1$ for $p=2,5$, and $s=1$ or 3 for $p=7$.
+
+\subsection{Bernoulli sums and infinite families}
+Write $H=\langle p\rangle$, $F_m(u)=\sum_{h\in H}([uh]_m/m-1/2)$. For a primitive quadratic $\chi_D$ with conductor $d\mid m$ and $\chi_D(p)=1$, permutation of the units gives
+\[
+ \sum_{u\in U_m}\chi_D(u)F_m(u)=f B_{1,\chi_m},\qquad
+ B_{1,\chi_m}=B_{1,\chi_D}\!\prod_{\ell\mid m,\,\ell\nmid d}(1-\chi_D(\ell)).
+\]
+The product follows by lifting the complete residue sums and excluding multiples of the additional primes by inclusion--exclusion. The three primitive Bernoulli values for $D=-7,-4,-3$ are $-1,-1/2,-1/3$. If $sF_m=\pm\delta\chi_D$, where $\delta$ is respectively $1/2,1/4,1/2$, each new prime must be inert. With $j$ such primes one obtains $\varphi(m)/f=s|B_{1,\chi_D}|2^j/\delta$. For $p=7$ integrality forces $s=3$, and in each nonconstant Gauss case the index is $2^{j+1}$. Momihara~\cite[Theorem 1.6]{Momihara} treats the general quadratic-power condition; our geometric criterion fixes the field and the magnitude of the valuation deviation.
+
+For $a\ge1$ this gives the following infinite families; the Jacobi column refers to $J(\eta,\eta)$.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$p$&$m$&Gauss degree $r$&Jacobi degree $r$&Polygon\\\midrule
+2&$7^a$&$3\cdot7^{a-1}$&$3\cdot7^{a-1}$&14\\
+7&$3^a$&$3^a$&$3^{a-1}$&6\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed the orders lift from $v_7(2^3-1)=1$ and $v_3(7-1)=1$, so $H$ has index two. Its cosets are distinguished by $\chi_{-7}$ and $\chi_{-3}$. The Bernoulli formula and oddness give $F_{7^a}=-\chi_{-7}/2$ and $F_{3^a}=-\chi_{-3}/6$. Also $2F_m(u)-F_m(2u)=-\chi_D(u)/2$ for either family. This proves the entries. The quartic Gauss sum in characteristic five at $m=4,r=1$ is another case. Exhaustive searches with $m\le2000$ for Gauss sums and $m\le120$ for Jacobi sums yield additional examples, with their exact local profiles in the supplementary tables. These bounds concern the search; the inverse criterion has no bound on the order.
+
+\section{Explicit realizations by sums and curves}
+All nine geometric types have a character-sum realization after a suitable finite field extension. With $\chi(g)=\zeta_{q-1}$ for a chosen generator, one example for each is
+\begin{center}
+\begin{tabular}{rrll}\toprule
+$p$&Polygon&Field&Sum\\\midrule
+2&8&$\F_4$&$G(\chi)$\\
+2&14&$\F_8$&$J(\chi,\chi^2)$\\
+2&15&$\F_{16}$&$J(\chi,\chi^2)$\\
+3&6&$\F_3$&$G(\chi)$\\
+3&8&$\F_9$&$J(\chi,\chi)$\\
+3&20&$\F_{81}$&$J(\chi^4,\chi^4)$\\
+5&24&$\F_{25}$&$J(\chi,\chi)$\\
+5&20&$\F_5$&$G(\chi)$\\
+7&6&$\F_7$&$J(\chi^2,\chi^2)$\\\bottomrule
+\end{tabular}
+\end{center}
+Each equality is between the sum and a power of the normalized coordinate, up to conjugation and a root of unity. The exact certificates specify the field polynomial, generator, exponents, automorphism and rotation in a common cyclotomic power basis. One constructs the field by an irreducible polynomial, verifies the multiplicative generator, evaluates the sums in that basis, and compares integer coefficient vectors. This gives the displayed table without a numerical equality test. Jacobi sums with this sign convention occur with a minus sign in Frobenius eigenvalues of Fermat curves.
+
+\subsection{The pentadecagon and a relative difference set}
+Let $\zeta=\zeta_{15}$ and $\alpha=-\zeta-\zeta^4+\zeta^5$, one of the integral radius-2 coordinates. In $\F_{16}=\F_2[g]$, $g^4+g+1=0$, the element $g$ has order 15 and the relative trace to $\F_4$ has fibre $\{g,g^2,g^4,g^8\}$ over 1. For $a\in\F_{16}^\times$ the simultaneous equations $T(y)=T(ay)=1$ have 4 solutions for $a=1$, none for $a\in\F_4^\times\setminus\{1\}$, and 1 otherwise, since outside $\F_4$ the trace forms are independent. Therefore $\{1,2,4,8\}\subset\Z/15$ is a relative difference set modulo the subgroup $5\Z/15$. Let $S=\zeta+\zeta^2+\zeta^4+\zeta^8$. We get $S\bar S=4$ from the difference set counts. The exponents in $S$ and $\bar S$ partition the primitive residues modulo 15, whose sum of roots is $\mu(15)=1$, so $S+\bar S=1$, so $S$ is a root of $X^2-X+4$. Directly,
+\[
+ (-Z-Z^4+Z^5)^2-(Z^4+Z^3+Z+Z^{12})=(-Z^4-Z^3-Z)\Phi_{15}(Z),
+\]
+which gives $\alpha^2=\zeta^5\bar S$. Hence $\beta=\zeta^5\alpha$ satisfies $\beta^2=\bar S$, with irreducible polynomial $X^4-X^2+4$. Its abelian surface is isogenous over $\F_2$ to the Weil restriction of the elliptic curve over $\F_4$ having Frobenius $\bar S$, since the latter's Frobenius polynomial is $X^4-X^2+4$.
+
+\subsection{A geometrically simple fourfold in characteristic five}
+For $w=\zeta_{20}$, another representative is $\alpha=-1-w-w^3+w^4$. Set $i=w^5,\zeta_5=w^4$, and $\chi(2)=i$ on $\F_5^\times$. The quartic sum
+\[
+ G=\zeta_5+i\zeta_5^2-\zeta_5^4-i\zeta_5^3=w^{14}\sigma_3(\alpha)
+\]
+satisfies $J(\chi,\chi)=-1-2i$. The Gauss--Jacobi identity~\cite{Conrad} and the quadratic Gauss-square equality give $G^4=5(-1-2i)^2=-15+20i$. The two valuations in $\Q(i)$ at the primes over 5 are 1 and 3 for $G^4$. Consequently a fourth root has degree at least 4 over $\Q(i)$, and its minimal polynomial is $X^8+30X^4+625$, irreducible of degree 8. The stable centre is $\Q(i)$ with local invariant denominators 4, giving geometric dimension 4.
+
+Consider the smooth projective Artin--Schreier curve $C:y^5-y=x^4$ of genus 6, with one point at infinity. For $r\ge1$, additive character orthogonality and the four-to-one fourth-power map on its nonzero image give
+\[
+ \#C(\F_{5^r})=5^r+1+\sum_{u\in\F_5^\times}\sum_{j=1}^3G_{5^r}(\chi_r^j,\psi_{u,r}),
+\]
+where $\chi_r$ is lifted by norm and $\psi_{u,r}$ by trace. The trivial multiplicative sum cancels the contribution at $x=0$. The Hasse--Davenport lifting formula $G_{5^r}=(-1)^{r-1}G_5^r$ shows that the eigenvalues are $-G_5(\chi^j,\psi_u)$. Eight are conjugates of the negative quartic sum; the quadratic ones are $\pm\sqrt5$ twice each. Thus the Jacobian has characteristic polynomial
+\[
+ (X^8+30X^4+625)(X^2-5)^2.
+\]
+The first factor is the stated geometrically simple fourfold coming from a regular 20-gon.
+
+\subsection{Three ordinary surfaces as genus-two Jacobians}
+The other selected surface representatives in the table of types (with polygons 15,20,24 respectively) are realized by these smooth genus-two curves. The point counts determine the quartic Frobenius polynomial by the two Newton identities and reciprocity.
+\begin{center}\small
+\begin{tabular}{r l r r r}\toprule
+$p$&Equation&$\#C(\F_p)$&$\#C(\F_{p^2})$&$\#J(\F_p)$\\\midrule
+2&$y^2+(1+x+x^3)y=x^4+x^5$&6&6&19\\
+3&$y^2=x+x^3+2x^4+x^5$&2&10&4\\
+5&$y^2=x^5+x^3+2x$&10&26&58\\\bottomrule
+\end{tabular}
+\end{center}
+The odd-characteristic polynomials are squarefree of degree five, giving genus two. In characteristic two put $h=1+x+x^3,f=x^4+x^5$; $h$ is squarefree and $\gcd(h,f(h')^2+(f')^2)=1$. This checks all possible affine singularities; the leading term of $h$ gives two smooth points at infinity after $t=1/x,v=y/x^3$. The point counts follow by evaluating the equations on every field element over the first two extension degrees. Their Frobenius polynomials coincide with the corresponding entries in Appendix~\ref{app:types}, proving the isogeny assertions.
+
+\appendix
+\section{Exact radius enumeration}\label{app:algorithm}
+The following describes the finite proof of Theorem~\ref{thm:radii}. The accompanying source implements these steps with integer and rational arithmetic. In the family calculation represent a signed monomial by $(k,j)$ for $w^k\xi^j$. For each four-arc permutation set $b=b_0+b_1,c=b_0,e=-b_3$ in this representation; the numerator of~\eqref{eq:radius} is the product of the term list $(1,\zeta^b,-\zeta^c,-\zeta^e)$ and its reciprocal-exponent list. The denominator has terms $2,-\zeta^{c+e-b},-\zeta^{b-c-e}$. Reduce the coefficient powers of $\xi$ in the basis of $\Q(\xi)$. Compare the two Laurent coefficient tables, testing proportionality by one nonzero denominator coefficient and checking all remaining coefficients. Keep the union of their exponent supports to obtain the widths in the proof.
+
+For each candidate $d$ enumerate $0<a<b<c<d$ with $\gcd(a,b,c,d)=1$. Retain a four-endpoint set if its sorted exponent list is lexicographically minimal under the four rotations moving one endpoint to zero. Test all three pairings. In the quotient $\Z[Z]/(\Phi_d(Z))$, form the integer coefficient vectors $N,D$ of the numerator and denominator in~\eqref{eq:radius}, reducing exponents modulo $d$ first. Discard parallel pairs ($D=0$) and the centre ($N=0$). Choose a nonzero $D_i$; rationality is equivalent to $N_jD_i=D_jN_i$ for all $j$. The radius is $N_i/D_i$. The implementation may first reject candidates whose evaluations at two conjugate primitive roots in a finite field differ. The prime, root order and denominator nonvanishing are checked, and the final test is exact in the integer quotient, so this screening cannot reject a rational value.
+
+The complete list of 79 pairs, in the form $(d,b,c,e,R)$ for the pairing $(0,b),(c,e)$, is supplied as \path{rational-radius-primitive-pairs.csv}. The exact affine parameter for anchored lines is
+\[
+ t=\frac{(\zeta^c-1)(\zeta^e-1)}{(\zeta^b-1)(\zeta^{c+e-b}-1)}.
+\]
+Group the oriented anchored pairs by $(b,t)$, retaining distinct unordered second chords. With $k-1$ such second chords at a point, use the factor $n/(2k)$ from the proof. This gives the multiplicity counts at all divisors of 840 and their transform in \path{rational-radius-coefficients.csv}. The coordinate $1+t(\zeta^b-1)$ in the rational cyclotomic quotient also gives $m$ by clearing denominators. The coordinate classes with their least polynomials are in \path{rational-radius-coordinate-classes.csv}.
+
+\section{Prime-norm representative polynomials}\label{app:types}
+\begin{center}\small
+\begin{tabular}{rrl}\toprule
+$p$&Polygon&Minimal polynomial of representative\\\midrule
+2&8&$X^2+2X+2$\\
+2&14&$X^2+X+2$\\
+2&15&$X^4+3X^3+5X^2+6X+4$\\
+3&6&$X^2+3X+3$\\
+3&8&$X^2+2X+3$\\
+3&20&$X^4-2X^3+2X^2-6X+9$\\
+5&24&$X^4+4X^3+8X^2+20X+25$\\
+5&20&$X^8+10X^7+45X^6+130X^5+305X^4$\\
+&&$\quad+650X^3+1125X^2+1250X+625$\\
+7&6&$X^2+5X+7$\\\bottomrule
+\end{tabular}
+\end{center}
+The full coordinate expressions, slope multiplicities, stable field polynomials and finite-extension degrees are in \path{weil-coordinate-geometric-types.csv}. The character-sum certificates, genus-two models and exact profile searches are contained in \path{weil-coordinate-character-sums.csv}, \path{weil-ordinary-surface-curves.csv}, \path{inverse-gauss-orders.csv}, and \path{inverse-jacobi-characters.csv}.
+
+\begin{thebibliography}{99}
+\bibitem{II} roiban1344, Intersection points of regular-polygon line arrangements II: Galois conjugation and finite matrix groups, \href{https://github.com/roiban1344/regular-polygon-line-arrangements/tree/7354673b70eda639492b9c547f75772553763c50/papers/02-galois-orbits}{Paper repository}.
+\bibitem{IV} roiban1344, Galois signatures of chord intersections and Hodge characters of Fermat surfaces, \href{https://github.com/roiban1344/regular-polygon-line-arrangements/tree/7354673b70eda639492b9c547f75772553763c50/papers/04-fermat-characters}{Paper repository}.
+\bibitem{XI} roiban1344, Intersections over real cyclotomic fields and lifts of polygon vertex lines, \href{https://github.com/roiban1344/regular-polygon-line-arrangements/tree/7354673b70eda639492b9c547f75772553763c50/papers/11-cyclotomic-intersections}{Paper repository}.
+\bibitem{RS23} P. Ryckelynck and L. Smoch, Some new properties of cyclotomic cliques arrangements, \emph{Athens J. Sci.} 10 (2023), 209--230. \url{https://doi.org/10.30958/ajs.10-4-2}.
+\bibitem{RS26} P. Ryckelynck and L. Smoch, Simuorb: a new method for generating and describing the intersection points of clique-arrangements, \emph{Numer. Algorithms} (2026). \url{https://doi.org/10.1007/s11075-026-02414-8}.
+\bibitem{Aoki} N. Aoki, On some arithmetic problems related to the Hodge cycles on the Fermat varieties, \emph{Math. Ann.} 266 (1983), 23--54; erratum 267 (1984), 572.
+\bibitem{GW} T. Grubb and C. Wolird, Cyclotomic points and algebraic properties of polygon diagonals, \emph{Integers} 21 (2021), A40. \url{https://math.colgate.edu/~integers/v40/v40.pdf}.
+\bibitem{Fu} H. Fu, Projective equivalence for the roots of unity, \url{https://arxiv.org/abs/1905.01510}.
+\bibitem{HT} C.-L. Chai and F. Oort, An algebraic construction of an abelian variety with a given Weil number, 2015. \url{https://www2.math.upenn.edu/~chai/papers_pdf/weil-honda_v11.pdf}.
+\bibitem{Oort} F. Oort, Abelian varieties over finite fields, in \emph{Higher-Dimensional Varieties over Finite Fields}, 2008. \url{https://math.nyu.edu/~tschinke/books/finite-fields/final/05_oort.pdf}.
+\bibitem{Momihara} K. Momihara, Powers of Gauss sums in quadratic fields, \url{https://arxiv.org/abs/2011.14528}.
+\bibitem{Conrad} K. Conrad, Gauss and Jacobi sums (expository notes). \url{https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf}.
+\end{thebibliography}
+\end{document}

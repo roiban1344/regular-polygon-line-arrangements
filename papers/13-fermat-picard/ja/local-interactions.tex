@@ -1,0 +1,46 @@
+\section{半正則位数における局所相互作用と Picard 数の分布}
+\label{sec:interactions}
+
+共通の奇数 Frobenius 位数 $f$ を固定し、各 $\ell^a\parallel n$ で $p$ の位数が $f$ となる半正則の場合を考える。$K=\mathbb Q(\zeta_f)$、$\mathcal O=\mathbb Z[\zeta_f]$ とおく。前節の最大公約数による補正を円分整数
+\[
+ R_{ijk}=1+\zeta_f^i-\zeta_f^j-\zeta_f^k,
+ \qquad \{0,i\}\ne\{j,k\}
+\]
+のイデアルで表す。多重集合として等号を判定する。奇数位数の複素1の冪根は Sidon 集合なので $R_{ijk}\ne0$ である。半正則性により $\Phi_f(p)\equiv0\pmod n$ であり、評価写像 $\mathcal O\to\mathbb Z/n\mathbb Z$ の核を $\mathfrak n_p=(n,\zeta_f-p)$ と書ける。各素数 $\ell\mid n$ は完全分裂し、Hensel 持ち上げにより $\mathfrak n_p=\prod_{\ell^a\parallel n}\mathfrak l_{p}^a$。加えたイデアルの商は $\mathbb Z/(n,R_{ijk}(p))\mathbb Z$ であるから、補正 $D=\rho^{\rm gen}_{n,f}-\rho_{n,p}$ は
+\[
+ \rho^{\rm gen}_{n,f}=1+3(n-1)[n-2+(f-1)(f-3)],\qquad
+ D=3\sum_{R}\big(N(\mathfrak n_p+(R))-1\big).
+\]
+ここで和は非自明な順序付き正規化3つ組にわたる。
+
+\paragraph{局所付値からの有限復元。}
+$G_f=(\mathbb Z/f\mathbb Z)^\times$ とし、完全分裂素数 $\ell$ 上で基準原始 $f$ 乗根の $\ell$ 進持ち上げ $\xi_\ell$ を固定する。局所標数の選択を $p\equiv\xi_\ell^{u_\ell}\pmod{\ell^a}$ と書く。
+回転・対内交換・対の交換、および Galois 作用の軌道で $R$ の代表を選び、順序付き3つ組の重みを $w_R$、Galois 安定化群を $K_R$ とする。両対が互いに素なら $w_R$ は4成分相異なる場合8、片方重複の場合4、双方重複の場合2となる。共通成分がある関係の非零差のノルムの素因子は $f$ を割り、完全分裂素数では補正に寄与しない。$v_{R,\ell}(u)=v_\ell(R(\xi_\ell^u))$ とすると
+\[
+ \sum_{u\in G_f}v_{R,\ell}(u)=v_\ell(|N_{K/\mathbb Q}(R)|),\qquad
+ \frac D3=\sum_R\frac{w_R}{|K_R|}\sum_{u\in G_f}
+ \left(\prod_{\ell^a\parallel n}\ell^{\min(a,v_{R,\ell}(u u_\ell))}-1\right).
+\]
+付値の合計がノルム付値に一致するため、例外素数と必要な Hensel 精度を先に有限決定できる。すべての $R,u$ にわたる最大付値 $m_\ell$ によって $M_f=\prod_\ell\ell^{m_\ell}$ を定めると、補正は $\gcd(n,M_f)$ と局所選択だけで決まる。
+
+\paragraph{分散の直交分解。}
+局所選択 $u_\ell$ を独立一様とし、$g_{R,\ell}(u)=\ell^{\min(a,v_{R,\ell}(u))}$、その平均を $m_{R,\ell}$、中心化を $\widetilde g_{R,\ell}$ と書く。$D-\mathbb E D=3\sum_{I\ne\varnothing}F_I$ と展開すると
+\[
+ F_I=\sum_R\frac{w_R}{|K_R|}
+ \left(\prod_{\ell\notin I}m_{R,\ell}\right)
+ \sum_{u\in G_f}\prod_{\ell\in I}\widetilde g_{R,\ell}(uu_\ell).
+\]
+1変数の項は Galois 和で消え、$I\ne J$ の項の積は対称差に含まれる変数で平均すると0となる。従って
+\[
+ \operatorname{Var}(D)=9\sum_{|I|\ge2}\mathbb E[F_I^2].
+\]
+すべての局所根の選択に対して Picard 数が一定となることと、全相互作用の分散寄与が0となることが同値である。
+
+平方自由な $n$ の場合、$L_\ell^{(u_\ell)}$ を局所根のもとで消える非自明な順序付き関係の集合とすると
+\[
+ \frac{D}{3}=\sum_{I\ne\varnothing}\left(\prod_{\ell\in I}(\ell-1)\right)
+ \left|\bigcap_{\ell\in I}L_\ell^{(u_\ell)}\right|.
+\]
+素数冪では $\ell^{\min(a,v)}-1=\sum_{1\le b\le\min(a,v)}\varphi(\ell^b)$ に置き換えることで同じ展開ができる。非中心化の共通部分の項が正となり得る最高次数は、同一関係のノルムに現れる $n$ の完全分裂素因子の最大個数である。これは中心化した分散項の非零次数の上限を与える。必要性はノルムの分解、十分性は局所根の独立な選択と CRT による。対の相互作用だけがある場合には局所成分を頂点、相互作用する素数対を辺とする。森では辺の比 $u_j u_i^{-1}$ が独立一様（基点の値と全辺の比が全頂点の値を一意に決める）であり、その補正分布を畳み込める。一般のグラフでは各巡回路の比の積が1である条件が残る。
+
+奇数位数101以下の局所付値を計算した。例えば $f=25,n=6115651=101\cdot151\cdot401$ では3素数相互作用の分散は $11080800000000$、2素数の寄与の合計は $2378196000000$ となり、3素数による相互作用は全分散の約82.33\% を占める。補足データは \path{semiregular-relation-orbits.csv}、\path{semiregular-interaction-moments.csv} 等である。再現コード \path{2026-12-20-semiregular-interaction-moments.py} で、全相対根の直接分布と局所相関から求めた分散を照合する。
