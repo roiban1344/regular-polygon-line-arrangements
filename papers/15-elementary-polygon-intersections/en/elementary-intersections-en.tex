@@ -1,0 +1,830 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,mathtools,array}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{placeins}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{An elementary derivation of intersection formulas\ for regular polygons\\[.6ex]
+{\large Closed direction chains, incenters and excenters, and chord counts}}
+\author{roiban1344}
+\date{December 2026}
+\hypersetup{pdftitle={An elementary derivation of intersection formulas for regular polygons},pdfauthor={roiban1344}}
+\newcommand{\fig}[3]{\begin{figure}[!htbp]\centering
+\includegraphics[width=.98\linewidth,height=#3\textheight,keepaspectratio]{../figures/#1.pdf}
+\caption{#2}\label{fig:#1}\end{figure}}
+\emergencystretch=2em
+\setcounter{tocdepth}{1}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{.86}
+\renewcommand{\bottomfraction}{.76}
+\renewcommand{\textfraction}{.10}
+\renewcommand{\floatpagefraction}{.75}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count the finite intersection points of the lines joining pairs of vertices of a regular polygon, inside and outside its circumcircle. A common derivation yields the known interior formula of Poonen and Rubinstein and the exterior formula obtained earlier in this series. The main lemma states that a closed chain of equal unit steps in the directions of a regular $n$-gon remains closed when its direction indices are multiplied by any integer coprime to $n$. We prove this using prime-length cyclic selections of steps and the avoidance of finitely many prime divisors. Ceva's theorem gives a product of chord lengths for three-line concurrence. Doubling and tripling then give a short classification when $6\nmid n$. The general case reduces to replacing edges of regular polygons by short closed direction chains. Exact rational arc counts produce all coefficients. The principal two-parameter configurations arise from reflection in a diameter and the four angle-bisector centers of a triangle. Ptolemy's theorem explains certain one-parameter families. A power-of-a-point and similarity construction reduces exterior pencils of arbitrary size to interior triple intersections on a fixed chord. The entire exterior coefficient table is obtained by grouping the interior triples by three initial arcs. We provide exact catalogues, signed counting contributions, an independent arithmetic checker and Lean formalizations of several constituent lemmas.
+\end{abstract}
+\noindent\textbf{Keywords:} regular polygons, concurrence, closed polygonal chains, Ceva's theorem, direction substitution.
+{\small\tableofcontents}
+
+\section{Problem and results}
+
+Let $\Gamma$ be the circumcircle of a regular $n$-gon ($n\ge3$), with center $O$ and radius $R$. Draw every line joining two distinct vertices. Discard the original vertices and points at infinity. Let $I(n)$ and $X(n)$ denote the numbers of finite intersection points inside and outside $\Gamma$, respectively. Interior points are intersections of diagonals inside the polygon. Write $\delta_d=1$ if $d\mid n$, and $\delta_d=0$ otherwise.
+
+\fig{intersection-types}{An interior intersection $P$ and an exterior intersection $Q$ formed by four vertices of a regular decagon. Dashed lines extend the chords.}{.28}
+
+\begin{theorem}[The two formulas]\label{thm:formulas}
+The interior count is
+\[
+\begin{aligned}
+I(n)={}&\binom n4+\frac{-5n^3+45n^2-70n+24}{24}\delta_2-\frac32n\delta_4\\
+&+\frac{-45n^2+262n}{6}\delta_6+n\bigl(42\delta_{12}+60\delta_{18}+35\delta_{24}\\
+&\qquad-38\delta_{30}-82\delta_{42}-330\delta_{60}-144\delta_{84}\\
+&\qquad-96\delta_{90}-144\delta_{120}-96\delta_{210}\bigr).
+\end{aligned}
+\]
+The exterior count is
+\[
+\begin{aligned}
+X(n)={}&\frac{n(n-1)(n-3)(2n-7)}{24}-\frac{n(3n^2-32n+53)}{8}\delta_2\\
+&-\frac72n\delta_4+n\left(71-\frac{25n}{2}\right)\delta_6
++n\bigl(74\delta_{12}+108\delta_{18}+68\delta_{24}\\
+&\qquad-40\delta_{30}-104\delta_{42}-546\delta_{60}-240\delta_{84}\\
+&\qquad-144\delta_{90}-240\delta_{120}-144\delta_{210}\bigr).
+\end{aligned}
+\]
+At most seven lines pass through any finite nonvertex intersection other than the center.
+\end{theorem}
+
+For odd $n$, all divisor indicators appearing in both formulas vanish, leaving only the first term.
+
+Poonen and Rubinstein~\cite{PR} established the interior formula and classified the interior configurations of three chords. Their Theorem 3 and Lemma 4, on minimal vanishing sums of at most twelve terms and on reflection-stable decompositions, correspond to Section 6 below. Heineken~\cite{HeinekenI,HeinekenII} and Rigby~\cite{Rigby} studied diagonal concurrence, including the simplicity of nonvertex intersections for odd polygons. Sidorenko~\cite{Sidorenko} gives the odd-degree counts including exterior intersections. The even-degree exterior formula was obtained in Paper I of this series~\cite{I}. Fu's theorem on projective equivalence of roots of unity~\cite{Fu} gives the bound fourteen on the size of a nontrivial equivalent pair of point sets. The chord involution of a circle with respect to a finite point other than the center is a nontrivial projective transformation, with reflection composed if necessary to preserve orientation. Thus $k$ concurrent chords give equivalent point sets of length $2k$. The bound of seven is consequently known on both sides of the circle.
+
+The contribution here is a common derivation from a chord-length condition, using an elementary proof of direction substitution by avoiding finitely many primes and reconstructing the finite catalogue from its geometric building blocks. Sections 5 and 9 relate the principal counting families to elementary constructions. The finite enumeration uses exact arithmetic and is part of the proof.
+
+\section{The three-chord concurrence condition}
+
+Take six distinct points $A,B,C,D,E,F$ on a circle and the lines $AD,BE,CF$. For interior concurrence their circular order can be chosen as $A,B,C,D,E,F$. For exterior concurrence, the two tangent points from the common point divide the circle into two arcs. Each secant has one endpoint on each arc, and their order along the second arc reverses the order along the first. Hence the circular order can be chosen as $A,B,C,F,E,D$. Three parallel chords also have this nested order.
+
+\fig{cyclic-order}{The two circular orders. The arc labels are used in Section 7.}{.28}
+
+\begin{lemma}[Chord-length criterion]\label{thm:concurrence}
+Under either of these circular orders, the three lines are concurrent or all parallel if and only if
+\begin{equation}\tag{2.1}\label{eq:ceva}
+AB\cdot CD\cdot EF=BC\cdot DE\cdot FA.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $d_\ell(T)$ for the signed perpendicular distance from $T$ to a line $\ell$. The sign orientation can be chosen independently for each line. In Figure~\ref{fig:ceva-distance}, the inscribed-angle theorem and similarity of right triangles give $CH=AC\cdot CD/(2R)$. Applying the same argument to the other distances gives
+\[
+\begin{aligned}
+\left|\frac{d_{AD}(C)}{d_{AD}(E)}\right|&=\frac{AC\cdot CD}{AE\cdot DE},&
+\left|\frac{d_{CF}(E)}{d_{CF}(A)}\right|&=\frac{CE\cdot EF}{CA\cdot FA},\\
+\left|\frac{d_{EB}(A)}{d_{EB}(C)}\right|&=\frac{EA\cdot AB}{EC\cdot BC}.
+\end{aligned}
+\]
+Multiplication cancels the three sides of triangle $ACE$. All three signed ratios are negative in the interior order, while only the $EB$ ratio is negative in the exterior order. Equation~\eqref{eq:ceva} is therefore equivalent to the signed product being $-1$.
+
+For clarity, the algebraic part of signed Ceva can be proved using triangle area weights. Assign weights $x,y,z$ to $A,C,E$, respectively. The three line conditions have the form
+\[
+ay+bz=0,\qquad cz+dx=0,\qquad ex+fy=0,
+\]
+where $(a,b),(c,d),(e,f)$ are the three signed distance pairs above. All coefficients are nonzero. A nonzero solution exists exactly when $ace=-bdf$: choose $y=1,z=-a/b,x=ac/(bd)$, or in the reverse direction note that $y=0$ would force $z=x=0$. If $x+y+z\ne0$, normalization to sum one gives the finite common point represented by signed triangle area ratios. If $x+y+z=0$, the nonzero directed segment $y\overrightarrow{AC}+z\overrightarrow{AE}$ is parallel to each of the three lines, since its signed distance increment for each line is zero. This also proves the criterion for parallel chords.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.57\linewidth,height=.28\textheight,keepaspectratio]{../figures/ceva-distance.pdf}
+\caption{The distance ratios in triangle $ACE$. The perpendiculars $CH,EK$ are obtained from chord lengths by the inscribed-angle theorem and similarity.}\label{fig:ceva-distance}
+\end{figure}
+
+Consider the orientation-preserving similarities fixing the center. Add two such maps by forming the parallelogram sum of the images of a directed segment, and multiply them by composition. These operations commute with rotation and scaling. A map is determined by the image of a single nonzero directed segment; hence the sum is another similarity or the zero map, and every nonzero map is invertible. The operations obey commutativity and distributivity. This field of similarities is isomorphic to the complex field. We will use its operations in their geometric form.
+
+Let $\rho$ denote one step of rotation of the regular polygon, and let $a,b,c,d,e,f$ be the indices of its six vertices. Define
+\[
+U=(\rho^{b-a},\rho^{d-c},\rho^{f-e}),\qquad
+V=(\rho^{b-c},\rho^{d-e},\rho^{f-a}).
+\]
+The two products are equal to a common rotation $t$. For a triple $U$ put $H(U)=\prod_i(1-u_i)$. The scale of $1-\rho^j$ is the chord length in units of the radius: in Figure~\ref{fig:rotation-chord}, it sends $OA$ to $OT$, a translate of $BA$. The radius through the midpoint of the arc is perpendicular to the chord, so its rotation angle is $\pi j/n-\pi/2$ for $0<j<n$ and $\pi j/n+\pi/2$ for $-n<j<0$, modulo $2\pi$.
+
+\fig{rotation-chord}{The difference $1-\rho^j$ as a directed chord. Its rotation angle is determined by the radius through the midpoint of the arc.}{.28}
+
+The sums of the original rotation angles in the two triples coincide. With differences taken in $(-n,n)$ along the specified orders, the interior triples have zero and two negative differences, respectively, and the exterior triples both have one. The rotation angles of $H(U)$ and $H(V)$ consequently coincide modulo $2\pi$. Lemma~\ref{thm:concurrence} is equivalent to
+\begin{equation}\tag{2.2}\label{eq:product}
+ H(U)=H(V),\qquad u_1u_2u_3=v_1v_2v_3=t.
+\end{equation}
+Distinct endpoints ensure $H(U)\ne0$.
+
+\section{Substitution of directions in a closed chain}
+
+\begin{theorem}[Direction substitution]\label{thm:substitution}
+Let a closed chain of equal unit steps use the directions of a regular $n$-gon. Multiplying every direction index by an integer coprime to $n$ preserves closure.
+\end{theorem}
+
+\fig{rotation-substitution}{A six-step closed chain in directions modulo 30, and the chain obtained by multiplying all direction indices by 7.}{.28}
+
+\subsection{Choosing a prime number of steps}
+
+Write $u_j$ for a unit directed segment in direction $j$ and $\Delta(X)$ for the displacement of a chain $X$. Give every step a distinct label, even when two directions agree, and write the step with label $i$ as $\epsilon_i u_{j_i}$, $\epsilon_i=\pm1$. Let $D_m$ multiply direction indices by $m$ and preserve the signs.
+
+For an odd prime $p$, choose an ordered list of $p$ step labels, with repetitions allowed. Each selection produces a unit step by composing the rotations, with index $j_{i_1}+\cdots+j_{i_p}$ and sign $\epsilon_{i_1}\cdots\epsilon_{i_p}$. Fixing the first $p-1$ labels and varying the last gives a rotated copy of the original chain, possibly reversed in sign. Thus all selections together make a closed chain if $X$ closes.
+
+Group the selections by cyclic shifts of the labels. The constant selections give the steps $\epsilon_i u_{pj_i}$, because $p$ is odd. All other orbits contain $p$ identical directed steps. Taking one step from every orbit of length $p$ defines a chain $Y$. Rearranging the steps gives
+\begin{equation}\tag{3.1}\label{eq:prime-divisibility}
+\Delta(D_p(X))=-p\Delta(Y).
+\end{equation}
+
+\fig{prime-orbits}{Cyclic orbits of three step labels. Every nonconstant orbit supplies three identical directed steps.}{.28}
+
+\subsection{Avoiding finitely many exceptional primes}
+
+\begin{lemma}[Divisibility of a displacement]\label{thm:finite-exceptions}
+Let $L$ be the set of displacements obtained by joining signed integer numbers of unit steps from finitely many directions. For every nonzero $v\in L$ there is a positive integer $B_v$ such that $v=bw$, for a positive integer $b$ and $w\in L$, implies $b\mid B_v$.
+\end{lemma}
+\begin{proof}
+If the current directions admit a nontrivial integer closure relation, select a direction occurring with a nonzero count. After reversal of signs if necessary, $q>0$ copies of that step can be replaced by a path using the other directions. Joining $q$ copies of any chain then allows that direction to be eliminated by this replacement. Each operation removes a direction, so after finitely many operations no nontrivial integer closure relation remains among the surviving directions. Let $A>0$ be the product of the multipliers. For every $w\in L$, $Aw$ now has a unique integer-count representation in these directions, for two distinct representations would give a nontrivial closure relation.
+
+Choose a nonzero coefficient $c$ in the representation of $Av$ and set $B_v=|c|$. If $v=bw$, the equality $Av=bAw$ and uniqueness imply $b\mid c$.
+\end{proof}
+
+Fix a closed chain $X$. The possible chains $D_m(X)$ depend only on $m$ modulo $n$. For all nonzero displacements of these at most $n$ chains, take the integers from Lemma~\ref{thm:finite-exceptions}. Let $\mathcal P$ contain their prime divisors and the prime two.
+
+For a prime $p\notin\mathcal P$, applying $D_p$ to any closed candidate again gives a closed candidate. Indeed, by~\eqref{eq:prime-divisibility} its displacement is divisible by $p$ in $L$. A nonzero displacement would contradict the choice of $\mathcal P$.
+
+Take a positive representative $k$ of the desired coprime multiplier. Let $B$ be the product of primes in $\mathcal P$ that do not divide $k$, taking the empty product to be one, and set
+\[
+M=k+nB.
+\]
+If $q\in\mathcal P$ does not divide $k$, then $M\equiv k\ne0\pmod q$. If it divides $k$, coprimality and the definition of $B$ give $q\nmid nB$, so $M\equiv nB\ne0\pmod q$. Thus every prime divisor of $M$ is outside $\mathcal P$. Repeatedly applying the corresponding direction substitutions preserves closure. Finally $M\equiv k\pmod n$, completing the proof of Theorem~\ref{thm:substitution}.
+
+For example, with $n=15,k=2$ and exceptional primes $2,5,7$, we may take $M=2+15\cdot35=17\cdot31$. The two substitutions by 17 and 31 give the same directions as substitution by two. Only rotation, joining and replacing equal-length steps, and integer divisibility have been used.
+
+\section{Rigidity from doubling and tripling}
+
+For $U$ let $s,p,t$ be the sum, sum of pairwise products, and product; let $s',p',t$ be the corresponding quantities of $V$. Equation~\eqref{eq:product} gives
+\begin{equation}\tag{4.1}
+s-p=s'-p'=k,\qquad H=1-t-k\ne0.
+\end{equation}
+Let $s_m,p_m$ be the first two quantities for the triple of $m$-th powers. Distributivity gives
+\[
+\begin{aligned}
+s_2&=s^2-2p,& p_2&=p^2-2ts,\\
+s_3&=s^3-3sp+3t,&p_3&=p^3-3tsp+3t^2.
+\end{aligned}
+\]
+Substituting $p=s-k,p'=s'-k$ and factoring yields
+\begin{equation}\tag{4.2}\label{eq:rigid}
+\boxed{\begin{aligned}
+(s_2-p_2)-(s'_2-p'_2)&=-2(s-s')H,\\
+(s_3-p_3)-(s'_3-p'_3)&=-3(s-s')(s+s'-k)H.
+\end{aligned}}
+\end{equation}
+
+\begin{lemma}\label{thm:multiset}
+Two triples of rotations with equal sums, sums of pairwise products and products coincide as multisets.
+\end{lemma}
+\begin{proof}
+Expanding $\prod_i(u_1-v_i)$ gives $\prod_i(u_1-u_i)=0$. The field of similarities has no zero divisors, so some $v_i$ equals $u_1$. Remove the common member and apply the same product argument to the remaining two.
+\end{proof}
+
+Apply Theorem~\ref{thm:substitution} to the signed closed chain obtained by expanding~\eqref{eq:product}. The equality persists under every power coprime to $n$. When $n$ is odd, doubling makes the first line of~\eqref{eq:rigid} zero, hence $s=s'$ and $U=V$.
+
+If $3\nmid n$, tripling implies $U=V$ or $s+s'=k$. The latter is equivalent to $s'=-p,p'=-s$. In the second case with $U\ne V$, the tripled multisets are distinct because cubing permutes the finite rotation group, and $H(U^3)\ne0$. Using the ninth powers, apply the same argument to the tripled triples to get $s'_3=-p_3$. Expansion yields
+\begin{equation}\tag{4.3}
+3(1+t)(t-sp)=0.
+\end{equation}
+If $t=-1$, the inverse triple $U^{-1}$ has invariants $-p,-s,-1$, so $V=U^{-1}$. Otherwise $sp=t$. The identity
+\[
+(u_1+u_2)(u_2+u_3)(u_3+u_1)=sp-t
+\]
+shows that $U$ contains an opposite pair of rotations, and the same holds for $V$.
+
+\subsection{Returning to the vertices}
+
+All the following vertex equations are congruences modulo $n$.
+
+\begin{enumerate}
+\item If $U=V$, equal differences cannot share their starting or ending vertex, since the six vertices are distinct. The only matching of all three differences with no shared endpoint gives $a+d=b+e=c+f$. By the inscribed-angle theorem, the three chords are parallel.
+
+\item If $V=U^{-1}$, let $\pi$ match the $i$-th member of $U$ to the inverse of the $\pi(i)$-th member of $V$. The six possibilities give
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$\pi(1),\pi(2),\pi(3)$ & Vertex equations & Geometry\\
+\midrule
+$1,2,3$ & $2b=a+c,\ 2d=c+e,\ 2f=e+a$ & Bisectors of $ACE$\\
+$3,1,2$ & $2a=b+f,\ 2c=b+d,\ 2e=d+f$ & Bisectors of $BDF$\\
+$2,3,1$ & $2a=2d,\ 2b=2e,\ 2c=2f$ & Three diameters\\
+$1,3,2$ & $2b=2e=a+c=d+f$ & Diameter $BE$\\
+$2,1,3$ & $2c=2f=a+e=b+d$ & Diameter $CF$\\
+$3,2,1$ & $2a=2d=b+f=c+e$ & Diameter $AD$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the third row gives $b+d=a+e,d+f=a+c,b+f=c+e$, which imply the indicated doubled equalities by adding two equations and subtracting the third. Distinct vertices with equal doubled indices are antipodal. In the fourth row the diameter $BE$ interchanges $A,C$ and $D,F$ by reflection, and the last two rows are analogous.
+
+\item If both triples contain opposite pairs, the remaining members are their sums $s,s'$. From $t=-sr^2$, where $r$ is one member of the opposite pair in $U$, and $s'=-p=-t/s$, we obtain $r^2=s'$. The squared directions of the opposite pair in $V$ equal $s$. Choose cyclic labels with $s=\rho^{b-a}$. The three choices for $s'$ give
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Difference for $s'$ & Vertex equations\\
+\midrule
+$b-c$ & $2d=b+c,\ 2e=a+c,\ 2f=a+b$\\
+$f-a$ & $2d=b+f,\ 2e=a+f,\ 2c=a+b$\\
+$d-e$ & $2c=2f=a+b=d+e$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows describe angle bisectors of triangles $ABC$ and $ABF$. The last gives a diameter $CF$ and a reflected chord pair.
+\end{enumerate}
+
+\begin{theorem}[Short classification]\label{thm:short}
+All finite nonvertex intersections of an odd regular polygon are double points. If $n$ is even and $3\nmid n$, any concurrent triple comes from three diameters, a diameter and a reflected chord pair, or three angle bisectors of a triangle.
+\end{theorem}
+
+\section{One incenter and three excenters}
+
+Let $b_j^-,b_j^+$ count unordered concurrent $j$-subsets of lines inside and outside the circle, with the center omitted on the inside. Every choice of four vertices gives one interior and two exterior-or-parallel pairs. For $n=2m$, there are $m$ diameters. Of the $n$ parallel direction classes, $m$ have $m-1$ lines and $m$ have $m$ lines. Thus
+\begin{equation}\tag{5.1}\label{eq:pairs}
+b_2^-=\binom n4-\binom m2,\qquad
+b_2^+=2\binom n4-m\left(\binom{m-1}2+\binom m2\right).
+\end{equation}
+For odd $n$ there is no center intersection and there are $n$ direction classes of $(n-1)/2$ parallel lines each. The rigidity theorem gives $I(n)=\binom n4$ and $X(n)=2\binom n4-n\binom{(n-1)/2}{2}$, agreeing with Theorem~\ref{thm:formulas} when all divisor indicators vanish.
+
+\subsection{Reflection and inversion}
+
+On one side of a diameter $\ell$ choose vertices $A,B$ and let $A',B'$ be their reflections. The intersections $P=AB'\cap A'B$ and $Q=AB\cap A'B'$ lie on $\ell$, the first inside and the second outside. If $A,B$ are symmetric about the midpoint of the semicircle, then $P=O$ and the two outer chords are parallel. In every other case $OP\cdot OQ=R^2$. Indeed let $Q_0$ be the inverse of $P$. The signed power of $P$ gives
+\[
+\overline{PA}\cdot\overline{PB'}=OP^2-R^2
+=\overline{PO}\cdot\overline{PQ_0}.
+\]
+Thus $O,Q_0,A,B'$ are concyclic. Directed angles modulo $\pi$ give $\angle Q_0AB'=\angle Q_0OB'=\angle BAB'$ by reflection and the inscribed-angle theorem, so $Q_0\in AB$. Similarly $Q_0\in A'B'$ and $Q_0=Q$. The interior and exterior reflected triples correspond bijectively.
+
+\fig{reflection-inversion}{Rejoining the ends of a reflected chord pair produces inversion-related intersections $P$ and $Q$.}{.28}
+
+Put $f=\lfloor(m-1)/2\rfloor$. For each diameter choose two of the $m-1$ vertices on one side and discard the $f$ semicircle-symmetric pairs. The number of reflected triples on either side of the circle is
+\[
+S=m\left(\binom{m-1}{2}-f\right).
+\]
+
+\subsection{The trident lemma and triangle counts}
+
+Three vertices of the same parity have their opposite arc midpoints among the original vertices. For even $n$, the antipodal arc midpoints are vertices as well. Therefore the internal and external angle bisectors are chord lines, except when the external bisector is tangent. Conversely, for all three vertex bisectors to give chords the midpoint conditions require all three vertex indices to have the same parity.
+
+\begin{lemma}[Trident lemma]\label{thm:trident}
+Let the angle bisector at $A$ of triangle $ABC$ meet its circumcircle again at $D$. For an incenter or excenter $P$ on that bisector,
+\[
+ DB=DC=DP .
+\]
+\end{lemma}
+\begin{proof}
+Equality $DB=DC$ follows from the arc midpoint. Write $\theta_{XY}$ for the direction of the unoriented line $XY$, modulo $\pi$. The inscribed-angle theorem and the isosceles triangle $BCD$ give
+$\theta_{AD}+\theta_{BD}=\theta_{BA}+\theta_{BC}$. Since $BP$ is an internal or external angle bisector, $2\theta_{BP}=\theta_{BA}+\theta_{BC}$. With $D,P,A$ collinear,
+\[
+\theta_{BP}-\theta_{BD}=\theta_{DP}-\theta_{BP}\pmod\pi.
+\]
+The base angles of triangle $BDP$ are equal, proving the assertion. For the external bisector the other arc midpoint is the antipode $D'$ of the internal midpoint, and the same argument applies.
+\end{proof}
+
+\fig{trident}{The incenter $I$ and $A$-excenter $J$ of a triangle of equal-parity vertices of a regular 24-gon. The auxiliary circle centered at $D$ contains $B,C,I,J$.}{.34}
+
+The incenter and the excenter on the internal bisector are antipodal on the auxiliary circle. The other two excenters are antipodal on the circle centered at $D'$. The incenter is inside the circumcircle, and all excenters are outside.
+
+\fig{exterior-trident}{The other two excenters and the midpoint $D'$ on the external angle bisector. The dashed auxiliary circle also contains $B,C$.}{.34}
+
+Given a point $P$ and a chord $AD$ through it, choose the endpoint $A$ as the triangle vertex. Then $B,C$ are determined as the intersections of the auxiliary circle centered at $D$ of radius $DP$ with $\Gamma$. Hence one chord belongs to at most two triangle-bisector triples at the same point. If two different triangles yield the same three chords, they must reverse all three vertex choices. The midpoint equations $2d=b+c,2e=c+a,2f=a+b$ and their reversed versions then imply $2a=e+f$ and similarly for the others. Thus $2a=2d$ and the three chords are diameters; concurrence is at the center.
+
+If a triangle bisector is a diameter, the triangle is isosceles, because the other two vertices reflect across that diameter. For a nonequilateral isosceles triangle the incenter and the excenter at the apex already give reflected triples, and the other two excenters require the tangent at the apex. For an equilateral triangle the incenter is the center and the three excenter triples involve tangents. Consequently the additional triples come from scalene triangles of three equal-parity vertices, counted without duplication.
+
+There are $2\binom m3$ equal-parity triples. Isosceles triangles with a specified apex number $nf$, with the $n/3$ equilateral triangles counted three times if $6\mid n$. Hence the scalene count is
+\[
+T=2\binom m3-nf+\frac{2n}{3}\delta_6.
+\]
+Each contributes one interior and three exterior triples. We obtain
+\begin{equation}\tag{5.2}\label{eq:baseline}
+\boxed{G^-=S+T,\qquad G^+=S+3T.}
+\end{equation}
+For even $n$ with $3\nmid n$, Theorem~\ref{thm:short} gives every triple by these constructions. Four lines including a diameter would force every pair of the three remaining chords to be reflected across that same diameter. Four lines without a diameter would put one chord in three bisector triples at the common point, contrary to Lemma~\ref{thm:trident}. Therefore $I=1+b_2^--2G^-$ and $X=b_2^+-2G^+$ in this case. Expanding $f=(n-2-2\delta_4)/4$ gives the stated formulas.
+
+\section{Classifying the twelve-step closed chains}
+
+For general $n$, choose a rotation $h$ with $h^2=t$ and let $J$ be a quarter turn. Multiplying $s-p-s'+p'=0$ by $Jh^{-1}$ gives
+\begin{equation}\tag{6.1}\label{eq:mirror}
+\sum_{i=1}^3\bigl[Jh^{-1}u_i+(Jh^{-1}u_i)^{-1}\bigr]
++\sum_{i=1}^3\bigl[-Jh^{-1}v_i+(-Jh^{-1}v_i)^{-1}\bigr]=0.
+\end{equation}
+Indeed the product of the other two members of $U$ is $t/u_i$, and $-Jh^{-1}(t/u_i)=(Jh^{-1}u_i)^{-1}$, since $J^{-1}=-J$; the second triple works in the same way. Reversing the multiplication proves equivalence with~\eqref{eq:product}. This is a closed chain of twelve unit directions in reflection pairs, all of rational turn angle.
+
+\subsection{Averaging over regular polygons}
+
+A nonempty closed chain is minimal if no nonempty proper subchain closes. For a minimal chain of weight $w\le12$, rotate one direction to the identity and let $N$ be the least common multiple of the orders of its directions. In this section $\rho$ denotes rotation by $1/N$ of a full turn.
+
+\begin{lemma}[Mann's direction bound~\cite{Mann}]\label{thm:prime-bound}
+The integer $N$ is squarefree and all its prime factors are at most $w$.
+\end{lemma}
+\begin{proof}
+If $p^2\mid N$, the integers $1+jN/p$ for $0\le j<p$ are all coprime to $N$. Write $r_i=\rho^{k_i}$ for the directions and $\omega=\rho^{N/p}$. Theorem~\ref{thm:substitution} and the closure of a regular $p$-gon give, for each residue $q$,
+\[
+\sum_{j=0}^{p-1}\omega^{-jq}\sum_i r_i\omega^{jk_i}
+=p\sum_{k_i\equiv q\pmod p}r_i=0.
+\]
+Every residue group closes. Minimality and the presence of exponent zero force all exponents to be divisible by $p$, contradicting minimality of $N$.
+
+Thus $N$ is squarefree. For $p\mid N$, split each direction into a $p$-direction and an $N/p$-direction, using the Chinese remainder theorem, and let $F_j$ be the sum of the latter directions in group $j$. Theorem~\ref{thm:substitution} permits the multiplier that changes the $p$-directions to their $r$-th powers while fixing the other directions. Thus $\sum_j\omega^{rj}F_j=0$ for $r=1,\ldots,p-1$. Multiply by $\omega^{-rq}$ and sum, adding the $r=0$ term formally. This gives $pF_q=\sum_jF_j$, so all group sums are equal. If one group is empty, all sums are zero; minimality and the identity direction force all directions into the group with $p$-component one, contradicting $p\mid N$. Hence each group is nonempty and $p\le w$.
+\end{proof}
+
+\fig{prime-slices}{Five prime-direction groups, rotated back to a common direction. All five group sums coincide.}{.28}
+
+In particular, the relative directions of any minimal chain of weight at most twelve have period dividing $N_0=2\cdot3\cdot5\cdot7\cdot11=2310$.
+
+\subsection{Replacing an edge of a regular polygon}
+
+Let $p$ be the largest prime dividing $N$. For $p=2$, only two opposite directions are possible. For $p=3$, the smaller-prime directions in each group are $+1,-1$. Both signs together would close a proper two-step chain. The common nonzero group sums therefore imply equal signs and equal counts, and taking one step from each group closes a triangle. These cases give exactly the opposite pair and equilateral triangle.
+
+If $w<2p$, some group consists of a singleton. Rotate to make its direction one. The common sum of all groups is then one. Geometrically each group replaces an edge of a regular $p$-gon by a shorter-prime path with the same displacement. Adjoin the reverse edge to that path. The resulting closing chain is minimal: a closed proper part either lies in the path or has complement lying in it, contradicting the minimality of the original chain. If the replacing chain has weight $w_T$, the net increase is $w_T-2$.
+
+\fig{edge-replacement}{An edge $AB$ of a pentagon replaced by two triangle edges $AC,CB$ with the same displacement.}{.26}
+
+This proves the reduction for $p=7,11$. For $p=5$, the same conclusion follows from compressing two sides of an equilateral triangle.
+
+Write $h_0,\ldots,h_5$ for the six unit directions of a hexagon, with indices modulo six. The relation $h_{i-1}+h_{i+1}=h_i$ expresses the fact that two unit steps separated by $120^\circ$ have a unit resultant in their intermediate direction. For a chain with no nonempty closed subchain, repeatedly replace two such steps by their resultant, retaining with each compressed step the labels of all its constituent original steps. No closed subchain can arise along the way, since its labels would supply a closed subchain of the original. The number of steps decreases at every operation. At termination there are neither opposite directions (a closed pair) nor directions separated by $120^\circ$ (still compressible), so at most two adjacent directions remain.
+
+The resultant uniquely determines this final multiset. If it lies along a hexagon direction, only steps in that direction remain; otherwise, the two neighboring directions are determined and their counts are unique by the parallelogram construction. Thus chains of at least two steps with the same nonzero resultant compress to the same multiset. If it contains at least two steps, take the constituent labels of one of those steps in each original chain, obtaining a common nonempty proper resultant. If it consists of a single $h_i$, the last compression in every chain must have been $h_{i-1}+h_{i+1}\to h_i$. Taking the labels of the same one of these two steps gives a common proper resultant in this case as well.
+
+\fig{hexagon-compression}{Chains of six, five and four steps with the same resultant. The blue part of each compresses to the same unit step.}{.29}
+
+If all five groups of the pentagon have at least two steps, select such common proper parts and rotate them through the five directions. They close, contradicting minimality. Therefore one group is a singleton. This argument does not require the weight bound twelve.
+
+Moreover, if a zero-free hexagon-direction path has unit resultant $h_i$ and more than one step, its last compression comes from $h_{i-1},h_{i+1}$. If, for example, $h_{i+1}$ was itself compressed, one of its children would have been $h_{i+2}$, opposite to $h_{i-1}$, and the corresponding original labels would give a closed subchain. The same applies to $h_{i-1}$. The only possible replacement is therefore by the two triangle edges. Counting subsets of the five edges up to rotation gives $1,1,2,2,1$ choices for zero, one, two, three or four replacements: seven shapes, even without a weight bound.
+
+The recursive construction starts at the opposite pair and the triangle. For $p=5,7,11$ choose smaller-prime minimal chains allowing repetitions, assign them to distinct edges of the regular $p$-gon, and rotate each chain so that it shares the edge direction. Delete the shared edge and insert the remaining directions reversed. At most $p-1$ edges may be replaced, with total increase at most $12-p$. Every minimal chain arises in this way.
+
+Conversely every generated chain is minimal. It closes by construction, and at least one group is an unchanged singleton. Any closed subchain has equal sums in all $p$-groups by the same averaging argument in Lemma~\ref{thm:prime-bound}. If it omits the singleton, all its group sums are zero; minimality of the replacing chains forces it to be empty. If it contains the singleton, its complement has group sums zero and hence is empty.
+
+Represent directions by integer exponents modulo 2310. For a rotation class, use the lexicographically least sorted multiset obtained by rotating a direction to zero. Enumerate the possible replacing chains, their target edges and the shared direction of each replacement, retaining each normalized multiset once. The counts by largest prime and weight are as follows.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrrrrrrr}
+\toprule
+Prime & 2 & 3 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & Total\\
+\midrule
+2 & 1&0&0&0&0&0&0&0&0&0&1\\
+3 & 0&1&0&0&0&0&0&0&0&0&1\\
+5 & 0&0&1&1&2&2&1&0&0&0&7\\
+7 & 0&0&0&0&1&1&3&6&17&68&96\\
+11&0&0&0&0&0&0&0&0&1&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 107 multisets are included in \texttt{minimal-chains.csv}.
+
+\subsection{A decomposition compatible with reflection}
+
+\begin{lemma}\label{thm:mirror}
+A reflection-stable closed direction multiset of at most twelve steps admits a decomposition into minimal subchains, each either reflection-stable or paired with its reflection.
+\end{lemma}
+\begin{proof}
+If the chain is minimal, it is itself reflection-stable. Otherwise choose a minimal subchain of least weight, at most six. If its reflection is disjoint, remove both and continue by induction. If its weight is at most five and it intersects its reflection, it is a rotation of the directions of a regular 2-, 3- or 5-gon. A rotated copy of such a set sharing one direction coincides with it, so remove that stable subchain.
+
+For weight six, the complement must also be minimal of weight six. The previous classification gives the single shape
+\[
+ B=\{\omega,\omega^{-1},\eta,\eta^2,\eta^3,\eta^4\},
+\]
+where $\omega$ is a sixth turn and $\eta$ a fifth turn. This shape is stable under reflection. Write the full multiset as $rB\sqcup sB$.
+
+\fig{mirror-blocks}{The six-step minimal shape and a pair of reflected rotations of it.}{.28}
+
+The sums of the second through fifth powers of $B$ are respectively $-2,-3,-2,5$, all nonzero. Reflection stability of the full multiset implies $r^j+s^j=r^{-j}+s^{-j}$ for $j=2,3,4,5$. Thus
+\[
+(r/s)^j=-1\quad\text{or}\quad(rs)^j=1 .
+\]
+Set $L=r/s,M=rs$. If $L^2=-1$, neither $L^3=-1$ nor $L^4=-1$ is possible, so $M^3=M^4=1$ and $M=1$. Otherwise $M^2=1$. If $M=-1$, the third and fifth powers force $L^3=L^5=-1$, whence $L=-1$ and $r^2=s^2=1$. Thus the two subchains form a reflected pair or are individually stable.
+\end{proof}
+
+For a normalized minimal exponent multiset $S_0$ modulo $N_0=2310$, a translate $r+S_0/N_0$ in full turns is reflection-stable exactly when
+$-S_0=S_0+c$ modulo $N_0$ and $2r=c/N_0$ modulo one. Test the $N_0$ possible $c$'s and take the two solutions for $r$. Each reflected pair of nonreal directions supplies one angle in half-turn units. The two real directions must individually occur an even number of times in the whole multiset, since every angle in~\eqref{eq:mirror} supplies a mirror pair.
+
+For a pair of mirror subchains record only one side, using angles $Y+2e/N_0$ for $e\in S_0$ and one free rational half-turn parameter $Y$. Choose multisets of stable and paired blocks whose stable weights plus twice the paired weights sum to twelve. Remove repetitions by normalizing fixed angles modulo sign and two, and normalizing free blocks up to a common shift, sign and permutation of parameters. This finite construction gives 89 fixed-angle families, 24 one-parameter families, four two-parameter families and one three-parameter family, totaling 118. Their explicit linear forms are provided in \texttt{angular-families.csv}.
+
+\section{Recovering arcs and extending configurations}
+
+\subsection{Linear formulas for the two orders}
+
+Use the arc labels in Figure~\ref{fig:cyclic-order}, in full turns. In the interior order write the six arcs as $U,X,V,Y,W,Z$ with sum one. Here the letters $U,V$ denote individual arcs. For the six mirror-pair angles of~\eqref{eq:mirror}, in half turns, put $x_i=\alpha_i+1/2$. Choose the full-turn argument $T=U+V+W$ of the common product $t$. The first three representative half-turn angles in~\eqref{eq:mirror} are $1/2-T+2u$ for $u=U,V,W$. The last three are $3/2-T+2v$ for $v=-X,-Y,1-Z$. Reverse the first three representatives and keep the last three. Modulo two, the shifted angles can be lifted to
+\[
+\begin{gathered}
+x_1=V+W-U,\quad x_2=W+U-V,\quad x_3=U+V-W,\\
+x_4=1+Y+Z-X,\quad x_5=1+Z+X-Y,\quad x_6=1+X+Y-Z.
+\end{gathered}
+\]
+They have sum four. Recover the alternating arcs $U,V,W$ as
+$(x_2+x_3)/2,(x_3+x_1)/2,(x_1+x_2)/2$, and $X,Y,Z$ as
+$(x_5+x_6)/2-1,(x_6+x_4)/2-1,(x_4+x_5)/2-1$.
+
+For the nested exterior order $ABCFED$, let the six arcs be $g_1,\ldots,g_6$. The two triples have rotation arguments $g_1,g_3+g_4+g_5,-g_4$ and $-g_2,g_5,g_1+g_2+g_3$. Take $T=g_1+g_3+g_5$. A common half turn of all twelve directions preserves closure and reflection stability. The representative angles become $3/2-T+2u$ for the first triple and $1/2-T+2v$ for the second. Reverse the second representatives. The shifted angles $x=-T+2u$ and $x=T-2v$ modulo two can now be ordered as
+\[
+\begin{aligned}
+x_1&=-g_1-g_3-2g_4-g_5,& x_4&=-g_1+g_3+2g_4+g_5,\\
+x_2&=g_1+2g_2+g_3+g_5,& x_5&=g_1-g_3-g_5,\\
+x_3&=-g_1-2g_2-g_3+g_5,& x_6&=g_1+g_3-g_5 .
+\end{aligned}
+\]
+They have sum zero. Conversely,
+\[
+\begin{gathered}
+g_1=-(x_1+x_4)/2,\quad g_3=(x_6-x_5)/2,\quad g_5=(x_2+x_3)/2,\\
+g_2=((x_2-x_3)/2-g_1-g_3)/2,\quad
+g_4=((x_4-x_1)/2-g_3-g_5)/2,\\
+g_6=1-\sum_{i=1}^5g_i .
+\end{gathered}
+\]
+
+In each of the 118 half-turn angle families, assign the six entries to the six slots with every permutation and sign, thus
+\[
+ x_i=1/2+\sigma_i\alpha_{\pi(i)}+2k_i,\qquad \sigma_i\in\{1,-1\},\quad k_i\in\mathbb Z .
+\]
+Because all arcs are positive and sum to one, each $x_i$ lies strictly between the smallest and largest coefficients in its linear arc expression, including the coefficient of the final arc. The interior lower and upper vectors are $(-1,-1,-1,0,0,0)$ and $(1,1,1,2,2,2)$, and the exterior ones are $(-2,0,-2,-1,-1,-1)$ and $(0,2,1,2,1,1)$.
+
+For fixed angles these bounds leave finitely many integers $k_i$. For a free angle parameter, take the value of the first assigned slot as a new parameter $z$. Each other slot with that parameter is $z$ or $-z$, plus a rational constant and an even integer. Their respective bounds restrict the relative even shifts to finite sets. Impose the sum equation (four or zero), eliminate one parameter if its coefficient is nonzero, and use the inverse arc formulas.
+
+The result is a finite set of rational affine equations $Ag=b$, restricted to the open simplex
+\[
+g_1,\ldots,g_5>0,\qquad \sum_{i=1}^5g_i<1.
+\]
+Feasibility in dimension zero is a positivity test. In dimension one compare the exact lower and upper parameter bounds. In higher dimensions enumerate the vertices of the intersection with the closed simplex, by solving all sets of independent tight constraints. The open intersection is nonempty exactly when each arc is positive at some vertex: then the average of the vertices has every arc positive; the reverse implication follows by convex combination.
+
+For example, select the exterior chords of a regular 30-gon whose ordered endpoints $A,B,C,F,E,D$ have indices $4,5,7,17,25,28$. The formulas give
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Quantity & Numerators, with denominator 30\\
+\midrule
+$g_1,\ldots,g_6$ & $1,2,10,8,3,6$\\
+$x_1,\ldots,x_6$ & $-30,18,-12,28,-12,8$\\
+Six angles $x_i-1/2$ normalized by sign and period & $15,3,27,13,27,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Writing the twelve directions in units of $1/60$ of a full turn produces three opposite pairs $\{15,45\}$, $\{3,33\}$, $\{57,27\}$ and two equilateral triangles $\{7,27,47\}$ and $\{13,33,53\}$. These five closed chains certify the closure in~\eqref{eq:mirror}. By the chord-length criterion, the three chord lines are concurrent.
+
+\fig{arc-example}{An exterior three-chord arrangement of a regular 30-gon, its six arc numerators, and the corresponding twelve directions split into five closed chains.}{.34}
+
+\subsection{Joining two configurations with a shared chord pair}
+
+If the first two of $j$ lines are not parallel, all $j$ lines pass through a common point exactly when the first $j-1$ are concurrent and the first two together with the last one are concurrent. Removing a chord merges the arcs adjacent to each of its two endpoints.
+
+Let the endpoints of chord $i$ be $a_i,b_i$. Write them in circular order $a_1,\ldots,a_j,b_1,\ldots,b_j$ on the inside and $a_1,\ldots,a_j,b_j,\ldots,b_1$ on the outside. The endpoint positions are cumulative sums $p_1=0$, $p_i=\sum_{k<i}g_k$. An arc between retained positions is $p_{i'}-p_i$. Thus the map $D_j$ deleting the last chord and the map $M_j$ retaining chords $1,2,j$ are linear in the reduced arc vector. For a preceding piece $Ag=b$ and a triple piece $Cg=d$, the new condition is
+\[
+ A D_j g=b,\qquad C M_j g=d.
+\]
+Use exact rational row reduction and the open-simplex test to retain feasible pieces. To restrict the joins, first project to the common four endpoints of chords 1 and 2; only pieces with intersecting images need be joined. Interior central configurations have the first two endpoint separations both $1/2$. Exterior parallel ones have $g_1=g_{2j-1}$. Discard pieces lying wholly in these exceptions and subtract portions of other pieces in the counting step.
+
+\fig{shared-chords}{Two concurrent triple configurations sharing the black chord pair yield four chords through the same point $P$. The example is from a regular 30-gon.}{.28}
+
+The raw three-chord enumeration, with identical affine equations merged, gives
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+Dimension & Interior & Exterior\\
+\midrule
+0&4716&2313\\
+1&306&285\\
+2&6&15\\
+3&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+After removing the contained and wholly central interior pieces there are 4392 points, 288 lines and five planes. On the exterior, nine of the 15 planes are finite reflection or bisector families; the other six planes and the unique three-dimensional piece are parallel. The subsequent extensions give
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+$j$ & Interior (points / lines) & Exterior (points / lines)\\
+\midrule
+4&2644 / 152&780 / 64\\
+5&1326 / 40&278 / 8\\
+6&420 / 0&70 / 0\\
+7&70 / 0&10 / 0\\
+8&0 / 0&0 / 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The raw triple equations and the retained equations through eight lines are supplied in \texttt{raw-triples.csv} and \texttt{arc-catalogue.csv}. Since the eight-chord list is empty, no finite noncentral intersection of any regular polygon can have multiplicity greater than seven.
+
+\subsection{Reducing exterior pencils to interior triples}
+
+\textbf{Lemma 10 (secant correspondence).} Let the cyclic order be $A,B,C,F,E,D$, with $A,B,C$ nearer the common point $Q$. Write $(a,b,c,d,e,f)$ for the exterior arcs. The interior triple has arcs
+\begin{equation}\tag{7.3}\label{eq:anchor-forward}
+h=(a+f,e-a,a,b,d-b,b+c).
+\end{equation}
+Conversely, an interior triple satisfying $h_1>h_3$, $h_6>h_4$ corresponds to the finite exterior triple
+\begin{equation}\tag{7.4}\label{eq:anchor-inverse}
+g=(h_3,h_4,h_6-h_4,h_5+h_4,h_2+h_3,h_1-h_3).
+\end{equation}
+The two maps preserve the regular-polygon lattice condition.
+
+Proof. The exterior-angle theorem gives $e>a$ and $d>b$. Choose a base vertex $X$, a rotation $\rho$ taking $E$ to $X$, and a diameter reflection $\sigma$ taking $B$ to $X$. Set $T=\rho(B)=\sigma(E)$, $U=\rho(A)$, $V=\sigma(D)$, $S=\rho(C)$, and $R=\sigma(F)$. Their cyclic order is $X,V,U,T,S,R$ with arcs~\eqref{eq:anchor-forward}.
+
+Power of a point gives $QB\cdot QE=QC\cdot QF$, so $\triangle QBC\sim\triangle QFE$ and $\triangle QEC\sim\triangle QFB$. The resulting identity $EC\cdot EF/(BC\cdot BF)=QE/QB$ becomes $(XS/TS)/(XR/TR)=QE/QB$ under the two isometries. Applying the same argument to $AD$ gives $(XU/TU)/(XV/TV)=QE/QB$. Hence
+\[
+\frac{XV\cdot XS}{TV\cdot TS}=\frac{XU\cdot XR}{TU\cdot TR}.
+\]
+If the chord $YZ$ meets $XT$ at an interior point $P$, the area ratio and the inscribed-angle theorem give $XP/PT=XY\cdot XZ/(TY\cdot TZ)$. Thus $VS$ and $UR$ meet at the same point of $XT$.
+
+Conversely, \eqref{eq:anchor-inverse} has positive arcs and $e>a,d>b$ under the stated conditions. The first two secants determine a finite exterior point $Q$. Let $F_0$ be the second endpoint of $QC$, counting $C$ twice in the tangent case. Since $Q$ lies outside the circle on line $BE$, the two intersections on the ray $QC$ lie on the same side of $BE$ and hence in the same open arc $BE$. The power-of-a-point relation holds also in the tangent case, so the same similarity argument and the given interior concurrence give $BF/EF=BF_0/EF_0$. Both $F,F_0$ lie on the same open arc $BE$, on which this chord ratio determines the point uniquely: the triangles $BEF$ and $BEF_0$ have equal included angle and side ratio, and share the side $BE$. Thus $F=F_0$, and $F_0\ne C$ by the strict arc inequalities. This proves the inverse, and both arc maps have integer coefficients. $\square$
+
+\fig{exterior-pencil}{Fixing two secants at an exterior sevenfold intersection of a regular 30-gon sends the remaining five secants to five triple intersections on the common chord $XT$.}{.24}
+
+For an arbitrary number of additional secants, the same rotation and reflection yield distinct interior triple points on $XT$ with the same fixed vertices $V,U$. The inverse fixes the first two secants, so the correspondence holds for pencils of arbitrary size.
+
+Use integer arcs of total $n$, with $X=0$ and $0<V<U<T<n$, $V+U>T$. Call $(V,U,T)$ an anchor. The first two exterior secants have endpoint pairs $(0,n+T-U-V)$ and $(T-U,n-U)$. Let $m(V,U,T)$ count pairs $S,R$ with $T<S<R<n$, $S+R<n+T$ for which $XT,VS,UR$ concur. In any exterior $j$-subset the two first near endpoints specify a unique anchor; choose its remaining $j-2$ secants among the $m$ possibilities. Including the $n$ choices of base vertex gives
+\begin{equation}\tag{7.5}\label{eq:anchor-moment}
+\boxed{b_j^+(n)=n\sum_{(V,U,T)}\binom{m(V,U,T)}{j-2}.}
+\end{equation}
+If $H_m(n)$ is the number of anchors with exactly $m$ extensions, the number of exterior $k$-fold points is $n(H_{k-2}-2H_{k-1}+H_k)$. In a $k$-fold pencil the second anchor secant can be last in $k-1$ anchors, or penultimate in $k-2$. Their difference is one. Consequently
+\begin{equation}\tag{7.6}\label{eq:anchor-points}
+\boxed{X(n)=n(H_0(n)-H_1(n))=b_2^+(n)-n(N_{\ge1}(n)+N_1(n)),}
+\end{equation}
+where $N_{\ge1}$ counts nonempty anchors and $N_1$ counts anchors with one extension. All exterior moments and the total point count are thereby reduced to grouping interior triple configurations by their first three arcs.
+
+\section{Direct counts and the formulas}
+
+Each arc of a regular $n$-gon is a positive integer multiple of $1/n$. Let $L_j^-$ and $L_j^+$ be the numbers of arc lists of the appropriate order. Counting configurations with a marked starting endpoint yields $b_j^-=n L_j^-/(2j)$ and $b_j^+=n L_j^+/2$ (the latter has two possible starting endpoints). This double count also applies to rotationally symmetric configurations.
+
+The interior two-dimensional planes have alternating three arcs summing to $1/2$ and the other three given by a permutation. Thus each plane contributes $\delta_2\binom{n/2-1}{2}$ by positive integer compositions, before subtracting intersections and center configurations. The nine finite exterior planes were counted geometrically in~\eqref{eq:baseline}, giving
+\[
+G^+/n=3n^2/16-2n+13/4+(7/4)\delta_4+2\delta_6.
+\]
+An isolated positive rational arc vector contributes one exactly when its common denominator divides $n$.
+
+Represent a one-dimensional family by $b+tv$, where $v$ is a primitive integer direction. Choose an integer vector $u$ with $u\cdot v=1$ using the Euclidean algorithm. Shift the origin of the parameter so that $u\cdot b=0$. If $nb+jv$ is integral, taking its dot product with $u$ shows that $j$ is an integer, and consequently $nb$ is integral. The reverse implication is immediate. Let $D$ be the least common denominator of the entries of $b$ and let $(\alpha,\beta)$ be the parameter range for strictly positive arcs. The contribution is
+\begin{equation}\tag{8.1}\label{eq:interval}
+\delta_D(\lceil n\beta\rceil-\lfloor n\alpha\rfloor-1).
+\end{equation}
+
+For instance the first five-line family in Section 9 has successive half-circle arcs $(t,2t,q-2t,q,q-t)$ with $q=1/6$ and the remaining half in reverse order. Omitting the last arc gives
+\[
+\begin{aligned}
+b&=(0,0,q,q,q,q,q,q,0),\\
+v&=(1,2,-2,0,-1,-1,0,-2,2).
+\end{aligned}
+\]
+Take $u=(1,0,\ldots,0)$, so $D=6$, $\alpha=0$, $\beta=1/12$. The contribution of this piece is $\delta_6(\lceil n/12\rceil-1)$. For $n=60$ there are four admissible parameters $t=1/60,2/60,3/60,4/60$.
+
+\fig{open-interval}{Integer parameters for the five-line family in a regular 60-gon. The four blue points are admissible; the two endpoints have zero arcs.}{.20}
+
+For interior counts, close the positive-dimensional family of pieces under intersections. Give each piece $F$ weight
+\[
+w_F=1-\sum_{F'\supsetneq F}w_{F'} .
+\]
+Every arc list in the union has a unique smallest containing piece, and the weights of all pieces containing that list sum to one. Subtract the center part of each piece with the same weight. Each separately enumerated fixed arc list receives the remaining weight needed to reach one.
+
+For exterior counts use~\eqref{eq:anchor-moment}. The five interior planes have positive integer odd arcs $a,c,b$ summing to $M=n/2$. An eligible anchor must have $a>c$. When $b$ differs from $a,c$, its middle arc has three possible values $a,b,c$; if $b$ equals either of them, there is one possibility. The completion at each such anchor is unique. The number of compositions with $a>c$ is $\bigl(\binom{M-1}{2}-\lfloor(M-1)/2\rfloor\bigr)/2$, and among them the number with $b=a$ or $b=c$ is $\lfloor(M-1)/2\rfloor-[3\mid M]$. This yields $G^+/n$ directly from the five interior planes.
+
+The 1074 eligible fixed interior pieces yield 992 anchors. The 130 eligible interior lines project onto 93 affine lines in the three anchor arcs. Record each completion as an affine function of the primitive parameter of its projected line. Split the line at interval endpoints, intersections with other projected lines or the five planes, fixed anchors, and coincidences of completion functions. On each remaining open interval the set of distinct eligible completion functions is constant. For every choice of $j-2$ completions, concatenate their arc vectors and apply~\eqref{eq:interval} to the resulting one-dimensional family. Its base denominator enforces integrality of all chosen completions simultaneously. At each special anchor, take the set of its eligible completions and count subsets using their common denominator. For triple counts include only completions beyond the previously counted planes.
+
+There are 1186 special anchors, 602 open-interval contributions, and 1894 point contributions. Every interval has base denominator six. Write $s(x)=x-(\lfloor x\rfloor+\lceil x\rceil)/2$. The bracket in~\eqref{eq:interval} equals
+\[
+n(\beta-\alpha)-\tfrac12([n\alpha\in\mathbb Z]+[n\beta\in\mathbb Z])+s(n\alpha)+s(-n\beta).
+\]
+For each subset size the multiset of phases $6\alpha\bmod1,-6\beta\bmod1$, with multiplicities, is invariant under negation. The periodic odd terms therefore cancel. Collecting lengths, endpoint denominators and fixed-anchor denominators gives all the coefficients in the exterior table, with zero contributions from eight-chord subsets. The script \texttt{2026-12-22-exterior-anchor-coefficients.py} uses only the interior triple catalogue for this calculation and exports \texttt{anchor-contributions.csv} and \texttt{anchor-coefficients.csv}. The original exterior catalogue and its arithmetic certificates supply an independent verification.
+
+Cancellation can also be understood directly at the boundaries of the arc families. When a gap $g_i$ vanishes, two neighboring endpoints collide. Exchanging them acts by
+\[
+(g_{i-1},g_i,g_{i+1})\longmapsto(g_{i-1}+g_i,-g_i,g_{i+1}+g_i)
+\]
+with cyclic indices. This integral involution fixes the boundary. For coincident chords exchange both pairs of endpoints; for a tangent limit exchange the endpoints of the collapsing chord. These exchanges preserve the matching of endpoints. If two families at the boundary have inward primitive integer directions $v,-Tv$, where $T$ is the corresponding product of exchanges, their boundary phases are opposite. Indeed the boundary written $b+\tau v$ is also $Tb-\tau(-Tv)$. The unimodular map $T$ preserves the base denominator $D$. Renormalizing the base with integral Bezout coefficients changes the parameter by an integral multiple of $1/D$. Hence the inward phases are $D\tau,-D\tau$ modulo one, and the odd periodic terms cancel whenever $D\mid n$.
+
+\fig{elementary-boundary-tangent}{Two exterior triple families meet at a tangent configuration. Exchanging $C$ and $F$ reverses the boundary phase.}{.26}
+
+Phases zero and one half have zero centered fractional part by themselves. In the signed interior and exterior catalogues the rational arithmetic verifies that all other boundary occurrences pair into 144 opposite-phase pairs of equal weight (26 interior and 118 exterior), with the indicated exchanges preserving the chord matching. The script \texttt{2026-12-22-elementary-boundary-cancellation.py} verifies every pairing. Write $d_{F,-},d_{F,+}$ for the denominators of the arc lists at the two endpoints of a one-dimensional family $F$. Its endpoint indicators are $\delta_{d_{F,-}}$ and $\delta_{d_{F,+}}$, since these denominators are the least common multiples of $D_F$ and the respective parameter denominators. The total signed one-dimensional contribution becomes
+\begin{equation}\tag{8.2}\label{eq:boundary-count}
+\sum_F w_F\delta_{D_F}\,n(\beta_F-\alpha_F)
+-\frac12\sum_F w_F(\delta_{d_{F,-}}+\delta_{d_{F,+}}).
+\end{equation}
+Thus interval lengths give the linear terms, and subtracting half for each boundary and adding signed fixed points gives the constant terms. With the plane counts, this reproduces every coefficient in the two tables. For instance the exterior coefficient of $n\delta_{30}$ is $-64$ from fixed configurations and overlap corrections, plus $24$ from tangent boundaries, giving $-40$. Every interior and exterior correction with divisor at least 42 comes from fixed configurations. The residue-class calculation below independently checks these geometric boundary counts.
+
+For~\eqref{eq:interval}, a period is $p=\operatorname{lcm}(D,\operatorname{den}(\alpha),\operatorname{den}(\beta))$. When $n\equiv r\pmod p$ and $D\mid n$, the polynomial has linear coefficient $\beta-\alpha$ and constant term
+\[
+\lceil r\beta\rceil-\lfloor r\alpha\rfloor-1-r(\beta-\alpha).
+\]
+The other contributions are the divisor indicators and the quadratic composition polynomial. For the interior count, add their coefficients on the common period $P$. Check that each coefficient $c(r)$ depends only on $\gcd(r,P)$, then in increasing divisor order define
+\[
+ C_d=c(d\bmod P)-\sum_{e\mid d,\ e<d} C_e.
+\]
+This gives $c(r)=\sum_{d\mid r,\,d\mid P}C_d$ directly by divisor-poset inclusion--exclusion.
+
+The exact affine equations, signed weights, divisors and interval bounds for every contribution appear in \texttt{interior-contributions.csv} and \texttt{exterior-contributions.csv}. The independent standard-Python checker reconstructs the primitive line directions and intervals from those equations and recombines the coefficients by~\eqref{eq:interval}. For $j=3,4,5,6,7$, the common periods on both sides are 2520, 2520, 840, 60 and 60; for exterior counts only the even residues are needed.
+
+The tables give the coefficients of $b_j^-/n$ and $b_j^+/n$ for even $n$. Each row is multiplied by its indicated $\delta_d$; unlisted entries are zero. The $j=3$ column includes the constructions in Section 5.
+
+% Moment coefficient tables, using the same exact rows as the Japanese draft.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Interior subset-count coefficients.}\label{tab:inside}
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & $b_3^-/n$ & $b_4^-/n$ & $b_5^-/n$ & $b_6^-/n$ & $b_7^-/n$\\
+\midrule
+1 & $5n^2/48-n+19/12$ & 0 & 0 & 0 & 0\\
+4 & $3/4$ & 0 & 0 & 0 & 0\\
+6 & $6n-106/3$ & $11n/6-11$ & $n/4-3/2$ & 0 & 0\\
+12 & $-33$ & $-10$ & $-3/2$ & 0 & 0\\
+18 & $-36$ & $-4$ & 0 & 0 & 0\\
+24 & $-24$ & $-7$ & $-2$ & 0 & 0\\
+30 & 96 & 95 & 45 & 11 & 1\\
+42 & 72 & 26 & 4 & 0 & 0\\
+60 & 264 & 114 & 60 & 24 & 4\\
+84 & 96 & 24 & 6 & 0 & 0\\
+90 & 48 & 0 & 0 & 0 & 0\\
+120 & 96 & 24 & 6 & 0 & 0\\
+210 & 48 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exterior subset-count coefficients.}\label{tab:outside}
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & $b_3^+/n$ & $b_4^+/n$ & $b_5^+/n$ & $b_6^+/n$ & $b_7^+/n$\\
+\midrule
+1 & $3n^2/16-2n+13/4$ & 0 & 0 & 0 & 0\\
+4 & $7/4$ & 0 & 0 & 0 & 0\\
+6 & $9n-52$ & $13n/6-13$ & $n/4-3/2$ & 0 & 0\\
+12 & $-52$ & $-12$ & $-3/2$ & 0 & 0\\
+18 & $-66$ & $-8$ & 0 & 0 & 0\\
+24 & $-42$ & $-8$ & $-2$ & 0 & 0\\
+30 & 114 & 109 & 47 & 11 & 1\\
+42 & 108 & 48 & 8 & 0 & 0\\
+60 & 396 & 130 & 60 & 24 & 4\\
+84 & 144 & 24 & 6 & 0 & 0\\
+90 & 72 & 0 & 0 & 0 & 0\\
+120 & 144 & 24 & 6 & 0 & 0\\
+210 & 72 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The coefficients at divisors 90 and 210.}
+Here the fixed triples have a simple common counting construction. Write the interior shifted angles of Section 7.1 as $(a_1,a_2,a_3,1+b_1,1+b_2,1+b_3)$ and put $A=\sum a_i$, $B=\sum b_i$. Positivity of the arcs gives $a_i+a_j>0$ and $b_i+b_j>0$ for distinct indices, with $A+B=1$. Thus $-A<a_i<A$ and $-B<b_i<B$. On the auxiliary circle of circumference two, the first three points lie in the arc $(-A,A)$ and the last three in its complement. Each group has three distinct points in the cases considered here, giving $3!^2=36$ interior arc lists.
+
+For the exterior order, the six angles $(x_1,-x_4,x_5,x_6,-x_3,x_2)$ must occur cyclically, with successive differences equal to twice the arcs in order $(1,4,3,2,5,6)$. Reflect one auxiliary point from each group. The inequalities $-a_i<a_j$ and $1-b_i<1+b_j$ for the remaining points place two unreflected points on each of the two arcs cut out by the reflected points. Reflecting two points from the same group cannot do this. Hence there are nine choices. There are two cyclic cuts placing the reflected points in positions two and five; changing the cut changes $\sum x_i$ by two modulo four, while a full turn changes it by four. The signed sum condition of Section 7.1 makes this sum an even integer, so exactly one cut can be lifted to sum zero. Reversing all six original angle signs sends each auxiliary residue $r$ to $1-r$ modulo two. It exchanges the two groups and negates their signed angles, so the interior positivity conditions fail. The exterior construction gives another nine lists.
+
+\fig{elementary-three-chord-sorting}{A direction partition of denominator 210 and the corresponding interior and exterior configurations. One point from each auxiliary arc is reflected for the exterior construction.}{.26}
+
+For divisor 90 the twelve-step chains are obtained from a pentagon with one triangular replacement and a freely rotated pair of mirror-image triangles. For divisor 210 use a heptagon with one edge replaced by a pentagon path containing two triangular replacements in mirror positions. The finite rational sign and arc tests give respectively eight and four angular families, and in both cases eight signed partition pairs. The accompanying program \texttt{2026-12-22-elementary-sparse-coefficients.py} verifies the resulting sets against the entire contribution catalogue, including the absence of interval or higher-subset corrections at these divisors. Each divisor therefore contributes $8\cdot36n/6=48n$ to $b_3^-$ and $8\cdot18n/2=72n$ to $b_3^+$. The weight $-2$ in the intersection formula gives $-96n\delta_d$ and $-144n\delta_d$, respectively. The same construction reconstructs all 1,872 exterior fixed triple arc lists at divisors $42,60,84,90,120,210$ from 104 signed partition pairs of interior triples.
+
+For an intersection of multiplicity $k$, the binomial identity
+\[
+\sum_{j=2}^k(-1)^j(j-1)\binom kj=1
+\]
+holds by the binomial theorem. For even $n$, therefore,
+\[
+\begin{aligned}
+I(n)&=1+b_2^--2b_3^-+3b_4^--4b_5^-+5b_6^--6b_7^-,\\
+X(n)&=b_2^+-2b_3^++3b_4^+-4b_5^++5b_6^+-6b_7^+.
+\end{aligned}
+\]
+Insert~\eqref{eq:pairs} and Tables~\ref{tab:inside}--\ref{tab:outside}. For instance the divisor-30 coefficients are
+$-2\cdot96+3\cdot95-4\cdot45+5\cdot11-6=-38$ on the inside and
+$-2\cdot114+3\cdot109-4\cdot47+5\cdot11-6=-40$ on the outside. The corresponding calculation for every row proves Theorem~\ref{thm:formulas}.
+
+\section{Ptolemy and one-parameter families}
+
+We give geometric chord identities that explain some of the parameter families in the enumeration. Let $c(u)$ be the chord length in units of the radius for an arc $u$ in turns. It satisfies $c(u)=c(1-u)=c(u+1)$. Ptolemy's theorem for successive arcs $v,u-v,v,1-u-v$ gives
+\[
+ c(u-v)c(u+v)=c(u)^2-c(v)^2\quad(0<v<u,\ u+v<1).
+\]
+Reflect the right-angle vertex of a triangle inscribed in a diameter through that diameter. The reflected chord has twice the altitude to the hypotenuse, proving
+\[
+c(2t)=c(t)c(1/2-t).
+\]
+\fig{ptolemy}{Ptolemy's quadrilateral and the reflected right triangle giving the chord-doubling identity.}{.28}
+
+The right triangle also gives $c(t)^2+c(1/2-t)^2=4$. With $u=2t,v=t$ in Ptolemy's identity,
+$c(t)c(3t)=c(2t)^2-c(t)^2=c(t)^2(3-c(t)^2)$.
+With $u=1/3,v=t$, the equilateral triangle gives
+$c(1/3-t)c(1/3+t)=3-c(t)^2$. Therefore for $0<t<1/3$,
+\[
+ c(3t)=c(t)c(1/3-t)c(1/3+t).
+\]
+This range and chord periodicity and reflection suffice for the following applications.
+
+For the interior order,~\eqref{eq:ceva} is equality of the products of the alternating three arc lengths. Put $q=1/6$. Four concurrent families are
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+Family & First three arcs & Other three arcs & Range\\
+\midrule
+F1&$q,t,2q-2t$&$2q+t,t,q-t$&$0<t<q$\\
+F2&$q,3q-3t,t$&$q-t,2t,q+t$&$0<t<q$\\
+F3&$q,q-2t,2t$&$q-2t,t,3q+t$&$0<t<q/2$\\
+F4&$2q-4t,t,2q+t$&$q-2t,3t,q+t$&$0<t<q/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $c(q)=1$, the product identities follow explicitly:
+\begin{itemize}
+\item F1: $c(2q-2t)=c(q-t)c(2q+t)$ by doubling $q-t$.
+\item F2: $c(3q-3t)=c(q-t)c(q+t)c(3q-t)$ by tripling $q-t$, and $c(2t)=c(t)c(3q-t)$.
+\item F3: $c(2t)=c(t)c(3q-t)=c(t)c(3q+t)$.
+\item F4: split $c(2q-4t)$ as $c(q-2t)c(2q+2t)$ and use $c(2q+2t)=c(q+t)c(2q-t)$. The equality follows from $c(t)c(2q-t)c(2q+t)=c(3t)$.
+\end{itemize}
+
+For five lines, arrange five arcs $a,b,c,d,e$ in one semicircle and reflect them for the other semicircle. The full ten-arc list is $(a,b,c,d,e,e,d,c,b,a)$. The following four choices yield five concurrent chords:
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Five arcs of the semicircle & Parameter range\\
+\midrule
+$t,2t,q-2t,q,q-t$ & $(0,q/2)$\\
+$t,2t,q-4t,q,q+t$ & $(0,q/4)$\\
+$t,q-2t,-q+4t,2q-4t,q+t$ & $(q/4,q/2)$\\
+$t,q-2t,2t,2q-4t,3t$ & $(0,q/2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Number the ten endpoints $0,\ldots,9$ beginning with the semicircle's start. The diameter $(0,5)$ and the two chords $(1,6),(2,7)$ have six arcs $(a,b,c+d+e,e,d,a+b+c)$. The first two rows give F2 and the last two give F4 up to permutations within alternating triples. The remaining two chords are the reflections of those chords in the diameter and pass through the common point.
+
+Each configuration has a noncentral point, hence its orbit has $n$ rotations. Replacing the marked endpoint of its diameter reverses the semicircle arc list. Equating the five linear expressions in the two orientations shows the only duplicate across the four rows occurs in rows 1 and 4 at $t=1/24$. All five arcs are integer multiples of $1/n$ exactly when $6\mid n$ and $nt\in\mathbb Z$. With $6\mid n$ the four open intervals respectively contain
+\[
+\lceil n/12\rceil-1,\quad \lceil n/24\rceil-1,\quad
+\lceil n/12\rceil-\lfloor n/24\rfloor-1,\quad \lceil n/12\rceil-1
+\]
+integer parameters. Subtracting the duplicate $\delta_{24}$ and multiplying by $n$ gives their total contribution to five-line subsets:
+\[
+n\left\{\left(\frac n4-\frac32\right)\delta_6-\frac32\delta_{12}-2\delta_{24}\right\}.
+\]
+By inversion and rejoining reflected chords as in Section 5, the same count holds for the exterior families. This explains the matching $n^2\delta_6,n\delta_{12},n\delta_{24}$ terms for the five-line counts in the two tables. At $n=30,t=1/30$, the interior point also lies on chords $(2,22),(8,28)$ and the exterior point on $(2,8),(22,28)$, as certified by the exact seven-chord catalogue of Section 7. The five-line subset count includes such partial configurations.
+
+\fig{fivefold-inversion}{The first five-line family at $t=1/30$. Keeping the diameter and rejoining ends of each reflected pair gives the exterior common point $Q$. Two additional chords shown in gray pass through each of $P,Q$, giving actual multiplicity seven on both sides.}{.31}
+
+\section{Reproducibility and formal verification}
+
+The direction-substitution theorem, chord-length criterion, short doubling/tripling argument, completeness of the edge-replacement procedure, and reflection decomposition are proved in the text. The generation of 107 minimal shapes, 118 angle families, bounded lifts, their affine joins and the signed moment coefficients are finite exact calculations. The accompanying reproduction command regenerates the catalogues from the edge-replacement construction, determines feasibility by rational interval or vertex enumeration, and uses the two-chord joins and the explicit counting rules. The independent standard-Python verifier reads the exported CSV files and tests their affine representations, primitive directions, periods and coefficient identities.
+
+In Lean 4.34.1 with Mathlib, we rebuilt the published formal classification of Paper I in an isolated build of its fixed source revision. Its primitive-root substitution theorem is supplied by the prime-avoidance proof of Section 3, extended to rational coefficients by clearing denominators. The existing formal proofs of the prime-layer sums, Mann's bound, coverage by the 107 minimal-chain representatives, reflection decomposition, and necessity and sufficiency of the 118 families are reused. Kernel checks identify the independently generated CSV rows of Paper XV with those 107 representatives and 118 families.
+
+The formalization connects actual real lines in the complex plane to the rotation products in (2.2), the mirror closure in (6.1), and the two arc maps of Section 7 and their rational angle families. It proves rationality of the shifts for rational input angles, and the bounds for sign and even-integer lifts. It also proves multiplicity at most two at every nonvertex intersection of an odd regular polygon, with chords represented by unordered endpoint pairs. Representative theorems follow.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}}
+\toprule
+Section and statement & Lean module and representative theorems\\
+\midrule
+§2 Concurrence and (2.2) & ElementaryChordGeometry, \texttt{concurrent\_iff\_rotation\_products}\\
+§2 Signed Ceva algebra & ElementaryArcCounting, \texttt{signed\_ceva\_projective}\\
+§3 Direction substitution and rational coefficients & RotationChainsPrimeAvoidance; ElementarySubstitution, \texttt{substitution\_closed\_prime\_avoidance}, \texttt{rational\_eval\_zero\_iff}\\
+§4 Doubling and tripling & TripleChordRigidity, \texttt{odd\_order\_rigidity}, \texttt{coprime\_three\_rigidity}\\
+§4 Odd-order nonvertex multiplicity at most two & ElementaryChordGeometry, \texttt{odd\_nonvertex\_multiplicity\_le\_two}\\
+§6 Twelve-direction reduction & ElementaryChordGeometry, \texttt{twelve\_direction\_closure\_iff}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}}
+\toprule
+Section and statement & Lean module and representative theorems\\
+\midrule
+§6 Prime groups and minimal-chain coverage & PolygonLines; ElementaryCatalogue, \texttt{mann}, \texttt{structure\_of\_minimal}, \texttt{minimal\_chain\_classification}\\
+§6 Common proper hexagon sum & HexagonCompression, \texttt{groups\_common\_resultant\_unbounded}\\
+§6.3 Rational mirror-angle classification & ElementaryCatalogue, \texttt{family\_rows\_match}, \texttt{rational\_angle\_family\_classification}\\
+§7.1 Arcs and angle families & ElementaryCatalogue; ElementaryArcCounting, \texttt{interior\_arc\_family}, \texttt{exterior\_arc\_family}, \texttt{interior\_inverse}, \texttt{exterior\_inverse}\\
+§7.1 Finite bounds for lifts & ElementaryArcCounting, \texttt{interior\_bounds}, \texttt{exterior\_bounds}, \texttt{even\_shift\_membership}\\
+§7.2 Extension through a shared pair & ElementaryChordGeometry, \texttt{shared\_pair\_extension}\\
+§7.3 Inverse secant correspondence & ElementaryExteriorPencils, \texttt{outer\_inner\_inverse}, \texttt{anchor\_from\_inner}\\
+§7.3 Arbitrary pencils and point counts & ElementaryAnchorCounting, \texttt{moment\_from\_anchors}, \texttt{histogram\_second\_difference}, \texttt{exterior\_from\_histogram}\\
+§8 Two auxiliary direction groups & ElementaryThreeChordSorting, \texttt{two\_clusters}, \texttt{exterior\_sorting}, \texttt{unique\_cut}\\
+§8 Anchor interval cancellation and coefficients & ElementaryAnchorIntervals; ElementaryAnchorRows, \texttt{intervalSum\_reduced}, \texttt{anchor\_moment1}–\texttt{anchor\_moment6}\\
+§8 Primitive directions and intervals & ElementaryArcCounting, \texttt{integral\_line\_parameter}, \texttt{open\_interval\_count}\\
+§8 Grouping and all-period coefficients & ElementaryCountCore; ElementaryCountRows, \texttt{compression\_sound}, \texttt{certificate\_sound}, \texttt{interior3\_count}–\texttt{interior7\_count}, \texttt{exterior3\_count}–\texttt{exterior7\_count}\\
+§8 Point weight & ElementaryArcCounting, \texttt{point\_weight}\\
+§1, §8 Arithmetic combination into the formulas & ElementaryCountFormulas, \texttt{interior\_formula\_from\_certificates}, \texttt{exterior\_formula\_from\_certificates}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The independent check groups 13,137 signed counting contributions into 263 patterns with the same divisor, dimension and strict interval. Their individual signed weights are retained. Lean proves that grouping preserves the sum for every integer, and checks each of the three polynomial coefficients of the lattice counts multiplied by 24 on every relevant residue class. This formally yields the moment coefficients for all ten interior and exterior counts with $j=3,4,5,6,7$ (for the exterior, the even-order extra contributions, with the nine-plane baseline added separately). We also prove the arithmetic identities yielding both formulas of Theorem 1 for all orders from these coefficients and the pair, center and geometric baseline terms. For the anchor calculation, the kernel verifies the lengths, endpoint denominators and opposite phases of the interval contributions, yielding the six exterior moment polynomials for every dilation $n=6k$ (including the vanishing eight-chord moment). The arithmetic combination into the exterior formula is verified by \texttt{exterior\_at\_six} and \texttt{exterior\_without\_six}. A proof of the entire geometric intersection formula within Lean still requires the full affine enumeration and generation of the weights, the geometric interpretation of the even-order rigidity cases and the constructions of Section 5, and the final link to geometric intersection counts. The verified theorems depend only on the standard axioms of Lean.
+
+The geometric part uses inscribed angles, similarity, signed Ceva, inversion, power of a point and Ptolemy. The direction lemma uses integer divisibility and rearrangement of directed segments, and the short rigidity proof uses elementary polynomial identities in the field of similarities. In particular the formulas when $6\nmid n$ follow from the hand proofs of Sections 2--5 alone. For general $n$ the hand proof reduces the configuration problem to the finite constructions of Sections 6--8. Enumerating angular families, checking the rational arc inequalities, removing overlaps and grouping the finite boundary contributions are the remaining exact computations. They use integer direction labels and rational arc lengths, with no calculations of intersection coordinates, trigonometric values or cyclotomic polynomials. Numerical coordinates are used to draw the figures.
+
+\FloatBarrier
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{PR} B. Poonen and M. Rubinstein, \emph{The number of intersection points made by the diagonals of a regular polygon}, SIAM J. Discrete Math. 11 (1998), 135--156. \href{https://doi.org/10.1137/S0895480195281246}{DOI}; \href{https://arxiv.org/abs/math/9508209}{arXiv:math/9508209}.
+\bibitem{HeinekenI} H. Heineken, \emph{Regelmässige Vielecke und ihre Diagonalen}, L'Enseignement Mathématique (2) 8 (1962). \href{https://www.e-periodica.ch/cntmng?pid=ens-001%3A1962%3A8%3A%3A93}{Digitized article}.
+\bibitem{HeinekenII} H. Heineken, \emph{Regelmässige Vielecke und ihre Diagonalen II}, Rend. Sem. Mat. Univ. Padova 41 (1968), 332--344. \href{https://www.numdam.org/item/RSMUP_1968__41__332_0/}{Digitized article}.
+\bibitem{Rigby} J. F. Rigby, \emph{Multiple intersections of diagonals of regular polygons, and related topics}, Geom. Dedicata 9 (1980), 207--238. \href{https://doi.org/10.1007/BF00147438}{DOI}.
+\bibitem{Sidorenko} A. Sidorenko, \emph{Explicit Formulas for Odd-Indexed Terms in A344899, A146212, and A344857}, 2021. Supplement to OEIS A344857.
+\bibitem{I} roiban1344, \emph{Intersection counts of complete line arrangements of regular polygons} (Paper I of this series). \href{https://github.com/roiban1344/regular-polygon-line-arrangements}{Public repository}.
+\bibitem{Fu} H. Fu, \emph{Projective Equivalence for the Roots of Unity}, 2019. \href{https://arxiv.org/abs/1905.01510}{arXiv:1905.01510}.
+\bibitem{Mann} H. B. Mann, \emph{On linear relations between roots of unity}, Mathematika 12 (1965), 107--117.
+\end{thebibliography}
+\end{document}

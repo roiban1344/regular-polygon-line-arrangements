@@ -31,6 +31,7 @@ Paper I determines closed formulas for the whole arrangement, completing the eve
 | VIII | Complete degree classification for generating Hodge characters from Fermat surfaces | [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [Rank data](data/surface-generation-ranks.csv) |
 | X | Vertex-line intersections of root and regular polytopes | [English PDF](papers/10-root-polytope-intersections/en/root-polytope-intersections-en.pdf) · [日本語 PDF](papers/10-root-polytope-intersections/ja/root-polytope-intersections-ja.pdf) · [Extremal sections](papers/10-root-polytope-intersections/certificates/120-cell-extremal-sections.csv) |
 | XI | Intersections over real abelian fields and lifts of polygon vertex lines | [English PDF](papers/11-cyclotomic-intersections/en/cyclotomic-intersections-en.pdf) · [日本語 PDF](papers/11-cyclotomic-intersections/ja/cyclotomic-intersections-ja.pdf) · [Coefficient-field counts](data/cyclotomic-parameter-counts.csv) |
+| XV | Elementary derivation of the interior and exterior intersection formulas | [English PDF](papers/15-elementary-polygon-intersections/en/elementary-intersections-en.pdf) · [日本語 PDF](papers/15-elementary-polygon-intersections/ja/elementary-intersections-ja.pdf) · [Reproduction](papers/15-elementary-polygon-intersections/README.md) |
 
 Paper V has been incorporated into Paper I, and Paper IX into Paper VII. The remaining paper numbers and historical claim IDs are retained for stable references.
 

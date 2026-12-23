@@ -195,3 +195,7 @@ scripts/build-papers.sh papers/10-root-polytope-intersections/{en,ja} papers/11-
 ```
 
 The [claim index](../CLAIMS.md) identifies the symbolic proofs, finite computations and checked Lean lemmas separately. / [主張一覧](../CLAIMS.md) に証明、有限計算および形式化した補題を示す。
+
+## Paper XV
+
+See [the paper and reproducible certificates](../papers/15-elementary-polygon-intersections/README.md).

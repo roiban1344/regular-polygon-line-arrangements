@@ -175,3 +175,15 @@ The results of Paper III use mathematical proofs and exact computations. The Lea
 | XI.13 | Sevenfold points of the ordinary 30-gon correspond to threefold points in a Coxeter orbit, 13-fold points in the 600-cell and 33-fold points in the 120-cell at the same normalized radius | Theorem (computer-assisted) | X.10–11; [rotation classes](data/fu-sevenfold-orbits.csv), [coefficient counts](data/cyclotomic-parameter-counts.csv), [figure](papers/11-cyclotomic-intersections/figures/sevenfold-lift.pdf) |
 
 Papers X and XI are preprints. The Lean modules in `lean/RootCyclotomic/` check the specified constituent lemmas and finite certificates; the remaining proofs and catalogue completeness arguments are given in the manuscripts and the exact verification programs. Independent human peer review is pending.
+
+## Paper XV — elementary derivation of intersection formulas
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| XV.1 | Signed three-chord concurrence and prime-avoidance substitution of directions | Theorem | §§2–3; Lean `TripleChordRigidity.rotation_substitution`, `ElementarySubstitution.rational_eval_zero_iff`, `ElementaryChordGeometry.concurrent_iff_rotation_products` |
+| XV.2 | Odd-degree nonvertex multiplicity at most two; short classification for even degrees not divisible by six | Theorem | §4; Lean `ElementaryChordGeometry.odd_nonvertex_multiplicity_le_two`, `TripleChordRigidity.coprime_three_rigidity` |
+| XV.3 | Reflection, inversion, incenters and excenters count the basic families | Theorem | §5 |
+| XV.4 | 107 minimal closed-chain shapes and 118 angular families | Theorem (computer-assisted) | §6; [catalogues](papers/15-elementary-polygon-intersections/certificates/README.md); Lean `ElementaryCatalogue.minimal_chain_classification`, `rational_angle_family_classification`, `HexagonCompression.groups_common_resultant_unbounded` |
+| XV.5 | Interior and exterior arc families and their extensions, with no finite noncentral eightfold point | Theorem (computer-assisted) | §7; [arc catalogue](papers/15-elementary-polygon-intersections/certificates/arc-catalogue.csv); Lean arc maps, `shared_pair_extension` |
+| XV.6 | Direct derivation of the two formulas for all degrees, including the exterior anchor reduction and boundary-phase cancellation | Theorem (computer-assisted) | §8; [coefficient certificates](papers/15-elementary-polygon-intersections/certificates/README.md); Lean `ElementaryBoundaryCancellation.weighted_pairs_cancel`, `ElementaryAnchorIntervals.exterior_at_six`, `ElementaryCountCore.interior_formula_from_certificates`, `exterior_formula_from_certificates` |
+| XV.7 | Ptolemy constructions of four three-chord and four five-chord families | Theorem | §9 |
