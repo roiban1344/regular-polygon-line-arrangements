@@ -31,6 +31,7 @@
 | VIII | フェルマー曲面によるホッジ指標加群の生成の全次数分類 | [日本語 PDF](papers/08-surface-generation/ja/surface-generation-ja.pdf) · [English PDF](papers/08-surface-generation/en/surface-generation-en.pdf) · [階数表](data/surface-generation-ranks.csv) |
 | X | 根多面体と正多胞体の頂点を結ぶ直線の交点 | [日本語 PDF](papers/10-root-polytope-intersections/ja/root-polytope-intersections-ja.pdf) · [English PDF](papers/10-root-polytope-intersections/en/root-polytope-intersections-en.pdf) · [極値の断面](papers/10-root-polytope-intersections/certificates/120-cell-extremal-sections.csv) |
 | XI | 任意の実アーベル体での正多角形の交点と円分多面体への持ち上げ | [日本語 PDF](papers/11-cyclotomic-intersections/ja/cyclotomic-intersections-ja.pdf) · [English PDF](papers/11-cyclotomic-intersections/en/cyclotomic-intersections-en.pdf) · [係数体付き個数](data/cyclotomic-parameter-counts.csv) |
+| XV | 正多角形の内外の交点公式の初等的導出 | [日本語 PDF](papers/15-elementary-polygon-intersections/ja/elementary-intersections-ja.pdf) · [English PDF](papers/15-elementary-polygon-intersections/en/elementary-intersections-en.pdf) · [再現資料](papers/15-elementary-polygon-intersections/README.md) |
 
 旧論文 V は論文 I に、旧論文 IX は論文 VII に統合した。参照の継続性のため、既存の論文番号と主張 ID を維持する。
 

@@ -1,0 +1,53 @@
+name: Paper XV
+on:
+  push:
+  pull_request:
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+      - name: Check the theorems and their axioms
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env bash ../papers/formalization/check-elementary-release.sh "$PWD/.." | tee publication-check.out
+          if grep -nwE 'sorry|native_decide|admit' ../papers/formalization/*.lean; then exit 1; fi
+          if grep -nE '^\s*(axiom|opaque)\s' ../papers/formalization/*.lean; then exit 1; fi
+          python3 - <<'PYAX'
+          from pathlib import Path
+          import re
+          output = Path('publication-check.out').read_text()
+          axioms = re.findall(r'depends on axioms: \[([^\]]*)\]', output)
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          assert len(axioms) == 160
+          assert all(set(re.split(r',\s*', a)) <= allowed for a in axioms)
+          PYAX
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical and exact arithmetic dependencies
+        run: python3 -m pip install numpy sympy==1.14.0 matplotlib
+      - name: Regenerate all eleven CSV certificates
+        run: M6_PYTHON=python3 bash papers/15-elementary-polygon-intersections/reproduce.sh
+      - name: Regenerate the Lean data files
+        run: |
+          python3 papers/formalization/generate_elementary_count_rows.py
+          python3 papers/formalization/generate_elementary_count_final.py
+          python3 papers/formalization/generate_anchor_count_rows.py
+          git diff --exit-code -- papers/formalization
