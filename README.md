@@ -34,6 +34,7 @@ Paper I determines closed formulas for the whole arrangement, completing the eve
 
 Paper V has been incorporated into Paper I, and Paper IX into Paper VII. The remaining paper numbers and historical claim IDs are retained for stable references.
 
+- [Manuscript writing conventions (日本語)](papers/WRITING-GUIDE.md) govern notation, graphs and tables, and proof documentation.
 - [Illustrated reading guide (日本語)](docs/reading-guide.ja.md) explains the progression from chords to Hodge structures.
 - For the main theorems, see §1 of Paper I and [the count table](data/README.md).
 - For the geometric idea, see the worked example below and §§5–7 of Paper I.
